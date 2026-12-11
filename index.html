@@ -916,12 +916,20 @@ function renderRail(d) {
         <a href="${j.url}" target="_blank">${j.zhTitle || j.title}</a>
         <div class="radar-hook">开场钩子：${j.hook || ""}</div>
       </div>`).join("")}
-    <div class="rail-sec">全网高播对标<span>${(r.cnViral||[]).length} 条</span></div>
-    ${(r.cnViral || []).map(v => `
-      <div class="radar-item">
-        <div class="radar-meta"><span>${v.tag} · ${v.author}</span><span class="tag blue">${v.viewsText || ""}</span></div>
-        <a href="${v.url}" target="_blank">${v.zhTitle || v.title}</a>
-      </div>`).join("")}
+    ${(() => {
+      const V = d.egoViral || {}, bp = V.byPlatform || {};
+      const fmtM = n => n >= 10000 ? (n/10000).toFixed(1) + "万" : String(n || 0);
+      const block = (p) => (bp[p] || []).slice(0, 3).map(v => `
+        <div class="radar-item">
+          <div class="radar-meta"><span>${p} · ${v.author} · ${v.age || ""}</span><span class="tag blue">${fmtM(v.metric)}${v.metricLabel}</span></div>
+          ${v.url ? `<a href="${v.url}" target="_blank">${v.title}</a>` : `<div style="font-size:16px;color:var(--text)">${v.title}</div>`}
+        </div>`).join("");
+      const hot = (V.medicalHot || []).slice(0, 4).map(h => `<div class="radar-item"><div class="radar-meta"><span>${h.platform}</span><span class="tag amber">${h.metricText || fmtM(h.metric)}</span></div><div style="font-size:15px;color:var(--text)">${h.title}</div></div>`).join("");
+      if (!Object.keys(bp).length) return `<div class="rail-sec">全网高播对标<span>${(r.cnViral||[]).length} 条</span></div>` + (r.cnViral || []).map(v => `<div class="radar-item"><div class="radar-meta"><span>${v.tag} · ${v.author}</span><span class="tag blue">${v.viewsText || ""}</span></div><a href="${v.url}" target="_blank">${v.zhTitle || v.title}</a></div>`).join("");
+      return `<div class="rail-sec">国内平台爆款实采（ego 已登录搜索）<span>${V.capturedAt || ""} · ${(V.keywords||[]).join("/")}</span></div>`
+        + block("抖音") + block("B站") + block("小红书")
+        + (hot ? `<div class="rail-sec">医疗相关热榜<span>抖音/知乎实时</span></div>` + hot : "");
+    })()}
     <div class="rail-sec">海外科研求助商机<span>${(r.overseasSignals||[]).filter(o=>o.isBuyer!==false).length} 条真实需求</span></div>
     ${(r.overseasSignals || []).map(o => `
       <div class="radar-item">

@@ -1,176 +1,176 @@
 {
-  "updatedAt": "2026-12-11 22:27:01",
+  "updatedAt": "2026-12-11 22:31:41",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 3255040,
-    "doctors": 2941000,
-    "students": 314040,
-    "grassroots": 388558,
-    "nsfc": 88384,
+    "total": 3256833,
+    "doctors": 2942286,
+    "students": 314547,
+    "grassroots": 388711,
+    "nsfc": 88489,
     "sent": 0,
-    "ratePerMin": 398,
-    "etaHours": null,
+    "ratePerMin": 439,
+    "etaHours": 66.2,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 654879,
-        "students": 88064,
-        "total": 742943
+        "doctors": 655166,
+        "students": 88276,
+        "total": 743442
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 493062,
-        "students": 53017,
-        "total": 546079
+        "doctors": 493368,
+        "students": 53111,
+        "total": 546479
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 312098,
-        "students": 32336,
-        "total": 344434
+        "doctors": 312226,
+        "students": 32396,
+        "total": 344622
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 191622,
-        "students": 9770,
-        "total": 201392
+        "doctors": 191693,
+        "students": 9775,
+        "total": 201468
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 162732,
-        "students": 5484,
-        "total": 168216
+        "doctors": 162758,
+        "students": 5487,
+        "total": 168245
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 160109,
-        "students": 4703,
-        "total": 164812
+        "doctors": 160157,
+        "students": 4710,
+        "total": 164867
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 146530,
-        "students": 6964,
-        "total": 153494
+        "doctors": 146614,
+        "students": 6977,
+        "total": 153591
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 81540,
-        "students": 37849,
-        "total": 119389
+        "doctors": 81575,
+        "students": 37874,
+        "total": 119449
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 106499,
-        "students": 11699,
-        "total": 118198
+        "doctors": 106554,
+        "students": 11708,
+        "total": 118262
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 93291,
-        "students": 8609,
-        "total": 101900
+        "doctors": 93311,
+        "students": 8611,
+        "total": 101922
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 96645,
-        "students": 4221,
-        "total": 100866
+        "doctors": 96681,
+        "students": 4222,
+        "total": 100903
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 72821,
-        "students": 10698,
-        "total": 83519
+        "doctors": 72856,
+        "students": 10714,
+        "total": 83570
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 67099,
-        "students": 3296,
-        "total": 70395
+        "doctors": 67123,
+        "students": 3305,
+        "total": 70428
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 55945,
-        "students": 7233,
-        "total": 63178
+        "doctors": 55955,
+        "students": 7242,
+        "total": 63197
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 58140,
-        "students": 4360,
-        "total": 62500
+        "doctors": 58173,
+        "students": 4364,
+        "total": 62537
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 44496,
-        "students": 6184,
-        "total": 50680
+        "doctors": 44504,
+        "students": 6197,
+        "total": 50701
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 37463,
-        "students": 5182,
-        "total": 42645
+        "doctors": 37466,
+        "students": 5185,
+        "total": 42651
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 24605,
-        "students": 4404,
-        "total": 29009
+        "doctors": 24651,
+        "students": 4415,
+        "total": 29066
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 24364,
-        "students": 2369,
-        "total": 26733
+        "doctors": 24370,
+        "students": 2376,
+        "total": 26746
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 13301,
+        "doctors": 13306,
         "students": 2423,
-        "total": 15724
+        "total": 15729
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 12995,
-        "students": 1321,
-        "total": 14316
+        "doctors": 12999,
+        "students": 1322,
+        "total": 14321
       },
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 11087,
+        "doctors": 11090,
         "students": 879,
-        "total": 11966
+        "total": 11969
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 10253,
-        "students": 1324,
-        "total": 11577
+        "doctors": 10254,
+        "students": 1325,
+        "total": 11579
       },
       {
         "key": "vn",
@@ -182,16 +182,16 @@
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 1598,
-        "students": 958,
-        "total": 2556
+        "doctors": 1610,
+        "students": 959,
+        "total": 2569
       },
       {
         "key": "ph",
         "name": "菲律宾",
         "doctors": 1941,
-        "students": 231,
-        "total": 2172
+        "students": 232,
+        "total": 2173
       },
       {
         "key": "other",
@@ -533,6 +533,316 @@
       "advice": "把 MedGemma 2 英文白皮书核心数据图 + 2条英文3D机制短视频制成英文长推文，附上免费白皮书领取入口。"
     }
   ],
+  "egoViral": {
+    "capturedAt": "12-11 22:29",
+    "keywords": [
+      "急诊医生"
+    ],
+    "byPlatform": {
+      "B站": [
+        {
+          "platform": "B站",
+          "kw": "急诊医生",
+          "title": "急诊医生眼中的医疗神剧！",
+          "metric": 2193000,
+          "metricLabel": "播放",
+          "author": "急诊科魏兵",
+          "age": "1月17日",
+          "url": "https://www.bilibili.com/video/BV11pkNBcEk1/"
+        },
+        {
+          "platform": "B站",
+          "kw": "急诊医生",
+          "title": "腹痛就医，刚结婚的27岁小伙，却得到一张命运通知书",
+          "metric": 1922000,
+          "metricLabel": "播放",
+          "author": "深圳卫健委",
+          "age": "2021年1月6日",
+          "url": "https://www.bilibili.com/video/BV1Fz4y167yG/"
+        },
+        {
+          "platform": "B站",
+          "kw": "急诊医生",
+          "title": "沪漂小伙尿毒症晚期，父亲只晚来10分钟，未见上最后一面！《急诊室故事》解说",
+          "metric": 1873000,
+          "metricLabel": "播放",
+          "author": "娱乐小酒",
+          "age": "2021年6月8日",
+          "url": "https://www.bilibili.com/video/BV1mK4y1X7z8/"
+        },
+        {
+          "platform": "B站",
+          "kw": "急诊医生",
+          "title": "女子突然吐出巨量鲜血，出血量已达三分之一，随时危及生命，却拒绝医生的抢救",
+          "metric": 1747000,
+          "metricLabel": "播放",
+          "author": "站着把话说了",
+          "age": "2021年12月23日",
+          "url": "https://www.bilibili.com/video/BV13F411B783/"
+        }
+      ],
+      "抖音": [
+        {
+          "platform": "抖音",
+          "kw": "急诊医生",
+          "title": "到了急诊你先别急",
+          "metric": 382000,
+          "metricLabel": "点赞",
+          "author": "孔小白",
+          "age": "10月前",
+          "url": ""
+        },
+        {
+          "platform": "抖音",
+          "kw": "急诊医生",
+          "title": "什么是急诊 口腔缝线后，如果只是： 1.想配点消炎药、止痛药 2.问“能不能吃饭、怎么漱口、什么时候拆线” 3.伤口不红",
+          "metric": 154000,
+          "metricLabel": "点赞",
+          "author": "刘小刀叨胃肠",
+          "age": "2月前",
+          "url": ""
+        },
+        {
+          "platform": "抖音",
+          "kw": "急诊医生",
+          "title": "OMG，急诊送病人到各科室的理由真是吓到我啦~",
+          "metric": 118000,
+          "metricLabel": "点赞",
+          "author": "柚柚来也",
+          "age": "5月前",
+          "url": ""
+        },
+        {
+          "platform": "抖音",
+          "kw": "急诊医生",
+          "title": "院前急救的日子4  玄学的尽头还得回归医学。。。",
+          "metric": 108000,
+          "metricLabel": "点赞",
+          "author": "Dr.谷子",
+          "age": "2天前",
+          "url": ""
+        },
+        {
+          "platform": "抖音",
+          "kw": "急诊医生",
+          "title": "“病的原来是我自己…”",
+          "metric": 89000,
+          "metricLabel": "点赞",
+          "author": "深圳卫健委",
+          "age": "9月前",
+          "url": ""
+        },
+        {
+          "platform": "抖音",
+          "kw": "急诊医生",
+          "title": "急诊医生最怕的疾病Top10",
+          "metric": 86000,
+          "metricLabel": "点赞",
+          "author": "卢骁的急诊日记(无胡子版)",
+          "age": "6月前",
+          "url": ""
+        },
+        {
+          "platform": "抖音",
+          "kw": "急诊医生",
+          "title": "急诊医生最怕的10种错误急救",
+          "metric": 59000,
+          "metricLabel": "点赞",
+          "author": "卢骁的急诊日记(无胡子版)",
+          "age": "4月前",
+          "url": ""
+        },
+        {
+          "platform": "抖音",
+          "kw": "急诊医生",
+          "title": "男子可能急性心梗，痛到质问医生：我是不是快死了？",
+          "metric": 37000,
+          "metricLabel": "点赞",
+          "author": "你好急诊医生",
+          "age": "9月前",
+          "url": ""
+        },
+        {
+          "platform": "抖音",
+          "kw": "急诊医生",
+          "title": "车祸昏迷，创伤性脑出血，抢救第一视角，这种情况如何第一时间联系家属呢？",
+          "metric": 19000,
+          "metricLabel": "点赞",
+          "author": "李说急救",
+          "age": "3月前",
+          "url": ""
+        },
+        {
+          "platform": "抖音",
+          "kw": "急诊医生",
+          "title": "急诊科医生最想对你说的话，句句真理",
+          "metric": 15000,
+          "metricLabel": "点赞",
+          "author": "卢骁的急诊日记(无胡子版)",
+          "age": "3月前",
+          "url": ""
+        }
+      ],
+      "小红书": [
+        {
+          "platform": "小红书",
+          "kw": "急诊医生",
+          "title": "内外科区别之急诊篇",
+          "metric": 111,
+          "metricLabel": "点赞",
+          "author": "小卡不emo",
+          "age": "12小时前",
+          "url": "https://www.xiaohongshu.com/explore/6b1b5f07000000001100f3c4"
+        },
+        {
+          "platform": "小红书",
+          "kw": "急诊医生",
+          "title": "带病的夜班，熬吧",
+          "metric": 62,
+          "metricLabel": "点赞",
+          "author": "爱文玩的木木酱",
+          "age": "1天前",
+          "url": "https://www.xiaohongshu.com/explore/6b1a767f0000000015025dac"
+        },
+        {
+          "platform": "小红书",
+          "kw": "急诊医生",
+          "title": "超声科医生半夜急诊的vlog",
+          "metric": 1,
+          "metricLabel": "点赞",
+          "author": "超声介入鹿麟医生",
+          "age": "5小时前",
+          "url": "https://www.xiaohongshu.com/explore/6b1bb2a9000000002a0068b8"
+        }
+      ]
+    },
+    "top": [
+      {
+        "platform": "B站",
+        "kw": "急诊医生",
+        "title": "急诊医生眼中的医疗神剧！",
+        "metric": 2193000,
+        "metricLabel": "播放",
+        "author": "急诊科魏兵",
+        "age": "1月17日",
+        "url": "https://www.bilibili.com/video/BV11pkNBcEk1/"
+      },
+      {
+        "platform": "B站",
+        "kw": "急诊医生",
+        "title": "腹痛就医，刚结婚的27岁小伙，却得到一张命运通知书",
+        "metric": 1922000,
+        "metricLabel": "播放",
+        "author": "深圳卫健委",
+        "age": "2021年1月6日",
+        "url": "https://www.bilibili.com/video/BV1Fz4y167yG/"
+      },
+      {
+        "platform": "B站",
+        "kw": "急诊医生",
+        "title": "沪漂小伙尿毒症晚期，父亲只晚来10分钟，未见上最后一面！《急诊室故事》解说",
+        "metric": 1873000,
+        "metricLabel": "播放",
+        "author": "娱乐小酒",
+        "age": "2021年6月8日",
+        "url": "https://www.bilibili.com/video/BV1mK4y1X7z8/"
+      },
+      {
+        "platform": "B站",
+        "kw": "急诊医生",
+        "title": "女子突然吐出巨量鲜血，出血量已达三分之一，随时危及生命，却拒绝医生的抢救",
+        "metric": 1747000,
+        "metricLabel": "播放",
+        "author": "站着把话说了",
+        "age": "2021年12月23日",
+        "url": "https://www.bilibili.com/video/BV13F411B783/"
+      },
+      {
+        "platform": "抖音",
+        "kw": "急诊医生",
+        "title": "到了急诊你先别急",
+        "metric": 382000,
+        "metricLabel": "点赞",
+        "author": "孔小白",
+        "age": "10月前",
+        "url": ""
+      },
+      {
+        "platform": "抖音",
+        "kw": "急诊医生",
+        "title": "什么是急诊 口腔缝线后，如果只是： 1.想配点消炎药、止痛药 2.问“能不能吃饭、怎么漱口、什么时候拆线” 3.伤口不红",
+        "metric": 154000,
+        "metricLabel": "点赞",
+        "author": "刘小刀叨胃肠",
+        "age": "2月前",
+        "url": ""
+      },
+      {
+        "platform": "抖音",
+        "kw": "急诊医生",
+        "title": "OMG，急诊送病人到各科室的理由真是吓到我啦~",
+        "metric": 118000,
+        "metricLabel": "点赞",
+        "author": "柚柚来也",
+        "age": "5月前",
+        "url": ""
+      },
+      {
+        "platform": "抖音",
+        "kw": "急诊医生",
+        "title": "院前急救的日子4  玄学的尽头还得回归医学。。。",
+        "metric": 108000,
+        "metricLabel": "点赞",
+        "author": "Dr.谷子",
+        "age": "2天前",
+        "url": ""
+      },
+      {
+        "platform": "抖音",
+        "kw": "急诊医生",
+        "title": "“病的原来是我自己…”",
+        "metric": 89000,
+        "metricLabel": "点赞",
+        "author": "深圳卫健委",
+        "age": "9月前",
+        "url": ""
+      },
+      {
+        "platform": "抖音",
+        "kw": "急诊医生",
+        "title": "急诊医生最怕的疾病Top10",
+        "metric": 86000,
+        "metricLabel": "点赞",
+        "author": "卢骁的急诊日记(无胡子版)",
+        "age": "6月前",
+        "url": ""
+      },
+      {
+        "platform": "抖音",
+        "kw": "急诊医生",
+        "title": "急诊医生最怕的10种错误急救",
+        "metric": 59000,
+        "metricLabel": "点赞",
+        "author": "卢骁的急诊日记(无胡子版)",
+        "age": "4月前",
+        "url": ""
+      },
+      {
+        "platform": "抖音",
+        "kw": "急诊医生",
+        "title": "男子可能急性心梗，痛到质问医生：我是不是快死了？",
+        "metric": 37000,
+        "metricLabel": "点赞",
+        "author": "你好急诊医生",
+        "age": "9月前",
+        "url": ""
+      }
+    ],
+    "medicalHot": [],
+    "errors": [
+      "首轮仅采集关键词「急诊医生」；完整4关键词将在 ego 空闲时自动补采"
+    ]
+  },
   "egoSocial": {
     "capturedAt": "12-11 21:53",
     "source": "ego-browser 已登录后台 + 正则原文读数",
@@ -780,9 +1090,9 @@
     {
       "name": "反重力 AI 算力池",
       "status": "运行充裕",
-      "metric": "双子星5小时余 0% · 周余 0%",
-      "sub": "克劳德/GPT周余 0% · 本周调用 0 次（折合 $0.0）",
-      "pct": 0
+      "metric": "双子星5小时余 79.4% · 周余 31.5%",
+      "sub": "克劳德/GPT周余 40.1% · 本周调用 4,588 次（折合 $402.16）",
+      "pct": 79.4
     },
     {
       "name": "谷歌视频影视算力池",
@@ -800,12 +1110,12 @@
     }
   ],
   "agyQuota": {
-    "rem5h": 0,
-    "remWeek": 0,
-    "claudeWeek": 0,
-    "weeklyCostUsd": 0.0,
-    "weeklyCalls": 0,
-    "updatedAt": "22:27"
+    "rem5h": 79.4,
+    "remWeek": 31.5,
+    "claudeWeek": 40.1,
+    "weeklyCostUsd": 402.16,
+    "weeklyCalls": 4588,
+    "updatedAt": "22:31"
   },
   "processes": [
     {
@@ -830,9 +1140,9 @@
     }
   ],
   "host": {
-    "cpuPct": 34.7,
-    "memPct": 97.8,
-    "diskFreeGb": 157.7,
+    "cpuPct": 41.5,
+    "memPct": 98.0,
+    "diskFreeGb": 157.6,
     "diskUsedPct": 83.0
   },
   "jobs": [
