@@ -692,7 +692,7 @@ function renderRight() {
 
     body.innerHTML = `
       <div class="grid-4">
-        <div class="stat-tile"><div class="st-k">9大社媒矩阵</div><div class="st-v num">6内 + 3外</div><div class="st-s">抖音新片35分钟破622播</div></div>
+        <div class="stat-tile"><div class="st-k">9大社媒矩阵</div><div class="st-v num">6内 + 3外</div><div class="st-s">${(() => { const P = (d.egoSocial||{}).platforms||{}; const f = ["douyin","xhs","bili","channels","wechat_oa","zhihu","youtube","x"].reduce((a,k)=>a+((P[k]||{}).fans ?? (P[k]||{}).subs ?? (P[k]||{}).users ?? (P[k]||{}).followers ?? 0),0); return `8平台粉丝合计 ${f} · 后台实采 ${(d.egoSocial||{}).capturedAt||"--"}`; })()}</div></div>
         <div class="stat-tile"><div class="st-k">双谷歌老号外发</div><div class="st-v num">${fmt(out.total)} 封</div><div class="st-s">今日 ${out.today}/120 · 10语种直达</div></div>
         <div class="stat-tile"><div class="st-k">飞机私域转化</div><div class="st-v num">${fmt(tg.reachJoined)} 人</div><div class="st-s">${tg.joinedCount}核心群 · ${(d.tgBuyers||[]).length}买家1对1</div></div>
         <div class="stat-tile"><div class="st-k">谷歌医疗大模型</div><div class="st-v num">4 / 4 全中</div><div class="st-s">55.8词/秒 · 数据零出院</div></div>
