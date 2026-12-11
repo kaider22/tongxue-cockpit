@@ -1,0 +1,1028 @@
+{
+  "updatedAt": "2026-12-11 20:24:10",
+  "source": {
+    "time": "12-11 20:23",
+    "file": "doctors_crm.db"
+  },
+  "emailCrm": {
+    "total": 3161485,
+    "doctors": 2872993,
+    "students": 288492,
+    "grassroots": 383817,
+    "sent": 139,
+    "byCountry": [
+      {
+        "key": "cn",
+        "name": "中国",
+        "lat": 31.2,
+        "lon": 121.5,
+        "doctors": 636930,
+        "students": 79133,
+        "total": 716063
+      },
+      {
+        "key": "us",
+        "name": "美国",
+        "lat": 38.9,
+        "lon": -77.0,
+        "doctors": 481998,
+        "students": 48045,
+        "total": 530043
+      },
+      {
+        "key": "intl",
+        "name": "国际/跨国",
+        "lat": null,
+        "lon": null,
+        "doctors": 305584,
+        "students": 29063,
+        "total": 334647
+      },
+      {
+        "key": "es",
+        "name": "西语区",
+        "lat": 40.4,
+        "lon": -3.7,
+        "doctors": 186813,
+        "students": 9362,
+        "total": 196175
+      },
+      {
+        "key": "fr",
+        "name": "法语区",
+        "lat": 48.8,
+        "lon": 2.3,
+        "doctors": 160398,
+        "students": 5280,
+        "total": 165678
+      },
+      {
+        "key": "de",
+        "name": "德语区",
+        "lat": 52.5,
+        "lon": 13.4,
+        "doctors": 157485,
+        "students": 4258,
+        "total": 161743
+      },
+      {
+        "key": "uk",
+        "name": "英国",
+        "lat": 51.5,
+        "lon": -0.1,
+        "doctors": 143841,
+        "students": 6531,
+        "total": 150372
+      },
+      {
+        "key": "jp",
+        "name": "日本",
+        "lat": 35.7,
+        "lon": 139.7,
+        "doctors": 79926,
+        "students": 36882,
+        "total": 116808
+      },
+      {
+        "key": "in",
+        "name": "印度",
+        "lat": 28.6,
+        "lon": 77.2,
+        "doctors": 105122,
+        "students": 10987,
+        "total": 116109
+      },
+      {
+        "key": "pt",
+        "name": "葡语区",
+        "lat": -15.8,
+        "lon": -47.9,
+        "doctors": 90752,
+        "students": 8410,
+        "total": 99162
+      },
+      {
+        "key": "it",
+        "name": "意大利",
+        "lat": 41.9,
+        "lon": 12.5,
+        "doctors": 92507,
+        "students": 3921,
+        "total": 96428
+      },
+      {
+        "key": "me",
+        "name": "中东阿拉伯",
+        "lat": 24.7,
+        "lon": 46.7,
+        "doctors": 70223,
+        "students": 9385,
+        "total": 79608
+      },
+      {
+        "key": "ca",
+        "name": "加拿大",
+        "lat": 45.4,
+        "lon": -75.7,
+        "doctors": 66200,
+        "students": 3013,
+        "total": 69213
+      },
+      {
+        "key": "tr",
+        "name": "土耳其",
+        "lat": 39.9,
+        "lon": 32.9,
+        "doctors": 55083,
+        "students": 6541,
+        "total": 61624
+      },
+      {
+        "key": "au",
+        "name": "澳洲/新西兰",
+        "lat": -33.9,
+        "lon": 151.2,
+        "doctors": 57226,
+        "students": 4049,
+        "total": 61275
+      },
+      {
+        "key": "kr",
+        "name": "韩国",
+        "lat": 37.6,
+        "lon": 127.0,
+        "doctors": 43160,
+        "students": 5585,
+        "total": 48745
+      },
+      {
+        "key": "ir",
+        "name": "伊朗",
+        "lat": 35.7,
+        "lon": 51.4,
+        "doctors": 37082,
+        "students": 4953,
+        "total": 42035
+      },
+      {
+        "key": "af",
+        "name": "非洲",
+        "lat": -1.3,
+        "lon": 36.8,
+        "doctors": 23951,
+        "students": 4249,
+        "total": 28200
+      },
+      {
+        "key": "ru",
+        "name": "俄罗斯/独联体",
+        "lat": 55.7,
+        "lon": 37.6,
+        "doctors": 23041,
+        "students": 2099,
+        "total": 25140
+      },
+      {
+        "key": "pk",
+        "name": "巴基斯坦",
+        "lat": 33.7,
+        "lon": 73.1,
+        "doctors": 13195,
+        "students": 2187,
+        "total": 15382
+      },
+      {
+        "key": "th",
+        "name": "泰国",
+        "lat": 13.7,
+        "lon": 100.5,
+        "doctors": 12571,
+        "students": 1118,
+        "total": 13689
+      },
+      {
+        "key": "my",
+        "name": "马来西亚",
+        "lat": 3.1,
+        "lon": 101.7,
+        "doctors": 10931,
+        "students": 792,
+        "total": 11723
+      },
+      {
+        "key": "sg",
+        "name": "新加坡",
+        "lat": 1.3,
+        "lon": 103.8,
+        "doctors": 10010,
+        "students": 1228,
+        "total": 11238
+      },
+      {
+        "key": "vn",
+        "name": "越南",
+        "lat": 21.0,
+        "lon": 105.8,
+        "doctors": 4825,
+        "students": 371,
+        "total": 5196
+      },
+      {
+        "key": "ph",
+        "name": "菲律宾",
+        "lat": 14.6,
+        "lon": 121.0,
+        "doctors": 1890,
+        "students": 221,
+        "total": 2111
+      },
+      {
+        "key": "id",
+        "name": "印尼",
+        "lat": -6.2,
+        "lon": 106.8,
+        "doctors": 1286,
+        "students": 812,
+        "total": 2098
+      },
+      {
+        "key": "other",
+        "name": "其他/未标注",
+        "lat": null,
+        "lon": null,
+        "doctors": 963,
+        "students": 17,
+        "total": 980
+      }
+    ]
+  },
+  "emailOutreach": {
+    "total": 139,
+    "today": 119,
+    "accounts": {
+      "luoh48142@gmail.com": {
+        "total": 80,
+        "today": 60
+      },
+      "hluo7950@gmail.com": {
+        "total": 59,
+        "today": 59
+      }
+    },
+    "langs": [
+      "ar",
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "pt",
+      "zh"
+    ],
+    "recent": [
+      {
+        "time": "12-11 06:27",
+        "account": "hluo7950",
+        "to": "li***@sustech.edu.cn",
+        "name": "Wanqiu Li",
+        "country": "China",
+        "lang": "zh",
+        "segment": "cn_grant",
+        "pmid": "38052811"
+      },
+      {
+        "time": "12-11 06:24",
+        "account": "hluo7950",
+        "to": "18***@163.com",
+        "name": "Zi-Yuan Nie",
+        "country": "China",
+        "lang": "zh",
+        "segment": "cn_grant",
+        "pmid": "35705830"
+      },
+      {
+        "time": "12-11 06:21",
+        "account": "hluo7950",
+        "to": "15***@163.com",
+        "name": "Jianbao Yuan",
+        "country": "China",
+        "lang": "zh",
+        "segment": "grassroots",
+        "pmid": "39692576"
+      },
+      {
+        "time": "12-11 06:18",
+        "account": "hluo7950",
+        "to": "go***@gmail.com",
+        "name": "Mariya Gover Antoniraj",
+        "country": "India",
+        "lang": "en",
+        "segment": "student",
+        "pmid": "38346357"
+      },
+      {
+        "time": "12-11 06:14",
+        "account": "hluo7950",
+        "to": "ka***@163.com",
+        "name": "Yi-Zhong Hu",
+        "country": "China",
+        "lang": "zh",
+        "segment": "grassroots",
+        "pmid": "38085145"
+      },
+      {
+        "time": "12-11 06:11",
+        "account": "hluo7950",
+        "to": "sr***@gmail.com",
+        "name": "Sruti Prathivadhi-Bhayankaram",
+        "country": "USA",
+        "lang": "en",
+        "segment": "student",
+        "pmid": "38844357"
+      },
+      {
+        "time": "12-11 06:09",
+        "account": "hluo7950",
+        "to": "ma***@gmail.com",
+        "name": "Maíra Duarte Cardoso",
+        "country": "Portuguese-Speaking",
+        "lang": "pt",
+        "segment": "grassroots",
+        "pmid": "37544079"
+      },
+      {
+        "time": "12-11 06:07",
+        "account": "hluo7950",
+        "to": "we***@pku.edu.cn",
+        "name": "Wenjing Liu",
+        "country": "China",
+        "lang": "zh",
+        "segment": "cn_grant",
+        "pmid": "40615505"
+      },
+      {
+        "time": "12-11 06:04",
+        "account": "luoh48142",
+        "to": "ma***@163.com",
+        "name": "Ri-Xin Jiang",
+        "country": "China",
+        "lang": "zh",
+        "segment": "student",
+        "pmid": "42408217"
+      },
+      {
+        "time": "12-11 06:04",
+        "account": "hluo7950",
+        "to": "ka***@m.kyushu-u.ac.jp",
+        "name": "Takahiro A Kato",
+        "country": "Japan",
+        "lang": "ja",
+        "segment": "student",
+        "pmid": "39311620"
+      },
+      {
+        "time": "12-11 06:01",
+        "account": "hluo7950",
+        "to": "ne***@gmail.com",
+        "name": "Nizar Alabdullah",
+        "country": "Middle East (Arabic)",
+        "lang": "ar",
+        "segment": "grassroots",
+        "pmid": "40992291"
+      },
+      {
+        "time": "12-11 06:01",
+        "account": "luoh48142",
+        "to": "wq***@stu.edu.cn",
+        "name": "Weiqiang Chen",
+        "country": "China",
+        "lang": "zh",
+        "segment": "student",
+        "pmid": "40082543"
+      }
+    ]
+  },
+  "tgBuyers": [
+    {
+      "key": "meta_data_analysis",
+      "name": "MohammaDJ (Medical Research 群主 · 3篇Meta卡数据分析)",
+      "uid": "#233772882",
+      "status": "sent_verified"
+    },
+    {
+      "key": "india_oncology_mbbs",
+      "name": "Saloni (印度肿瘤方向 MBBS 毕业生)",
+      "uid": "#1429983706",
+      "status": "sent_verified"
+    },
+    {
+      "key": "egypt_mbbs_student",
+      "name": "Tallal Ahmed (埃及 MBBS 医学生)",
+      "uid": "#7237091138",
+      "status": "sent_verified"
+    },
+    {
+      "key": "dareen_obgyn_research",
+      "name": "Dareen (OB/GYN 妇产科科研寻合作)",
+      "uid": "#1558330701",
+      "status": "sent_verified",
+      "timestamp": "2026-12-11T06:08:54.766Z"
+    }
+  ],
+  "agyQuota": {
+    "available": true,
+    "pools": [
+      {
+        "key": "Gemini",
+        "label": "Gemini",
+        "rem5h": 92.1,
+        "remWeek": 36.0,
+        "reset5h": "2026-12-11T16:30:14Z",
+        "resetWeek": "2026-12-15T14:20:51Z",
+        "cost5h": 9.97,
+        "costWeek": 382.49,
+        "callsWeek": 4395
+      },
+      {
+        "key": "Claude & GPT",
+        "label": "Claude & GPT",
+        "rem5h": 100.0,
+        "remWeek": 65.6,
+        "reset5h": null,
+        "resetWeek": "2026-12-15T15:38:08Z",
+        "cost5h": 0.0,
+        "costWeek": 7.8,
+        "callsWeek": 39
+      }
+    ],
+    "weeklyCostUsd": 390.3,
+    "weeklyCalls": 4434,
+    "updatedAt": "12-11 20:24"
+  },
+  "telegram": {
+    "reachJoined": 55487,
+    "reachPending": 7959,
+    "reachQueued": 44475,
+    "joinedCount": 9,
+    "pendingCount": 2,
+    "queuedCount": 21,
+    "groups": [
+      {
+        "handle": "@PLAB1",
+        "name": "Plab 1 study group",
+        "members": 33229,
+        "status": "joined",
+        "region": "uk"
+      },
+      {
+        "handle": "@Medical_publications",
+        "name": "Medical Research",
+        "members": 9068,
+        "status": "joined",
+        "region": "gl"
+      },
+      {
+        "handle": "@malaysia_locum",
+        "name": "Locum (Medical/Dental) & Nurse Malaysia",
+        "members": 5034,
+        "status": "pending",
+        "region": "my"
+      },
+      {
+        "handle": "@Medical_Research_Lounge",
+        "name": "Medical Research Lounge (MRL)",
+        "members": 4274,
+        "status": "joined",
+        "region": "et"
+      },
+      {
+        "handle": "@medical_case_reportss",
+        "name": "Medical((Q&A)) / Case Reports",
+        "members": 4214,
+        "status": "joined",
+        "region": "gl"
+      },
+      {
+        "handle": "@researchoksa",
+        "name": "Saudi Medical Research",
+        "members": 2925,
+        "status": "pending",
+        "region": "sa"
+      },
+      {
+        "handle": "@OfficialLocumSeMalaysia",
+        "name": "Locum for Medical Officers (MO) dan Pakar Malaysia",
+        "members": 1619,
+        "status": "joined",
+        "region": "my"
+      },
+      {
+        "handle": "@medvinacademy",
+        "name": "A Guide to PLAB/UKMLA",
+        "members": 1144,
+        "status": "joined",
+        "region": "uk"
+      },
+      {
+        "handle": "@usmleresearch",
+        "name": "Research for USMLE",
+        "members": 827,
+        "status": "joined",
+        "region": "us"
+      },
+      {
+        "handle": "@Elianapub",
+        "name": "USMLE Research Squad",
+        "members": 611,
+        "status": "joined",
+        "region": "us"
+      },
+      {
+        "handle": "@locummedicalteammalaysia",
+        "name": "Locum Medical Team Malaysia",
+        "members": 501,
+        "status": "joined",
+        "region": "my"
+      }
+    ],
+    "regions": [
+      {
+        "key": "uk",
+        "name": "英国 PLAB",
+        "lat": 51.5,
+        "lon": -0.1,
+        "state": "joined",
+        "joined": 34373,
+        "pending": 0,
+        "queued": 215,
+        "groups": 2
+      },
+      {
+        "key": "gl",
+        "name": "全球综合",
+        "lat": null,
+        "lon": null,
+        "state": "joined",
+        "joined": 13282,
+        "pending": 0,
+        "queued": 7326,
+        "groups": 2
+      },
+      {
+        "key": "sa",
+        "name": "沙特",
+        "lat": 24.7,
+        "lon": 46.7,
+        "state": "pending",
+        "joined": 0,
+        "pending": 2925,
+        "queued": 10798,
+        "groups": 1
+      },
+      {
+        "key": "ru",
+        "name": "俄语区",
+        "lat": 55.7,
+        "lon": 37.6,
+        "state": "queued",
+        "joined": 0,
+        "pending": 0,
+        "queued": 13221,
+        "groups": 0
+      },
+      {
+        "key": "us",
+        "name": "北美 USMLE",
+        "lat": 38.9,
+        "lon": -77.0,
+        "state": "joined",
+        "joined": 1438,
+        "pending": 0,
+        "queued": 9152,
+        "groups": 2
+      },
+      {
+        "key": "my",
+        "name": "马来西亚",
+        "lat": 3.1,
+        "lon": 101.7,
+        "state": "joined",
+        "joined": 2120,
+        "pending": 5034,
+        "queued": 0,
+        "groups": 3
+      },
+      {
+        "key": "et",
+        "name": "东非科研",
+        "lat": 9.0,
+        "lon": 38.7,
+        "state": "joined",
+        "joined": 4274,
+        "pending": 0,
+        "queued": 0,
+        "groups": 1
+      },
+      {
+        "key": "kz",
+        "name": "哈萨克斯坦",
+        "lat": 51.1,
+        "lon": 71.4,
+        "state": "queued",
+        "joined": 0,
+        "pending": 0,
+        "queued": 2144,
+        "groups": 0
+      },
+      {
+        "key": "eg",
+        "name": "埃及",
+        "lat": 30.0,
+        "lon": 31.2,
+        "state": "queued",
+        "joined": 0,
+        "pending": 0,
+        "queued": 521,
+        "groups": 0
+      },
+      {
+        "key": "au",
+        "name": "澳洲 AMC",
+        "lat": -33.9,
+        "lon": 151.2,
+        "state": "queued",
+        "joined": 0,
+        "pending": 0,
+        "queued": 490,
+        "groups": 0
+      },
+      {
+        "key": "id",
+        "name": "印尼",
+        "lat": -6.2,
+        "lon": 106.8,
+        "state": "queued",
+        "joined": 0,
+        "pending": 0,
+        "queued": 446,
+        "groups": 0
+      },
+      {
+        "key": "ua",
+        "name": "乌克兰",
+        "lat": 50.4,
+        "lon": 30.5,
+        "state": "queued",
+        "joined": 0,
+        "pending": 0,
+        "queued": 162,
+        "groups": 0
+      }
+    ]
+  },
+  "leads": {
+    "items": [
+      {
+        "group": "Reddit r/pinoymed",
+        "sender": "u/Dry-Cat-8696",
+        "time": "Mon Dec 7 0",
+        "text": "ECG na palpak, NA na mga attitude — How to report Nurses and NA na kala mo kung sino umasta? same as well as patients na bastos. Hi! Im a doctor and common problem dito sa public hospital namin is kami nag eecg (ECG dito sa amin is tape nalang gamit lol.) and gumagawa ng NA stuff, tas etong mga ",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Reddit r/pinoymed",
+        "sender": "u/Any-Understanding730",
+        "time": "Wed Dec 9 0",
+        "text": "NEED THOUGHTS RE POD SET UP — Hi, Docs! I badly need some advice regarding my current workplace. I work at a dialysis center with 10 machines, earning ₱350/hour net. I am currently the sole POD, as they have been having difficulty finding another physician willing to accept their offer. My",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Reddit r/IMGreddit",
+        "sender": "u/Active-Step6119",
+        "time": "Tue Dec 8 1",
+        "text": "Please help — I am a non- US IMG, YOG 7years, applied to IM this cycle (my first cycle). I have 5 years of clinical experience in my home country as well as UK registeration, decent research experience as well. However i have 2 years of unemployment gap during which i compl",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Reddit r/IMGreddit",
+        "sender": "u/Lazyluv2344",
+        "time": "Tue Dec 8 2",
+        "text": "Research MD tele rotation — Has anyone rotated here?? Any help is appreciated Thanks!",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Reddit r/IMGreddit",
+        "sender": "u/swiftporridge",
+        "time": "Wed Dec 9 1",
+        "text": "Radiology exposure in US — US Radiology Observerships/Externships for an IMG (2021 Graduate) – Advice and Recommendations Hi everyone, I'm an international medical graduate (class of 2021), currently working as a Junior Clinical Fellow in Trauma and Orthopaedics in the NHS, UK. I have b",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Reddit r/IMGreddit",
+        "sender": "u/stronkreddituser",
+        "time": "Wed Dec 9 1",
+        "text": "Categorical general surgery as a good but not exceptional applicant? — IMG from the UK, STEP2 of 257. Graduating in 2 years. Will be applying in 2-3 years so will fill that time with research and other application buffing. Decent applicant by most metrics but not a seasoned academic with a 270. Am I setting myself up for failure ",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Reddit r/IMGreddit",
+        "sender": "u/ketchupmustardmonkey",
+        "time": "Thu Dec 10 ",
+        "text": "Chances ? — US-IMG yog: 2024 Step 1: pass on 2nd attempt Step 2: 243 Step 3: not yet No research 2 years US clinical experience 3 LOR from us md Aiming for internal medicine. I don’t really care where I end up just somewhere decent tbh. I want to just soap in somewhere fo",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Reddit r/IMGreddit",
+        "sender": "u/Unlikely-Solid-5188",
+        "time": "Thu Dec 10 ",
+        "text": "# of publication in 40+ for Heme-Onc applications- how? — I have a question as a US-IMG who applied IM this cycle. I have a research background and am interesting in pursuing Heme-Onc fellowship after residency. When I look at some seniors whom I have worked with at sub-Is or clerkships, they have 40-60 publications ",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Reddit r/IMGreddit",
+        "sender": "u/PrintOptimal6941",
+        "time": "Thu Dec 10 ",
+        "text": "GI research — Looking for people interested in GI research! Hey everyone! I’m looking to connect with a few people interested in GI research and publications. I usually come up with research ideas and can work on the analysis, but I’m looking for people who are proactive wi",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Reddit r/IMGreddit",
+        "sender": "u/anaesthesia-doc96",
+        "time": "Thu Dec 10 ",
+        "text": "Advice please — I’m a 2020 graduate img wondering whether to give Usmle. Have a few gap years and zero research experience. Should I try the Usmle steps with the odds stacked against me ?",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Reddit r/IMGreddit",
+        "sender": "u/Fun_Row_9945",
+        "time": "Thu Dec 10 ",
+        "text": "Why do people in medicine gatekeep sm — I’ve noticed since I stated med school and especially during my UMSLE journey. Not a lot of people are willing to help out or tell you things they know especially when it comes to research and USCEs. People I know pretty well and even those who started this pa",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Reddit r/IMGreddit",
+        "sender": "u/PizzaNaan_",
+        "time": "Thu Dec 10 ",
+        "text": "IMG with no research experience: Where do I start? — Hi everyone. I'm an IMG aiming for IM. I've never done research before and honestly don't know where to begin. A few things I'd love advice on: Where do I start as a complete beginner? Are there courses or resources you'd recommend? What kind of research is re",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Locum Medical Team Malaysia",
+        "sender": "Klinik Hayat",
+        "time": "下午05:31",
+        "text": "URGENT!!! 💫[KLINIK HAYAT SUBANG 24 JAM]💫 Hi doctors, We’re looking for locum coverage at 🌹Klinik Hayat Subang 24 JAM 🌹. Kindly refer to the available slots below:... 📅 11.12.2026 , (Friday) 12:00am-8:00am (ON) 📅 12.12.2026 , (Saturday) 12:00am-8:00am (ON) 📅 13.12.2026 , (Sunday) 12:00am-8:00am (ON) 8AM-10AM 📅 16.12.2026 , (Wednesday) 12:00am-8:00am (ON) 8AM-10AM 📅 18.12.2026 , (Friday) 12",
+        "tag": "招聘信息"
+      },
+      {
+        "group": "Plab 1 study group👨‍🎓🧑‍🎓",
+        "sender": "Kajal",
+        "time": "下午02:58",
+        "text": "Hello, I'm preparing for amc 1 (may 2027) Looking for study partner and study groups please dm 1 ",
+        "tag": "备考人群"
+      },
+      {
+        "group": "Plab 1 study group👨‍🎓🧑‍🎓",
+        "sender": "Dr. Bindu 😇",
+        "time": "上午12:50",
+        "text": "Hello! I’m looking for a study partner for AMC from Hyderabad and I’m starting my preparation from scratch. Please message me if you’re interested Thank you :) 3 ",
+        "tag": "备考人群"
+      },
+      {
+        "group": "Plab 1 study group👨‍🎓🧑‍🎓",
+        "sender": "Tasnim",
+        "time": "下午03:07",
+        "text": "Looking for a study partner for ielts and plab 1 starting from scratch Females preferred",
+        "tag": "备考人群"
+      },
+      {
+        "group": "Locum for Medical Officers (MO) dan Pakar Malaysia",
+        "sender": "Unknown",
+        "time": "下午04:29",
+        "text": "We’re Hiring 🦷LOOKING FOR RESIDENT DENTISTS Wise Healthcare Group Sdn Bhd (Dental Clinic) is looking for a passionate and dedicated candidate to join our team. 1) Resident Dentist *BENEFITS* ●MENTORSHIP PROGRAM(Internal&External) ●SALARY PACKAGE(BASIC+COMMISSION) ●SPONSORSHIP COURSE OPEN ●SPONSORSHIP LEAVE FOR COURSES 📍Johor Bahru,Johor. 📩 Send your CV to: hrkpdentalwise@gmail.com / or click li",
+        "tag": "招聘信息"
+      },
+      {
+        "group": "USMLE Research Squad",
+        "sender": "Teddy. USMLE Research Squad所有者",
+        "time": "上午02:21",
+        "text": "Hello everyone, I hope you’re all doing well! We currently have two manuscripts for this cycle: 1.Prevalence of Non-Traumatic Coma and Associated Clinical Outcomes Among Hospitalized Adults: A Systematic Review and Meta-Analysis 2. Prevalence of Valvular Heart Disease Among Patients With Cardiac Disease: A Systematic Review and Meta-Analysis ✨ This is an excellent opportunity to: Gain valuable res",
+        "tag": "科研合作"
+      },
+      {
+        "group": "Research for usmle",
+        "sender": "转发自 PRPhD Reseaech",
+        "time": "上午07:04",
+        "text": "📢 فرصة مميزة للنشر العلمي 🧬 ✅ المشاركة كباحث مشارك (Co-Author) ✅ Systematic Review & Meta-Analysis ✅ جميع التخصصات الطبية والصحية ✅ استهداف النشر في مجلات Q1–Q2 مفهرسة في Scopus وWeb of Science ✅ مناسبة لتعزيز الملف الأكاديمي ومتطلبات الإقامة والزمالات والتطوير المهني في السعودية ودول الخليج. 📩 للتسجيل والاستفسار //خاااص",
+        "tag": "科研合作"
+      },
+      {
+        "group": "Medical Research Lounge (MRL)",
+        "sender": "Unknown",
+        "time": "下午08:53",
+        "text": "📢 Keremt Lecture Series – Session 3: Navigating Academic Rank Advancement The Surgical Society of Ethiopia (SSE), in collaboration with the Medical Research Lounge (MRL), invites you to the third session of the Keremt Lecture Series. ⭐️ Join Dr. Wondwossen Amtataw demystify the academic promotion process by outlining clear advancement criteria and sharing practical strategies to build a strong po",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Medical Research Lounge (MRL)",
+        "sender": "Unknown",
+        "time": "下午06:01",
+        "text": "📢 Keremt Lecture Series – Session 4: Expanding Our Perspective: Rethinking Our Role in Global Science The Surgical Society of Ethiopia (SSE), in collaboration with the Medical Research Lounge (MRL), invites you to the fourth session of the Keremt Lecture Series. ⭐️ Join Dr. Tizibt Ashine Bogale as she explore how shifting our perspectives can drive globally representative scientific breakthroughs",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Medical Research Lounge (MRL)",
+        "sender": "转发自 Dagi",
+        "time": "下午10:49",
+        "text": "📢 CALL FOR ABSTRACTS Theme: Non-Communicable Diseases Across the Life Course: Advancing Research, Prevention, Innovation, and Integrated Care MMC Research Club, in collaboration with Medical Research Lounge (MRL), invites researchers, healthcare professionals, and innovators to submit abstracts for its 9th Annual Research Conference. This conference will provide a platform for sharing scientific",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Medical Research Lounge (MRL)",
+        "sender": "Unknown",
+        "time": "下午04:56",
+        "text": "MRL MENTORSHIP PROGRAM CALL: Cohort 19 Organizer: Medical Research Lounge Program topic: Designing and conducting a quantitative research Duration: December 2026 - January 2027 Type: Part-time Mode: Virtual Content: - Designing a proposal using proper methodology for a research question - Designing data collection tool - Data management using statistical software - Selecting appropriate statistica",
+        "tag": "学术活动"
+      },
+      {
+        "group": "Medical Research",
+        "sender": "Mohammad Moein Ashrafi",
+        "time": "上午12:48",
+        "text": "📢 Dear Enthusiastic Researcher!! We'd be delighted to welcome you to our growing research community. SCOPE -> Connecting passionate researchers worldwide through collaborative surgical research projects, academic networking, and meaningful scientific partnerships. 🚀 New research opportunities coming soon! 🔗 LinkedIn: https://www.linkedin.com/company/scope-global-research/ #SurgicalResearch #Res",
+        "tag": "科研合作"
+      },
+      {
+        "group": "Medical Research",
+        "sender": "aj272",
+        "time": "下午03:58",
+        "text": "🔬 NSF has posted a grant for research at the interface of biological and mathematical sciences. It may suit teams combining biomedical questions with quantitative methods. The listing shows an unrestricted applicant pool and a deadline of 20 September 2027. The title frames the program around biological and mathematical sciences, so proposals should make that bridge explicit. Because it is posted",
+        "tag": "基金动态"
+      },
+      {
+        "group": "Medical Research",
+        "sender": "Abhay Singh",
+        "time": "下午06:14",
+        "text": "Research Collaboration opportunity Comparative Effectiveness of the Masquelet Induced-Membrane Technique Versus Bone Transport for Reconstruction of Critical-Sized Segmental Long-Bone Defects Available Authorship Positions: ▪️ First Author – Available ▪️ Second Author – Available ▪️ Third Author – Available ▪️ Fourth Author – Available",
+        "tag": "科研合作"
+      }
+    ],
+    "scannedGroups": 10,
+    "scannedAt": "2026-12-10T10:43:38.481Z"
+  },
+  "douyin": {
+    "videos": [
+      {
+        "time": "12-08 19:31",
+        "duration": "00:29",
+        "title": "免疫细胞如何精准猎杀癌细胞？CAR-T原理",
+        "plays": 477,
+        "likes": 9,
+        "saves": 3,
+        "completion": 5.79,
+        "bounce": 55.83,
+        "fans": 5
+      },
+      {
+        "time": "12-08 21:51",
+        "duration": "00:33",
+        "title": "《Science》揭示：凌晨两点不睡觉，大脑正在发生什么？",
+        "plays": 1970,
+        "likes": 62,
+        "saves": 36,
+        "completion": 2.95,
+        "bounce": 43.58,
+        "fans": 6
+      },
+      {
+        "time": "12-09 13:33",
+        "duration": "01:24",
+        "title": "司美格鲁肽会致盲吗？从JAMA到FDA最新证据全解析",
+        "plays": 594,
+        "likes": 21,
+        "saves": 8,
+        "completion": 2.29,
+        "bounce": 42.27,
+        "fans": 7
+      },
+      {
+        "time": "12-09 18:33",
+        "duration": "01:14",
+        "title": "全球6.35亿人中招！弯腰坐着时，腰椎正扛着8倍压强",
+        "plays": 522,
+        "likes": 8,
+        "saves": 7,
+        "completion": 0.63,
+        "bounce": 48.68,
+        "fans": 1
+      },
+      {
+        "time": "12-10 14:03",
+        "duration": "00:44",
+        "title": "半夜胸口突然“咯噔”踩空？你的心脏有话想说",
+        "plays": 297,
+        "likes": 7,
+        "saves": 2,
+        "completion": 4.44,
+        "bounce": 31.77,
+        "fans": 1
+      }
+    ],
+    "totalPlays": 3860,
+    "totalFans": 20,
+    "bestPlays": 1970,
+    "count": 5
+  },
+  "platforms": [
+    {
+      "name": "医生邮件库",
+      "value": "3,161,485",
+      "unit": "去重邮箱",
+      "note": "医生 2,872,993 · 医学生 288,492",
+      "state": "ok"
+    },
+    {
+      "name": "Telegram",
+      "value": "9",
+      "unit": "群已加入",
+      "note": "触达 55,487 · @MedPaperLab_Bot 24/7",
+      "state": "ok"
+    },
+    {
+      "name": "抖音",
+      "value": "3,860",
+      "unit": "累计播放",
+      "note": "5 条已发布 · B站1草稿待审",
+      "state": "ok"
+    },
+    {
+      "name": "YouTube",
+      "value": "4",
+      "unit": "条公开",
+      "note": "2 长视频 + 2 Shorts 导流 @MedPaperLab",
+      "state": "ok"
+    }
+  ],
+  "flow": {
+    "credits": 9450,
+    "account": "ULTRA · hluo7950"
+  },
+  "jobs": [
+    {
+      "id": "JOB-006",
+      "platform": "B 站样板二《真实论文解剖室》",
+      "title": "《拿一篇真实见刊的 PubMed 论文逐行解剖：审稿人到底看哪 4 处？》",
+      "status": "已完成-已存B站草稿箱待审核",
+      "stage": 3
+    },
+    {
+      "id": "JOB-003",
+      "platform": "抖音破冰首发（最高优先级）",
+      "title": "《刚才胸口“咯噔”一下，吓坏了吧？》(@身体百科君 实景第一人称 v2)",
+      "status": "已公开上线",
+      "stage": 4
+    },
+    {
+      "id": "JOB-004",
+      "platform": "品牌宣传片（中英双端）",
+      "title": "《致深夜仍未熄灯的你》",
+      "status": "已完成-老板已自制",
+      "stage": 4
+    },
+    {
+      "id": "JOB-001",
+      "platform": "YouTube 长视频",
+      "title": "Ep02《How to Respond to Major Revision & Reviewer #2 (Templates Included)》",
+      "status": "已公开上线",
+      "stage": 4
+    },
+    {
+      "id": "JOB-002",
+      "platform": "YouTube Shorts",
+      "title": "将 Ep02《腰痛椎间盘》5 段 1080p 3D 原始素材配英音旁白改英文 Shorts",
+      "status": "已公开上线",
+      "stage": 4
+    },
+    {
+      "id": "JOB-005",
+      "platform": "B 站 16:9 横屏长视频（v1 蓝底PPT版）",
+      "title": "《0 基础发第一篇 PubMed Case Report》",
+      "status": "v1已叫停-切换JOB-006",
+      "stage": -1
+    },
+    {
+      "id": "JOB-007",
+      "platform": "抖音双IP测试（已放弃）",
+      "title": "《NEJM》咖啡与早搏（程序员版，老板决定专注医生单男主IP放弃此版）",
+      "status": "已放弃归档",
+      "stage": 0
+    },
+    {
+      "id": "JOB-008",
+      "platform": "抖音急诊老医生单男主首秀（真人原声对口型终版）",
+      "title": "《阿嚏！假发直接飞了，不装了讲透熬夜脱发真相》",
+      "status": "已存抖音草稿箱待老板审核发布",
+      "stage": 3
+    }
+  ]
+}

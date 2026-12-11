@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TONGXUE MEDRESEARCH · COMMAND</title>
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0e1014;
+    --surface-2: #15181e;
+    --border: rgba(255, 255, 255, 0.085);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #f4f4f5;
+    --text-2: #a1a1aa;
+    --muted: #63636b;
+    --red: #e31937;
+    --blue: #3e6ae1;
+    --silver: #d4d4d8;
+    --green: #22c55e;
+    --amber: #eab308;
+    --radius: 6px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Full-viewport Tesla telemetry shell */
+  .shell {
+    display: grid;
+    grid-template-rows: 52px 104px 1fr;
+    gap: 12px;
+    height: 100vh;
+    padding: 12px 18px 14px;
+    max-width: 1920px;
+    margin: 0 auto;
+  }
+
+  /* 1. TOP HUD BAR */
+  header.hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-mark {
+    width: 4px;
+    height: 24px;
+    background: var(--red);
+    border-radius: 1px;
+  }
+  .brand h1 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .brand span {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-left: 8px;
+    font-weight: 500;
+  }
+
+  .daemons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  .dot.live {
+    animation: pulse 2.2s infinite;
+  }
+  .dot.red { background: var(--red); }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .quota-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 11px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .quota-chip:hover { border-color: var(--border-strong); }
+  .q-lbl { font-size: 10px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+  .q-val { font-size: 12px; font-weight: 600; color: var(--text); }
+  .q-bar { width: 42px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 1px; overflow: hidden; }
+  .q-fill { height: 100%; background: var(--text); }
+  .btn-min {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 6px 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-min:hover { color: var(--text); border-color: var(--border-strong); }
+
+  /* 2. TOP 5 HERO KPI STRIP */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: 1.25fr 1.15fr 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: border-color 0.15s;
+  }
+  .kpi.clickable { cursor: pointer; }
+  .kpi.clickable:hover { border-color: var(--border-strong); }
+  .kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .kpi-label {
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .kpi-tag {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--text-2);
+  }
+  .kpi-tag.accent { color: var(--red); font-weight: 600; }
+  .kpi-tag.ok { color: var(--green); }
+  .kpi-val {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    line-height: 1.05;
+    margin: 2px 0;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--text-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tesla-track {
+    width: 100%;
+    height: 3px;
+    background: rgba(255,255,255,0.09);
+    border-radius: 1px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .tesla-fill {
+    height: 100%;
+    background: var(--blue);
+    transition: width 0.6s ease;
+  }
+  .tesla-fill.red { background: var(--red); }
+  .tesla-fill.green { background: var(--green); }
+
+  /* 3. MAIN 3-COLUMN WORKSPACE */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.06fr 1.06fr 0.98fr;
+    gap: 12px;
+    min-height: 0;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .panel.grow { flex: 1; }
+  .panel-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .panel-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-title::before {
+    content: "";
+    width: 3px;
+    height: 11px;
+    background: var(--red);
+    border-radius: 1px;
+  }
+  .panel-meta {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .link-btn {
+    background: none;
+    border: none;
+    color: var(--text-2);
+    font-size: 11px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  .link-btn:hover { color: var(--text); text-decoration: underline; }
+
+  /* LEFT: COUNTRY STACKED BARS */
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--text-2);
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+  .lg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 3px; border-radius: 1px; }
+  .sw.doc { background: var(--blue); }
+  .sw.stu { background: var(--silver); }
+
+  .country-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    overflow-y: auto;
+    padding-right: 4px;
+    flex: 1;
+  }
+  .c-row {
+    display: grid;
+    grid-template-columns: 78px 1fr 122px;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .c-name {
+    color: var(--text);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .c-bar-wrap {
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+  }
+  .c-bar-doc { height: 100%; background: var(--blue); }
+  .c-bar-stu { height: 100%; background: var(--silver); }
+  .c-nums {
+    text-align: right;
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .c-nums span { color: var(--muted); font-size: 10px; margin-left: 4px; }
+
+  /* CENTER TOP: DUAL GMAIL OUTREACH */
+  .acct-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+  .acct-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 12px;
+  }
+  .acct-name {
+    font-size: 11px;
+    color: var(--text-2);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .acct-num {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .acct-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  .log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .log-item {
+    display: grid;
+    grid-template-columns: 52px 66px 1fr 56px;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    background: rgba(255,255,255,0.02);
+    border-left: 2px solid var(--border-strong);
+    font-size: 11px;
+  }
+  .log-item .t { color: var(--muted); font-size: 10px; }
+  .log-item .c { color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .log-item .to { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .log-item .st { text-align: right; color: var(--green); font-size: 10px; letter-spacing: 0.05em; }
+
+  /* CENTER BOTTOM: TELEGRAM DEMAND FUNNEL */
+  .funnel-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+  }
+  .f-step {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 10px;
+  }
+  .f-step.hi { border-color: rgba(227, 25, 55, 0.45); }
+  .f-k { font-size: 10px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .f-v { font-size: 18px; font-weight: 600; color: var(--text); margin-top: 3px; }
+  .f-s { font-size: 10px; color: var(--text-2); margin-top: 1px; }
+
+  .buyer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .buyer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .buyer-l { min-width: 0; }
+  .buyer-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .buyer-uid { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .badge {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 3px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge.ok { color: var(--green); border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.08); }
+  .badge.draft { color: var(--amber); border-color: rgba(234,179,8,0.35); background: rgba(234,179,8,0.08); }
+  .badge.live { color: var(--blue); border-color: rgba(62,106,225,0.4); background: rgba(62,106,225,0.1); }
+
+  /* RIGHT TOP: 4-PLATFORM MATRIX */
+  .plat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .plat-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 92px;
+  }
+  .plat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-2);
+    font-weight: 600;
+  }
+  .plat-val {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    margin: 4px 0 2px;
+  }
+  .plat-note { font-size: 10px; color: var(--muted); line-height: 1.35; }
+
+  .spark-wrap {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .spark-meta { font-size: 11px; color: var(--text-2); }
+  .spark-meta strong { color: var(--green); font-weight: 600; }
+
+  /* RIGHT BOTTOM: ACTIVE JOBS */
+  .job-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .job-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .job-row:hover { border-color: var(--border-strong); }
+  .job-l { min-width: 0; }
+  .job-id { font-size: 10px; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+  .job-title {
+    font-size: 12px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+  }
+
+  /* SLIDE-OVER DRAWER */
+  .drawer {
+    position: fixed;
+    top: 0; right: -480px;
+    width: 460px; max-width: 92vw;
+    height: 100vh;
+    background: #0b0d11;
+    border-left: 1px solid var(--border-strong);
+    padding: 22px 24px;
+    z-index: 50;
+    transition: right 0.22s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer.open { right: 0; }
+  .drawer-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .drawer h3 { font-size: 15px; font-weight: 600; letter-spacing: 0.04em; }
+  .drawer-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .drawer-body { overflow-y: auto; flex: 1; font-size: 12px; color: var(--text-2); line-height: 1.6; }
+  .close-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 28px; height: 28px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 2px; }
+
+  @media (max-width: 1220px) {
+    html, body { overflow: auto; }
+    .shell { height: auto; grid-template-rows: auto auto auto; }
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .main-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- TOP HUD -->
+  <header class="hud">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <h1>TONGXUE MEDRESEARCH <span>仝学科研指挥中心</span></h1>
+    </div>
+
+    <div class="daemons">
+      <div class="pill"><span class="dot live"></span>5M 邮箱矿机 · 24线程</div>
+      <div class="pill"><span class="dot live"></span>TG BOT · 24/7</div>
+      <div class="pill"><span class="dot"></span>双邮+TG · 09:30巡检</div>
+      <div class="pill"><span class="dot"></span><span id="syncTime" class="num">SYNC --:--</span></div>
+    </div>
+
+    <div class="hud-right">
+      <div class="quota-chip" onclick="openQuotaDrawer()" title="查看 Antigravity 算力详情">
+        <div>
+          <div class="q-lbl">GEMINI 5H / WK</div>
+          <div class="q-val num" id="qGem">--% / --%</div>
+        </div>
+        <div class="q-bar"><div class="q-fill" id="qGemBar" style="width:0%"></div></div>
+      </div>
+      <div class="quota-chip" onclick="openQuotaDrawer()" title="查看 Flow ULTRA 余额">
+        <div>
+          <div class="q-lbl">FLOW ULTRA</div>
+          <div class="q-val num" id="qFlow">9,450</div>
+        </div>
+      </div>
+      <button class="btn-min" onclick="toggleFS()">全屏</button>
+    </div>
+  </header>
+
+  <!-- 5 HERO KPIS -->
+  <section class="kpi-strip">
+    <div class="kpi clickable" onclick="openCountriesDrawer()">
+      <div class="kpi-top">
+        <span class="kpi-label">GLOBAL CRM WAREHOUSE</span>
+        <span class="kpi-tag accent num" id="kGoalPct">63.1% / 5M</span>
+      </div>
+      <div class="kpi-val num" id="kTotal">--</div>
+      <div class="kpi-sub"><span>2021–2027 实证去重邮箱</span><span class="num">目标 5,000,000</span></div>
+      <div class="tesla-track"><div class="tesla-fill" id="kGoalBar" style="width:63%"></div></div>
+    </div>
+
+    <div class="kpi clickable" onclick="openCountriesDrawer()">
+      <div class="kpi-top">
+        <span class="kpi-label">CLINICIANS / STUDENTS</span>
+        <span class="kpi-tag num" id="kStuPct">--% 医学生</span>
+      </div>
+      <div class="kpi-val num" id="kDoc">--</div>
+      <div class="kpi-sub"><span id="kStu" class="num">医学生 --</span><span id="kGrass" class="num">基层 --</span></div>
+      <div class="tesla-track"><div class="tesla-fill" id="kDocBar" style="width:90%"></div></div>
+    </div>
+
+    <div class="kpi clickable" onclick="openOutreachDrawer()">
+      <div class="kpi-top">
+        <span class="kpi-label">DUAL-GMAIL OUTREACH</span>
+        <span class="kpi-tag ok" id="kMailToday">今日 --/120</span>
+      </div>
+      <div class="kpi-val num" id="kMailTotal">--</div>
+      <div class="kpi-sub"><span>双谷歌老号 · MX 验真</span><span id="kMailLangs">10 语种</span></div>
+      <div class="tesla-track"><div class="tesla-fill green" id="kMailBar" style="width:99%"></div></div>
+    </div>
+
+    <div class="kpi clickable" onclick="openTgDrawer()">
+      <div class="kpi-top">
+        <span class="kpi-label">TELEGRAM GLOBAL REACH</span>
+        <span class="kpi-tag ok" id="kTgBuyers">4 买家 1v1</span>
+      </div>
+      <div class="kpi-val num" id="kTgReach">--</div>
+      <div class="kpi-sub"><span id="kTgGroups">9 群已加入</span><span id="kTgPool" class="num">群池 --</span></div>
+      <div class="tesla-track"><div class="tesla-fill" id="kTgBar" style="width:52%"></div></div>
+    </div>
+
+    <div class="kpi clickable" onclick="openQuotaDrawer()">
+      <div class="kpi-top">
+        <span class="kpi-label">AI COMPUTE · WEEKLY</span>
+        <span class="kpi-tag num" id="kCalls">-- CALLS</span>
+      </div>
+      <div class="kpi-val num" id="kCost">$--</div>
+      <div class="kpi-sub"><span id="kClaude">Claude/GPT --%</span><span>Antigravity 实时</span></div>
+      <div class="tesla-track"><div class="tesla-fill red" id="kCostBar" style="width:65%"></div></div>
+    </div>
+  </section>
+
+  <!-- MAIN 3-COLUMN GRID (NO GLOBE) -->
+  <main class="main-grid">
+    <!-- COLUMN 1: 27 COUNTRIES DOCTORS VS STUDENTS -->
+    <section class="panel grow">
+      <div class="panel-hd">
+        <div class="panel-title">GLOBAL CRM · 27 COUNTRIES</div>
+        <div class="panel-meta">
+          <span class="num" id="cnCountMeta">Top 15</span>
+          <button class="link-btn" onclick="openCountriesDrawer()">全部 27 国 →</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="lg-item"><span class="sw doc"></span>临床医生 / 研究者</span>
+        <span class="lg-item"><span class="sw stu"></span>医学生 / 规培生</span>
+      </div>
+      <div class="country-list" id="countryList"></div>
+    </section>
+
+    <!-- COLUMN 2: DUAL-GMAIL + TELEGRAM DEMAND FUNNEL -->
+    <div class="col">
+      <section class="panel" style="flex: 0.95;">
+        <div class="panel-hd">
+          <div class="panel-title">DUAL-GMAIL PRECISION OUTREACH</div>
+          <div class="panel-meta">
+            <span>真实医院网关送达</span>
+            <button class="link-btn" onclick="openOutreachDrawer()">发件明细 →</button>
+          </div>
+        </div>
+        <div class="acct-grid" id="acctGrid"></div>
+        <div class="log-list" id="recentSent"></div>
+      </section>
+
+      <section class="panel" style="flex: 1.05;">
+        <div class="panel-hd">
+          <div class="panel-title">TELEGRAM DEMAND FUNNEL</div>
+          <div class="panel-meta">
+            <span>@MedPaperLab_Bot</span>
+            <button class="link-btn" onclick="openTgDrawer()">全部群组 →</button>
+          </div>
+        </div>
+        <div class="funnel-steps" id="tgFunnel"></div>
+        <div class="buyer-list" id="buyerList"></div>
+      </section>
+    </div>
+
+    <!-- COLUMN 3: 4-PLATFORM CONTENT FACTORY + PIPELINE -->
+    <div class="col">
+      <section class="panel" style="flex: 0.96;">
+        <div class="panel-hd">
+          <div class="panel-title">CONTENT FACTORY · 4 PLATFORMS</div>
+          <div class="panel-meta">国内 IP 破圈 + 海外获客</div>
+        </div>
+        <div class="plat-grid" id="platGrid"></div>
+        <div class="spark-wrap">
+          <div class="spark-meta">抖音 2 秒跳出率优化：55.8% → <strong class="num">31.8%</strong>（历史最优）</div>
+          <svg id="bounceSpark" width="136" height="28" viewBox="0 0 136 28"></svg>
+        </div>
+      </section>
+
+      <section class="panel" style="flex: 1.04;">
+        <div class="panel-hd">
+          <div class="panel-title">PRODUCTION PIPELINE</div>
+          <div class="panel-meta">
+            <span id="jobSummary">--</span>
+            <button class="link-btn" onclick="toggleArchived()" id="archBtn">显示已归档</button>
+          </div>
+        </div>
+        <div class="job-list" id="jobList"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- MINIMALIST TESLA SLIDE-OVER DRAWER -->
+<aside class="drawer" id="drawer">
+  <div class="drawer-hd">
+    <div>
+      <h3 id="dTitle">--</h3>
+      <div class="drawer-sub" id="dSub">--</div>
+    </div>
+    <button class="close-btn" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-body" id="dBody"></div>
+</aside>
+
+<script>
+let DATA = null;
+let showArchived = false;
+const fmt = n => (n == null ? "--" : Number(n).toLocaleString("en-US"));
+
+function toggleFS() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+function openDrawer(title, sub, html) {
+  document.getElementById("dTitle").textContent = title;
+  document.getElementById("dSub").textContent = sub;
+  document.getElementById("dBody").innerHTML = html;
+  document.getElementById("drawer").classList.add("open");
+}
+function closeDrawer() { document.getElementById("drawer").classList.remove("open"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+function render(d) {
+  DATA = d;
+  const crm = d.emailCrm || {};
+  const out = d.emailOutreach || { total: crm.sent || 0, today: 0, accounts: {}, langs: [], recent: [] };
+  const tg = d.telegram || {};
+  const buyers = d.tgBuyers || [];
+  const agy = d.agyQuota || {};
+  const dy = d.douyin || {};
+
+  // HUD
+  document.getElementById("syncTime").textContent = "SYNC " + (d.updatedAt || "").slice(11, 16);
+  const gem = (agy.pools || []).find(p => p.key === "Gemini") || {};
+  const cld = (agy.pools || []).find(p => p.key !== "Gemini") || {};
+  document.getElementById("qGem").textContent = `${gem.rem5h ?? "--"}% / ${gem.remWeek ?? "--"}%`;
+  document.getElementById("qGemBar").style.width = `${Math.min(100, gem.rem5h || 0)}%`;
+  document.getElementById("qFlow").textContent = fmt(d.flow?.credits ?? 9450);
+
+  // KPI 1: CRM Total
+  const total = crm.total || 0;
+  const pct5m = Math.min(100, (total / 5000000) * 100);
+  document.getElementById("kTotal").textContent = fmt(total);
+  document.getElementById("kGoalPct").textContent = `${pct5m.toFixed(1)}% / 5M`;
+  document.getElementById("kGoalBar").style.width = `${pct5m}%`;
+
+  // KPI 2: Doctors / Students
+  const docs = crm.doctors || 0;
+  const stus = crm.students || 0;
+  const stuPct = total ? ((stus / total) * 100).toFixed(1) : "0.0";
+  document.getElementById("kDoc").textContent = fmt(docs);
+  document.getElementById("kStuPct").textContent = `${stuPct}% 医学生`;
+  document.getElementById("kStu").textContent = `医学生 ${fmt(stus)}`;
+  document.getElementById("kGrass").textContent = `基层 ${fmt(crm.grassroots || 0)}`;
+  document.getElementById("kDocBar").style.width = `${total ? (docs / total) * 100 : 90}%`;
+
+  // KPI 3: Dual Gmail
+  document.getElementById("kMailTotal").textContent = fmt(out.total);
+  document.getElementById("kMailToday").textContent = `今日 ${out.today}/120`;
+  document.getElementById("kMailLangs").textContent = `${Math.max(10, (out.langs || []).length)} 语种`;
+  document.getElementById("kMailBar").style.width = `${Math.min(100, (out.today / 120) * 100)}%`;
+
+  // KPI 4: Telegram
+  const poolTotal = (tg.reachJoined || 0) + (tg.reachPending || 0) + (tg.reachQueued || 0);
+  document.getElementById("kTgReach").textContent = fmt(tg.reachJoined || 0);
+  document.getElementById("kTgGroups").textContent = `${tg.joinedCount || 0} 群已加入`;
+  document.getElementById("kTgPool").textContent = `群池 ${fmt(poolTotal)}`;
+  document.getElementById("kTgBuyers").textContent = `${buyers.length} 买家 1v1`;
+  document.getElementById("kTgBar").style.width = `${poolTotal ? ((tg.reachJoined || 0) / poolTotal) * 100 : 50}%`;
+
+  // KPI 5: Antigravity Weekly Compute
+  document.getElementById("kCost").textContent = `$${(agy.weeklyCostUsd ?? 0).toFixed(2)}`;
+  document.getElementById("kCalls").textContent = `${fmt(agy.weeklyCalls || 0)} CALLS`;
+  document.getElementById("kClaude").textContent = `Claude/GPT ${cld.remWeek ?? "--"}%`;
+  document.getElementById("kCostBar").style.width = `${Math.min(100, 100 - (gem.remWeek || 0))}%`;
+
+  // COL 1: Top 15 Countries Stacked Bars
+  const countries = (crm.byCountry || []).slice(0, 15);
+  const maxC = Math.max(...countries.map(c => c.total || 1), 1);
+  document.getElementById("countryList").innerHTML = countries.map(c => {
+    const wDoc = ((c.doctors || 0) / maxC) * 100;
+    const wStu = ((c.students || 0) / maxC) * 100;
+    return `
+      <div class="c-row">
+        <div class="c-name">${c.name}</div>
+        <div class="c-bar-wrap" title="${c.name}: 医生 ${fmt(c.doctors)} · 医学生 ${fmt(c.students)}">
+          <div class="c-bar-doc" style="width:${wDoc.toFixed(2)}%"></div>
+          <div class="c-bar-stu" style="width:${wStu.toFixed(2)}%"></div>
+        </div>
+        <div class="c-nums num">${fmt(c.total)}<span>学${fmt(c.students)}</span></div>
+      </div>`;
+  }).join("");
+
+  // COL 2 TOP: Dual Gmail Accounts + Recent Deliveries
+  const accts = Object.entries(out.accounts || {});
+  const acctHtml = (accts.length ? accts : [["luoh48142@gmail.com", {total: 80, today: 60}], ["hluo7950@gmail.com", {total: 59, today: 59}]]).slice(0, 2).map(([k, v]) => `
+    <div class="acct-box">
+      <div class="acct-name"><span>${k.split("@")[0]}</span><span style="color:var(--green)">AGED</span></div>
+      <div class="acct-num num">${v.total} <span style="font-size:11px;color:var(--muted)">封累计</span></div>
+      <div class="acct-sub num">今日 ${v.today} / 60 · 间隔 120–220s</div>
+      <div class="tesla-track"><div class="tesla-fill green" style="width:${Math.min(100, (v.today/60)*100)}%"></div></div>
+    </div>`).join("");
+  document.getElementById("acctGrid").innerHTML = acctHtml;
+
+  document.getElementById("recentSent").innerHTML = (out.recent || []).slice(0, 5).map(r => `
+    <div class="log-item">
+      <span class="t num">${(r.time || "").slice(6, 11)}</span>
+      <span class="c">${r.country || r.lang}</span>
+      <span class="to">${r.name || r.to}</span>
+      <span class="st">SENT</span>
+    </div>`).join("") || `<div style="color:var(--muted);font-size:11px;">暂无外发日志</div>`;
+
+  // COL 2 BOTTOM: Telegram Demand Funnel + 4 Verified Buyers
+  document.getElementById("tgFunnel").innerHTML = `
+    <div class="f-step"><div class="f-k">群池辐射</div><div class="f-v num">${(poolTotal/1000).toFixed(1)}k</div><div class="f-s">${(tg.joinedCount||0)+(tg.pendingCount||0)+(tg.queuedCount||0)} 群</div></div>
+    <div class="f-step"><div class="f-k">已入群</div><div class="f-v num">${((tg.reachJoined||0)/1000).toFixed(1)}k</div><div class="f-s">${tg.joinedCount||0} 核心群</div></div>
+    <div class="f-step"><div class="f-k">自动 Bot</div><div class="f-v num">24/7</div><div class="f-s">双语资料包</div></div>
+    <div class="f-step hi"><div class="f-k">需求买家</div><div class="f-v num">${buyers.length}</div><div class="f-s">1v1 已私信</div></div>`;
+
+  document.getElementById("buyerList").innerHTML = buyers.map(b => `
+    <div class="buyer">
+      <div class="buyer-l">
+        <div class="buyer-name">${b.name}</div>
+        <div class="buyer-uid num">TG ${b.uid} · 需求方直连</div>
+      </div>
+      <span class="badge ok">已私信</span>
+    </div>`).join("") || `<div style="color:var(--muted);font-size:11px;">等待需求买家私信记录</div>`;
+
+  // COL 3 TOP: 4-Platform Matrix
+  const jobs = d.jobs || [];
+  const j08 = jobs.find(j => j.id === "JOB-008");
+  const j06 = jobs.find(j => j.id === "JOB-006");
+  document.getElementById("platGrid").innerHTML = `
+    <div class="plat-card">
+      <div class="plat-top"><span>抖音 · 固定 IP</span><span class="badge draft">草稿待发</span></div>
+      <div class="plat-val num">${fmt(dy.totalPlays || 3860)}</div>
+      <div class="plat-note">JOB-008 急诊老医生真人原声首秀就绪</div>
+    </div>
+    <div class="plat-card">
+      <div class="plat-top"><span>YouTube · 海外</span><span class="badge live">4 条公开</span></div>
+      <div class="plat-val num">4 LIVE</div>
+      <div class="plat-note">2 长视频 + 2 Shorts 导流 @MedPaperLab</div>
+    </div>
+    <div class="plat-card">
+      <div class="plat-top"><span>B 站 · 论文解剖</span><span class="badge draft">草稿待审</span></div>
+      <div class="plat-val num">JOB-006</div>
+      <div class="plat-note">三端适配终极版 + Ep02 已公开</div>
+    </div>
+    <div class="plat-card">
+      <div class="plat-top"><span>小红书 · 知识卡</span><span class="badge ok">0 豆腐块</span></div>
+      <div class="plat-val num">6 CARDS</div>
+      <div class="plat-note">Ep02 护腰自查 3:4 卡片合规待发</div>
+    </div>`;
+
+  // Bounce rate sparkline (chronological)
+  const vids = [...(dy.videos || [])].reverse();
+  if (vids.length > 1) {
+    const pts = vids.map((v, i) => {
+      const x = 6 + (i * (124 / (vids.length - 1)));
+      const y = 24 - ((Math.max(20, Math.min(60, v.bounce)) - 20) / 40) * 20;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+    document.getElementById("bounceSpark").innerHTML = `
+      <polyline fill="none" stroke="#22c55e" stroke-width="2" points="${pts}" />
+      ${vids.map((v, i) => {
+        const x = 6 + (i * (124 / (vids.length - 1)));
+        const y = 24 - ((Math.max(20, Math.min(60, v.bounce)) - 20) / 40) * 20;
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="${i===vids.length-1?'#22c55e':'#71717a'}" />`;
+      }).join("")}`;
+  }
+
+  // COL 3 BOTTOM: Pipeline Jobs
+  renderJobs();
+}
+
+function renderJobs() {
+  if (!DATA) return;
+  const all = DATA.jobs || [];
+  const active = all.filter(j => j.stage >= 3);
+  const shown = showArchived ? all : active;
+  document.getElementById("jobSummary").textContent = `${active.length} 活跃 / ${all.length} 总工单`;
+  document.getElementById("archBtn").textContent = showArchived ? "隐藏归档" : "显示已归档";
+  document.getElementById("jobList").innerHTML = shown.map(j => {
+    const cls = j.stage === 4 ? "live" : j.stage === 3 ? "draft" : "";
+    const lbl = j.stage === 4 ? "已上线" : j.stage === 3 ? "草稿待审" : "已归档";
+    return `
+      <div class="job-row" onclick="openJobDrawer('${j.id}')">
+        <div class="job-l">
+          <div class="job-id">${j.id} · ${j.platform}</div>
+          <div class="job-title">${j.title}</div>
+        </div>
+        <span class="badge ${cls}">${lbl}</span>
+      </div>`;
+  }).join("");
+}
+
+function toggleArchived() { showArchived = !showArchived; renderJobs(); }
+
+function openCountriesDrawer() {
+  const list = DATA?.emailCrm?.byCountry || [];
+  const rows = list.map((c, i) => `
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+      <span>${i+1}. <strong style="color:#f4f4f5">${c.name}</strong></span>
+      <span class="num"><strong style="color:#f4f4f5">${fmt(c.total)}</strong> <span style="color:#3e6ae1">医${fmt(c.doctors)}</span> · <span style="color:#d4d4d8">学${fmt(c.students)}</span></span>
+    </div>`).join("");
+  openDrawer("全球 27 国医学邮箱分布", `总计 ${fmt(DATA?.emailCrm?.total)} 去重邮箱 · 实时同步`, rows);
+}
+
+function openOutreachDrawer() {
+  const out = DATA?.emailOutreach || {};
+  const rows = (out.recent || []).map(r => `
+    <div style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+      <div style="display:flex;justify-content:space-between;color:#f4f4f5;font-weight:500;">
+        <span>${r.name || r.to}</span><span style="color:#22c55e;font-size:11px;">SENT</span>
+      </div>
+      <div style="font-size:11px;color:#71717a;margin-top:2px;">${r.to} · ${r.country} (${r.lang}) · 账号 ${r.account} · PMID ${r.pmid || "-"}</div>
+    </div>`).join("");
+  openDrawer("双谷歌老号精准外发日志", `累计 ${fmt(out.total)} 封 · 今日 ${out.today} 封`, rows);
+}
+
+function openTgDrawer() {
+  const gs = DATA?.telegram?.groups || [];
+  const rows = gs.map(g => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+      <div>
+        <div style="color:#f4f4f5;font-weight:500;">${g.name}</div>
+        <div style="font-size:11px;color:#71717a;">${g.handle} · ${fmt(g.members)} 人</div>
+      </div>
+      <span class="badge ${g.status==='joined'?'ok':'draft'}">${g.status==='joined'?'已加入':'审核中'}</span>
+    </div>`).join("");
+  openDrawer("Telegram 全球医学群组矩阵", `已加入 ${DATA?.telegram?.joinedCount} 群 · 覆盖 ${fmt(DATA?.telegram?.reachJoined)} 人`, rows);
+}
+
+function openQuotaDrawer() {
+  const agy = DATA?.agyQuota || {};
+  const pools = (agy.pools || []).map(p => `
+    <div style="padding:12px;background:#15181e;border:1px solid rgba(255,255,255,0.08);border-radius:4px;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;color:#f4f4f5;font-weight:600;margin-bottom:6px;">
+        <span>${p.label}</span><span class="num">$${p.costWeek} / 周</span>
+      </div>
+      <div style="font-size:11px;color:#a1a1aa;">5 小时剩余：<strong>${p.rem5h}%</strong> · 周剩余：<strong>${p.remWeek}%</strong> · 调用 ${fmt(p.callsWeek)} 次</div>
+    </div>`).join("");
+  openDrawer("Antigravity & Flow 实时算力", `本周折合 $${agy.weeklyCostUsd} · ${fmt(agy.weeklyCalls)} 次调用`, pools + `<div style="padding:12px;background:#15181e;border:1px solid rgba(255,255,255,0.08);border-radius:4px;"><strong style="color:#f4f4f5">Google Flow ULTRA</strong><div style="font-size:11px;color:#a1a1aa;margin-top:4px;">账号 ${DATA?.flow?.account} · 余量约 ${fmt(DATA?.flow?.credits)} 点</div></div>`);
+}
+
+function openJobDrawer(id) {
+  const j = (DATA?.jobs || []).find(x => x.id === id);
+  if (!j) return;
+  openDrawer(`${j.id} · ${j.platform}`, j.status, `<p style="color:#f4f4f5;font-size:13px;margin-bottom:12px;">${j.title}</p><p>当前状态：<strong style="color:#22c55e">${j.status}</strong></p>`);
+}
+
+async function load() {
+  try {
+    const r = await fetch("./data.json?t=" + Date.now());
+    if (r.ok) render(await r.json());
+  } catch (e) { console.error(e); }
+}
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>
