@@ -1,197 +1,197 @@
 {
-  "updatedAt": "2026-12-11 23:53:18",
+  "updatedAt": "2026-12-12 00:02:38",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 3316005,
-    "doctors": 2984964,
-    "students": 331041,
-    "grassroots": 392031,
-    "nsfc": 94288,
+    "total": 3321164,
+    "doctors": 2988764,
+    "students": 332400,
+    "grassroots": 392264,
+    "nsfc": 94804,
     "sent": 0,
-    "ratePerMin": 4379,
-    "etaHours": 6.4,
+    "ratePerMin": 199,
+    "etaHours": 140.6,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 666270,
-        "students": 93661,
-        "total": 759931
+        "doctors": 667190,
+        "students": 94091,
+        "total": 761281
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 499921,
-        "students": 56053,
-        "total": 555974
+        "doctors": 500588,
+        "students": 56342,
+        "total": 556930
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 316721,
-        "students": 34595,
-        "total": 351316
+        "doctors": 317162,
+        "students": 34763,
+        "total": 351925
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 194788,
-        "students": 10108,
-        "total": 204896
+        "doctors": 195029,
+        "students": 10113,
+        "total": 205142
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 164359,
-        "students": 5625,
-        "total": 169984
+        "doctors": 164544,
+        "students": 5653,
+        "total": 170197
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 161824,
-        "students": 5055,
-        "total": 166879
+        "doctors": 161973,
+        "students": 5069,
+        "total": 167042
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 148319,
-        "students": 7318,
-        "total": 155637
+        "doctors": 148505,
+        "students": 7386,
+        "total": 155891
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 82513,
-        "students": 38617,
-        "total": 121130
+        "doctors": 82615,
+        "students": 38687,
+        "total": 121302
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 107560,
-        "students": 12186,
-        "total": 119746
-      },
-      {
-        "key": "pt",
-        "name": "葡语区",
-        "doctors": 94766,
-        "students": 8743,
-        "total": 103509
+        "doctors": 107641,
+        "students": 12207,
+        "total": 119848
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 99131,
-        "students": 4363,
-        "total": 103494
+        "doctors": 99379,
+        "students": 4389,
+        "total": 103768
+      },
+      {
+        "key": "pt",
+        "name": "葡语区",
+        "doctors": 94852,
+        "students": 8754,
+        "total": 103606
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 74367,
-        "students": 11737,
-        "total": 86104
+        "doctors": 74470,
+        "students": 11782,
+        "total": 86252
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 67680,
-        "students": 3464,
-        "total": 71144
+        "doctors": 67732,
+        "students": 3489,
+        "total": 71221
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 56490,
-        "students": 7540,
-        "total": 64030
+        "doctors": 56535,
+        "students": 7560,
+        "total": 64095
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 58657,
-        "students": 4542,
-        "total": 63199
+        "doctors": 58729,
+        "students": 4558,
+        "total": 63287
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 45398,
-        "students": 6640,
-        "total": 52038
+        "doctors": 45461,
+        "students": 6700,
+        "total": 52161
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 37906,
-        "students": 5402,
-        "total": 43308
+        "doctors": 37928,
+        "students": 5416,
+        "total": 43344
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 25109,
-        "students": 4523,
-        "total": 29632
+        "doctors": 25126,
+        "students": 4530,
+        "total": 29656
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 25224,
-        "students": 2607,
-        "total": 27831
+        "doctors": 25281,
+        "students": 2624,
+        "total": 27905
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 13374,
-        "students": 2675,
-        "total": 16049
+        "doctors": 13379,
+        "students": 2682,
+        "total": 16061
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 13260,
+        "doctors": 13272,
         "students": 1451,
-        "total": 14711
+        "total": 14723
       },
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 11173,
-        "students": 941,
-        "total": 12114
+        "doctors": 11184,
+        "students": 942,
+        "total": 12126
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 10442,
-        "students": 1380,
-        "total": 11822
+        "doctors": 10461,
+        "students": 1387,
+        "total": 11848
       },
       {
         "key": "vn",
         "name": "越南",
-        "doctors": 5021,
+        "doctors": 5026,
         "students": 498,
-        "total": 5519
+        "total": 5524
       },
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 1730,
-        "students": 1050,
-        "total": 2780
+        "doctors": 1740,
+        "students": 1060,
+        "total": 2800
       },
       {
         "key": "ph",
         "name": "菲律宾",
-        "doctors": 1998,
+        "doctors": 1999,
         "students": 250,
-        "total": 2248
+        "total": 2249
       },
       {
         "key": "other",
@@ -204,15 +204,15 @@
   },
   "emailOutreach": {
     "total": 139,
-    "today": 119,
+    "today": 0,
     "accounts": {
       "luoh48142@gmail.com": {
         "total": 80,
-        "today": 60
+        "today": 0
       },
       "hluo7950@gmail.com": {
         "total": 59,
-        "today": 59
+        "today": 0
       }
     },
     "langs": [
@@ -432,8 +432,8 @@
       "state": "起量中",
       "k1": "3,794",
       "l1": "近7日播放",
-      "k2": "21粉 · 114赞 · 新作820播 · 采集12-11 21:53",
-      "diagnosis": "近7日播放3794、主页访问37、净增粉21；新作《急诊科医生自己也没头发了…》820播放仅5赞1评0转，互动率0.7%，转发为0是最大短板。",
+      "k2": "21粉 · 114赞 · 新作822播 · 采集12-11 23:55",
+      "diagnosis": "近7日播放3794、主页访问37、净增粉21；新作《急诊科医生自己也没头发了…》822播放仅5赞1评0转，互动率0.7%，转发为0是最大短板。",
       "advice": "趁热连拍第2集（熬夜心慌/脂肪肝），前1.5秒直接进冲突反差，封面继续用抖音后台自动AI生成封面。"
     },
     {
@@ -444,7 +444,7 @@
       "state": "高点击",
       "k1": "3,826",
       "l1": "近7日曝光",
-      "k2": "9粉 · 点击率12.7% · 收藏29 · 采集12-11 21:53",
+      "k2": "9粉 · 点击率12.7% · 收藏29 · 采集12-11 23:55",
       "diagnosis": "近7日曝光3826→观看571，封面点击率12.7%；收藏29≥点赞28，属干货收藏型；完播率12.5%偏低，视频笔记需压缩前3秒。",
       "advice": "立刻发布草稿箱《护腰自查6卡片》，并把今天 MedGemma 2 盲测做成图文连载，保持周更3篇冲击500粉。"
     },
@@ -456,7 +456,7 @@
       "state": "待发王牌",
       "k1": "175",
       "l1": "总播放",
-      "k2": "0粉 · 3赞 · 2收藏 · 采集12-11 21:53",
+      "k2": "0粉 · 3赞 · 2收藏 · 采集12-11 23:55",
       "diagnosis": "目前仅公开短科普，尚未释放B站最吃香的深度干货长视频；《真实论文解剖室》三端终极版已在草稿箱就绪。",
       "advice": "立即公开发布草稿箱《真实论文解剖室》并同步发布同名深度文献专栏，精准承接医学生与医生搜索流量。"
     },
@@ -468,7 +468,7 @@
       "state": "起步",
       "k1": "2",
       "l1": "关注者",
-      "k2": "2条视频 · 昨日新增播放0 · 采集12-11 21:53",
+      "k2": "2条视频 · 昨日新增播放0 · 采集12-11 23:55",
       "diagnosis": "已发2条视频、关注者2人，昨日新增播放0；视频号几乎全靠微信好友转发冷启动。",
       "advice": "直接把《急诊老医生脱发》42秒无水印成片一鱼多吃同步发视频号，片尾引导转发给熬夜搭子并挂公众号链接。"
     },
@@ -480,7 +480,7 @@
       "state": "起步",
       "k1": "1",
       "l1": "总用户数",
-      "k2": "昨日阅读0人 · 分享0人 · 采集12-11 21:53",
+      "k2": "昨日阅读0人 · 分享0人 · 采集12-11 23:55",
       "diagnosis": "总用户1人、昨日阅读0，首篇已发表；账号尚未实名验证，赞赏/广告等变现功能未开通。",
       "advice": "首发《Google MedGemma 2 离线4科盲测实录：科室零泄露建专病库方案》，文末留科研合作与工具领取入口。"
     },
@@ -492,7 +492,7 @@
       "state": "起步",
       "k1": "0",
       "l1": "关注者",
-      "k2": "2回答 · 1文章 · 0赞同 · 采集12-11 21:53",
+      "k2": "2回答 · 1文章 · 0赞同 · 采集12-11 23:55",
       "diagnosis": "已发2个回答、1篇文章，关注者0、赞同0；内容尚未被推荐流量命中。",
       "advice": "先挑选 3 个高浏览医学科研问题，直接复用《真实论文解剖室》与 MedGemma 2 实测素材写硬核长回答引流。"
     },
@@ -504,7 +504,7 @@
       "state": "自然起量",
       "k1": "29",
       "l1": "近28天观看",
-      "k2": "0订阅 · 观看0.2小时 · 采集12-11 21:53",
+      "k2": "0订阅 · 观看0.2小时 · 采集12-11 23:55",
       "diagnosis": "2条英文3D短视频已产生自然播放（29次），但2条干货长视频播放为0，尚未打通短视频向长视频的导流漏斗。",
       "advice": "立刻在油管后台给2条短视频挂载「关联长视频」指向病例报告/审稿人返修教程，并置顶引导至飞机机器人领模板。"
     },
@@ -528,18 +528,221 @@
       "state": "起步",
       "k1": "18",
       "l1": "粉丝",
-      "k2": "@jomqh5n · 13帖 · 关注305 · 采集12-11 21:53",
+      "k2": "@jomqh5n · 13帖 · 关注305 · 采集12-11 23:55",
       "diagnosis": "@jomqh5n 当前粉丝18、已发13帖；欧美医生与医学AI圈活跃，适合英文顶刊机制图+短视频。",
       "advice": "把 MedGemma 2 英文白皮书核心数据图 + 2条英文3D机制短视频制成英文长推文，附上免费白皮书领取入口。"
     }
   ],
   "egoViral": {
-    "capturedAt": "12-11 22:29",
+    "capturedAt": "12-11 23:57",
     "keywords": [
-      "急诊医生"
+      "SCI论文",
+      "医学科普",
+      "急诊医生",
+      "熬夜 脱发"
     ],
     "byPlatform": {
       "B站": [
+        {
+          "platform": "B站",
+          "kw": "医学科普",
+          "title": "AI造福人类此刻具象化了！",
+          "metric": 24567000,
+          "metricLabel": "播放",
+          "author": "学医十年归来仍是护士",
+          "age": "2025年3月8日",
+          "url": "https://www.bilibili.com/video/BV1JmRpYrEe7/"
+        },
+        {
+          "platform": "B站",
+          "kw": "医学科普",
+          "title": "连续21天十点睡六点起，我真的会变健康吗？",
+          "metric": 19523000,
+          "metricLabel": "播放",
+          "author": "亿点点不一样",
+          "age": "7月23日",
+          "url": "https://www.bilibili.com/video/BV1DAgS6SEqa/"
+        },
+        {
+          "platform": "B站",
+          "kw": "医学科普",
+          "title": "一首歌搞懂两种欺硬怕软的切割工具",
+          "metric": 11450000,
+          "metricLabel": "播放",
+          "author": "靠谱百科菌",
+          "age": "1月24日",
+          "url": "https://www.bilibili.com/video/BV1eJkeBdEV2/"
+        },
+        {
+          "platform": "B站",
+          "kw": "医学科普",
+          "title": "【医学喵】男孩子怎么变成女孩子？｜变性手术怎么做？",
+          "metric": 11052000,
+          "metricLabel": "播放",
+          "author": "医学喵博士",
+          "age": "2023年10月29日",
+          "url": "https://www.bilibili.com/video/BV1PH4y1r74p/"
+        },
+        {
+          "platform": "B站",
+          "kw": "医学科普",
+          "title": "【传染病简史1】霍乱：屠戮过亿，将人活活吸干的蓝死病",
+          "metric": 10938000,
+          "metricLabel": "播放",
+          "author": "医学科普联盟",
+          "age": "2022年11月12日",
+          "url": "https://www.bilibili.com/video/BV1Yv4y1S713/"
+        },
+        {
+          "platform": "B站",
+          "kw": "医学科普",
+          "title": "高速相机揭秘近视手术，医生在眼球上到底做了啥？",
+          "metric": 10494000,
+          "metricLabel": "播放",
+          "author": "亿点点不一样",
+          "age": "2023年6月5日",
+          "url": "https://www.bilibili.com/video/BV1Bs4y1e7xF/"
+        },
+        {
+          "platform": "B站",
+          "kw": "熬夜 脱发",
+          "title": "【医学博士】遗传性脱发真的没救了？I 每天洗头会导致脱发吗？I 脱发到这个程度就没救了...",
+          "metric": 6388000,
+          "metricLabel": "播放",
+          "author": "兔叭咯",
+          "age": "2024年1月13日",
+          "url": "https://www.bilibili.com/video/BV1C5411i79M/"
+        },
+        {
+          "platform": "B站",
+          "kw": "熬夜 脱发",
+          "title": "【医学博士】熬夜后这四个迹象！说明你的身体已经到极限了！I 连续熬夜一年，这是身体的变化",
+          "metric": 5981000,
+          "metricLabel": "播放",
+          "author": "兔叭咯",
+          "age": "2023年5月20日",
+          "url": "https://www.bilibili.com/video/BV1pu411x7m8/"
+        },
+        {
+          "platform": "B站",
+          "kw": "SCI论文",
+          "title": "毕业论文答辩belike",
+          "metric": 5607000,
+          "metricLabel": "播放",
+          "author": "期刊课代表",
+          "age": "2024年5月22日",
+          "url": "https://www.bilibili.com/video/BV1qM4m167BE/"
+        },
+        {
+          "platform": "B站",
+          "kw": "SCI论文",
+          "title": "当导师第一次请组内聚餐，我吃到第7碗米饭时",
+          "metric": 4856000,
+          "metricLabel": "播放",
+          "author": "期刊课代表",
+          "age": "2024年3月11日",
+          "url": "https://www.bilibili.com/video/BV13y421q7DZ/"
+        },
+        {
+          "platform": "B站",
+          "kw": "SCI论文",
+          "title": "当导师知道你论文查重0%时…",
+          "metric": 4453000,
+          "metricLabel": "播放",
+          "author": "华科博士渣渣G",
+          "age": "2024年5月27日",
+          "url": "https://www.bilibili.com/video/BV1St421T7kM/"
+        },
+        {
+          "platform": "B站",
+          "kw": "熬夜 脱发",
+          "title": "凭什么韩国人熬夜不脱发 英国满街是秃头？",
+          "metric": 4187000,
+          "metricLabel": "播放",
+          "author": "知名相声演员BBBBB大王",
+          "age": "2023年12月23日",
+          "url": "https://www.bilibili.com/video/BV1Qu4y1K7uY/"
+        },
+        {
+          "platform": "B站",
+          "kw": "SCI论文",
+          "title": "当你的导师是院士时",
+          "metric": 3700000,
+          "metricLabel": "播放",
+          "author": "华科博士渣渣G",
+          "age": "2024年4月22日",
+          "url": "https://www.bilibili.com/video/BV1SH4y1N7Dj/"
+        },
+        {
+          "platform": "B站",
+          "kw": "急诊医生",
+          "title": "医生出120遇到的都是什么狗血剧情？打120怎么沟通更有效？【医生聊天室】",
+          "metric": 3613000,
+          "metricLabel": "播放",
+          "author": "大物是也",
+          "age": "2023年4月12日",
+          "url": "https://www.bilibili.com/video/BV1ea4y1T7gP/"
+        },
+        {
+          "platform": "B站",
+          "kw": "熬夜 脱发",
+          "title": "【医学博士】熬夜对脱发有多大伤害？｜ 秃发还能救回来吗？",
+          "metric": 3428000,
+          "metricLabel": "播放",
+          "author": "兔叭咯",
+          "age": "2021年10月24日",
+          "url": "https://www.bilibili.com/video/BV18L411g7j3/"
+        },
+        {
+          "platform": "B站",
+          "kw": "SCI论文",
+          "title": "当老博士师姐是你女朋友…",
+          "metric": 3284000,
+          "metricLabel": "播放",
+          "author": "华科博士渣渣G",
+          "age": "2024年5月21日",
+          "url": "https://www.bilibili.com/video/BV1EJ4m1w7so/"
+        },
+        {
+          "platform": "B站",
+          "kw": "SCI论文",
+          "title": "上海大学院长，代表作论文，严重造假！",
+          "metric": 3210000,
+          "metricLabel": "播放",
+          "author": "耿同学讲故事",
+          "age": "5月17日",
+          "url": "https://www.bilibili.com/video/BV1o65A6kEYH/"
+        },
+        {
+          "platform": "B站",
+          "kw": "熬夜 脱发",
+          "title": "【脱发怎么办】熬夜脱发还能长出来吗？",
+          "metric": 3190000,
+          "metricLabel": "播放",
+          "author": "毛发医生在线",
+          "age": "2020年12月21日",
+          "url": "https://www.bilibili.com/video/BV1o54y147Z5/"
+        },
+        {
+          "platform": "B站",
+          "kw": "急诊医生",
+          "title": "近期医疗剧巅峰！医生看剧5分钟，仿佛加班2小时！【匹兹堡医护前线】",
+          "metric": 2707000,
+          "metricLabel": "播放",
+          "author": "大物是也",
+          "age": "2025年9月3日",
+          "url": "https://www.bilibili.com/video/BV1SbaFzLE45/"
+        },
+        {
+          "platform": "B站",
+          "kw": "熬夜 脱发",
+          "title": "耐心看完，你就知道你的头发怎么救了",
+          "metric": 2243000,
+          "metricLabel": "播放",
+          "author": "拿个蘑菇装雨伞",
+          "age": "2024年7月12日",
+          "url": "https://www.bilibili.com/video/BV1di421a7PJ/"
+        },
         {
           "platform": "B站",
           "kw": "急诊医生",
@@ -549,16 +752,6 @@
           "author": "急诊科魏兵",
           "age": "1月17日",
           "url": "https://www.bilibili.com/video/BV11pkNBcEk1/"
-        },
-        {
-          "platform": "B站",
-          "kw": "急诊医生",
-          "title": "腹痛就医，刚结婚的27岁小伙，却得到一张命运通知书",
-          "metric": 1922000,
-          "metricLabel": "播放",
-          "author": "深圳卫健委",
-          "age": "2021年1月6日",
-          "url": "https://www.bilibili.com/video/BV1Fz4y167yG/"
         },
         {
           "platform": "B站",
@@ -579,18 +772,108 @@
           "author": "站着把话说了",
           "age": "2021年12月23日",
           "url": "https://www.bilibili.com/video/BV13F411B783/"
+        },
+        {
+          "platform": "B站",
+          "kw": "急诊医生",
+          "title": "两眼一黑又一黑！这个急诊纪录片，医生们都要看破防了！【你好急诊医生 第1-2集】",
+          "metric": 1442000,
+          "metricLabel": "播放",
+          "author": "大物是也",
+          "age": "1月28日",
+          "url": "https://www.bilibili.com/video/BV1Ms67BhEhj/"
         }
       ],
       "抖音": [
         {
           "platform": "抖音",
-          "kw": "急诊医生",
-          "title": "到了急诊你先别急",
-          "metric": 382000,
+          "kw": "医学科普",
+          "title": "心梗真相：藏匿在血管中的定时炸弹！ 身体有哪些求救信号？该如何自救与预防？",
+          "metric": 1509000,
           "metricLabel": "点赞",
-          "author": "孔小白",
-          "age": "10月前",
-          "url": ""
+          "author": "医学科普联盟",
+          "age": "11月前",
+          "url": "https://www.douyin.com/video/7585861847945973041"
+        },
+        {
+          "platform": "抖音",
+          "kw": "医学科普",
+          "title": "血管堵塞不是吃肉太多，真正的原因可能是它",
+          "metric": 674000,
+          "metricLabel": "点赞",
+          "author": "鹤立烟雨",
+          "age": "9月前",
+          "url": "https://www.douyin.com/video/7606544915773902123"
+        },
+        {
+          "platform": "抖音",
+          "kw": "医学科普",
+          "title": "52岁神经外科医生高能量的一天…… 睡硬板床对腰椎有好处吗？",
+          "metric": 347000,
+          "metricLabel": "点赞",
+          "author": "脊柱医生李维新",
+          "age": "1年前",
+          "url": "https://www.douyin.com/video/7545457310778199354"
+        },
+        {
+          "platform": "抖音",
+          "kw": "熬夜 脱发",
+          "title": "熬夜会脱发变胖变丑，诱发心血管疾病，但其实熬夜的伤害是可以被抵消的，ICU医生总结4个熬夜技巧",
+          "metric": 336000,
+          "metricLabel": "点赞",
+          "author": "中国蓝新闻",
+          "age": "1年前",
+          "url": "https://www.douyin.com/video/7542827181602639155"
+        },
+        {
+          "platform": "抖音",
+          "kw": "急诊医生",
+          "title": "来了急诊你先别急……全片由即梦AI制作",
+          "metric": 280000,
+          "metricLabel": "点赞",
+          "author": "爱幻想的小葵",
+          "age": "1周前",
+          "url": "https://www.douyin.com/video/7715414309832068378"
+        },
+        {
+          "platform": "抖音",
+          "kw": "医学科普",
+          "title": "连续吃十年他汀身体会发生什么变化？ 所有血脂高或者害怕自己血脂高的人，一定要看完这条视频！",
+          "metric": 216000,
+          "metricLabel": "点赞",
+          "author": "心中有术",
+          "age": "4天前",
+          "url": "https://www.douyin.com/video/7716425541263314212"
+        },
+        {
+          "platform": "抖音",
+          "kw": "医学科普",
+          "title": "别再被骗了！这7个体检项目没有必要做！",
+          "metric": 182000,
+          "metricLabel": "点赞",
+          "author": "医路向前巍子",
+          "age": "3月前",
+          "url": "https://www.douyin.com/video/7683369446450220339"
+        },
+        {
+          "platform": "抖音",
+          "kw": "医学科普",
+          "title": "子宫从 5ml 撑到 5000ml，怀孕到底对女人做了什么",
+          "metric": 181000,
+          "metricLabel": "点赞",
+          "author": "奇妙星球说",
+          "age": "2天前",
+          "url": "https://www.douyin.com/video/7717267593349876992"
+        },
+        {
+          "platform": "抖音",
+          "kw": "医学科普",
+          "title": "这六种病都有一个很简单的治疗方式——减肥",
+          "metric": 170000,
+          "metricLabel": "点赞",
+          "author": "鹤立烟雨",
+          "age": "2天前",
+          "url": "https://www.douyin.com/video/7717244471703899443"
         },
         {
           "platform": "抖音",
@@ -600,27 +883,27 @@
           "metricLabel": "点赞",
           "author": "刘小刀叨胃肠",
           "age": "2月前",
-          "url": ""
+          "url": "https://www.douyin.com/video/7694977330490432625"
         },
         {
           "platform": "抖音",
-          "kw": "急诊医生",
-          "title": "OMG，急诊送病人到各科室的理由真是吓到我啦~",
-          "metric": 118000,
+          "kw": "熬夜 脱发",
+          "title": "你知道吗？熬夜、整宿不睡觉、减肥非常容易引起脱发",
+          "metric": 141000,
           "metricLabel": "点赞",
-          "author": "柚柚来也",
-          "age": "5月前",
-          "url": ""
+          "author": "央视网",
+          "age": "2年前",
+          "url": "https://www.douyin.com/video/7392825546528312616"
         },
         {
           "platform": "抖音",
-          "kw": "急诊医生",
-          "title": "院前急救的日子4  玄学的尽头还得回归医学。。。",
-          "metric": 108000,
+          "kw": "医学科普",
+          "title": "猝死性格！躺平性格！癌症性格！你是哪个性格？",
+          "metric": 94000,
           "metricLabel": "点赞",
-          "author": "Dr.谷子",
-          "age": "2天前",
-          "url": ""
+          "author": "医路向前巍子",
+          "age": "4月前",
+          "url": "https://www.douyin.com/video/7670766984212024595"
         },
         {
           "platform": "抖音",
@@ -630,7 +913,7 @@
           "metricLabel": "点赞",
           "author": "深圳卫健委",
           "age": "9月前",
-          "url": ""
+          "url": "https://www.douyin.com/video/7613738238909353254"
         },
         {
           "platform": "抖音",
@@ -640,17 +923,17 @@
           "metricLabel": "点赞",
           "author": "卢骁的急诊日记(无胡子版)",
           "age": "6月前",
-          "url": ""
+          "url": "https://www.douyin.com/video/7649292715175267610"
         },
         {
           "platform": "抖音",
           "kw": "急诊医生",
-          "title": "急诊医生最怕的10种错误急救",
-          "metric": 59000,
+          "title": "留学归来医学博士惊呆实习医生 急诊科主任医师被质疑",
+          "metric": 45000,
           "metricLabel": "点赞",
-          "author": "卢骁的急诊日记(无胡子版)",
-          "age": "4月前",
-          "url": ""
+          "author": "大拿说剧",
+          "age": "1年前",
+          "url": "https://www.douyin.com/video/7512071026193239331"
         },
         {
           "platform": "抖音",
@@ -660,7 +943,17 @@
           "metricLabel": "点赞",
           "author": "你好急诊医生",
           "age": "9月前",
-          "url": ""
+          "url": "https://www.douyin.com/video/7614041616159984938"
+        },
+        {
+          "platform": "抖音",
+          "kw": "急诊医生",
+          "title": "急诊医生高能量一天（片尾有彩蛋版）",
+          "metric": 35000,
+          "metricLabel": "点赞",
+          "author": "卢骁的急诊日记(无胡子版)",
+          "age": "1年前",
+          "url": "https://www.douyin.com/video/7532797205296598313"
         },
         {
           "platform": "抖音",
@@ -670,39 +963,339 @@
           "metricLabel": "点赞",
           "author": "李说急救",
           "age": "3月前",
-          "url": ""
+          "url": "https://www.douyin.com/video/7680448389951600234"
         },
         {
           "platform": "抖音",
-          "kw": "急诊医生",
-          "title": "急诊科医生最想对你说的话，句句真理",
+          "kw": "SCI论文",
+          "title": "最会写论文的“反重力”",
           "metric": 15000,
           "metricLabel": "点赞",
-          "author": "卢骁的急诊日记(无胡子版)",
-          "age": "3月前",
-          "url": ""
+          "author": "晚风(SCI-Skills)",
+          "age": "1周前",
+          "url": "https://www.douyin.com/video/7714699500123655451"
+        },
+        {
+          "platform": "抖音",
+          "kw": "SCI论文",
+          "title": "在AI的加持下，How to 完成SCI 有没有用好AI的效果已经很明显了",
+          "metric": 6284,
+          "metricLabel": "点赞",
+          "author": "佳佳子同学",
+          "age": "3天前",
+          "url": "https://www.douyin.com/video/7716949449948516965"
+        },
+        {
+          "platform": "抖音",
+          "kw": "熬夜 脱发",
+          "title": "熬夜越狠，头发掉得越快？医生告诉你真相",
+          "metric": 4598,
+          "metricLabel": "点赞",
+          "author": "三甲药师黄渭",
+          "age": "5月前",
+          "url": "https://www.douyin.com/video/7655505083542588726"
+        },
+        {
+          "platform": "抖音",
+          "kw": "熬夜 脱发",
+          "title": "天天熬到两三点？那你不秃才怪！熬夜和头发，你选哪一个？    潍坊",
+          "metric": 4238,
+          "metricLabel": "点赞",
+          "author": "皮肤·毛发医生陈蕾",
+          "age": "4月前",
+          "url": "https://www.douyin.com/video/7663356419715186330"
+        },
+        {
+          "platform": "抖音",
+          "kw": "熬夜 脱发",
+          "title": "熬夜掉的头发，还能长回来吗？",
+          "metric": 2235,
+          "metricLabel": "点赞",
+          "author": "中医潘焕焕",
+          "age": "6月前",
+          "url": "https://www.douyin.com/video/7642326547933126585"
+        },
+        {
+          "platform": "抖音",
+          "kw": "SCI论文",
+          "title": "版面费682，又水又便宜的SCI",
+          "metric": 1057,
+          "metricLabel": "点赞",
+          "author": "李木子",
+          "age": "2天前",
+          "url": "https://www.douyin.com/video/7717265998379223665"
+        },
+        {
+          "platform": "抖音",
+          "kw": "SCI论文",
+          "title": "想发一区SCI，三分看内容，七分靠套路 一、发一区不需要真正的创新，都是套路和包装 二、学术故事比内容实质更重要 三、论",
+          "metric": 843,
+          "metricLabel": "点赞",
+          "author": "博士大师兄木水",
+          "age": "2天前",
+          "url": "https://www.douyin.com/video/7717140546401193258"
+        },
+        {
+          "platform": "抖音",
+          "kw": "熬夜 脱发",
+          "title": "天天熬夜导致的脱发，在调整作息之后还能不能恢复？",
+          "metric": 640,
+          "metricLabel": "点赞",
+          "author": "植发医生汤宋佳博士",
+          "age": "5年前",
+          "url": "https://www.douyin.com/video/6984361177946131751"
+        },
+        {
+          "platform": "抖音",
+          "kw": "熬夜 脱发",
+          "title": "长期熬夜脱发掉发可逆吗？",
+          "metric": 123,
+          "metricLabel": "点赞",
+          "author": "植发植眉医生黄汉清",
+          "age": "4月前",
+          "url": "https://www.douyin.com/video/7668888895781621032"
+        },
+        {
+          "platform": "抖音",
+          "kw": "SCI论文",
+          "title": "sci辅导一般多少钱？",
+          "metric": 119,
+          "metricLabel": "点赞",
+          "author": "译墨sci翻译润色",
+          "age": "4月前",
+          "url": "https://www.douyin.com/video/7661933463817162025"
+        },
+        {
+          "platform": "抖音",
+          "kw": "熬夜 脱发",
+          "title": "脱发别只怪熬夜，食物也在影响头发",
+          "metric": 70,
+          "metricLabel": "点赞",
+          "author": "小刀科普",
+          "age": "2周前",
+          "url": "https://www.douyin.com/video/7711216710442945802"
+        },
+        {
+          "platform": "抖音",
+          "kw": "SCI论文",
+          "title": "临床医生做预测模型，先把这套经典 SCI 研究流程学明白！从指标筛选、建模验证到临床评价，标准框架一步步走扎实，做预后和",
+          "metric": 20,
+          "metricLabel": "点赞",
+          "author": "贝贝生信",
+          "age": "2天前",
+          "url": "https://www.douyin.com/video/7717241764209364274"
         }
       ],
       "小红书": [
         {
           "platform": "小红书",
+          "kw": "医学科普",
+          "title": "把医学知识当八卦讲，你爱听吗？",
+          "metric": 119000,
+          "metricLabel": "点赞",
+          "author": "胸外科李建忠",
+          "age": "01-20",
+          "url": "https://www.xiaohongshu.com/explore/696f64b6000000002103f494"
+        },
+        {
+          "platform": "小红书",
+          "kw": "医学科普",
+          "title": "Nature：免疫原性膜溶解性细胞死亡",
+          "metric": 12000,
+          "metricLabel": "点赞",
+          "author": "细胞信号转导前沿",
+          "age": "08-09",
+          "url": "https://www.xiaohongshu.com/explore/6a782fc60000000022010374"
+        },
+        {
+          "platform": "小红书",
+          "kw": "医学科普",
+          "title": "立冬十吃十少吃，你吃对了吗？",
+          "metric": 5598,
+          "metricLabel": "点赞",
+          "author": "胃肠专家马爱波主任",
+          "age": "11-05",
+          "url": "https://www.xiaohongshu.com/explore/6aec5304000000001803b16d"
+        },
+        {
+          "platform": "小红书",
+          "kw": "SCI论文",
+          "title": "写了几篇SCI以后，我越来越觉得，好事多磨",
+          "metric": 1010,
+          "metricLabel": "点赞",
+          "author": "时光好物酱」",
+          "age": "09-14",
+          "url": "https://www.xiaohongshu.com/explore/6aa7d868000000002a02424a"
+        },
+        {
+          "platform": "小红书",
+          "kw": "SCI论文",
+          "title": "文件 SCI 返修审稿意见回复模板分享📒",
+          "metric": 629,
+          "metricLabel": "点赞",
+          "author": "早已不写诗了",
+          "age": "11-05",
+          "url": "https://www.xiaohongshu.com/explore/6aec0cc4000000001a02a09d"
+        },
+        {
+          "platform": "小红书",
+          "kw": "医学科普",
+          "title": "Science｜焦亡也会被修复",
+          "metric": 504,
+          "metricLabel": "点赞",
+          "author": "苏子zzz",
+          "age": "05-20",
+          "url": "https://www.xiaohongshu.com/explore/6a0d77320000000007029f44"
+        },
+        {
+          "platform": "小红书",
+          "kw": "医学科普",
+          "title": "《Science》4月23研究：心脏为何不得癌？",
+          "metric": 486,
+          "metricLabel": "点赞",
+          "author": "神奇生物学在哪里",
+          "age": "04-29",
+          "url": "https://www.xiaohongshu.com/explore/69f1d793000000001b020117"
+        },
+        {
+          "platform": "小红书",
+          "kw": "医学科普",
+          "title": "人到底健不健康，其实不是看你有没有生病",
+          "metric": 259,
+          "metricLabel": "点赞",
+          "author": "潘医生修心坊",
+          "age": "10-12",
+          "url": "https://www.xiaohongshu.com/explore/6accaa76000000001a027753"
+        },
+        {
+          "platform": "小红书",
+          "kw": "医学科普",
+          "title": "科普漫画｜一个幽门螺旋杆菌的自述",
+          "metric": 214,
+          "metricLabel": "点赞",
+          "author": "hc（科普版）",
+          "age": "07-15",
+          "url": "https://www.xiaohongshu.com/explore/6a5635230000000016026b02"
+        },
+        {
+          "platform": "小红书",
           "kw": "急诊医生",
           "title": "内外科区别之急诊篇",
-          "metric": 111,
+          "metric": 119,
           "metricLabel": "点赞",
           "author": "小卡不emo",
-          "age": "12小时前",
+          "age": "13小时前",
           "url": "https://www.xiaohongshu.com/explore/6b1b5f07000000001100f3c4"
+        },
+        {
+          "platform": "小红书",
+          "kw": "SCI论文",
+          "title": "文件 这样的电镜图竟然堂而皇之的发表了？？",
+          "metric": 76,
+          "metricLabel": "点赞",
+          "author": "SCI图查查-FigSame",
+          "age": "5天前",
+          "url": "https://www.xiaohongshu.com/explore/6b14c089000000000d0389ad"
         },
         {
           "platform": "小红书",
           "kw": "急诊医生",
           "title": "带病的夜班，熬吧",
-          "metric": 62,
+          "metric": 64,
           "metricLabel": "点赞",
           "author": "爱文玩的木木酱",
           "age": "1天前",
           "url": "https://www.xiaohongshu.com/explore/6b1a767f0000000015025dac"
+        },
+        {
+          "platform": "小红书",
+          "kw": "熬夜 脱发",
+          "title": "头发变得好少",
+          "metric": 60,
+          "metricLabel": "点赞",
+          "author": "补药搞了好吧！",
+          "age": "09-02",
+          "url": "https://www.xiaohongshu.com/explore/6a97dec800000000290172c2"
+        },
+        {
+          "platform": "小红书",
+          "kw": "熬夜 脱发",
+          "title": "熬夜脱发",
+          "metric": 49,
+          "metricLabel": "点赞",
+          "author": "RELY_Y",
+          "age": "08-06",
+          "url": "https://www.xiaohongshu.com/explore/6a74330d000000000502a53e"
+        },
+        {
+          "platform": "小红书",
+          "kw": "SCI论文",
+          "title": "文件 城市越聪明，就越能留住青年吗？",
+          "metric": 29,
+          "metricLabel": "点赞",
+          "author": "老白干拿铁",
+          "age": "2天前",
+          "url": "https://www.xiaohongshu.com/explore/6b18ad16000000000f0308d7"
+        },
+        {
+          "platform": "小红书",
+          "kw": "急诊医生",
+          "title": "眼科急诊值班｜全程跟进一名眼球破裂伤患者",
+          "metric": 24,
+          "metricLabel": "点赞",
+          "author": "Xixi🍒",
+          "age": "46分钟前",
+          "url": "https://www.xiaohongshu.com/explore/6b1c1274000000001201c212"
+        },
+        {
+          "platform": "小红书",
+          "kw": "SCI论文",
+          "title": "文件 少见！河北医大本科生一作发文12.8分",
+          "metric": 15,
+          "metricLabel": "点赞",
+          "author": "仝学说统计",
+          "age": "11-06",
+          "url": "https://www.xiaohongshu.com/explore/6aed41c8000000002b01d020"
+        },
+        {
+          "platform": "小红书",
+          "kw": "熬夜 脱发",
+          "title": "雄脱让我逐渐抑郁",
+          "metric": 14,
+          "metricLabel": "点赞",
+          "author": "咕咕哒",
+          "age": "10小时前",
+          "url": "https://www.xiaohongshu.com/explore/6b1b89790000000009014165"
+        },
+        {
+          "platform": "小红书",
+          "kw": "SCI论文",
+          "title": "文件 牛！川大仅用公共数据拿下 18 分NC",
+          "metric": 10,
+          "metricLabel": "点赞",
+          "author": "仝学说统计",
+          "age": "3天前",
+          "url": "https://www.xiaohongshu.com/explore/6b168636000000000e000b95"
+        },
+        {
+          "platform": "小红书",
+          "kw": "熬夜 脱发",
+          "title": "今年最成功的事就是帮老公恢复头发",
+          "metric": 7,
+          "metricLabel": "点赞",
+          "author": "念慈",
+          "age": "12-03",
+          "url": "https://www.xiaohongshu.com/explore/6b1190b4000000000d031165"
+        },
+        {
+          "platform": "小红书",
+          "kw": "SCI论文",
+          "title": "文件 收到5000字AI审稿？编辑教你分3层回复",
+          "metric": 7,
+          "metricLabel": "点赞",
+          "author": "迪娜学姐",
+          "age": "3天前",
+          "url": "https://www.xiaohongshu.com/explore/6b1809450000000025038f9c"
         },
         {
           "platform": "小红书",
@@ -711,140 +1304,161 @@
           "metric": 1,
           "metricLabel": "点赞",
           "author": "超声介入鹿麟医生",
-          "age": "5小时前",
+          "age": "6小时前",
           "url": "https://www.xiaohongshu.com/explore/6b1bb2a9000000002a0068b8"
+        },
+        {
+          "platform": "小红书",
+          "kw": "熬夜 脱发",
+          "title": "脱发脱的我快哭了...",
+          "metric": 1,
+          "metricLabel": "点赞",
+          "author": "许愿有头漂亮的长发",
+          "age": "3小时前",
+          "url": "https://www.xiaohongshu.com/explore/6b1bf005000000002a0048c9"
         }
       ]
     },
     "top": [
       {
         "platform": "B站",
-        "kw": "急诊医生",
-        "title": "急诊医生眼中的医疗神剧！",
-        "metric": 2193000,
+        "kw": "医学科普",
+        "title": "AI造福人类此刻具象化了！",
+        "metric": 24567000,
         "metricLabel": "播放",
-        "author": "急诊科魏兵",
-        "age": "1月17日",
-        "url": "https://www.bilibili.com/video/BV11pkNBcEk1/"
+        "author": "学医十年归来仍是护士",
+        "age": "2025年3月8日",
+        "url": "https://www.bilibili.com/video/BV1JmRpYrEe7/"
       },
       {
         "platform": "B站",
-        "kw": "急诊医生",
-        "title": "腹痛就医，刚结婚的27岁小伙，却得到一张命运通知书",
-        "metric": 1922000,
+        "kw": "医学科普",
+        "title": "连续21天十点睡六点起，我真的会变健康吗？",
+        "metric": 19523000,
         "metricLabel": "播放",
-        "author": "深圳卫健委",
-        "age": "2021年1月6日",
-        "url": "https://www.bilibili.com/video/BV1Fz4y167yG/"
+        "author": "亿点点不一样",
+        "age": "7月23日",
+        "url": "https://www.bilibili.com/video/BV1DAgS6SEqa/"
       },
       {
         "platform": "B站",
-        "kw": "急诊医生",
-        "title": "沪漂小伙尿毒症晚期，父亲只晚来10分钟，未见上最后一面！《急诊室故事》解说",
-        "metric": 1873000,
+        "kw": "医学科普",
+        "title": "一首歌搞懂两种欺硬怕软的切割工具",
+        "metric": 11450000,
         "metricLabel": "播放",
-        "author": "娱乐小酒",
-        "age": "2021年6月8日",
-        "url": "https://www.bilibili.com/video/BV1mK4y1X7z8/"
+        "author": "靠谱百科菌",
+        "age": "1月24日",
+        "url": "https://www.bilibili.com/video/BV1eJkeBdEV2/"
       },
       {
         "platform": "B站",
-        "kw": "急诊医生",
-        "title": "女子突然吐出巨量鲜血，出血量已达三分之一，随时危及生命，却拒绝医生的抢救",
-        "metric": 1747000,
+        "kw": "医学科普",
+        "title": "【医学喵】男孩子怎么变成女孩子？｜变性手术怎么做？",
+        "metric": 11052000,
         "metricLabel": "播放",
-        "author": "站着把话说了",
-        "age": "2021年12月23日",
-        "url": "https://www.bilibili.com/video/BV13F411B783/"
+        "author": "医学喵博士",
+        "age": "2023年10月29日",
+        "url": "https://www.bilibili.com/video/BV1PH4y1r74p/"
       },
       {
-        "platform": "抖音",
-        "kw": "急诊医生",
-        "title": "到了急诊你先别急",
-        "metric": 382000,
-        "metricLabel": "点赞",
-        "author": "孔小白",
-        "age": "10月前",
-        "url": ""
+        "platform": "B站",
+        "kw": "医学科普",
+        "title": "【传染病简史1】霍乱：屠戮过亿，将人活活吸干的蓝死病",
+        "metric": 10938000,
+        "metricLabel": "播放",
+        "author": "医学科普联盟",
+        "age": "2022年11月12日",
+        "url": "https://www.bilibili.com/video/BV1Yv4y1S713/"
       },
       {
-        "platform": "抖音",
-        "kw": "急诊医生",
-        "title": "什么是急诊 口腔缝线后，如果只是： 1.想配点消炎药、止痛药 2.问“能不能吃饭、怎么漱口、什么时候拆线” 3.伤口不红",
-        "metric": 154000,
-        "metricLabel": "点赞",
-        "author": "刘小刀叨胃肠",
-        "age": "2月前",
-        "url": ""
+        "platform": "B站",
+        "kw": "医学科普",
+        "title": "高速相机揭秘近视手术，医生在眼球上到底做了啥？",
+        "metric": 10494000,
+        "metricLabel": "播放",
+        "author": "亿点点不一样",
+        "age": "2023年6月5日",
+        "url": "https://www.bilibili.com/video/BV1Bs4y1e7xF/"
       },
       {
-        "platform": "抖音",
-        "kw": "急诊医生",
-        "title": "OMG，急诊送病人到各科室的理由真是吓到我啦~",
-        "metric": 118000,
-        "metricLabel": "点赞",
-        "author": "柚柚来也",
-        "age": "5月前",
-        "url": ""
+        "platform": "B站",
+        "kw": "熬夜 脱发",
+        "title": "【医学博士】遗传性脱发真的没救了？I 每天洗头会导致脱发吗？I 脱发到这个程度就没救了...",
+        "metric": 6388000,
+        "metricLabel": "播放",
+        "author": "兔叭咯",
+        "age": "2024年1月13日",
+        "url": "https://www.bilibili.com/video/BV1C5411i79M/"
       },
       {
-        "platform": "抖音",
-        "kw": "急诊医生",
-        "title": "院前急救的日子4  玄学的尽头还得回归医学。。。",
-        "metric": 108000,
-        "metricLabel": "点赞",
-        "author": "Dr.谷子",
-        "age": "2天前",
-        "url": ""
+        "platform": "B站",
+        "kw": "熬夜 脱发",
+        "title": "【医学博士】熬夜后这四个迹象！说明你的身体已经到极限了！I 连续熬夜一年，这是身体的变化",
+        "metric": 5981000,
+        "metricLabel": "播放",
+        "author": "兔叭咯",
+        "age": "2023年5月20日",
+        "url": "https://www.bilibili.com/video/BV1pu411x7m8/"
       },
       {
-        "platform": "抖音",
-        "kw": "急诊医生",
-        "title": "“病的原来是我自己…”",
-        "metric": 89000,
-        "metricLabel": "点赞",
-        "author": "深圳卫健委",
-        "age": "9月前",
-        "url": ""
+        "platform": "B站",
+        "kw": "SCI论文",
+        "title": "毕业论文答辩belike",
+        "metric": 5607000,
+        "metricLabel": "播放",
+        "author": "期刊课代表",
+        "age": "2024年5月22日",
+        "url": "https://www.bilibili.com/video/BV1qM4m167BE/"
       },
       {
-        "platform": "抖音",
-        "kw": "急诊医生",
-        "title": "急诊医生最怕的疾病Top10",
-        "metric": 86000,
-        "metricLabel": "点赞",
-        "author": "卢骁的急诊日记(无胡子版)",
-        "age": "6月前",
-        "url": ""
+        "platform": "B站",
+        "kw": "SCI论文",
+        "title": "当导师第一次请组内聚餐，我吃到第7碗米饭时",
+        "metric": 4856000,
+        "metricLabel": "播放",
+        "author": "期刊课代表",
+        "age": "2024年3月11日",
+        "url": "https://www.bilibili.com/video/BV13y421q7DZ/"
       },
       {
-        "platform": "抖音",
-        "kw": "急诊医生",
-        "title": "急诊医生最怕的10种错误急救",
-        "metric": 59000,
-        "metricLabel": "点赞",
-        "author": "卢骁的急诊日记(无胡子版)",
-        "age": "4月前",
-        "url": ""
+        "platform": "B站",
+        "kw": "SCI论文",
+        "title": "当导师知道你论文查重0%时…",
+        "metric": 4453000,
+        "metricLabel": "播放",
+        "author": "华科博士渣渣G",
+        "age": "2024年5月27日",
+        "url": "https://www.bilibili.com/video/BV1St421T7kM/"
       },
       {
-        "platform": "抖音",
-        "kw": "急诊医生",
-        "title": "男子可能急性心梗，痛到质问医生：我是不是快死了？",
-        "metric": 37000,
-        "metricLabel": "点赞",
-        "author": "你好急诊医生",
-        "age": "9月前",
-        "url": ""
+        "platform": "B站",
+        "kw": "熬夜 脱发",
+        "title": "凭什么韩国人熬夜不脱发 英国满街是秃头？",
+        "metric": 4187000,
+        "metricLabel": "播放",
+        "author": "知名相声演员BBBBB大王",
+        "age": "2023年12月23日",
+        "url": "https://www.bilibili.com/video/BV1Qu4y1K7uY/"
       }
     ],
-    "medicalHot": [],
-    "errors": [
-      "首轮仅采集关键词「急诊医生」；完整4关键词将在 ego 空闲时自动补采"
-    ]
+    "medicalHot": [
+      {
+        "platform": "知乎热榜",
+        "title": "同一个医院同一个医生，挂他的专家号要300，普通号只要30。二者有什么区别？",
+        "metricText": "257 万热度",
+        "url": "https://www.zhihu.com/question/2110488010412265700"
+      },
+      {
+        "platform": "知乎热榜",
+        "title": "网友称家人服用靶向药后将尿液收集作农家肥，家中孩子长期食用施肥蔬菜，会影响食品安全吗？",
+        "metricText": "188 万热度",
+        "url": "https://www.zhihu.com/question/2114009969280540700"
+      }
+    ],
+    "errors": []
   },
   "egoSocial": {
-    "capturedAt": "12-11 21:53",
+    "capturedAt": "12-11 23:55",
     "source": "ego-browser 已登录后台 + 正则原文读数",
     "platforms": {
       "douyin": {
@@ -858,7 +1472,7 @@
         "comments7d": 2,
         "newFans7d": 21,
         "latestTitle": "急诊科医生自己也没头发了讲透熬夜脱发真相",
-        "latestPlays": 820,
+        "latestPlays": 822,
         "latestLikes": 5,
         "latestComments": 1,
         "latestShares": 0,
@@ -866,7 +1480,7 @@
       },
       "xhs": {
         "fans": 9,
-        "likesSaves": 71,
+        "likesSaves": 69,
         "impr7d": 3826,
         "views7d": 571,
         "ctr": 12.7,
@@ -922,36 +1536,36 @@
     {
       "level": "立即执行",
       "area": "抖音",
-      "title": "提升互动率，增加视频转发",
-      "detail": "针对互动率低问题，优化视频内容，增加互动环节，鼓励观众转发分享，提高视频曝光率。"
+      "title": "优化抖音视频互动",
+      "detail": "新视频互动率低，增加互动引导，提升转发率，今日优化评论区互动。"
     },
     {
       "level": "立即执行",
       "area": "小红书",
-      "title": "优化视频笔记前3秒",
-      "detail": "根据诊断，压缩视频前3秒，提高完播率，增加视频笔记的吸引力，提高用户粘性。"
+      "title": "提高视频完播率",
+      "detail": "视频完播率偏低，优化视频前3秒，今日调整视频封面与内容节奏。"
     },
     {
       "level": "今日转化",
       "area": "B站",
-      "title": "发布深度干货长视频",
-      "detail": "立即发布《真实论文解剖室》三端终极版，利用B站优势，吸引深度用户，提高平台影响力。"
+      "title": "发布B站王牌视频",
+      "detail": "《真实论文解剖室》三端终极版已准备，今日发布B站，吸引深度用户。"
     },
     {
       "level": "今日转化",
       "area": "微信公众号",
-      "title": "实名验证，开通赞赏功能",
-      "detail": "尽快完成实名验证，开通赞赏/广告等变现功能，增加公众号的商业变现能力。"
+      "title": "实名验证公众号",
+      "detail": "公众号未实名验证，今日完成实名，开启赞赏/广告功能，启动变现。"
     },
     {
       "level": "明日排期",
       "area": "海外X平台",
-      "title": "发布英文顶刊机制图",
-      "detail": "利用平台欧美医生活跃特点，发布英文顶刊机制图+短视频，扩大国际影响力，吸引海外用户。"
+      "title": "发布英文短视频",
+      "detail": "欧美医生活跃，今日准备英文机制图+短视频，明日发布，吸引海外用户。"
     }
   ],
   "radar": {
-    "updatedAt": "2026-12-11 22:56:02",
+    "updatedAt": "2026-12-11 23:59:44",
     "topJournals": [
       {
         "pmid": "41421837",
@@ -959,7 +1573,7 @@
         "date": "2026 Dec 20",
         "title": "The need for metabolic health stratification in global obesity forecasts - Authors' reply",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41421837/",
-        "hook": "45岁微胖谢顶急诊老医生：天天看肥胖，我却成了胖子",
+        "hook": "45岁微胖谢顶急诊老医生：天天救急，没想到自己成了肥胖预测的主角！",
         "zhTitle": "全球肥胖预测需区分代谢健康"
       },
       {
@@ -968,8 +1582,8 @@
         "date": "2026 Dec 20",
         "title": "Oral small-molecule GLP-1 receptor agonist for type 2 diabetes and obesity",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41421831/",
-        "hook": "45岁微胖谢顶急诊老医生：天天讲减肥，自己却越来越胖",
-        "zhTitle": "口服GLP-1受体激动剂治疗2型糖尿病和肥胖"
+        "hook": "45岁微胖谢顶急诊老医生：天天见病人，没想到自己成了新药试验的潜力股！",
+        "zhTitle": "口服小分子GLP-1受体激动剂治疗2型糖尿病和肥胖"
       },
       {
         "pmid": "41207308",
@@ -977,8 +1591,8 @@
         "date": "2026 Dec 20",
         "title": "Amylin and the renin-angiotensin system: risk or opportunity in amylin-based therapy?",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41207308/",
-        "hook": "45岁微胖谢顶急诊老医生：天天看病，自己却成了病号",
-        "zhTitle": "胰岛素和肾素-血管紧张素系统：风险与机会"
+        "hook": "45岁微胖谢顶急诊老医生：天天讲健康，没想到自己成了内分泌研究的活教材！",
+        "zhTitle": "胰岛素和肾素-血管紧张素系统：基于胰岛素治疗的风险与机遇"
       },
       {
         "pmid": "43166499",
@@ -986,7 +1600,7 @@
         "date": "2026 Dec 12",
         "title": "Survodutide and the heart: cardiovascular safety established but MACE reduction unproven",
         "url": "https://pubmed.ncbi.nlm.nih.gov/43166499/",
-        "hook": "45岁微胖谢顶急诊老医生：天天开药，自己却成了新药小白鼠",
+        "hook": "45岁微胖谢顶急诊老医生：天天救人命，没想到自己成了心血管药物的试金石！",
         "zhTitle": "Survodutide对心脏的安全性与有效性"
       }
     ],
@@ -1024,37 +1638,37 @@
         "source": "海外论坛求助",
         "sender": "u/PizzaNaan_",
         "text": "IMG with no research experience: Where do I start? — Hi everyone. I'm an IMG aiming for IM. I've never done re",
-        "advice": "建议从基础科研项目入手，积累经验",
-        "zhText": "无研究经验的IMG不知如何开始",
+        "advice": "建议从基础文献阅读和实验设计开始",
+        "zhText": "非科研背景的医学生不知如何开始研究",
         "isBuyer": true
       },
       {
         "source": "海外论坛求助",
         "sender": "u/Fun_Row_9945",
         "text": "Why do people in medicine gatekeep sm — I’ve noticed since I stated med school and especially during my UMSLE ",
-        "advice": "适合做成 YouTube/X 英文教程并附免费模板导流 @MedPaperLab",
-        "zhText": "抱怨医学界的排外现象",
+        "advice": "关注医学领域的合作与开放",
+        "zhText": "医学领域存在门户之见",
         "isBuyer": false
       },
       {
         "source": "海外论坛求助",
         "sender": "u/anaesthesia-doc96",
         "text": "Advice please — I’m a 2020 graduate img wondering whether to give Usmle. Have a few gap years and zero researc",
-        "advice": "建议先积累科研经验，再决定是否参加USMLE",
-        "zhText": "2020年毕业的IMG犹豫是否参加USMLE",
+        "advice": "建议先参加USMLE，同时尝试简单科研项目",
+        "zhText": "毕业后考虑是否参加USMLE和进行科研",
         "isBuyer": true
       },
       {
         "source": "海外论坛求助",
         "sender": "u/PrintOptimal6941",
         "text": "GI research — Looking for people interested in GI research! Hey everyone! I’m looking to connect with a few pe",
-        "advice": "建议明确研究方向，积极参加相关会议",
-        "zhText": "寻找对GI研究感兴趣的人",
+        "advice": "建议参加相关学术会议寻找合作机会",
+        "zhText": "寻找胃肠研究的合作伙伴",
         "isBuyer": true
       }
     ],
     "localizedBy": "本机免费模型 qwen2.5:14b",
-    "localizedAt": "2026-12-11 22:57"
+    "localizedAt": "2026-12-12 00:00"
   },
   "medgemma": {
     "model": "谷歌开源医疗多模态大模型 MedGemma 2（26B 混合专家版）",
@@ -1090,9 +1704,9 @@
     {
       "name": "反重力 AI 算力池",
       "status": "运行充裕",
-      "metric": "双子星5小时余 67.2% · 周余 28.6%",
-      "sub": "克劳德/GPT周余 38.9% · 本周调用 4,844 次（折合 $417.92）",
-      "pct": 67.2
+      "metric": "双子星5小时余 65.6% · 周余 28.7%",
+      "sub": "克劳德/GPT周余 38.9% · 本周调用 4,893 次（折合 $420.03）",
+      "pct": 65.6
     },
     {
       "name": "谷歌视频影视算力池",
@@ -1110,12 +1724,12 @@
     }
   ],
   "agyQuota": {
-    "rem5h": 67.2,
-    "remWeek": 28.6,
+    "rem5h": 65.6,
+    "remWeek": 28.7,
     "claudeWeek": 38.9,
-    "weeklyCostUsd": 417.92,
-    "weeklyCalls": 4844,
-    "updatedAt": "23:53"
+    "weeklyCostUsd": 420.03,
+    "weeklyCalls": 4893,
+    "updatedAt": "00:02"
   },
   "processes": [
     {
@@ -1140,10 +1754,10 @@
     }
   ],
   "host": {
-    "cpuPct": 34.4,
-    "memPct": 98.0,
-    "diskFreeGb": 156.1,
-    "diskUsedPct": 83.1
+    "cpuPct": 36.8,
+    "memPct": 98.8,
+    "diskFreeGb": 150.3,
+    "diskUsedPct": 83.8
   },
   "jobs": [
     {
