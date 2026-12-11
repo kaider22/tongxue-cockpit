@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11 21:23:30",
+  "updatedAt": "2026-12-11 21:23:45",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
     "total": 3201756,
@@ -9,7 +9,7 @@
     "nsfc": 83129,
     "sent": 0,
     "ratePerMin": 574,
-    "etaHours": null,
+    "etaHours": 52.2,
     "byCountry": [
       {
         "key": "cn",
@@ -746,7 +746,7 @@
     {
       "name": "大屏实时同步",
       "role": "30秒本地+5分钟公网",
-      "alive": true
+      "alive": false
     },
     {
       "name": "本机大屏服务",
@@ -755,8 +755,8 @@
     }
   ],
   "host": {
-    "cpuPct": 30.3,
-    "memPct": 86.1,
+    "cpuPct": 30.5,
+    "memPct": 89.1,
     "diskFreeGb": 156.1,
     "diskUsedPct": 83.1
   },
