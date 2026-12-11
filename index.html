@@ -148,6 +148,18 @@
 
   /* 左侧下方：特斯拉车机悬浮快控卡 */
   .left-cards { display: flex; flex-direction: column; gap: 12px; }
+  /* 左侧中部：9 大平台实时车道（真实数据） */
+  .lane-wrap { flex: 1; min-height: 0; overflow: hidden; margin: 14px 0; display: flex; flex-direction: column; }
+  .lane-hd { font-size: 12px; color: var(--text-2); display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .lane { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .lane:hover { background: rgba(255,255,255,0.03); }
+  .lane-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+  .lane-dot.live { background: var(--green); box-shadow: 0 0 6px rgba(52,199,89,0.5); }
+  .lane-dot.new { background: #ff9f0a; }
+  .lane-name { font-size: 13px; color: var(--text); }
+  .lane-name small { color: var(--muted); font-size: 11px; margin-left: 6px; }
+  .lane-v { font-size: 14px; font-weight: 300; color: var(--text); text-align: right; }
+  .lane-v small { display: block; font-size: 10px; color: var(--muted); }
   .car-card {
     background: var(--card);
     border-radius: var(--r);
@@ -461,6 +473,11 @@
         </div>
       </div>
 
+      <div class="lane-wrap">
+        <div class="lane-hd"><span>9 大平台实时车道</span><span id="laneSum">--</span></div>
+        <div id="laneList"></div>
+      </div>
+
       <div class="left-cards">
         <div class="car-card" onclick="switchTab('overview')">
           <div class="cc-hd">
@@ -584,6 +601,18 @@ function renderLeft(d) {
   document.getElementById("nsfcBadge").textContent = crm.nsfc ? `国自然基金 ${fmt(crm.nsfc)}` : `基层医生 ${fmt(crm.grassroots)}`;
   document.getElementById("rateBadge").textContent = crm.ratePerMin > 0 ? `+${fmt(crm.ratePerMin)} 条/分` : "24线程运转中";
 
+  const sm = d.socialMatrix || [];
+  const liveN = sm.filter(x => /\d/.test(String(x.k1)) ).length;
+  document.getElementById("laneSum").textContent = `${liveN} 条有数据 · ${sm.length - liveN} 条待绑定`;
+  document.getElementById("laneList").innerHTML = sm.map(x => {
+    const has = /\d/.test(String(x.k1));
+    return `<div class="lane" onclick="switchTab('social')">
+      <span class="lane-dot ${has ? 'live' : 'new'}"></span>
+      <span class="lane-name">${x.name}<small>${x.state}</small></span>
+      <span class="lane-v num">${x.k1}<small>${x.l1}</small></span>
+    </div>`;
+  }).join("");
+
   document.getElementById("topAdvTitle").textContent = adv.title || "系统运转正常";
   document.getElementById("topAdvDesc").textContent = adv.detail || "";
 
@@ -685,7 +714,7 @@ function renderRight() {
           ${(r.cnViral || []).map(v => `
             <div class="radar-item">
               <div class="radar-meta"><span>${v.tag} · ${v.author}</span><span class="tag blue">${v.viewsText || "高播"}</span></div>
-              <a href="${v.url}" target="_blank">${v.title}</a>
+              <a href="${v.url}" target="_blank">${v.zhTitle || v.title}</a>
             </div>`).join("")}
 
           <div class="sec-title">海外科研实时求助商机（已自动汉化）<span>飞机群 + 海外论坛真实需求</span></div>
