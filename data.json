@@ -1,126 +1,126 @@
 {
-  "updatedAt": "2026-12-11 21:05:01",
+  "updatedAt": "2026-12-11 21:05:24",
   "emailCrm": {
-    "total": 3194881,
-    "doctors": 2897351,
-    "students": 297530,
-    "grassroots": 385382,
-    "nsfc": 82619,
+    "total": 3195053,
+    "doctors": 2897477,
+    "students": 297576,
+    "grassroots": 385392,
+    "nsfc": 82634,
     "sent": 0,
-    "ratePerMin": 170,
-    "etaHours": 177.0,
+    "ratePerMin": 257,
+    "etaHours": 117.1,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 643667,
-        "students": 82350,
-        "total": 726017
+        "doctors": 643695,
+        "students": 82367,
+        "total": 726062
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 485606,
-        "students": 49566,
-        "total": 535172
+        "doctors": 485648,
+        "students": 49584,
+        "total": 535232
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 307974,
-        "students": 30305,
-        "total": 338279
+        "doctors": 307985,
+        "students": 30309,
+        "total": 338294
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 188824,
+        "doctors": 188827,
         "students": 9528,
-        "total": 198352
+        "total": 198355
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 161206,
+        "doctors": 161210,
         "students": 5346,
-        "total": 166552
+        "total": 166556
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 158318,
+        "doctors": 158326,
         "students": 4427,
-        "total": 162745
+        "total": 162753
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 144646,
+        "doctors": 144658,
         "students": 6673,
-        "total": 151319
+        "total": 151331
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 80460,
+        "doctors": 80463,
         "students": 37229,
-        "total": 117689
+        "total": 117692
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 105529,
+        "doctors": 105530,
         "students": 11208,
-        "total": 116737
+        "total": 116738
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 91691,
+        "doctors": 91693,
         "students": 8486,
-        "total": 100177
+        "total": 100179
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 94133,
-        "students": 4027,
-        "total": 98160
+        "doctors": 94136,
+        "students": 4028,
+        "total": 98164
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 71173,
-        "students": 9877,
-        "total": 81050
+        "doctors": 71174,
+        "students": 9878,
+        "total": 81052
       },
       {
         "key": "ca",
         "name": "加拿大",
         "doctors": 66570,
-        "students": 3107,
-        "total": 69677
+        "students": 3108,
+        "total": 69678
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 55365,
+        "doctors": 55367,
         "students": 6816,
-        "total": 62181
+        "total": 62183
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
         "doctors": 57536,
-        "students": 4174,
-        "total": 61710
+        "students": 4175,
+        "total": 61711
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 43631,
-        "students": 5802,
-        "total": 49433
+        "doctors": 43632,
+        "students": 5803,
+        "total": 49435
       },
       {
         "key": "ir",
@@ -132,16 +132,16 @@
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 24183,
+        "doctors": 24184,
         "students": 4286,
-        "total": 28469
+        "total": 28470
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 23494,
+        "doctors": 23495,
         "students": 2179,
-        "total": 25673
+        "total": 25674
       },
       {
         "key": "pk",
@@ -167,9 +167,9 @@
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 10090,
-        "students": 1269,
-        "total": 11359
+        "doctors": 10092,
+        "students": 1270,
+        "total": 11362
       },
       {
         "key": "vn",
@@ -181,9 +181,9 @@
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 1347,
-        "students": 847,
-        "total": 2194
+        "doctors": 1348,
+        "students": 848,
+        "total": 2196
       },
       {
         "key": "ph",
@@ -321,12 +321,79 @@
     "suppressed": 0
   },
   "telegram": {
-    "joinedCount": 0,
-    "pendingCount": 0,
-    "queuedCount": 27,
-    "reachJoined": 0,
-    "reachPool": 92279,
-    "groups": []
+    "joinedCount": 9,
+    "pendingCount": 2,
+    "queuedCount": 21,
+    "reachJoined": 55487,
+    "reachPool": 107921,
+    "groups": [
+      {
+        "handle": "@PLAB1",
+        "name": "Plab 1 study group",
+        "members": 33229,
+        "status": "已加入"
+      },
+      {
+        "handle": "@Medical_publications",
+        "name": "Medical Research",
+        "members": 9068,
+        "status": "已加入"
+      },
+      {
+        "handle": "@malaysia_locum",
+        "name": "Locum",
+        "members": 5034,
+        "status": "审核中"
+      },
+      {
+        "handle": "@Medical_Research_Lounge",
+        "name": "Medical Research Lounge",
+        "members": 4274,
+        "status": "已加入"
+      },
+      {
+        "handle": "@medical_case_reportss",
+        "name": "Medical",
+        "members": 4214,
+        "status": "已加入"
+      },
+      {
+        "handle": "@researchoksa",
+        "name": "Saudi Medical Research",
+        "members": 2925,
+        "status": "审核中"
+      },
+      {
+        "handle": "@OfficialLocumSeMalaysia",
+        "name": "Locum for Medical Officers",
+        "members": 1619,
+        "status": "已加入"
+      },
+      {
+        "handle": "@medvinacademy",
+        "name": "A Guide to PLAB/UKMLA",
+        "members": 1144,
+        "status": "已加入"
+      },
+      {
+        "handle": "@usmleresearch",
+        "name": "Research for USMLE",
+        "members": 827,
+        "status": "已加入"
+      },
+      {
+        "handle": "@Elianapub",
+        "name": "USMLE Research Squad",
+        "members": 611,
+        "status": "已加入"
+      },
+      {
+        "handle": "@locummedicalteammalaysia",
+        "name": "Locum Medical Team Malaysia",
+        "members": 501,
+        "status": "已加入"
+      }
+    ]
   },
   "tgBuyers": [
     {
@@ -446,9 +513,9 @@
       "region": "海外",
       "account": "主群+自动机器人",
       "state": "核心转化",
-      "k1": "0",
+      "k1": "55,487",
       "l1": "已入群触达",
-      "k2": "0群 · 群池92,279 · 4买家1对1",
+      "k2": "9群 · 群池107,921 · 4买家1对1",
       "diagnosis": "已筛除供应方噪音并精准1对1私信 4 位真实需求买家（含3篇Meta卡数据分析群主），机器人24小时在线派发双语资料。",
       "advice": "明日重点跟进4位已私信买家的回复，同时每日分批加入排队池中的21个新医学群，持续扩大需求方触达池。"
     },
@@ -488,7 +555,7 @@
       "level": "明日09:30",
       "area": "双邮 + 飞机 · 精准跟进",
       "title": "跟进4位飞机需求买家回复 + 双老号定向放量120封",
-      "detail": "全球邮箱库已达3,194,881条（中国71.5万+、医学生29万+），明日09:30自动巡检后优先触达中国国自然学者与印度/埃及医学生。"
+      "detail": "全球邮箱库已达3,195,053条（中国71.5万+、医学生29万+），明日09:30自动巡检后优先触达中国国自然学者与印度/埃及医学生。"
     },
     {
       "level": "漏斗修复",
@@ -661,7 +728,7 @@
     "claudeWeek": 0,
     "weeklyCostUsd": 0.0,
     "weeklyCalls": 0,
-    "updatedAt": "21:04"
+    "updatedAt": "21:05"
   },
   "processes": [
     {
@@ -686,8 +753,8 @@
     }
   ],
   "host": {
-    "cpuPct": 48.2,
-    "memPct": 98.4,
+    "cpuPct": 30.6,
+    "memPct": 97.7,
     "diskFreeGb": 157.8,
     "diskUsedPct": 83.0
   },
