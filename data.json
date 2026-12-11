@@ -1,197 +1,197 @@
 {
-  "updatedAt": "2026-12-12 04:44:49",
+  "updatedAt": "2026-12-12 04:50:46",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 3506911,
-    "doctors": 3122067,
-    "students": 384844,
-    "grassroots": 403184,
-    "nsfc": 112949,
+    "total": 3508639,
+    "doctors": 3123250,
+    "students": 385389,
+    "grassroots": 403430,
+    "nsfc": 113077,
     "sent": 0,
-    "ratePerMin": 401,
-    "etaHours": 62.1,
+    "ratePerMin": 232,
+    "etaHours": 107.1,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 703362,
-        "students": 112940,
-        "total": 816302
+        "doctors": 703739,
+        "students": 113205,
+        "total": 816944
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 522725,
-        "students": 66847,
-        "total": 589572
+        "doctors": 523003,
+        "students": 66965,
+        "total": 589968
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 330312,
-        "students": 40800,
-        "total": 371112
+        "doctors": 330459,
+        "students": 40879,
+        "total": 371338
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 204096,
-        "students": 10953,
-        "total": 215049
+        "doctors": 204153,
+        "students": 10954,
+        "total": 215107
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 168823,
-        "students": 6016,
-        "total": 174839
+        "doctors": 168855,
+        "students": 6021,
+        "total": 174876
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 167008,
-        "students": 5937,
-        "total": 172945
+        "doctors": 167053,
+        "students": 5947,
+        "total": 173000
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 153926,
-        "students": 8438,
-        "total": 162364
+        "doctors": 153995,
+        "students": 8443,
+        "total": 162438
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 85782,
-        "students": 40572,
-        "total": 126354
+        "doctors": 85821,
+        "students": 40608,
+        "total": 126429
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 110885,
-        "students": 13704,
-        "total": 124589
+        "doctors": 110920,
+        "students": 13749,
+        "total": 124669
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 105983,
+        "doctors": 106011,
         "students": 4872,
-        "total": 110855
+        "total": 110883
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 99643,
+        "doctors": 99691,
         "students": 9163,
-        "total": 108806
+        "total": 108854
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 78884,
-        "students": 14360,
-        "total": 93244
+        "doctors": 78908,
+        "students": 14379,
+        "total": 93287
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 69723,
-        "students": 4091,
-        "total": 73814
+        "doctors": 69750,
+        "students": 4093,
+        "total": 73843
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 58378,
-        "students": 8697,
-        "total": 67075
+        "doctors": 58402,
+        "students": 8700,
+        "total": 67102
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 60485,
-        "students": 5156,
-        "total": 65641
+        "doctors": 60534,
+        "students": 5165,
+        "total": 65699
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 48082,
-        "students": 8056,
-        "total": 56138
+        "doctors": 48087,
+        "students": 8065,
+        "total": 56152
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 38774,
-        "students": 5883,
-        "total": 44657
+        "doctors": 38780,
+        "students": 5887,
+        "total": 44667
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 28271,
-        "students": 3343,
-        "total": 31614
+        "doctors": 28278,
+        "students": 3346,
+        "total": 31624
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 26453,
-        "students": 4820,
-        "total": 31273
+        "doctors": 26500,
+        "students": 4832,
+        "total": 31332
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 13657,
-        "students": 3347,
-        "total": 17004
+        "doctors": 13661,
+        "students": 3350,
+        "total": 17011
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 14035,
-        "students": 1859,
-        "total": 15894
+        "doctors": 14037,
+        "students": 1862,
+        "total": 15899
       },
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 11445,
-        "students": 1094,
-        "total": 12539
+        "doctors": 11447,
+        "students": 1097,
+        "total": 12544
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 10917,
-        "students": 1595,
-        "total": 12512
+        "doctors": 10922,
+        "students": 1597,
+        "total": 12519
       },
       {
         "key": "vn",
         "name": "越南",
-        "doctors": 5237,
-        "students": 627,
-        "total": 5864
+        "doctors": 5239,
+        "students": 632,
+        "total": 5871
       },
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 2086,
-        "students": 1358,
-        "total": 3444
+        "doctors": 2088,
+        "students": 1366,
+        "total": 3454
       },
       {
         "key": "ph",
         "name": "菲律宾",
-        "doctors": 2132,
-        "students": 299,
-        "total": 2431
+        "doctors": 2133,
+        "students": 301,
+        "total": 2434
       },
       {
         "key": "other",
@@ -1773,7 +1773,7 @@
     "claudeWeek": 38.9,
     "weeklyCostUsd": 444.75,
     "weeklyCalls": 5386,
-    "updatedAt": "04:44"
+    "updatedAt": "04:50"
   },
   "processes": [
     {
@@ -1798,7 +1798,7 @@
     }
   ],
   "host": {
-    "cpuPct": 24.6,
+    "cpuPct": 23.4,
     "memPct": 97.9,
     "diskFreeGb": 154.4,
     "diskUsedPct": 83.3
