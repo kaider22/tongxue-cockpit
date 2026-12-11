@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-11 20:43:02",
+  "updatedAt": "2026-12-11 20:48:19",
   "source": {
-    "time": "12-11 20:42",
+    "time": "12-11 20:48",
     "file": "doctors_crm.db"
   },
   "emailCrm": {
-    "total": 3168546,
-    "doctors": 2877638,
-    "students": 290908,
-    "grassroots": 384501,
+    "total": 3173675,
+    "doctors": 2881562,
+    "students": 292113,
+    "grassroots": 384623,
     "sent": 139,
     "byCountry": [
       {
@@ -16,234 +16,234 @@
         "name": "中国",
         "lat": 31.2,
         "lon": 121.5,
-        "doctors": 637972,
-        "students": 80031,
-        "total": 718003
+        "doctors": 639115,
+        "students": 80526,
+        "total": 719641
       },
       {
         "key": "us",
         "name": "美国",
         "lat": 38.9,
         "lon": -77.0,
-        "doctors": 483047,
-        "students": 48535,
-        "total": 531582
+        "doctors": 483655,
+        "students": 48718,
+        "total": 532373
       },
       {
         "key": "intl",
         "name": "国际/跨国",
         "lat": null,
         "lon": null,
-        "doctors": 306063,
-        "students": 29301,
-        "total": 335364
+        "doctors": 306394,
+        "students": 29458,
+        "total": 335852
       },
       {
         "key": "es",
         "name": "西语区",
         "lat": 40.4,
         "lon": -3.7,
-        "doctors": 186972,
-        "students": 9390,
-        "total": 196362
+        "doctors": 187396,
+        "students": 9433,
+        "total": 196829
       },
       {
         "key": "fr",
         "name": "法语区",
         "lat": 48.8,
         "lon": 2.3,
-        "doctors": 160564,
-        "students": 5292,
-        "total": 165856
+        "doctors": 160679,
+        "students": 5296,
+        "total": 165975
       },
       {
         "key": "de",
         "name": "德语区",
         "lat": 52.5,
         "lon": 13.4,
-        "doctors": 157714,
-        "students": 4300,
-        "total": 162014
+        "doctors": 157868,
+        "students": 4328,
+        "total": 162196
       },
       {
         "key": "uk",
         "name": "英国",
         "lat": 51.5,
         "lon": -0.1,
-        "doctors": 144173,
-        "students": 6577,
-        "total": 150750
+        "doctors": 144246,
+        "students": 6599,
+        "total": 150845
       },
       {
         "key": "jp",
         "name": "日本",
         "lat": 35.7,
         "lon": 139.7,
-        "doctors": 80062,
-        "students": 36991,
-        "total": 117053
+        "doctors": 80130,
+        "students": 37032,
+        "total": 117162
       },
       {
         "key": "in",
         "name": "印度",
         "lat": 28.6,
         "lon": 77.2,
-        "doctors": 105283,
-        "students": 11093,
-        "total": 116376
+        "doctors": 105320,
+        "students": 11104,
+        "total": 116424
       },
       {
         "key": "pt",
         "name": "葡语区",
         "lat": -15.8,
         "lon": -47.9,
-        "doctors": 90861,
-        "students": 8414,
-        "total": 99275
+        "doctors": 91023,
+        "students": 8415,
+        "total": 99438
       },
       {
         "key": "it",
         "name": "意大利",
         "lat": 41.9,
         "lon": 12.5,
-        "doctors": 92663,
-        "students": 3933,
-        "total": 96596
+        "doctors": 92941,
+        "students": 3953,
+        "total": 96894
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
         "lat": 24.7,
         "lon": 46.7,
-        "doctors": 70331,
-        "students": 9457,
-        "total": 79788
+        "doctors": 70458,
+        "students": 9496,
+        "total": 79954
       },
       {
         "key": "ca",
         "name": "加拿大",
         "lat": 45.4,
         "lon": -75.7,
-        "doctors": 66286,
-        "students": 3045,
-        "total": 69331
+        "doctors": 66325,
+        "students": 3062,
+        "total": 69387
       },
       {
         "key": "tr",
         "name": "土耳其",
         "lat": 39.9,
         "lon": 32.9,
-        "doctors": 55139,
-        "students": 6596,
-        "total": 61735
+        "doctors": 55165,
+        "students": 6652,
+        "total": 61817
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
         "lat": -33.9,
         "lon": 151.2,
-        "doctors": 57313,
-        "students": 4077,
-        "total": 61390
+        "doctors": 57339,
+        "students": 4091,
+        "total": 61430
       },
       {
         "key": "kr",
         "name": "韩国",
         "lat": 37.6,
         "lon": 127.0,
-        "doctors": 43197,
-        "students": 5620,
-        "total": 48817
+        "doctors": 43319,
+        "students": 5653,
+        "total": 48972
       },
       {
         "key": "ir",
         "name": "伊朗",
         "lat": 35.7,
         "lon": 51.4,
-        "doctors": 37139,
-        "students": 5009,
-        "total": 42148
+        "doctors": 37148,
+        "students": 5013,
+        "total": 42161
       },
       {
         "key": "af",
         "name": "非洲",
         "lat": -1.3,
         "lon": 36.8,
-        "doctors": 24036,
-        "students": 4263,
-        "total": 28299
+        "doctors": 24042,
+        "students": 4265,
+        "total": 28307
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
         "lat": 55.7,
         "lon": 37.6,
-        "doctors": 23057,
-        "students": 2125,
-        "total": 25182
+        "doctors": 23122,
+        "students": 2129,
+        "total": 25251
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
         "lat": 33.7,
         "lon": 73.1,
-        "doctors": 13208,
-        "students": 2265,
-        "total": 15473
+        "doctors": 13213,
+        "students": 2270,
+        "total": 15483
       },
       {
         "key": "th",
         "name": "泰国",
         "lat": 13.7,
         "lon": 100.5,
-        "doctors": 12583,
-        "students": 1130,
-        "total": 13713
+        "doctors": 12646,
+        "students": 1142,
+        "total": 13788
       },
       {
         "key": "my",
         "name": "马来西亚",
         "lat": 3.1,
         "lon": 101.7,
-        "doctors": 10941,
-        "students": 794,
-        "total": 11735
+        "doctors": 10949,
+        "students": 795,
+        "total": 11744
       },
       {
         "key": "sg",
         "name": "新加坡",
         "lat": 1.3,
         "lon": 103.8,
-        "doctors": 10035,
-        "students": 1234,
-        "total": 11269
+        "doctors": 10057,
+        "students": 1243,
+        "total": 11300
       },
       {
         "key": "vn",
         "name": "越南",
         "lat": 21.0,
         "lon": 105.8,
-        "doctors": 4832,
-        "students": 373,
-        "total": 5205
+        "doctors": 4833,
+        "students": 374,
+        "total": 5207
       },
       {
         "key": "id",
         "name": "印尼",
         "lat": -6.2,
         "lon": 106.8,
-        "doctors": 1309,
-        "students": 825,
-        "total": 2134
+        "doctors": 1320,
+        "students": 826,
+        "total": 2146
       },
       {
         "key": "ph",
         "name": "菲律宾",
         "lat": 14.6,
         "lon": 121.0,
-        "doctors": 1895,
-        "students": 221,
-        "total": 2116
+        "doctors": 1896,
+        "students": 223,
+        "total": 2119
       },
       {
         "key": "other",
@@ -437,13 +437,13 @@
       {
         "key": "Gemini",
         "label": "Gemini",
-        "rem5h": 89.0,
-        "remWeek": 34.5,
+        "rem5h": 89.5,
+        "remWeek": 34.6,
         "reset5h": "2026-12-11T16:30:14Z",
         "resetWeek": "2026-12-15T14:20:51Z",
-        "cost5h": 13.95,
-        "costWeek": 386.47,
-        "callsWeek": 4424
+        "cost5h": 14.99,
+        "costWeek": 387.51,
+        "callsWeek": 4436
       },
       {
         "key": "Claude & GPT",
@@ -457,9 +457,9 @@
         "callsWeek": 39
       }
     ],
-    "weeklyCostUsd": 394.27,
-    "weeklyCalls": 4463,
-    "updatedAt": "12-11 20:43"
+    "weeklyCostUsd": 395.32,
+    "weeklyCalls": 4475,
+    "updatedAt": "12-11 20:48"
   },
   "telegram": {
     "reachJoined": 55487,
@@ -936,9 +936,9 @@
   "platforms": [
     {
       "name": "医生邮件库",
-      "value": "3,168,546",
+      "value": "3,173,675",
       "unit": "去重邮箱",
-      "note": "医生 2,877,638 · 医学生 290,908",
+      "note": "医生 2,881,562 · 医学生 292,113",
       "state": "ok"
     },
     {
