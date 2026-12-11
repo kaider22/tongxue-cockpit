@@ -424,6 +424,51 @@
   }
   .fs-btn:hover { background: var(--card-hover); }
 
+
+  /* ===== 外接带鱼屏 3440×1440 满屏三栏模式 ===== */
+  .radar-rail { display: none; }
+  .wide-only { display: none; }
+  @media (min-width: 2400px) { .wide-only { display: grid; } .sec-title.wide-only { display: flex; } }
+  @media (min-width: 2400px) {
+    .car-shell { grid-template-rows: 1fr 84px; }
+    .car-main { grid-template-columns: 760px 1fr 1000px; }
+    .left-cluster { padding: 28px 34px 24px; }
+    .gear { font-size: 16px; } .clock-top { font-size: 17px; }
+    .speedo-lbl, .speedo-unit, .bat-head, .bat-sub, .lane-hd { font-size: 15px; }
+    .speedo-num { font-size: 96px; }
+    .bat-track { height: 14px; border-radius: 7px; }
+    .lane { padding: 12px 2px; }
+    .lane-name { font-size: 17px; } .lane-name small { font-size: 13px; }
+    .lane-v { font-size: 19px; } .lane-v small { font-size: 12px; }
+    .top-advice-title { font-size: 19px; } .top-advice-desc { font-size: 14px; }
+    .hm-v { font-size: 24px; } .hm-k { font-size: 13px; }
+    .cc-hd { font-size: 14px; }
+    .right-canvas { padding: 28px 34px; }
+    .view-title { font-size: 30px; } .view-sub { font-size: 15px; }
+    .engine-pill { font-size: 14px; }
+    .st-k, .st-s { font-size: 15px; } .st-v { font-size: 42px; }
+    .stat-tile { padding: 22px 24px; }
+    .sec-title { font-size: 18px; } .sec-title span { font-size: 14px; }
+    .advice-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .adv-title { font-size: 19px; } .adv-area { font-size: 14px; } .adv-detail { font-size: 16px; }
+    .advice-card { padding: 20px 22px; }
+    .sc-name { font-size: 19px; } .sc-num { font-size: 34px; } .sc-sub, .sc-diag, .sc-adv { font-size: 14px; }
+    .radar-item a { font-size: 16px; } .radar-meta { font-size: 13px; } .radar-hook { font-size: 14px; }
+    .tag { font-size: 13px; padding: 3px 11px; }
+    .dock-btn { font-size: 17px; padding: 12px 22px; } .dock-btn svg { width: 20px; height: 20px; }
+    .dock-brand { font-size: 17px; }
+    .wide-hide { display: none !important; }
+    .radar-rail {
+      display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow-y: auto;
+      padding: 28px 30px; border-left: 1px solid var(--line);
+      background: linear-gradient(180deg, #0b0c10 0%, #060709 100%); scrollbar-width: none;
+    }
+    .rail-hd { display: flex; justify-content: space-between; align-items: baseline; }
+    .rail-title { font-size: 24px; font-weight: 500; }
+    .rail-sub { font-size: 14px; color: var(--muted); }
+    .rail-sec { font-size: 15px; color: var(--text-2); margin-top: 6px; display: flex; justify-content: space-between; }
+    .rail-sec span { color: var(--muted); font-size: 13px; }
+  }
   ::-webkit-scrollbar { width: 5px; }
   ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
 
@@ -514,6 +559,9 @@
       </div>
       <div class="view-body" id="viewBody"></div>
     </main>
+
+    <!-- 带鱼屏专属第三栏：常驻爆款与商机雷达流 -->
+    <aside class="radar-rail" id="radarRail"></aside>
   </div>
 
   <!-- 最底部固定特斯拉悬浮 Dock 栏（纯中文 + 极简车机线框图标） -->
@@ -663,8 +711,17 @@ function renderRight() {
           </div>`).join("")}
       </div>
 
-      <div class="sec-title">爆款雷达最新热点速览<span>共捕获 ${(radar.topJournals||[]).length} 篇顶刊 + ${(radar.cnViral||[]).length} 条高播对标</span></div>
-      <div class="grid-2">
+      <div class="sec-title wide-only">9 大平台诊断与下一步<span>点击底部「9大社媒」看全部诊断</span></div>
+      <div class="grid-3 wide-only">
+        ${(d.socialMatrix || []).map(s => `
+          <div class="social-card">
+            <div class="sc-head"><span class="sc-name">${s.name}</span><span class="sc-num num" style="font-size:24px">${s.k1} <span style="font-size:12px;color:var(--muted)">${s.l1}</span></span></div>
+            <div class="sc-adv">${s.advice}</div>
+          </div>`).join("")}
+      </div>
+
+      <div class="sec-title wide-hide">爆款雷达最新热点速览<span>共捕获 ${(radar.topJournals||[]).length} 篇顶刊 + ${(radar.cnViral||[]).length} 条高播对标</span></div>
+      <div class="grid-2 wide-hide">
         ${(radar.topJournals || []).slice(0, 2).map(j => `
           <div class="radar-item">
             <div class="radar-meta"><span>顶刊热点 · ${j.journal}</span><span>${j.date}</span></div>
@@ -846,6 +903,34 @@ function renderRight() {
   }
 }
 
+function renderRail(d) {
+  const r = d.radar || {};
+  const el = document.getElementById("radarRail");
+  if (!el || getComputedStyle(el).display === "none") return;
+  el.innerHTML = `
+    <div class="rail-hd"><span class="rail-title">实时雷达</span><span class="rail-sub">最近扫描 ${(r.updatedAt || "").slice(5,16)}</span></div>
+    <div class="rail-sec">顶刊热点 · 下一集选题<span>${(r.topJournals||[]).length} 篇</span></div>
+    ${(r.topJournals || []).map(j => `
+      <div class="radar-item">
+        <div class="radar-meta"><span>${j.journal}</span><span>${j.date}</span></div>
+        <a href="${j.url}" target="_blank">${j.zhTitle || j.title}</a>
+        <div class="radar-hook">开场钩子：${j.hook || ""}</div>
+      </div>`).join("")}
+    <div class="rail-sec">全网高播对标<span>${(r.cnViral||[]).length} 条</span></div>
+    ${(r.cnViral || []).map(v => `
+      <div class="radar-item">
+        <div class="radar-meta"><span>${v.tag} · ${v.author}</span><span class="tag blue">${v.viewsText || ""}</span></div>
+        <a href="${v.url}" target="_blank">${v.zhTitle || v.title}</a>
+      </div>`).join("")}
+    <div class="rail-sec">海外科研求助商机<span>${(r.overseasSignals||[]).filter(o=>o.isBuyer!==false).length} 条真实需求</span></div>
+    ${(r.overseasSignals || []).map(o => `
+      <div class="radar-item">
+        <div class="radar-meta"><span>${o.source} · ${o.sender || ""}</span><span class="tag ${o.isBuyer===false?'gray':'green'}">${o.isBuyer===false?'非买家':'真实需求'}</span></div>
+        <div style="font-size:15px;color:var(--text);line-height:1.5;">${o.zhText || o.text}</div>
+        ${o.advice ? `<div class="radar-hook">跟进：${o.advice}</div>` : ""}
+      </div>`).join("")}`;
+}
+
 async function load() {
   try {
     const r = await fetch("./data.json?t=" + Date.now());
@@ -853,6 +938,7 @@ async function load() {
       DATA = await r.json();
       renderLeft(DATA);
       renderRight();
+      renderRail(DATA);
     }
   } catch (e) { console.error(e); }
 }
