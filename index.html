@@ -7,14 +7,16 @@
 <style>
   :root {
     --bg: #000000;
-    --left-bg: #0b0c0e;
-    --card: #18191c;
-    --card-2: #212328;
-    --dock: #0a0b0d;
-    --line: rgba(255, 255, 255, 0.07);
+    --left-bg: #090a0d;
+    --card: #16171b;
+    --card-hover: #1e2026;
+    --card-2: #22242b;
+    --dock: #07080a;
+    --line: rgba(255, 255, 255, 0.065);
+    --highlight: rgba(255, 255, 255, 0.055);
     --text: #f5f5f7;
     --text-2: #a1a1aa;
-    --muted: #6c6c74;
+    --muted: #686872;
     --green: #34c759;
     --blue: #3e6ae1;
     --red: #e31937;
@@ -32,31 +34,32 @@
   }
   .num { font-variant-numeric: tabular-nums; }
 
-  /* 特斯拉车机横屏主框架：上（左1/3仪表 + 右2/3主屏）+ 下（固定64px车机Dock栏） */
+  /* 特斯拉 Model S / Y v12 车机横屏布局 */
   .car-shell {
     display: grid;
-    grid-template-rows: 1fr 66px;
+    grid-template-rows: 1fr 70px;
     height: 100vh;
     width: 100vw;
     background: var(--bg);
   }
   .car-main {
     display: grid;
-    grid-template-columns: 32% 68%;
+    grid-template-columns: 31% 69%;
     min-height: 0;
   }
 
-  /* 左侧 1/3：固定车机驾驶态势仪表盘 */
+  /* 左侧 1/3：固定车机驾驶态势仪表区 */
   .left-cluster {
-    background: var(--left-bg);
+    background: linear-gradient(180deg, #0b0c10 0%, #060709 100%);
     border-right: 1px solid var(--line);
-    padding: 20px 22px 18px;
+    padding: 18px 22px 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     min-height: 0;
   }
-  /* 顶部车机档位灯（挖矿 · 机器人 · 同步 · 服务） */
+
+  /* 顶部车机状态栏（档位灯 + 时间） */
   .gear-bar {
     display: flex;
     align-items: center;
@@ -64,11 +67,7 @@
     padding-bottom: 14px;
     border-bottom: 1px solid var(--line);
   }
-  .gears {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
+  .gears { display: flex; align-items: center; gap: 14px; }
   .gear {
     display: inline-flex;
     align-items: center;
@@ -76,87 +75,88 @@
     font-size: 13px;
     font-weight: 500;
     color: var(--muted);
+    letter-spacing: 0.02em;
   }
   .gear.on { color: var(--text); }
   .gear.off { color: var(--red); }
-  .g-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
-  .gear.on .g-dot { background: var(--green); }
+  .g-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+  .gear.on .g-dot { background: var(--green); box-shadow: 0 0 8px rgba(52,199,89,0.55); }
   .gear.off .g-dot { background: var(--red); }
+  .clock-top { font-size: 13px; color: var(--text-2); font-weight: 500; }
 
-  .clock-top {
-    font-size: 13px;
-    color: var(--text-2);
-    font-weight: 500;
-  }
-
-  /* 车速表式超大细体核心数字 + 特斯拉续航电池条 */
-  .speedo {
-    padding: 18px 0 14px;
-  }
+  /* 车速表式超大轻细主数字 + 经典特斯拉续航电池条 */
+  .speedo { padding: 20px 0 12px; }
   .speedo-lbl {
     font-size: 12px;
     color: var(--text-2);
-    margin-bottom: 4px;
-    display: flex;
-    justify-content: space-between;
-  }
-  .speedo-num {
-    font-size: 56px;
-    font-weight: 300;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    color: var(--text);
-  }
-  .speedo-unit {
-    font-size: 13px;
-    color: var(--text-2);
-    margin-top: 4px;
+    margin-bottom: 6px;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
-  .battery-wrap {
-    margin-top: 16px;
+  .rate-pill {
+    font-size: 11px;
+    color: var(--green);
+    background: rgba(52,199,89,0.12);
+    padding: 2px 9px;
+    border-radius: 99px;
   }
+  .speedo-num {
+    font-size: 62px;
+    font-weight: 200;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    color: var(--text);
+  }
+  .speedo-unit {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .battery-wrap { margin-top: 18px; }
   .bat-head {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     font-size: 12px;
     color: var(--text-2);
-    margin-bottom: 7px;
+    margin-bottom: 8px;
   }
+  .bat-head strong { font-size: 15px; font-weight: 500; color: var(--text); }
   .bat-track {
     width: 100%;
     height: 10px;
-    background: #22242a;
+    background: #1d1f25;
     border-radius: 5px;
     overflow: hidden;
     display: flex;
   }
-  .bat-doc { height: 100%; background: var(--blue); }
-  .bat-stu { height: 100%; background: var(--green); }
+  .bat-doc { height: 100%; background: var(--blue); transition: width 0.5s ease; }
+  .bat-stu { height: 100%; background: var(--green); transition: width 0.5s ease; }
   .bat-sub {
     display: flex;
     justify-content: space-between;
-    margin-top: 8px;
+    margin-top: 9px;
     font-size: 12px;
-    color: var(--muted);
+    color: var(--text-2);
   }
+  .bat-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
 
-  /* 左侧下方：特斯拉车机悬浮快控卡片 */
-  .left-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  /* 左侧下方：特斯拉车机悬浮快控卡 */
+  .left-cards { display: flex; flex-direction: column; gap: 12px; }
   .car-card {
     background: var(--card);
     border-radius: var(--r);
-    padding: 14px 16px;
+    padding: 15px 17px;
+    box-shadow: inset 0 1px 0 var(--highlight);
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background 0.15s ease, transform 0.15s ease;
   }
-  .car-card:hover { background: var(--card-2); }
+  .car-card:hover { background: var(--card-hover); }
   .cc-hd {
     display: flex;
     justify-content: space-between;
@@ -167,28 +167,25 @@
   }
   .tag {
     font-size: 11px;
-    padding: 2px 8px;
+    padding: 2px 9px;
     border-radius: 99px;
     font-weight: 500;
+    white-space: nowrap;
   }
-  .tag.red { background: rgba(227, 25, 55, 0.18); color: #ff5c72; }
-  .tag.green { background: rgba(52, 199, 89, 0.16); color: var(--green); }
-  .tag.blue { background: rgba(62, 106, 225, 0.2); color: #7aa2ff; }
+  .tag.red { background: rgba(227, 25, 55, 0.18); color: #ff6075; }
+  .tag.green { background: rgba(52, 199, 89, 0.15); color: var(--green); }
+  .tag.blue { background: rgba(62, 106, 225, 0.22); color: #82a8ff; }
   .tag.amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
   .tag.gray { background: rgba(255, 255, 255, 0.08); color: var(--text-2); }
 
   .top-advice-title {
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text);
-    line-height: 1.4;
+    line-height: 1.42;
     margin-bottom: 6px;
   }
-  .top-advice-desc {
-    font-size: 12px;
-    color: var(--text-2);
-    line-height: 1.5;
-  }
+  .top-advice-desc { font-size: 12px; color: var(--text-2); line-height: 1.55; }
 
   .host-mini {
     display: grid;
@@ -199,16 +196,16 @@
   .hm-box {
     background: rgba(255,255,255,0.03);
     border-radius: 10px;
-    padding: 10px 10px;
+    padding: 10px 8px;
     text-align: center;
   }
-  .hm-v { font-size: 18px; font-weight: 500; color: var(--text); }
+  .hm-v { font-size: 18px; font-weight: 400; color: var(--text); }
   .hm-k { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
   /* 右侧 2/3：大视野主控画布 */
   .right-canvas {
     background: var(--bg);
-    padding: 20px 26px 18px;
+    padding: 20px 28px 16px;
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -216,20 +213,22 @@
   }
   .view-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     margin-bottom: 16px;
     flex-shrink: 0;
+    gap: 12px;
   }
-  .view-title {
-    font-size: 22px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--text);
-  }
-  .view-sub {
-    font-size: 12px;
-    color: var(--muted);
+  .view-title-wrap { display: flex; flex-direction: column; gap: 3px; }
+  .view-title { font-size: 22px; font-weight: 500; letter-spacing: 0.01em; color: var(--text); }
+  .view-sub { font-size: 12px; color: var(--muted); }
+  .engine-pill {
+    font-size: 11px;
+    color: var(--green);
+    background: rgba(52, 199, 89, 0.1);
+    padding: 5px 12px;
+    border-radius: 99px;
+    white-space: nowrap;
   }
   .view-body {
     flex: 1;
@@ -238,7 +237,7 @@
     min-height: 0;
   }
 
-  /* 通用车机暗灰卡片与栅格 */
+  /* 通用车机暗灰无框分层卡片 */
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -247,28 +246,30 @@
     background: var(--card);
     border-radius: var(--r);
     padding: 16px 18px;
+    box-shadow: inset 0 1px 0 var(--highlight);
   }
   .st-k { font-size: 12px; color: var(--text-2); }
-  .st-v { font-size: 28px; font-weight: 400; color: var(--text); margin: 6px 0 4px; }
+  .st-v { font-size: 28px; font-weight: 300; color: var(--text); margin: 6px 0 4px; letter-spacing: -0.02em; }
   .st-s { font-size: 12px; color: var(--muted); }
 
   .sec-title {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text);
-    margin: 14px 0 10px;
+    margin: 16px 0 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
   .sec-title span { font-size: 12px; font-weight: 400; color: var(--muted); }
 
-  /* 行动建议列表 */
+  /* 决策建议卡片 */
   .advice-list { display: flex; flex-direction: column; gap: 10px; }
   .advice-card {
     background: var(--card);
     border-radius: var(--r);
-    padding: 14px 16px;
+    padding: 15px 18px;
+    box-shadow: inset 0 1px 0 var(--highlight);
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -276,68 +277,71 @@
   .adv-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .adv-title { font-size: 15px; font-weight: 500; color: var(--text); }
   .adv-area { font-size: 12px; color: var(--muted); }
-  .adv-detail { font-size: 13px; color: var(--text-2); line-height: 1.55; }
+  .adv-detail { font-size: 13px; color: var(--text-2); line-height: 1.58; }
 
   /* 9大社媒矩阵卡片 */
   .social-card {
     background: var(--card);
     border-radius: var(--r);
-    padding: 15px 16px;
+    padding: 16px 17px;
+    box-shadow: inset 0 1px 0 var(--highlight);
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
   }
   .sc-head { display: flex; justify-content: space-between; align-items: center; }
-  .sc-name { font-size: 16px; font-weight: 600; color: var(--text); }
-  .sc-num { font-size: 26px; font-weight: 400; color: var(--text); }
+  .sc-name { font-size: 16px; font-weight: 500; color: var(--text); }
+  .sc-num { font-size: 28px; font-weight: 300; color: var(--text); letter-spacing: -0.02em; }
   .sc-sub { font-size: 12px; color: var(--muted); }
-  .sc-diag { font-size: 12px; color: var(--text-2); line-height: 1.5; padding-top: 6px; border-top: 1px solid var(--line); }
-  .sc-adv { font-size: 12px; color: #7aa2ff; line-height: 1.5; background: rgba(62, 106, 225, 0.1); padding: 8px 10px; border-radius: 8px; }
+  .sc-diag { font-size: 12px; color: var(--text-2); line-height: 1.55; padding-top: 8px; border-top: 1px solid var(--line); }
+  .sc-adv { font-size: 12px; color: #8cb0ff; line-height: 1.5; background: rgba(62, 106, 225, 0.11); padding: 9px 11px; border-radius: 10px; }
 
-  /* 雷达卡片 */
+  /* 爆款雷达卡片（100%中文优先展示） */
   .radar-item {
     background: var(--card);
     border-radius: var(--r);
     padding: 14px 16px;
     margin-bottom: 10px;
+    box-shadow: inset 0 1px 0 var(--highlight);
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
   }
   .radar-item a {
     color: var(--text);
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
-    line-height: 1.45;
+    line-height: 1.48;
   }
-  .radar-item a:hover { color: #7aa2ff; text-decoration: underline; }
-  .radar-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
-  .radar-hook { font-size: 12px; color: var(--green); background: rgba(52, 199, 89, 0.1); padding: 7px 10px; border-radius: 8px; }
+  .radar-item a:hover { color: #82a8ff; text-decoration: underline; }
+  .radar-meta { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .radar-hook { font-size: 12px; color: var(--green); background: rgba(52, 199, 89, 0.1); padding: 8px 11px; border-radius: 9px; line-height: 1.48; }
 
   /* 国家条形图 */
   .c-row {
     display: grid;
-    grid-template-columns: 88px 1fr 150px;
+    grid-template-columns: 88px 1fr 158px;
     align-items: center;
     gap: 12px;
-    padding: 8px 0;
+    padding: 9px 0;
     border-bottom: 1px solid var(--line);
     font-size: 13px;
   }
-  .c-bar { height: 8px; background: #22242a; border-radius: 4px; overflow: hidden; display: flex; }
+  .c-bar { height: 8px; background: #1f2128; border-radius: 4px; overflow: hidden; display: flex; }
 
-  /* 算力进度条 */
+  /* 算力池 */
   .pool-card {
     background: var(--card);
     border-radius: var(--r);
     padding: 16px 18px;
     margin-bottom: 12px;
+    box-shadow: inset 0 1px 0 var(--highlight);
   }
-  .p-bar { height: 6px; background: #22242a; border-radius: 3px; overflow: hidden; margin-top: 10px; }
-  .p-fill { height: 100%; background: var(--blue); }
+  .p-bar { height: 6px; background: #1f2128; border-radius: 3px; overflow: hidden; margin-top: 10px; }
+  .p-fill { height: 100%; background: var(--blue); border-radius: 3px; }
 
-  /* 最底部固定特斯拉悬浮 Dock 栏 */
+  /* 最底部固定特斯拉悬浮 Dock 栏（带极简线框车机图标） */
   footer.dock {
     background: var(--dock);
     border-top: 1px solid var(--line);
@@ -352,40 +356,38 @@
     align-items: center;
     gap: 10px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text);
     white-space: nowrap;
   }
   .dock-red { width: 4px; height: 20px; background: var(--red); border-radius: 2px; }
-  .dock-nav {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .dock-nav { display: flex; align-items: center; gap: 6px; }
   .dock-btn {
     background: transparent;
     border: none;
     color: var(--text-2);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
-    padding: 10px 18px;
-    border-radius: 10px;
+    padding: 9px 16px;
+    border-radius: 12px;
     cursor: pointer;
     position: relative;
-    transition: all 0.15s;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     white-space: nowrap;
   }
+  .dock-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.78; }
   .dock-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
-  .dock-btn.active {
-    color: var(--text);
-    background: var(--card);
-  }
+  .dock-btn.active { color: var(--text); background: var(--card); box-shadow: inset 0 1px 0 var(--highlight); }
+  .dock-btn.active svg { opacity: 1; stroke: #82a8ff; }
   .dock-btn.active::after {
     content: "";
     position: absolute;
     bottom: 4px;
-    left: 28%;
-    right: 28%;
+    left: 30%;
+    right: 30%;
     height: 2px;
     background: var(--blue);
     border-radius: 2px;
@@ -403,18 +405,18 @@
     border: none;
     color: var(--text);
     font-size: 12px;
-    padding: 7px 14px;
-    border-radius: 8px;
+    padding: 8px 14px;
+    border-radius: 9px;
     cursor: pointer;
   }
-  .fs-btn:hover { background: var(--card-2); }
+  .fs-btn:hover { background: var(--card-hover); }
 
   ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
 
   @media (max-width: 1180px) {
     html, body { overflow: auto; }
-    .car-shell { height: auto; grid-template-rows: auto 66px; }
+    .car-shell { height: auto; grid-template-rows: auto 70px; }
     .car-main { grid-template-columns: 1fr; }
     .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
   }
@@ -434,7 +436,7 @@
         <div class="speedo">
           <div class="speedo-lbl">
             <span>全球实证医学邮箱资产</span>
-            <span id="rateBadge" class="num">实时同步中</span>
+            <span id="rateBadge" class="rate-pill num">实时同步中</span>
           </div>
           <div class="speedo-num num" id="heroTotal">--</div>
           <div class="speedo-unit">
@@ -444,16 +446,16 @@
 
           <div class="battery-wrap">
             <div class="bat-head">
-              <span>冲刺 500 万目标进度</span>
-              <span class="num" id="goalPct">--%</span>
+              <span>冲刺 500 万目标电量</span>
+              <strong class="num" id="goalPct">--%</strong>
             </div>
             <div class="bat-track">
               <div class="bat-doc" id="batDoc" style="width:58%"></div>
               <div class="bat-stu" id="batStu" style="width:6%"></div>
             </div>
             <div class="bat-sub num">
-              <span id="subDoc">临床医生 --</span>
-              <span id="subStu">医学生 --</span>
+              <span><span class="bat-dot" style="background:var(--blue)"></span><span id="subDoc">临床医生 --</span></span>
+              <span><span class="bat-dot" style="background:var(--green)"></span><span id="subStu">医学生 --</span></span>
             </div>
           </div>
         </div>
@@ -465,13 +467,13 @@
             <span>此刻最优先 1 件事</span>
             <span class="tag red">智能决策</span>
           </div>
-          <div class="top-advice-title" id="topAdvTitle">正在读取实时数据并生成决策建议…</div>
+          <div class="top-advice-title" id="topAdvTitle">正在读取实时数据…</div>
           <div class="top-advice-desc" id="topAdvDesc">请稍候</div>
         </div>
 
         <div class="car-card" onclick="switchTab('compute')">
           <div class="cc-hd">
-            <span>本机主机健康与三算力池</span>
+            <span>本机主机遥测与后台引擎</span>
             <span class="tag green" id="procAliveTag">运行正常</span>
           </div>
           <div class="host-mini">
@@ -483,30 +485,51 @@
       </div>
     </aside>
 
-    <!-- 右 2/3：特斯拉车机大视野主画布 -->
+    <!-- 右 2/3：特斯拉车机大视野主控画布 -->
     <main class="right-canvas">
       <div class="view-head">
-        <div class="view-title" id="viewTitle">决策总览</div>
-        <div class="view-sub" id="viewSub">每条数据背后自动给出下一步可执行动作</div>
+        <div class="view-title-wrap">
+          <div class="view-title" id="viewTitle">决策总览</div>
+          <div class="view-sub" id="viewSub">每条数据背后自动给出下一步可执行动作</div>
+        </div>
+        <div class="engine-pill" id="engineBadge">本机免费小模型托管 · 0 反重力消耗</div>
       </div>
       <div class="view-body" id="viewBody"></div>
     </main>
   </div>
 
-  <!-- 最底部固定特斯拉悬浮 Dock 栏（100% 纯中文） -->
+  <!-- 最底部固定特斯拉悬浮 Dock 栏（纯中文 + 极简车机线框图标） -->
   <footer class="dock">
     <div class="dock-brand"><div class="dock-red"></div>仝学科研 · 车机中控</div>
     <nav class="dock-nav">
-      <button class="dock-btn active" data-tab="overview" onclick="switchTab('overview')">决策总览</button>
-      <button class="dock-btn" data-tab="social" onclick="switchTab('social')">9大社媒</button>
-      <button class="dock-btn" data-tab="radar" onclick="switchTab('radar')">爆款雷达</button>
-      <button class="dock-btn" data-tab="crm" onclick="switchTab('crm')">全球客群</button>
-      <button class="dock-btn" data-tab="medgemma" onclick="switchTab('medgemma')">医疗大模型</button>
-      <button class="dock-btn" data-tab="compute" onclick="switchTab('compute')">算力主机</button>
+      <button class="dock-btn active" data-tab="overview" onclick="switchTab('overview')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        决策总览
+      </button>
+      <button class="dock-btn" data-tab="social" onclick="switchTab('social')">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        9大社媒
+      </button>
+      <button class="dock-btn" data-tab="radar" onclick="switchTab('radar')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6.3-6.3"/></svg>
+        爆款雷达
+      </button>
+      <button class="dock-btn" data-tab="crm" onclick="switchTab('crm')">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        全球客群
+      </button>
+      <button class="dock-btn" data-tab="medgemma" onclick="switchTab('medgemma')">
+        <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        医疗大模型
+      </button>
+      <button class="dock-btn" data-tab="compute" onclick="switchTab('compute')">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+        算力主机
+      </button>
     </nav>
     <div class="dock-right">
       <span class="num" id="syncStamp">同步 --:--</span>
-      <button class="fs-btn" onclick="toggleFS()">全屏展示</button>
+      <button class="fs-btn" onclick="toggleFS()">全屏</button>
     </div>
   </footer>
 </div>
@@ -523,9 +546,8 @@ function toggleFS() {
 
 function updateClock() {
   const d = new Date();
-  const hh = String(d.getHours()).padStart(2, "0");
-  const mm = String(d.getMinutes()).padStart(2, "0");
-  document.getElementById("liveClock").textContent = `${hh}:${mm}`;
+  document.getElementById("liveClock").textContent =
+    `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
 setInterval(updateClock, 10000);
 updateClock();
@@ -542,14 +564,12 @@ function renderLeft(d) {
   const host = d.host || {};
   const adv = (d.aiAdvice || [])[0] || {};
 
-  // 顶部车机档位灯（真实进程存活）
   const shortNames = ["挖矿", "机器人", "同步", "服务"];
   document.getElementById("gearBar").innerHTML = procs.map((p, i) => `
     <span class="gear ${p.alive ? 'on' : 'off'}" title="${p.name}：${p.alive ? '运行中' : '已离线'}">
       <span class="g-dot"></span>${shortNames[i] || p.name}
     </span>`).join("");
 
-  // 核心数字与续航电池条
   const total = crm.total || 0;
   const pct = Math.min(100, (total / 5000000) * 100);
   const docPct = Math.min(100, ((crm.doctors || 0) / 5000000) * 100);
@@ -564,11 +584,9 @@ function renderLeft(d) {
   document.getElementById("nsfcBadge").textContent = crm.nsfc ? `国自然基金 ${fmt(crm.nsfc)}` : `基层医生 ${fmt(crm.grassroots)}`;
   document.getElementById("rateBadge").textContent = crm.ratePerMin > 0 ? `+${fmt(crm.ratePerMin)} 条/分` : "24线程运转中";
 
-  // 置顶建议
-  document.getElementById("topAdvTitle").textContent = adv.title || "数据正常运转";
+  document.getElementById("topAdvTitle").textContent = adv.title || "系统运转正常";
   document.getElementById("topAdvDesc").textContent = adv.detail || "";
 
-  // 主机遥测
   const aliveN = procs.filter(p => p.alive).length;
   const tag = document.getElementById("procAliveTag");
   tag.textContent = aliveN === procs.length ? `${aliveN}/${procs.length} 引擎在线` : `异常 ${aliveN}/${procs.length}`;
@@ -576,7 +594,8 @@ function renderLeft(d) {
   document.getElementById("hCpu").textContent = `${host.cpuPct ?? "--"}%`;
   document.getElementById("hMem").textContent = `${host.memPct ?? "--"}%`;
   document.getElementById("hDisk").textContent = `${host.diskFreeGb ?? "--"}G`;
-  document.getElementById("syncStamp").textContent = `数据同步 ${(d.updatedAt || "").slice(11, 16)}`;
+  document.getElementById("syncStamp").textContent = `同步 ${(d.updatedAt || "").slice(11, 16)}`;
+  if (d.aiEngine) document.getElementById("engineBadge").textContent = d.aiEngine;
 }
 
 function renderRight() {
@@ -588,11 +607,9 @@ function renderRight() {
 
   if (TAB === "overview") {
     titleEl.textContent = "决策总览";
-    subEl.textContent = "不堆死数字，直接输出全工作室下一步最高价值行动";
-    const crm = d.emailCrm || {};
+    subEl.textContent = "不堆死数字，每条实时数据背后直接输出最高价值行动";
     const out = d.emailOutreach || {};
     const tg = d.telegram || {};
-    const soc = d.socialMatrix || [];
     const radar = d.radar || {};
 
     body.innerHTML = `
@@ -603,7 +620,7 @@ function renderRight() {
         <div class="stat-tile"><div class="st-k">谷歌医疗大模型</div><div class="st-v num">4 / 4 全中</div><div class="st-s">55.8词/秒 · 数据零出院</div></div>
       </div>
 
-      <div class="sec-title">今日智能行动建议（按商业转化优先级排序）<span>基于实时数据自动生成</span></div>
+      <div class="sec-title">今日智能行动建议（按商业转化优先级排序）<span>由本机免费小模型定时生成 · 0 反重力消耗</span></div>
       <div class="advice-list">
         ${(d.aiAdvice || []).map(a => `
           <div class="advice-card">
@@ -621,8 +638,8 @@ function renderRight() {
         ${(radar.topJournals || []).slice(0, 2).map(j => `
           <div class="radar-item">
             <div class="radar-meta"><span>顶刊热点 · ${j.journal}</span><span>${j.date}</span></div>
-            <a href="${j.url}" target="_blank">${j.title}</a>
-            <div class="radar-hook">改编建议：${j.hook}</div>
+            <a href="${j.url}" target="_blank">${j.zhTitle || j.title}</a>
+            <div class="radar-hook">开场钩子：${j.hook}</div>
           </div>`).join("")}
       </div>`;
   }
@@ -651,32 +668,32 @@ function renderRight() {
   else if (TAB === "radar") {
     const r = d.radar || {};
     titleEl.textContent = "全网爆款与医学热点雷达";
-    subEl.textContent = `100% 真实来源与可点击原文链接 · 最近扫描 ${r.updatedAt || "刚刚"}`;
+    subEl.textContent = `100% 真实来源与可点击原文 · 本机小模型已全自动汉化 · 最近扫描 ${r.updatedAt || "刚刚"}`;
     body.innerHTML = `
       <div class="grid-2">
         <div>
-          <div class="sec-title">顶刊前沿热点（急诊老医生下一集选题库）<span>点击直达文献</span></div>
+          <div class="sec-title">顶刊前沿热点（急诊老医生下一集选题库）<span>点击直达原文献</span></div>
           ${(r.topJournals || []).map(j => `
             <div class="radar-item">
               <div class="radar-meta"><span>${j.journal}</span><span>${j.date}</span></div>
-              <a href="${j.url}" target="_blank">${j.title}</a>
-              <div class="radar-hook">${j.hook}</div>
+              <a href="${j.url}" target="_blank">${j.zhTitle || j.title}</a>
+              <div class="radar-hook">3秒开场钩子：${j.hook}</div>
             </div>`).join("")}
         </div>
         <div>
-          <div class="sec-title">全网高播视频对标参考<span>点击看原视频结构</span></div>
+          <div class="sec-title">全网高播医疗科普视频对标<span>点击看原视频结构</span></div>
           ${(r.cnViral || []).map(v => `
             <div class="radar-item">
               <div class="radar-meta"><span>${v.tag} · ${v.author}</span><span class="tag blue">${v.viewsText || "高播"}</span></div>
               <a href="${v.url}" target="_blank">${v.title}</a>
             </div>`).join("")}
 
-          <div class="sec-title">海外科研实时求助商机<span>飞机群 + 海外论坛真实需求</span></div>
+          <div class="sec-title">海外科研实时求助商机（已自动汉化）<span>飞机群 + 海外论坛真实需求</span></div>
           ${(r.overseasSignals || []).map(o => `
             <div class="radar-item">
-              <div class="radar-meta"><span>${o.source}</span><span>${o.sender}</span></div>
-              <div style="font-size:13px;color:var(--text);line-height:1.45;">${o.text}</div>
-              <div class="radar-hook">${o.advice}</div>
+              <div class="radar-meta"><span>${o.source} · ${o.sender}</span><span class="tag ${o.isBuyer===false?'gray':'green'}">${o.isBuyer===false?'非买家':'真实需求'}</span></div>
+              <div style="font-size:13px;color:var(--text);line-height:1.5;">${o.zhText || o.text}</div>
+              <div class="radar-hook">跟进建议：${o.advice}</div>
             </div>`).join("")}
         </div>
       </div>`;
@@ -694,7 +711,7 @@ function renderRight() {
     body.innerHTML = `
       <div class="grid-2">
         <div class="stat-tile">
-          <div class="sec-title" style="margin-top:0;">全球 Top 15 国家/语区（蓝=医生 · 绿=医学生）<span>共 27 国</span></div>
+          <div class="sec-title" style="margin-top:0;">全球前 15 国家/语区（蓝=医生 · 绿=医学生）<span>共 27 国</span></div>
           ${countries.map(c => `
             <div class="c-row">
               <div>${c.name}</div>
@@ -717,11 +734,11 @@ function renderRight() {
                   <div style="font-size:11px;color:var(--green);">今日 ${v.today}/60 · 真实医院网关直达</div>
                 </div>`).join("")}
             </div>
-            <div class="sc-adv">建议：明日 09:30 自动巡检收件箱后，优先对中国国自然学者与印度/埃及医学生再放量 120 封，并把 MedGemma 2 实测作为核心破冰资料。</div>
+            <div class="sc-adv">建议：明日 09:30 自动巡检收件箱后，优先对中国国自然学者与印度/埃及医学生放量 120 封，并附谷歌医疗大模型盲测白皮书破冰。</div>
           </div>
 
           <div class="stat-tile">
-            <div class="sec-title" style="margin-top:0;">飞机精准需求方 1对1 跟进清单<span>已筛除供应方噪音</span></div>
+            <div class="sec-title" style="margin-top:0;">飞机精准需求方 1对1 跟进清单<span>已筛除供应方广告</span></div>
             ${buyers.map(b => `
               <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);">
                 <div style="font-size:13px;color:var(--text);">${b.name}</div>
@@ -744,7 +761,7 @@ function renderRight() {
         <div class="stat-tile"><div class="st-k">隐私安全级别</div><div class="st-v">数据零出院</div><div class="st-s">纯内网断网运行，零泄露</div></div>
       </div>
 
-      <div class="sec-title">四大临床实测验证明细<span>真实英文白皮书已落盘交付</span></div>
+      <div class="sec-title">四大临床实测验证明细<span>真实白皮书已落盘交付</span></div>
       <div class="grid-2" style="margin-bottom:14px;">
         ${(m.benchmarks || []).map(b => `
           <div class="advice-card">
@@ -764,13 +781,13 @@ function renderRight() {
     const procs = d.processes || [];
     const host = d.host || {};
     titleEl.textContent = "三大算力池与本机主机遥测";
-    subEl.textContent = "谷歌反重力算力池 + 谷歌影视旗舰池 + 谷歌云端付费GPU池（零空耗监控）";
+    subEl.textContent = "反重力算力池 + 谷歌影视旗舰池 + 谷歌云端付费GPU池 + 本机免费小模型零消耗引擎";
     body.innerHTML = `
       <div class="sec-title" style="margin-top:0;">三大可用算力池实时状态</div>
       ${pools.map(p => `
         <div class="pool-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:16px;">${p.name}</strong>
+            <strong style="font-size:16px;font-weight:500;">${p.name}</strong>
             <span class="tag green">${p.status}</span>
           </div>
           <div style="font-size:20px;margin:8px 0 4px;" class="num">${p.metric}</div>
@@ -788,7 +805,7 @@ function renderRight() {
             </div>`).join("")}
         </div>
         <div class="stat-tile">
-          <div class="sec-title" style="margin-top:0;">本机主机实时硬件遥测</div>
+          <div class="sec-title" style="margin-top:0;">本机苹果 M5 主机实时遥测</div>
           <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
             <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>处理器实时占用</span><span class="num">${host.cpuPct}%</span></div><div class="p-bar"><div class="p-fill" style="width:${host.cpuPct}%;"></div></div></div>
             <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>内存实时占用</span><span class="num">${host.memPct}%</span></div><div class="p-bar"><div class="p-fill" style="width:${host.memPct}%;background:${host.memPct>90?'var(--amber)':'var(--blue)'};"></div></div></div>
