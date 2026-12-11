@@ -1,190 +1,190 @@
 {
-  "updatedAt": "2026-12-12 00:05:11",
+  "updatedAt": "2026-12-12 00:10:55",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 3322625,
-    "doctors": 2989694,
-    "students": 332931,
-    "grassroots": 392492,
-    "nsfc": 94952,
+    "total": 3324951,
+    "doctors": 2991220,
+    "students": 333731,
+    "grassroots": 392715,
+    "nsfc": 95041,
     "sent": 0,
-    "ratePerMin": 1052,
-    "etaHours": 26.6,
+    "ratePerMin": 244,
+    "etaHours": 114.4,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 667526,
-        "students": 94415,
-        "total": 761941
+        "doctors": 667859,
+        "students": 94893,
+        "total": 762752
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 500778,
-        "students": 56416,
-        "total": 557194
+        "doctors": 501098,
+        "students": 56547,
+        "total": 557645
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 317255,
-        "students": 34796,
-        "total": 352051
+        "doctors": 317406,
+        "students": 34844,
+        "total": 352250
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 195040,
-        "students": 10114,
-        "total": 205154
+        "doctors": 195114,
+        "students": 10127,
+        "total": 205241
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 164563,
+        "doctors": 164615,
         "students": 5653,
-        "total": 170216
+        "total": 170268
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 162009,
-        "students": 5074,
-        "total": 167083
+        "doctors": 162150,
+        "students": 5084,
+        "total": 167234
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 148566,
-        "students": 7402,
-        "total": 155968
+        "doctors": 148675,
+        "students": 7417,
+        "total": 156092
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 82646,
-        "students": 38693,
-        "total": 121339
+        "doctors": 82679,
+        "students": 38709,
+        "total": 121388
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 107652,
-        "students": 12225,
-        "total": 119877
+        "doctors": 107700,
+        "students": 12237,
+        "total": 119937
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 99390,
-        "students": 4389,
-        "total": 103779
+        "doctors": 99440,
+        "students": 4390,
+        "total": 103830
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 94865,
-        "students": 8757,
-        "total": 103622
+        "doctors": 94906,
+        "students": 8760,
+        "total": 103666
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 74481,
-        "students": 11790,
-        "total": 86271
+        "doctors": 74506,
+        "students": 11806,
+        "total": 86312
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 67755,
-        "students": 3496,
-        "total": 71251
+        "doctors": 67774,
+        "students": 3504,
+        "total": 71278
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 56551,
-        "students": 7569,
-        "total": 64120
+        "doctors": 56563,
+        "students": 7576,
+        "total": 64139
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 58740,
-        "students": 4559,
-        "total": 63299
+        "doctors": 58762,
+        "students": 4564,
+        "total": 63326
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 45471,
-        "students": 6711,
-        "total": 52182
+        "doctors": 45477,
+        "students": 6715,
+        "total": 52192
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 37939,
-        "students": 5419,
-        "total": 43358
+        "doctors": 37961,
+        "students": 5436,
+        "total": 43397
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 25146,
-        "students": 4534,
-        "total": 29680
+        "doctors": 25179,
+        "students": 4535,
+        "total": 29714
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 25284,
+        "doctors": 25292,
         "students": 2625,
-        "total": 27909
+        "total": 27917
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 13379,
+        "doctors": 13381,
         "students": 2688,
-        "total": 16067
+        "total": 16069
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 13274,
-        "students": 1451,
-        "total": 14725
+        "doctors": 13281,
+        "students": 1455,
+        "total": 14736
       },
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 11185,
+        "doctors": 11190,
         "students": 942,
-        "total": 12127
+        "total": 12132
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 10462,
-        "students": 1387,
-        "total": 11849
+        "doctors": 10468,
+        "students": 1388,
+        "total": 11856
       },
       {
         "key": "vn",
         "name": "越南",
-        "doctors": 5030,
-        "students": 498,
-        "total": 5528
+        "doctors": 5035,
+        "students": 503,
+        "total": 5538
       },
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 1745,
-        "students": 1061,
-        "total": 2806
+        "doctors": 1747,
+        "students": 1066,
+        "total": 2813
       },
       {
         "key": "ph",
@@ -1704,9 +1704,9 @@
     {
       "name": "反重力 AI 算力池",
       "status": "运行充裕",
-      "metric": "双子星5小时余 65.5% · 周余 28.6%",
+      "metric": "双子星5小时余 66.0% · 周余 28.9%",
       "sub": "克劳德/GPT周余 38.9% · 本周调用 4,903 次（折合 $420.51）",
-      "pct": 65.5
+      "pct": 66.0
     },
     {
       "name": "谷歌视频影视算力池",
@@ -1724,12 +1724,12 @@
     }
   ],
   "agyQuota": {
-    "rem5h": 65.5,
-    "remWeek": 28.6,
+    "rem5h": 66.0,
+    "remWeek": 28.9,
     "claudeWeek": 38.9,
     "weeklyCostUsd": 420.51,
     "weeklyCalls": 4903,
-    "updatedAt": "00:05"
+    "updatedAt": "00:10"
   },
   "processes": [
     {
@@ -1754,10 +1754,10 @@
     }
   ],
   "host": {
-    "cpuPct": 49.1,
-    "memPct": 96.1,
-    "diskFreeGb": 150.4,
-    "diskUsedPct": 83.8
+    "cpuPct": 32.5,
+    "memPct": 98.0,
+    "diskFreeGb": 155.4,
+    "diskUsedPct": 83.2
   },
   "jobs": [
     {
