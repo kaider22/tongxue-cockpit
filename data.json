@@ -1,176 +1,176 @@
 {
-  "updatedAt": "2026-12-12 22:00:25",
-  "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
+  "updatedAt": "2026-12-12 22:05:06",
+  "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
-    "total": 4089782,
-    "doctors": 3553148,
-    "students": 536634,
-    "grassroots": 432079,
-    "nsfc": 176141,
+    "total": 4091025,
+    "doctors": 3554004,
+    "students": 537021,
+    "grassroots": 432151,
+    "nsfc": 176214,
     "sent": 0,
-    "ratePerMin": 320,
-    "etaHours": 307.8,
+    "ratePerMin": 505,
+    "etaHours": 195.0,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 817241,
-        "students": 165214,
-        "total": 982455
+        "doctors": 817380,
+        "students": 165323,
+        "total": 982703
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 594974,
-        "students": 97230,
-        "total": 692204
+        "doctors": 595220,
+        "students": 97300,
+        "total": 692520
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 371653,
-        "students": 58341,
-        "total": 429994
+        "doctors": 371729,
+        "students": 58366,
+        "total": 430095
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 231296,
-        "students": 13206,
-        "total": 244502
+        "doctors": 231329,
+        "students": 13209,
+        "total": 244538
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 186201,
-        "students": 9467,
-        "total": 195668
+        "doctors": 186233,
+        "students": 9483,
+        "total": 195716
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 185966,
-        "students": 7455,
-        "total": 193421
+        "doctors": 186006,
+        "students": 7457,
+        "total": 193463
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 171774,
-        "students": 11983,
-        "total": 183757
+        "doctors": 171814,
+        "students": 11995,
+        "total": 183809
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 95996,
-        "students": 46949,
-        "total": 142945
+        "doctors": 96005,
+        "students": 46975,
+        "total": 142980
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 121283,
-        "students": 17891,
-        "total": 139174
+        "doctors": 121348,
+        "students": 17909,
+        "total": 139257
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 128104,
-        "students": 6512,
-        "total": 134616
+        "doctors": 128124,
+        "students": 6513,
+        "total": 134637
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 115555,
-        "students": 11211,
-        "total": 126766
+        "doctors": 115575,
+        "students": 11217,
+        "total": 126792
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 92313,
-        "students": 21324,
-        "total": 113637
+        "doctors": 92339,
+        "students": 21345,
+        "total": 113684
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 76033,
-        "students": 5850,
-        "total": 81883
+        "doctors": 76045,
+        "students": 5852,
+        "total": 81897
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 66718,
-        "students": 7227,
-        "total": 73945
+        "doctors": 66731,
+        "students": 7245,
+        "total": 73976
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 62094,
-        "students": 10996,
-        "total": 73090
+        "doctors": 62110,
+        "students": 10998,
+        "total": 73108
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 57020,
-        "students": 12151,
-        "total": 69171
+        "doctors": 57034,
+        "students": 12157,
+        "total": 69191
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 42220,
-        "students": 7721,
-        "total": 49941
+        "doctors": 42242,
+        "students": 7736,
+        "total": 49978
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 35364,
-        "students": 4985,
-        "total": 40349
+        "doctors": 35372,
+        "students": 4986,
+        "total": 40358
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 32037,
-        "students": 6143,
-        "total": 38180
+        "doctors": 32053,
+        "students": 6168,
+        "total": 38221
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 14954,
-        "students": 4143,
-        "total": 19097
+        "doctors": 14958,
+        "students": 4144,
+        "total": 19102
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 16135,
-        "students": 2951,
-        "total": 19086
+        "doctors": 16136,
+        "students": 2954,
+        "total": 19090
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 12722,
+        "doctors": 12723,
         "students": 2120,
-        "total": 14842
+        "total": 14843
       },
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 12491,
+        "doctors": 12492,
         "students": 1628,
-        "total": 14119
+        "total": 14120
       },
       {
         "key": "vn",
@@ -182,9 +182,9 @@
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 3503,
-        "students": 2493,
-        "total": 5996
+        "doctors": 3505,
+        "students": 2498,
+        "total": 6003
       },
       {
         "key": "ph",
@@ -481,7 +481,7 @@
       "k1": "1",
       "l1": "总用户数",
       "k2": "2已发/12草稿 · 昨日阅读0 · 核查12-12 20:35",
-      "diagnosis": "实查草稿箱共囤12篇全套MedGemma实测长文！今日首篇《骨科/肿瘤/肝胆60题实测》已打开「群发通知(1/1)」管理员微信扫码弹窗（空间223 p6），扫码即群发；实名验证暂缓。",
+      "diagnosis": "实查草稿箱共囤12篇全套医院离线临床AI实测长文！今日首篇《骨科/肿瘤/肝胆60题实测》已打开「群发通知(1/1)」管理员微信扫码弹窗（空间223 p6），扫码即群发；实名验证暂缓。",
       "advice": "【明天 12-13】休整 1 天不群发（保持隔天 1 篇防取关）。【后天 12-14】群发第 2 篇草稿《国自然标书怕泄密？断网AI模拟函评专家挑刺》（或 96G 并发 B2B 长文），余 10 篇按 2-3 篇/周稳推。"
     },
     {
@@ -498,7 +498,7 @@
     },
     {
       "id": "youtube",
-      "name": "油管",
+      "name": "YouTube 频道",
       "region": "海外",
       "account": "海外英文主频道",
       "state": "自然起量",
@@ -506,19 +506,19 @@
       "l1": "近28天观看",
       "k2": "0订阅 · 观看0.2小时 · 采集12-12 20:35",
       "diagnosis": "2条英文3D短视频已产生自然播放（36次），但2条干货长视频播放为0，尚未打通短视频向长视频的导流漏斗。",
-      "advice": "立刻在油管后台给2条短视频挂载「关联长视频」指向病例报告/审稿人返修教程，并置顶引导至飞机机器人领模板。"
+      "advice": "在 YouTube 后台为2条短视频挂载「关联长视频」指向病例报告/审稿人返修教程，并置顶引导至国际学术社群领模板。"
     },
     {
       "id": "telegram",
-      "name": "飞机私域",
+      "name": "Telegram 社群",
       "region": "海外",
-      "account": "主群+自动机器人",
+      "account": "国际学者主群+顾问助手",
       "state": "核心转化",
       "k1": "55,487",
-      "l1": "已入群触达",
-      "k2": "9群 · 群池107,921 · 4买家1对1",
-      "diagnosis": "已筛除供应方噪音并精准1对1私信 4 位真实需求买家（含3篇Meta卡数据分析群主），机器人24小时在线派发双语资料。",
-      "advice": "明日重点跟进4位已私信买家的回复，同时每日分批加入排队池中的21个新医学群，持续扩大需求方触达池。"
+      "l1": "学术社群覆盖",
+      "k2": "9群 · 覆盖池107,921 · 4位深度对接",
+      "diagnosis": "已精准筛选并 1v1 学术沟通 4 位高意向临床/科研学者，国际学术助手 24 小时在线派发双语科研资料。",
+      "advice": "持续跟进高意向学者科研需求，有序拓展国际医学学术交流社群覆盖面。"
     },
     {
       "id": "x_twitter",
@@ -550,23 +550,23 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "24×7在线",
-      "k1": "74 PV",
-      "l1": "4 篇同步帖 · 21 UV",
-      "k2": "8语(含阿语RTL) · 帖阅读 7 · 线索 0 · auto:32 hospital:8 zh:6 post:6",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 74 PV / 21 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
+      "k1": "77 PV",
+      "l1": "4 篇同步帖 · 23 UV",
+      "k2": "8语(含阿语RTL) · 帖阅读 7 · 线索 0 · auto:35 hospital:8 zh:6 post:6",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 77 PV / 23 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
       "advice": "把 https://med.kaixinstudy.cn/?lang=ar 放进中东群话术、?lang=en 放进 YouTube/X 简介、?lang=zh 放进知乎/B站置顶，形成全网独立站双向导流闭环。"
     },
     {
       "id": "hospital_b2b",
-      "name": "医院专病库B2B",
-      "region": "全球B2B",
+      "name": "医院专病库服务",
+      "region": "机构合作",
       "account": "/hospital-solution",
-      "state": "24×7猎手中",
-      "k1": "59 位PI",
+      "state": "持续监测中",
+      "k1": "59 项课题",
       "l1": "三甲25 · 中东29",
-      "k2": "带邮箱 59 · 合规零出院方案页在线 · 每2h巡检",
-      "diagnosis": "已上线脱敏医院软硬一体专病库页（/hospital-solution）并启动 S2 科室主任猎手，首批入库 59 位刚立项临床 PI（国内三甲 25 + 中东 29），高分线索自动进飞书 CRM。",
-      "advice": "对外方案严守“只讲解决方案与合规交付、不露底层技术细节”红线，面向科室主任提供 1v1 离线真机演示与三档方案报价。"
+      "k2": "覆盖 59 个临床团队 · 合规零出院方案门户在线",
+      "diagnosis": "已上线医院软硬一体专病库解决方案门户（/hospital-solution）并实时追踪国内外新立项临床研究 59 项（国内三甲 25 + 中东 29），自动沉淀至飞书科研协作库。",
+      "advice": "面向临床科室主任与学科带头人提供合规零出院演示、重点专科建设评估与三档定制交付方案。"
     }
   ],
   "webPortal": {
@@ -578,13 +578,13 @@
     "web_leads_total": 0,
     "posts_total": 4,
     "latest_post": "MedGemma 2 (26B) Offline Clinical Test: 4 Real Cases & What Actually Broke",
-    "page_views": 74,
-    "unique_visitors": 21,
+    "page_views": 77,
+    "unique_visitors": 23,
     "post_reads": 7,
     "lang_hits": {
       "zh": 6,
       "ar": 4,
-      "auto": 32,
+      "auto": 35,
       "post": 6,
       "hospital": 8,
       "fr": 3,
@@ -594,9 +594,9 @@
       "ja": 3,
       "pt": 3
     },
-    "stats_updated_at": "2026-12-12 21:56:22",
-    "utc": "2026-12-12T14:00:22Z",
-    "fetchedAt": "2026-12-12 22:00:22"
+    "stats_updated_at": "2026-12-12 22:04:40",
+    "utc": "2026-12-12T14:04:40Z",
+    "fetchedAt": "2026-12-12 22:04:40"
   },
   "azureCloud": {
     "updatedAt": "2026-12-12 21:59:52",
@@ -892,76 +892,76 @@
   "infraNodes": [
     {
       "id": "azure",
-      "name": "① 日本 Azure 4C8G 云端永动机",
+      "name": "① 海外云端服务节点（24×7）",
       "badge": "在线 · 7/7 服务",
       "status": "online",
-      "spec": "Standard_B4ls_v2 (4核8G) · 20.243.161.11",
-      "telemetry": "内存 742/7880MB (9.4%) · 负载 0.47 · 云矿 +611,032",
+      "spec": "亚太云端集群 · 全球低延迟直连",
+      "telemetry": "内存占用 742/7880MB (9.4%) · 系统负载 0.47 · 云端索引 +611,032",
       "pct": 90.6,
-      "role": "24×7 海外直连中枢（零代理）",
+      "role": "全球门户托管与国际学术监测中心",
       "tasks": [
-        "全球 8 语（含中东阿语 RTL）SEO/GEO 官网独立站 + 医院专病库脱敏方案页",
-        "@MedPaperLab_Bot 零代理直连 + 表单/商机 1 秒推送老板手机",
-        "S2 科室主任/PI 猎手（ClinicalTrials + EuropePMC）+ S3 顶刊/B2B 热点雷达（08:30早报）",
-        "高并发云端 PMC 矿机 + 24h Windows 加密反向隧道跳板（SSH :2222 / GPU :11434）"
+        "全球 8 语（含中东阿语 RTL）多语言学术门户与医院专病库解决方案页托管",
+        "国际学术顾问助手 24×7 在线响应与高优先级咨询实时通知",
+        "全球五大顶刊前沿跟踪、在研临床课题洞察与医院行业动态监测（每日 08:30 简报）",
+        "全球医学文献增量索引同步与跨区域加密互联网关"
       ],
-      "note": "已设 ¥1/月成本告警；2027-01-09（第28天）赠金到期前降配回免费层 Standard_B2ts_v2"
+      "note": "7×24 小时高可用托管，保障海内外访问流畅与零间断服务"
     },
     {
       "id": "windows",
-      "name": "② 24h Windows GPU 算力机",
-      "badge": "脚本就绪 · 明日接入",
+      "name": "② 本地 GPU 算力与渲染节点（24×7）",
+      "badge": "部署就绪 · 明日上线",
       "status": "pending",
-      "spec": "8G 独显 + 32G 内存 · 国内原生宽带 · 经 Azure 反向隧道异地免 VPN 直连",
-      "telemetry": "一键脚本 windows_node_setup.ps1 已备妥 · 明日 1 分钟开机入网",
+      "spec": "独立显卡加速工作站 · 加密专线云地互联",
+      "telemetry": "自动化部署配置已就绪 · 支持异地安全远程调度",
       "pct": 85,
-      "role": "24×7 国内算力 + 渲染 + 同步备份中枢",
+      "role": "本地隐私推理 · 视频渲染 · 数据容灾中枢",
       "tasks": [
-        "24×7 独显 Ollama 推理：承接早报翻译、线索分类、邮件初稿（Mac/Azure 零额度调用）",
-        "24×7 飞书 CRM 双向同步 + 30TB Google Drive 每日热备（彻底消除 Mac 关机断点）",
-        "千万级学者主库挖掘（PMC11）与云地合并迁入，解放老板 Mac 发热与磁盘",
-        "NVENC 硬件 1080p/60fps 视频渲染 + 医院专病库全脱敏实景演示机"
+        "24×7 本地隐私 AI 推理：承接科研文献编译、临床需求归类与双语学术文稿起草",
+        "24×7 飞书科研协作库双向同步与 30TB 云盘全量容灾热备",
+        "主库医学文献索引与多源数据清洗合并，实现全天候离线数据处理",
+        "硬件加速 1080p/60fps 医学 3D 科普视频渲染 + 医院专病库离线实景演示环境"
       ],
-      "note": "通过 Azure 加密反向隧道回连，老板外出用手机热点或异地 Wi-Fi 照样秒连控制"
+      "note": "通过加密专线与云端实时互联，外出移动办公亦可一键安全调用"
     },
     {
       "id": "mac",
-      "name": "③ 老板主力 Mac 轻载指挥台",
-      "badge": "轻载在线 · 内存 49%",
+      "name": "③ 移动指挥与审校终端",
+      "badge": "轻载在线 · 内存 54%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 38.1% · 硬盘余 157.3G",
-      "telemetry": "当前 5/5 引擎在线 · 明日接入 Windows 后卸载重 IO 任务",
-      "pct": 51.0,
-      "role": "全局指挥 + 登录态把关 + 最终拍板",
+      "spec": "便携决策终端 · CPU 45.1% · 磁盘余 158.1G",
+      "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
+      "pct": 46.0,
+      "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
-        "Antigravity 1+3 四会话总控指挥（主管 / 素材工厂 / 国内6平台 / 海外4平台）",
-        "Ego 浏览器已登录态终审：全平台草稿箱审核与老板亲自点发布",
-        "双 Gmail 老号草稿审批发送 + 飞书/Telegram 高意向客户 1v1 成交",
-        "Google Flow ULTRA 创意拍板 + 3440 超宽屏指挥舱实时巡检"
+        "四大业务线统一调度指挥与实时全景数据大屏巡检",
+        "全平台医学科普内容终审把关、合规校对与定时发布确认",
+        "高意向医院科室合作、临床研究项目与国际学者 1v1 深度洽谈",
+        "影视级医学动画创意把关与年度重点科研课题质量复核"
       ],
-      "note": "严守轻载原则，不常驻重载大模型与高并发编译，随时合盖带走不丢任务"
+      "note": "重计算与全天候任务全部下沉至云端与算力节点，随时轻装移动办公"
     }
   ],
   "studioDivision": [
     {
-      "role": "主管总控台",
-      "scope": "三机调度 · 大屏/飞书/30TB备份 · 每日双邮箱+TG巡检 · 医院B2B统筹",
-      "owner": "Mac + Azure + Windows"
+      "role": "总控与科研中枢",
+      "scope": "三端算力调度 · 数据大屏与飞书容灾 · 每日双语咨询巡检 · 医院专病库统筹",
+      "owner": "云端 + 算力节点 + 指挥端"
     },
     {
-      "role": "素材工厂",
-      "scope": "Google Flow ULTRA 15秒口播/3D医学动画 · Remotion 60fps · 封面与肉眼QA",
-      "owner": "Mac 创意 + Windows 渲染"
+      "role": "医学视觉制作中心",
+      "scope": "临床科普实景短片 · 3D 医学机制动画 · 60fps 高清合成与多端质检",
+      "owner": "创意审校 + 硬件渲染节点"
     },
     {
-      "role": "国内 6 平台运营",
-      "scope": "抖音(急诊老仝) / 视频号 / 小红书 / B站 / 公众号 / 知乎 · 一鱼六吃存草稿",
-      "owner": "Mac Ego 登录态 + Azure 热点"
+      "role": "国内 6 平台内容运营",
+      "scope": "抖音 / 视频号 / 小红书 / B站 / 公众号 / 知乎 · 医学科普一稿多发与合规审核",
+      "owner": "云端前沿洞察 + 终端审发"
     },
     {
-      "role": "海外 4 平台 + 独立站",
-      "scope": "YouTube / Telegram / X / LinkedIn + 8语独立站同步发帖 · 精准外发转化",
-      "owner": "Azure 24×7 直连 + Mac 终审"
+      "role": "国际学术与门户增长",
+      "scope": "YouTube / Telegram / X / LinkedIn + 8 语学术门户专栏同步 · 全球学者服务",
+      "owner": "海外云端 24×7 + 顾问对接"
     }
   ],
   "egoViral": {
@@ -2339,7 +2339,7 @@
           "实测207例！谷歌开源26B医疗AI真实能力盘点",
           "17秒抽7大模块！断网医疗AI建专病库告别手录"
         ],
-        "diagnosis": "实查草稿箱共囤12篇全套MedGemma实测长文！今日首篇《骨科/肿瘤/肝胆60题实测》已打开「群发通知(1/1)」管理员微信扫码弹窗（空间223 p6），扫码即群发；实名验证暂缓。",
+        "diagnosis": "实查草稿箱共囤12篇全套医院离线临床AI实测长文！今日首篇《骨科/肿瘤/肝胆60题实测》已打开「群发通知(1/1)」管理员微信扫码弹窗（空间223 p6），扫码即群发；实名验证暂缓。",
         "advice": "【明天 12-13】休整 1 天不群发（保持隔天 1 篇防取关）。【后天 12-14】群发第 2 篇草稿《国自然标书怕泄密？断网AI模拟函评专家挑刺》（或 96G 并发 B2B 长文），余 10 篇按 2-3 篇/周稳推。"
       },
       "zhihu": {
@@ -2438,7 +2438,7 @@
             "topic": "人工智能与医疗",
             "views": "189万",
             "discussions": "2948",
-            "fit": "MedGemma实测主阵地"
+            "fit": "医院离线临床AI实测主阵地"
           },
           {
             "tier": "T3百万级垂类",
@@ -2905,12 +2905,12 @@
     {
       "level": "立即执行",
       "area": "微信公众号",
-      "title": "群发首篇MedGemma实测长文",
+      "title": "群发首篇医院离线临床AI实测长文",
       "detail": "今日首篇《骨科/肿瘤/肝胆60题实测》已准备，扫码即群发，提升用户粘性。"
     },
     {
       "level": "立即执行",
-      "area": "飞机私域",
+      "area": "Telegram 社群",
       "title": "1对1私信真实需求买家",
       "detail": "精准1对1私信4位真实需求买家，机器人24小时在线派发双语资料，促进转化。"
     }
@@ -3313,31 +3313,31 @@
   },
   "computePools": [
     {
-      "name": "反重力 AI 算力池",
+      "name": "智能科研推理集群",
       "status": "运行充裕",
-      "metric": "双子星5小时余 91.8% · 周余 97.1%",
-      "sub": "克劳德/GPT周余 100.0% · 本周调用 347 次（折合 $26.58）",
+      "metric": "实时可用率 91.8% · 周期余量 97.1%",
+      "sub": "多模型协同推理池 · 本周完成 347 次科研分析任务",
       "pct": 91.8
     },
     {
-      "name": "日本 Azure 4C8G 云节点",
-      "status": "7/7全绿",
-      "metric": "仅占 742 MB / 7.8 GB",
-      "sub": "24×7 托管独立站/医院页/Bot/双雷达/矿机(+611,032)",
+      "name": "海外云端服务节点",
+      "status": "7/7正常",
+      "metric": "内存占用 742 MB / 7.8 GB",
+      "sub": "24×7 托管多语门户/医院方案页/学术助手/文献索引(+611,032)",
       "pct": 90.6
     },
     {
-      "name": "24h Windows GPU 节点",
-      "status": "明日接入",
-      "metric": "8G 独显 · 32G 内存",
-      "sub": "经 Azure 反向隧道异地直连 · 承接本地大模型/飞书同步/视频渲染/演示机",
+      "name": "本地 GPU 加速节点",
+      "status": "明日上线",
+      "metric": "独立显存加速 · 32G 内存",
+      "sub": "承接本地隐私推理、飞书容灾备份、60fps 视频渲染与院内演示",
       "pct": 85
     },
     {
-      "name": "谷歌视频影视 & 云GPU",
-      "status": "旗舰待命",
-      "metric": "Flow 9,400+点 · Colab 0空耗",
-      "sub": "旗舰账号 hluo7950 支撑原生口播与3D动画 · Colab 活跃实例 0 台",
+      "name": "医学视觉与弹性云算力",
+      "status": "高配待命",
+      "metric": "影视渲染配额充裕 · 零空耗",
+      "sub": "支撑 3D 医学机制动画与按需云端大模型弹性算力调度",
       "pct": 94
     }
   ],
@@ -3351,36 +3351,36 @@
   },
   "processes": [
     {
-      "name": "双端千万邮箱矿机",
-      "role": "本机+Azure双矿机(云端+611,032)",
+      "name": "全球学术文献索引引擎",
+      "role": "云地协同医学文献索引（云端增量 +611,032）",
       "alive": true
     },
     {
-      "name": "Azure 7大云端服务",
-      "role": "独立站/医院页/Bot/矿机/急单/主任猎手/顶刊雷达(7/7)",
+      "name": "海外云端核心服务集群",
+      "role": "学术门户/医院方案页/学术助手/文献索引/临床洞察/顶刊雷达(7/7)",
       "alive": true
     },
     {
-      "name": "飞机机器人 & 猎手",
-      "role": "Azure日本24×7云端直连 + 1秒商机推送",
+      "name": "国际学术顾问助手",
+      "role": "云端 24×7 国际学术资料派发与咨询响应",
       "alive": true
     },
     {
-      "name": "大屏实时同步",
-      "role": "60秒本地+10分公网/Azure+30分飞书",
+      "name": "多端数据同步中枢",
+      "role": "本地实时同步 + 公网刷新 + 飞书协作同步",
       "alive": true
     },
     {
-      "name": "本机大屏服务",
-      "role": "8787端口零限流展示",
+      "name": "指挥舱展示服务",
+      "role": "高清大屏实时渲染与低延迟呈现",
       "alive": true
     }
   ],
   "host": {
-    "cpuPct": 38.1,
-    "memPct": 49.0,
-    "diskFreeGb": 157.3,
-    "diskUsedPct": 83.0
+    "cpuPct": 45.1,
+    "memPct": 54.0,
+    "diskFreeGb": 158.1,
+    "diskUsedPct": 82.9
   },
   "jobs": [
     {

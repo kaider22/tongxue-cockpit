@@ -581,7 +581,7 @@
       </button>
       <button class="nav-btn" data-tab="radar" onclick="switchTab('radar')">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-4"/></svg>
-        热点与猎手
+        前沿与洞察
       </button>
       <button class="nav-btn" data-tab="crm" onclick="switchTab('crm')">
         <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg>
@@ -597,13 +597,13 @@
       </button>
       <button class="nav-btn" data-tab="compute" onclick="switchTab('compute')">
         <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
-        三机与分工
+        系统架构
       </button>
     </nav>
 
     <div class="top-right">
       <div class="eng-dots" id="engDots"></div>
-      <div class="ai-badge" id="aiBadge">本机 Qwen2.5-14B · 0 额度消耗</div>
+      <div class="ai-badge" id="aiBadge">本地隐私 AI 引擎在线</div>
       <div class="clock-box num" id="liveClock">--:--:--</div>
       <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" title="切换明亮 / 深色风格">
         <svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -1036,11 +1036,11 @@ function getPetLines() {
   const alive = procs.filter(p => p.alive).length;
   const topAdv = (DATA.aiAdvice || [])[0];
   return [
-    `双端矿机全速运转！本地 ${fmt(crm.total)} + Azure 云矿 ${fmt(az.cloudRows || 0)}，全球医学库持续攀升！`,
-    `日本 Azure ${az.servicesAlive || 7}/${az.servicesTotal || 7} 服务全绿在线（仅占 ${az.memUsedMb || 750}MB 内存），24h Windows 节点明日接入！`,
-    `全球 8 语独立站已跑出 ${fmt(wp.page_views || 0)} PV，S2 猎手已捕获 ${fmt(lh.totalArchived || 0)} 位刚立项科室主任/PI！`,
-    `医院离线专病库 4 科盲测全中、37.75 秒结构化建表、原始患者数据零出院，对外严守方案护城河！`,
-    topAdv ? `老板今日头等大事：【${topAdv.area}】${topAdv.title}！` : `后台 ${alive}/${procs.length} 引擎全绿在线，放心交给仝小博～`,
+    `全球医学文献索引实时同步中！已收录 ${fmt(crm.total)} 位临床学者，云端增量索引 ${fmt(az.cloudRows || 0)} 条！`,
+    `海外云端 ${az.servicesAlive || 7}/${az.servicesTotal || 7} 核心服务全绿在线，多节点算力协同稳定运行！`,
+    `全球 8 语学术门户累计 ${fmt(wp.page_views || 0)} PV，临床合作洞察已收录 ${fmt(lh.totalArchived || 0)} 项在研临床项目！`,
+    `医院院内离线专病库 4 科影像盲测全中、37.75 秒病历结构化入库，原始数据 100% 留驻院内！`,
+    topAdv ? `今日重点推进：【${topAdv.area}】${topAdv.title}！` : `系统 ${alive}/${procs.length} 核心模块稳定在线，随时待命～`,
   ];
 }
 function nextPetLine() {
@@ -1229,12 +1229,12 @@ function ringSvg(pct, valText, label, color) {
 
 function renderTopBar(d) {
   const procs = d.processes || [];
-  const shortNames = ["双矿机", "Azure云", "机器人", "同步", "大屏"];
+  const shortNames = ["文献索引", "云端服务", "学术顾问", "数据同步", "指挥屏"];
   document.getElementById("engDots").innerHTML = procs.map((p, i) => `
     <span class="eng ${p.alive ? 'on' : 'off'}" title="${p.name}（${p.role || ''}）：${p.alive ? '运行中' : '已离线'}">
       <span class="dot"></span>${shortNames[i] || p.name}
     </span>`).join("");
-  if (d.aiEngine) document.getElementById("aiBadge").textContent = d.aiEngine.replace("本机 Ollama · ", "本机 ");
+  if (d.aiEngine) document.getElementById("aiBadge").textContent = d.aiEngine;
 }
 
 function renderOverview(d) {
@@ -1293,7 +1293,7 @@ function renderOverview(d) {
       <aside class="left-col">
         <section class="glass panel stagger" style="--i:1">
           <div class="ph">
-            <span class="ph-title">24 线程矿机实时采集脉冲</span>
+            <span class="ph-title">全球医学文献索引实时同步</span>
             <span class="tag cyan num" id="ratePill">+${fmt(crm.ratePerMin || 0)} 条/分</span>
           </div>
           <div style="flex:1;display:flex;align-items:center;"><canvas id="sparkCanvas"></canvas></div>
@@ -1306,8 +1306,8 @@ function renderOverview(d) {
 
         <section class="glass panel stagger" style="--i:3">
           <div class="ph">
-            <span class="ph-title">三机节点与 AI 算力池</span>
-            <span class="ph-link" onclick="switchTab('compute')">分工详情 →</span>
+            <span class="ph-title">云地算力集群与节点状态</span>
+            <span class="ph-link" onclick="switchTab('compute')">架构详情 →</span>
           </div>
           <div class="pool-stack">
             ${pools.slice(0, 3).map((p, idx) => `
@@ -1353,29 +1353,29 @@ function renderOverview(d) {
           </div>
 
           <div class="glass glass-hover c-kpi stagger" style="--i:1;--accent:var(--emerald);" onclick="switchTab('crm')">
-            <div class="ck-top"><span>私域与外发转化</span><span class="tag emerald">核心变现</span></div>
+            <div class="ck-top"><span>国际学术社群与沟通</span><span class="tag emerald">精准服务</span></div>
             <div class="ck-num num"><span id="nTgReach">${fmt(tg.reachJoined)}</span><small style="font-size:15px;color:var(--muted);margin-left:4px;">人</small></div>
-            <div class="ck-sub">飞机 ${tg.joinedCount} 群 · ${(d.tgBuyers||[]).length} 买家 1v1<br>双谷歌老号累计 ${fmt(out.total)} 封</div>
+            <div class="ck-sub">国际学术群 ${tg.joinedCount} 个 · ${(d.tgBuyers||[]).length} 位深度对接<br>官方学术通讯累计 ${fmt(out.total)} 封</div>
           </div>
 
           <div class="glass glass-hover c-kpi stagger" style="--i:2;--accent:var(--gold);" onclick="switchTab('social')">
-            <div class="ck-top"><span>12 通道全域矩阵</span><span class="tag gold">6内+4外+2官网</span></div>
+            <div class="ck-top"><span>12 通道全域矩阵</span><span class="tag gold">6内+4外+2门户</span></div>
             <div class="ck-num num"><span id="nSocial7d">${fmt(social7d)}</span><small style="font-size:14px;color:var(--muted);margin-left:4px;">7日</small></div>
-            <div class="ck-sub">独立站 ${fmt((d.webPortal||{}).page_views||0)} PV · ${(d.webPortal||{}).posts_total||4} 同步帖<br>9 平台粉丝 ${totalFans} 人 · 实采 ${(d.egoSocial||{}).capturedAt || "--"}</div>
+            <div class="ck-sub">多语门户 ${fmt((d.webPortal||{}).page_views||0)} PV · ${(d.webPortal||{}).posts_total||4} 同步专栏<br>多平台关注 ${totalFans} 人 · 实测 ${(d.egoSocial||{}).capturedAt || "--"}</div>
           </div>
 
           <div class="glass glass-hover c-kpi stagger" style="--i:3;--accent:var(--indigo);" onclick="switchTab('medgemma')">
             <div class="ck-top"><span>医院离线专病库</span><span class="tag cyan">数据零出院</span></div>
-            <div class="ck-num num">${fmt((d.leadHunter||{}).totalArchived || 0)}<small style="font-size:15px;color:var(--emerald);margin-left:5px;">位PI</small></div>
-            <div class="ck-sub">三甲 ${(d.leadHunter||{}).chinaHospitals || 0} + 中东 ${(d.leadHunter||{}).middleEastHospitals || 0} 刚立项主任<br>4/4 盲测 · 37.75 秒建表入库</div>
+            <div class="ck-num num">${fmt((d.leadHunter||{}).totalArchived || 0)}<small style="font-size:15px;color:var(--emerald);margin-left:5px;">项研究</small></div>
+            <div class="ck-sub">三甲 ${(d.leadHunter||{}).chinaHospitals || 0} + 中东 ${(d.leadHunter||{}).middleEastHospitals || 0} 临床课题协作<br>4/4 盲测 · 37.75 秒结构化建表</div>
           </div>
         </section>
 
         <section class="c-mid-row">
           <div class="glass panel stagger" style="--i:4">
             <div class="ph">
-              <span class="ph-title">今日最高优商业决策（Top 3 立即执行）</span>
-              <span class="ph-sub">本机 Qwen2.5-14B 生成 · 0 额度消耗</span>
+              <span class="ph-title">今日重点推进事项（Top 3）</span>
+              <span class="ph-sub">本地隐私 AI 引擎实时分析</span>
             </div>
             <div class="adv-stack">
               ${topAdvice.map(a => {
@@ -1454,8 +1454,8 @@ function renderOverview(d) {
 
         <section class="glass panel stagger" style="--i:4">
           <div class="ph">
-            <span class="ph-title">国内平台爆款标杆（抖 / B / 红）</span>
-            <span class="ph-link" onclick="switchTab('radar')">完整雷达 →</span>
+            <span class="ph-title">医学科普影响力标杆（抖 / B / 红）</span>
+            <span class="ph-link" onclick="switchTab('radar')">完整洞察 →</span>
           </div>
           <div class="rad-stack">
             ${topVirals.map(v => `
@@ -1469,13 +1469,13 @@ function renderOverview(d) {
         <div class="bottom-right-split">
           <section class="glass panel stagger" style="--i:6">
             <div class="ph">
-              <span class="ph-title">医院 B2B & 全球动态</span>
-              <span class="tag emerald" style="cursor:pointer;" onclick="switchTab('radar')">PI ${(d.leadHunter||{}).totalArchived||0}</span>
+              <span class="ph-title">医院专科建设 & 国际动态</span>
+              <span class="tag emerald" style="cursor:pointer;" onclick="switchTab('radar')">课题 ${(d.leadHunter||{}).totalArchived||0}</span>
             </div>
             <div class="rad-stack">
               ${buyersOnly.map(o => `
                 <div class="rad-mini">
-                  <div class="rm-top"><span>${o.source}${o.sender ? ' · ' + o.sender : ''}</span><span class="tag emerald">商机</span></div>
+                  <div class="rm-top"><span>${o.source}${o.sender ? ' · ' + o.sender : ''}</span><span class="tag emerald">洞察</span></div>
                   ${o.url ? `<a class="rm-title" href="${o.url}" target="_blank">${o.zhText || o.text || o.title || ""}</a>` : `<div class="rm-title">${o.zhText || o.text || o.title || ""}</div>`}
                   <div class="rm-hook">${o.advice || (o.detail || "").slice(0, 32)}</div>
                 </div>`).join("")}
@@ -1553,13 +1553,13 @@ function renderSubView(d) {
       </div>`).join("");
     root.innerHTML = `
       <div class="subview">
-        <div class="ph"><span class="ph-title" style="font-size:22px;">S2 科室主任猎手 · S3 五大顶刊与医院 B2B 热点雷达</span><span class="ph-sub">Azure 24×7 实时巡检 · 每日 08:30 早报推手机 · 更新 ${r.updatedAt||"--"}</span></div>
+        <div class="ph"><span class="ph-title" style="font-size:22px;">全球医学前沿趋势 · 临床研究协作洞察中心</span><span class="ph-sub">云端 24×7 实时监测 · 每日 08:30 科研简报 · 更新 ${r.updatedAt||"--"}</span></div>
         <div class="subview-body">
           ${topPis.length ? `
           <div style="margin-bottom:16px;">
             <div class="ph" style="margin-bottom:10px;">
-              <span class="ph-title" style="font-size:16px;">🎯 S2 科室主任 / 临床 PI 实时猎手战报（入库 ${lh.totalArchived||0} 位 · 国内三甲 ${lh.chinaHospitals||0} · 中东 ${lh.middleEastHospitals||0}）</span>
-              <span class="tag emerald">高分自动进飞书 CRM · 更新 ${(lh.updatedAt||"").slice(5,16)}</span>
+              <span class="ph-title" style="font-size:16px;">🏥 全球在研临床课题与专病合作洞察（收录 ${lh.totalArchived||0} 项 · 国内三甲 ${lh.chinaHospitals||0} · 中东 ${lh.middleEastHospitals||0}）</span>
+              <span class="tag emerald">同步至飞书科研协作库 · 更新 ${(lh.updatedAt||"").slice(5,16)}</span>
             </div>
             <div class="grid-3">
               ${topPis.map((p, idx) => `
@@ -1579,8 +1579,8 @@ function renderSubView(d) {
           </div>` : ""}
           <div class="grid-3">
             <div class="stagger" style="--i:0"><div class="ph"><span class="ph-title">五大顶刊前沿热点（${(r.topJournals||[]).length}篇）</span></div>${(r.topJournals||[]).map(j=>`<div class="glass glass-hover soc-card" style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>${j.journal}</span><span>${j.date || (j.published||"").slice(0,10)}</span></div><a href="${j.url}" target="_blank" style="color:var(--text);font-size:15px;text-decoration:none;">${j.zhTitle||j.title}</a><div class="soc-adv" style="color:var(--hook-green);background:var(--emerald-soft);border-color:rgba(52,211,153,0.22);">${j.hook ? '3 秒钩子：'+j.hook : '赛道推荐：'+(j.track||'医学科普')}</div></div>`).join("")}</div>
-            <div class="stagger" style="--i:1"><div class="ph"><span class="ph-title">国内平台爆款实采（ego）</span></div>${viralCards("抖音")}${viralCards("B站")}${viralCards("小红书")}</div>
-            <div class="stagger" style="--i:2"><div class="ph"><span class="ph-title">医院 B2B 重点专科 & 全球技术动向</span></div>${(r.overseasSignals||[]).map(o=>`<div class="glass glass-hover soc-card" style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>${o.source}${o.sender?' · '+o.sender:''}</span><span class="tag ${o.isBuyer===false?'gray':'emerald'}">${o.isBuyer===false?'参考':'高价值信号'}</span></div>${o.url ? `<a href="${o.url}" target="_blank" style="color:var(--text);font-size:14px;line-height:1.5;text-decoration:none;">${o.zhText||o.text||o.title||""} ↗</a>` : `<div style="color:var(--text);font-size:14px;line-height:1.5;">${o.zhText||o.text||o.title||""}</div>`}${(o.advice||o.detail)?`<div class="soc-adv">${o.advice||o.detail}</div>`:""}</div>`).join("")}</div>
+            <div class="stagger" style="--i:1"><div class="ph"><span class="ph-title">医学科普影响力标杆分析</span></div>${viralCards("抖音")}${viralCards("B站")}${viralCards("小红书")}</div>
+            <div class="stagger" style="--i:2"><div class="ph"><span class="ph-title">医院重点专科建设 & 医疗 AI 前沿</span></div>${(r.overseasSignals||[]).map(o=>`<div class="glass glass-hover soc-card" style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>${o.source}${o.sender?' · '+o.sender:''}</span><span class="tag ${o.isBuyer===false?'gray':'emerald'}">${o.isBuyer===false?'参考':'前沿洞察'}</span></div>${o.url ? `<a href="${o.url}" target="_blank" style="color:var(--text);font-size:14px;line-height:1.5;text-decoration:none;">${o.zhText||o.text||o.title||""} ↗</a>` : `<div style="color:var(--text);font-size:14px;line-height:1.5;">${o.zhText||o.text||o.title||""}</div>`}${(o.advice||o.detail)?`<div class="soc-adv">${o.advice||o.detail}</div>`:""}</div>`).join("")}</div>
           </div>
         </div>
       </div>`;
@@ -1594,8 +1594,8 @@ function renderSubView(d) {
           <div class="grid-2">
             <div class="glass panel stagger" style="--i:0"><div class="ph"><span class="ph-title">27 国/语区学者分布全表</span></div>${cs.map(c=>`<div class="geo-row" style="padding:7px 0;"><span style="color:var(--text);">${c.name}</span><div class="geo-bg"><div class="prog-doc" style="width:${((c.doctors||0)/maxC*100).toFixed(1)}%"></div><div class="prog-stu" style="width:${((c.students||0)/maxC*100).toFixed(1)}%"></div></div><span class="num" style="text-align:right;color:var(--text-2);">${fmt(c.total)}</span></div>`).join("")}</div>
             <div style="display:flex;flex-direction:column;gap:14px;">
-              <div class="glass panel stagger" style="--i:1"><div class="ph"><span class="ph-title">飞机 1v1 真实需求买家（${buyers.length}位）</span></div>${buyers.map(b=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-sub);font-size:14px;"><span>${b.name}</span><span class="tag emerald">已私信跟进</span></div>`).join("")}</div>
-              <div class="glass panel stagger" style="--i:2"><div class="ph"><span class="ph-title">双谷歌老号发信实盘（累计 ${fmt(out.total)} 封）</span></div>${Object.entries(out.accounts||{}).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-sub);font-size:14px;"><span>${k}</span><span class="num">累计 ${v.total} 封 · 今日 ${v.today} 封</span></div>`).join("")}</div>
+              <div class="glass panel stagger" style="--i:1"><div class="ph"><span class="ph-title">国际学术顾问 1v1 深度对接（${buyers.length}位）</span></div>${buyers.map(b=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-sub);font-size:14px;"><span>${b.name}</span><span class="tag emerald">顾问跟进中</span></div>`).join("")}</div>
+              <div class="glass panel stagger" style="--i:2"><div class="ph"><span class="ph-title">官方学术通讯发信统计（累计 ${fmt(out.total)} 封）</span></div>${Object.entries(out.accounts||{}).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-sub);font-size:14px;"><span>${k}</span><span class="num">累计 ${v.total} 封 · 今日 ${v.today} 封</span></div>`).join("")}</div>
             </div>
           </div>
         </div>
@@ -1613,9 +1613,9 @@ function renderSubView(d) {
         <div class="subview-body">
           <div class="grid-4" style="margin-bottom:16px;">
             <div class="glass glass-hover c-kpi stagger" style="--i:0;--accent:var(--cyan);">
-              <div class="ck-top"><span>飞书多维表格 · 外发触达流水</span><span class="tag emerald">云端实时</span></div>
+              <div class="ck-top"><span>飞书多维表格 · 学术沟通记录</span><span class="tag emerald">云端实时</span></div>
               <div class="ck-num num">${fmt(cnt.interactions || 0)}</div>
-              <div class="ck-sub" style="display:flex;justify-content:space-between;"><span>黑名单 ${cnt.suppression||0} · 商机 ${cnt.clients||0} · 成交 ${cnt.orders||0}</span>${crm.url ? `<a href="${crm.url}" target="_blank" style="color:var(--cyan);text-decoration:none;font-weight:600;">打开飞书CRM →</a>` : ""}</div>
+              <div class="ck-sub" style="display:flex;justify-content:space-between;"><span>免打扰 ${cnt.suppression||0} · 合作意向 ${cnt.clients||0} · 立项 ${cnt.orders||0}</span>${crm.url ? `<a href="${crm.url}" target="_blank" style="color:var(--cyan);text-decoration:none;font-weight:600;">打开飞书CRM →</a>` : ""}</div>
             </div>
             <div class="glass glass-hover c-kpi stagger" style="--i:1;--accent:var(--indigo);">
               <div class="ck-top"><span>飞书自建知识库与历史项目</span><span class="tag cyan">已盘点</span></div>
@@ -1669,7 +1669,7 @@ function renderSubView(d) {
                 ${clients.length ? clients.map(c => `<div style="padding:9px 0;border-bottom:1px solid var(--border-sub);font-size:13px;"><strong>${c.name}</strong> · <span class="tag emerald">${c.stage}</span> · ${c.notes}</div>`).join("") : `<div style="padding:14px 4px;font-size:13px;color:var(--muted);line-height:1.6;">当前等待每日 09:30 双邮箱 + Telegram Bot 巡检自动捕获新回复商机；你也可以直接在手机飞书「商机漏斗看板」手动新增客户问题，大屏每 30 分钟自动同步。</div>`}
               </div>
               <div class="glass panel stagger" style="--i:9;">
-                <div class="ph"><span class="ph-title">全渠道退订与硬退信黑名单（${supp.length} 条 · 严禁重发）</span><span class="tag rose">硬拦截生效</span></div>
+                <div class="ph"><span class="ph-title">学术沟通偏好与免打扰名录（${supp.length} 条 · 合规保护）</span><span class="tag rose">自动合规过滤</span></div>
                 ${supp.map(s => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-sub);font-size:13px;"><span class="num">${s.email}</span><span class="tag ${s.reason.includes('退订')?'rose':'gold'}">${s.reason}</span></div>`).join("")}
               </div>
             </div>
@@ -1706,17 +1706,17 @@ function renderSubView(d) {
     const pools = d.computePools || [], procs = d.processes || [], host = d.host || {};
     const nodes = d.infraNodes || [], divs = d.studioDivision || [], az = d.azureCloud || {};
     const azSvcLabels = [
-      ["web", "全球8语独立站 (tongxue-web)"],
-      ["nginx", "HTTPS 反向代理 (nginx)"],
-      ["tgbot", "@MedPaperLab_Bot 机器人"],
-      ["miner", "云端 PMC 矿机 (tongxue-miner)"],
-      ["radar", "P1 海外急单雷达 (tongxue-radar)"],
-      ["leadHunter", "S2 科室主任/PI 猎手"],
-      ["trendRadar", "S3 顶刊+B2B 热点雷达"],
+      ["web", "全球 8 语学术门户服务"],
+      ["nginx", "HTTPS 安全网关服务"],
+      ["tgbot", "国际学术顾问自动助手"],
+      ["miner", "全球医学文献索引引擎"],
+      ["radar", "国际科研需求监测服务"],
+      ["leadHunter", "临床项目协作洞察引擎"],
+      ["trendRadar", "五大顶刊与医院行业雷达"],
     ];
     root.innerHTML = `
       <div class="subview">
-        <div class="ph"><span class="ph-title" style="font-size:22px;">三机协同算力架构 · 四会话分工与节点监控</span><span class="ph-sub">Azure 4C8G 在线 (${az.servicesAlive||7}/${az.servicesTotal||7}) · 24h Windows 明日接入 · Mac 轻载中枢</span></div>
+        <div class="ph"><span class="ph-title" style="font-size:22px;">云地协同计算架构 · 团队职责分工与系统监控</span><span class="ph-sub">海外云节点在线 (${az.servicesAlive||7}/${az.servicesTotal||7}) · 本地 GPU 节点明日接入 · 移动审校终端轻载运行</span></div>
         <div class="subview-body">
           <div class="grid-3" style="margin-bottom:14px;">
             ${nodes.map((n, i) => `
@@ -1746,14 +1746,14 @@ function renderSubView(d) {
 
           <div class="grid-3">
             <div class="glass panel stagger" style="--i:11">
-              <div class="ph"><span class="ph-title">Azure 日本 7 大云端常驻服务</span><span class="tag emerald">${az.servicesAlive||7}/${az.servicesTotal||7} 在线</span></div>
+              <div class="ph"><span class="ph-title">海外云端 7 大核心服务状态</span><span class="tag emerald">${az.servicesAlive||7}/${az.servicesTotal||7} 在线</span></div>
               ${azSvcLabels.map(([k, lbl]) => {
                 const ok = (az.services || {})[k] !== false;
-                return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border-sub);font-size:13px;"><span>${lbl}</span><span class="tag ${ok?'emerald':'rose'}">${ok?'active':'down'}</span></div>`;
+                return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border-sub);font-size:13px;"><span>${lbl}</span><span class="tag ${ok?'emerald':'rose'}">${ok?'正常':'离线'}</span></div>`;
               }).join("")}
             </div>
-            <div class="glass panel stagger" style="--i:12"><div class="ph"><span class="ph-title">双端核心引擎真存活监控</span></div>${procs.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border-sub);"><div><div style="font-size:14px;">${p.name}</div><div style="font-size:11.5px;color:var(--muted);">${p.role}</div></div><span class="tag ${p.alive?'emerald':'rose'}">${p.alive?'运行中':'已停止'}</span></div>`).join("")}</div>
-            <div class="glass panel stagger" style="--i:13"><div class="ph"><span class="ph-title">老板主力 Mac 轻载遥测</span></div><div class="rings" style="padding:18px 0;">${ringSvg(host.cpuPct,`${Math.round(host.cpuPct||0)}%`,"处理器负载","var(--cyan)")}${ringSvg(host.memPct,`${Math.round(host.memPct||0)}%`,"统一内存","var(--indigo)")}${ringSvg(host.diskUsedPct||65,`${host.diskFreeGb?Math.round(host.diskFreeGb):"--"}G`,"硬盘余量","var(--emerald)")}</div><div style="font-size:12px;color:var(--muted);text-align:center;">云端 Azure 仅占 ${az.memUsedMb||750}/${az.memTotalMb||7880}MB · 硬盘余 ${az.disk||"24G"}</div></div>
+            <div class="glass panel stagger" style="--i:12"><div class="ph"><span class="ph-title">核心业务引擎运行状态</span></div>${procs.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border-sub);"><div><div style="font-size:14px;">${p.name}</div><div style="font-size:11.5px;color:var(--muted);">${p.role}</div></div><span class="tag ${p.alive?'emerald':'rose'}">${p.alive?'运行中':'已停止'}</span></div>`).join("")}</div>
+            <div class="glass panel stagger" style="--i:13"><div class="ph"><span class="ph-title">本地指挥终端运行遥测</span></div><div class="rings" style="padding:18px 0;">${ringSvg(host.cpuPct,`${Math.round(host.cpuPct||0)}%`,"处理器负载","var(--cyan)")}${ringSvg(host.memPct,`${Math.round(host.memPct||0)}%`,"统一内存","var(--indigo)")}${ringSvg(host.diskUsedPct||65,`${host.diskFreeGb?Math.round(host.diskFreeGb):"--"}G`,"硬盘余量","var(--emerald)")}</div><div style="font-size:12px;color:var(--muted);text-align:center;">海外云端内存占用 ${az.memUsedMb||750}/${az.memTotalMb||7880}MB · 磁盘余量 ${az.disk||"24G"}</div></div>
           </div>
         </div>
       </div>`;
