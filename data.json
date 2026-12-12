@@ -1,176 +1,176 @@
 {
-  "updatedAt": "2026-12-12 14:04:06",
+  "updatedAt": "2026-12-12 14:10:32",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 3881585,
-    "doctors": 3398194,
-    "students": 483391,
-    "grassroots": 421901,
-    "nsfc": 153631,
+    "total": 3883177,
+    "doctors": 3399398,
+    "students": 483779,
+    "grassroots": 422034,
+    "nsfc": 153721,
     "sent": 0,
-    "ratePerMin": 416,
-    "etaHours": 44.8,
+    "ratePerMin": 417,
+    "etaHours": 44.6,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 777332,
-        "students": 146651,
-        "total": 923983
+        "doctors": 777475,
+        "students": 146779,
+        "total": 924254
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 567952,
-        "students": 85866,
-        "total": 653818
+        "doctors": 568255,
+        "students": 85969,
+        "total": 654224
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 356731,
-        "students": 52806,
-        "total": 409537
+        "doctors": 356855,
+        "students": 52836,
+        "total": 409691
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 222024,
-        "students": 12352,
-        "total": 234376
+        "doctors": 222073,
+        "students": 12359,
+        "total": 234432
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 179184,
-        "students": 8366,
-        "total": 187550
+        "doctors": 179254,
+        "students": 8386,
+        "total": 187640
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 179974,
-        "students": 6903,
-        "total": 186877
+        "doctors": 180009,
+        "students": 6906,
+        "total": 186915
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 164834,
-        "students": 10777,
-        "total": 175611
+        "doctors": 164950,
+        "students": 10793,
+        "total": 175743
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 92267,
-        "students": 44741,
-        "total": 137008
+        "doctors": 92295,
+        "students": 44751,
+        "total": 137046
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 116976,
-        "students": 16519,
-        "total": 133495
+        "doctors": 117009,
+        "students": 16528,
+        "total": 133537
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 120821,
-        "students": 5938,
-        "total": 126759
+        "doctors": 120860,
+        "students": 5939,
+        "total": 126799
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 109828,
-        "students": 10686,
-        "total": 120514
+        "doctors": 109930,
+        "students": 10694,
+        "total": 120624
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 87557,
-        "students": 18904,
-        "total": 106461
+        "doctors": 87585,
+        "students": 18912,
+        "total": 106497
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 73587,
-        "students": 5194,
-        "total": 78781
+        "doctors": 73615,
+        "students": 5206,
+        "total": 78821
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 64229,
-        "students": 6437,
-        "total": 70666
+        "doctors": 64262,
+        "students": 6444,
+        "total": 70706
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 60559,
-        "students": 10091,
-        "total": 70650
+        "doctors": 60574,
+        "students": 10094,
+        "total": 70668
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 54117,
-        "students": 10823,
-        "total": 64940
+        "doctors": 54120,
+        "students": 10824,
+        "total": 64944
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 40758,
-        "students": 7012,
-        "total": 47770
+        "doctors": 40774,
+        "students": 7019,
+        "total": 47793
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 33122,
+        "doctors": 33130,
         "students": 4398,
-        "total": 37520
+        "total": 37528
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 30103,
-        "students": 5659,
-        "total": 35762
+        "doctors": 30109,
+        "students": 5661,
+        "total": 35770
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 14525,
+        "doctors": 14527,
         "students": 3912,
-        "total": 18437
+        "total": 18439
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 15411,
+        "doctors": 15417,
         "students": 2542,
-        "total": 17953
+        "total": 17959
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 12039,
-        "students": 1936,
-        "total": 13975
+        "doctors": 12049,
+        "students": 1945,
+        "total": 13994
       },
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 12078,
-        "students": 1421,
-        "total": 13499
+        "doctors": 12081,
+        "students": 1422,
+        "total": 13503
       },
       {
         "key": "vn",
@@ -182,9 +182,9 @@
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 3006,
-        "students": 2126,
-        "total": 5132
+        "doctors": 3010,
+        "students": 2129,
+        "total": 5139
       },
       {
         "key": "ph",
@@ -1858,37 +1858,37 @@
   "aiAdvice": [
     {
       "level": "立即执行",
-      "area": "飞机私域",
-      "title": "私域买家1v1跟进",
-      "detail": "已触达55487，精准私信4位需求买家，立即安排1v1咨询与方案定制，促成转化。"
+      "area": "小红书",
+      "title": "发布MedGemma与SCI图文草稿",
+      "detail": "草稿箱已囤好12篇MedGemma与SCI图文草稿，今日发布以提升曝光与互动"
     },
     {
       "level": "立即执行",
-      "area": "小红书",
-      "title": "优化视频笔记",
-      "detail": "近7日曝光3826，点击率12.7%，视频笔记收藏29，优化前3秒内容，提高完播率。"
+      "area": "飞机私域",
+      "title": "1对1私信真实需求买家",
+      "detail": "已精准1对1私信4位真实需求买家，今日继续跟进转化"
     },
     {
       "level": "今日转化",
-      "area": "抖音",
-      "title": "提升互动率",
-      "detail": "近7日播放4691，互动率低，增加互动环节，如问答、投票，提高用户参与度。"
+      "area": "腾讯视频号",
+      "title": "3D顶刊科普视频发布",
+      "detail": "已发2条视频总播放776，今日发布2条定时视频，利用微信社交强转发"
+    },
+    {
+      "level": "今日转化",
+      "area": "微信公众号",
+      "title": "发布SCI与并发实测草稿",
+      "detail": "已有2已发+2草稿，今日发布以吸引关注与阅读"
     },
     {
       "level": "明日排期",
       "area": "B站",
-      "title": "发布深度干货",
-      "detail": "《真实论文解剖室》三端终极版已草稿箱就绪，计划明日发布，吸引深度用户。"
-    },
-    {
-      "level": "漏斗修复",
-      "area": "油管",
-      "title": "打通导流漏斗",
-      "detail": "2条短视频播放29次，长视频播放为0，优化短视频结尾，引导用户观看长视频。"
+      "title": "修复视频分区与标题",
+      "detail": "已完成止血修复，今日审核首条干净标题，明日继续优化分区与标题"
     }
   ],
   "radar": {
-    "updatedAt": "2026-12-12 13:06:59",
+    "updatedAt": "2026-12-12 14:07:42",
     "topJournals": [
       {
         "pmid": "41421837",
@@ -1896,8 +1896,8 @@
         "date": "2026 Dec 20",
         "title": "The need for metabolic health stratification in global obesity forecasts - Authors' reply",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41421837/",
-        "hook": "45岁微胖谢顶急诊老医生：我天天吃肉，体重却稳如泰山！",
-        "zhTitle": "全球肥胖预测需区分代谢健康"
+        "hook": "45岁微胖谢顶急诊老医生：每天都在减肥，为何还是胖？",
+        "zhTitle": "全球肥胖预测需重视代谢健康分层"
       },
       {
         "pmid": "41421831",
@@ -1905,8 +1905,8 @@
         "date": "2026 Dec 20",
         "title": "Oral small-molecule GLP-1 receptor agonist for type 2 diabetes and obesity",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41421831/",
-        "hook": "45岁微胖谢顶急诊老医生：吃药一个月，体重悄悄降！",
-        "zhTitle": "口服GLP-1受体激动剂治疗2型糖尿病与肥胖"
+        "hook": "45岁微胖谢顶急诊老医生：吃药能瘦，但你敢吃吗？",
+        "zhTitle": "口服小分子GLP-1受体激动剂治疗2型糖尿病和肥胖"
       },
       {
         "pmid": "41207308",
@@ -1914,8 +1914,8 @@
         "date": "2026 Dec 20",
         "title": "Amylin and the renin-angiotensin system: risk or opportunity in amylin-based therapy?",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41207308/",
-        "hook": "45岁微胖谢顶急诊老医生：老药新用，疗效翻倍！",
-        "zhTitle": "胰岛素相关系统在胰岛素治疗中的风险与机会"
+        "hook": "45岁微胖谢顶急诊老医生：治疗糖尿病，风险与机会并存",
+        "zhTitle": "胰岛素类似物与肾素-血管紧张素系统：风险还是机会？"
       },
       {
         "pmid": "43166499",
@@ -1923,8 +1923,8 @@
         "date": "2026 Dec 12",
         "title": "Survodutide and the heart: cardiovascular safety established but MACE reduction unproven",
         "url": "https://pubmed.ncbi.nlm.nih.gov/43166499/",
-        "hook": "45岁微胖谢顶急诊老医生：新药护心，安全有效！",
-        "zhTitle": "Survodutide对心脏的安全性与有效性"
+        "hook": "45岁微胖谢顶急诊老医生：新药护心，但真的有效吗？",
+        "zhTitle": "Survodutide心血管安全性确立但未证明可减少主要不良心血管事件"
       }
     ],
     "cnViral": [
@@ -1961,8 +1961,8 @@
         "source": "海外论坛求助",
         "sender": "u/PizzaNaan_",
         "text": "IMG with no research experience: Where do I start? — Hi everyone. I'm an IMG aiming for IM. I've never done re",
-        "advice": "建议从基础文献阅读和参与小型研究项目开始",
-        "zhText": "无研究经验的IMG不知如何开始",
+        "advice": "建议从阅读相关文献和参与小型研究项目开始",
+        "zhText": "无研究经验的医学生不知如何开始",
         "isBuyer": true
       },
       {
@@ -1970,28 +1970,28 @@
         "sender": "u/Fun_Row_9945",
         "text": "Why do people in medicine gatekeep sm — I’ve noticed since I stated med school and especially during my UMSLE ",
         "advice": "适合做成 YouTube/X 英文教程并附免费模板导流 @MedPaperLab",
-        "zhText": "抱怨医学领域的排他性行为",
+        "zhText": "抱怨医学界的排他性行为",
         "isBuyer": false
       },
       {
         "source": "海外论坛求助",
         "sender": "u/anaesthesia-doc96",
         "text": "Advice please — I’m a 2020 graduate img wondering whether to give Usmle. Have a few gap years and zero researc",
-        "advice": "建议先积累一些研究经验再决定",
-        "zhText": "2020年毕业的IMG犹豫是否参加USMLE",
+        "advice": "建议根据个人职业规划决定",
+        "zhText": "2020届毕业生考虑是否参加USMLE",
         "isBuyer": true
       },
       {
         "source": "海外论坛求助",
         "sender": "u/PrintOptimal6941",
         "text": "GI research — Looking for people interested in GI research! Hey everyone! I’m looking to connect with a few pe",
-        "advice": "建议发布具体研究课题吸引志同道合者",
-        "zhText": "寻找对胃肠研究感兴趣的人",
+        "advice": "建议发布具体研究方向和计划",
+        "zhText": "寻找对GI研究感兴趣的人",
         "isBuyer": true
       }
     ],
     "localizedBy": "本机免费模型 qwen2.5:14b",
-    "localizedAt": "2026-12-12 13:08"
+    "localizedAt": "2026-12-12 14:08"
   },
   "medgemma": {
     "model": "谷歌开源医疗多模态大模型 MedGemma 2（26B 混合专家版）",
@@ -2077,10 +2077,10 @@
     }
   ],
   "host": {
-    "cpuPct": 27.1,
-    "memPct": 58.0,
-    "diskFreeGb": 167.8,
-    "diskUsedPct": 81.9
+    "cpuPct": 39.8,
+    "memPct": 33.0,
+    "diskFreeGb": 160.7,
+    "diskUsedPct": 82.6
   },
   "jobs": [
     {
