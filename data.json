@@ -1,190 +1,190 @@
 {
-  "updatedAt": "2026-12-12 21:07:21",
+  "updatedAt": "2026-12-12 21:12:20",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 4063989,
-    "doctors": 3533516,
-    "students": 530473,
-    "grassroots": 430677,
-    "nsfc": 174067,
+    "total": 4066603,
+    "doctors": 3535405,
+    "students": 531198,
+    "grassroots": 430876,
+    "nsfc": 174209,
     "sent": 0,
-    "ratePerMin": 342,
-    "etaHours": null,
+    "ratePerMin": 637,
+    "etaHours": 155.2,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 813434,
-        "students": 163265,
-        "total": 976699
+        "doctors": 813721,
+        "students": 163523,
+        "total": 977244
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 591359,
-        "students": 95857,
-        "total": 687216
+        "doctors": 591787,
+        "students": 96055,
+        "total": 687842
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 369627,
-        "students": 57686,
-        "total": 427313
+        "doctors": 369821,
+        "students": 57725,
+        "total": 427546
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 230176,
-        "students": 13117,
-        "total": 243293
+        "doctors": 230229,
+        "students": 13123,
+        "total": 243352
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 185014,
-        "students": 9343,
-        "total": 194357
+        "doctors": 185124,
+        "students": 9350,
+        "total": 194474
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 185158,
-        "students": 7394,
-        "total": 192552
+        "doctors": 185222,
+        "students": 7397,
+        "total": 192619
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 170766,
-        "students": 11846,
-        "total": 182612
+        "doctors": 170946,
+        "students": 11862,
+        "total": 182808
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 95561,
-        "students": 46680,
-        "total": 142241
+        "doctors": 95615,
+        "students": 46718,
+        "total": 142333
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 120619,
-        "students": 17730,
-        "total": 138349
+        "doctors": 120676,
+        "students": 17748,
+        "total": 138424
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 127130,
-        "students": 6453,
-        "total": 133583
+        "doctors": 127200,
+        "students": 6456,
+        "total": 133656
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 114841,
-        "students": 11139,
-        "total": 125980
+        "doctors": 114943,
+        "students": 11141,
+        "total": 126084
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 91630,
-        "students": 21066,
-        "total": 112696
+        "doctors": 91685,
+        "students": 21094,
+        "total": 112779
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 75740,
-        "students": 5771,
-        "total": 81511
+        "doctors": 75767,
+        "students": 5775,
+        "total": 81542
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 66279,
-        "students": 7102,
-        "total": 73381
+        "doctors": 66339,
+        "students": 7121,
+        "total": 73460
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 61919,
-        "students": 10943,
-        "total": 72862
+        "doctors": 61937,
+        "students": 10952,
+        "total": 72889
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 56645,
-        "students": 11983,
-        "total": 68628
+        "doctors": 56665,
+        "students": 12009,
+        "total": 68674
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 41999,
-        "students": 7616,
-        "total": 49615
+        "doctors": 42029,
+        "students": 7636,
+        "total": 49665
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 34973,
-        "students": 4916,
-        "total": 39889
+        "doctors": 34982,
+        "students": 4917,
+        "total": 39899
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 31799,
-        "students": 6047,
-        "total": 37846
+        "doctors": 31817,
+        "students": 6058,
+        "total": 37875
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 14873,
-        "students": 4098,
-        "total": 18971
+        "doctors": 14880,
+        "students": 4100,
+        "total": 18980
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 16051,
-        "students": 2898,
-        "total": 18949
+        "doctors": 16059,
+        "students": 2901,
+        "total": 18960
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 12656,
-        "students": 2099,
-        "total": 14755
+        "doctors": 12662,
+        "students": 2100,
+        "total": 14762
       },
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 12382,
-        "students": 1578,
-        "total": 13960
+        "doctors": 12387,
+        "students": 1580,
+        "total": 13967
       },
       {
         "key": "vn",
         "name": "越南",
-        "doctors": 5942,
-        "students": 951,
-        "total": 6893
+        "doctors": 5947,
+        "students": 952,
+        "total": 6899
       },
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 3430,
-        "students": 2416,
-        "total": 5846
+        "doctors": 3452,
+        "students": 2426,
+        "total": 5878
       },
       {
         "key": "ph",
@@ -550,10 +550,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "24×7在线",
-      "k1": "3 PV",
+      "k1": "5 PV",
       "l1": "4 篇同步帖 · 2 UV",
-      "k2": "8语(含阿语RTL) · 帖阅读 1 · 线索 0 · zh:1 ar:1 auto:1",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 3 PV / 2 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
+      "k2": "8语(含阿语RTL) · 帖阅读 1 · 线索 0 · zh:2 auto:2 ar:1",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 5 PV / 2 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
       "advice": "把 https://med.kaixinstudy.cn/?lang=ar 放进中东群话术、?lang=en 放进 YouTube/X 简介、?lang=zh 放进知乎/B站置顶，形成全网独立站双向导流闭环。"
     }
   ],
@@ -566,17 +566,17 @@
     "web_leads_total": 0,
     "posts_total": 4,
     "latest_post": "MedGemma 2 (26B) Offline Clinical Test: 4 Real Cases & What Actually Broke",
-    "page_views": 3,
+    "page_views": 5,
     "unique_visitors": 2,
     "post_reads": 1,
     "lang_hits": {
-      "zh": 1,
+      "zh": 2,
       "ar": 1,
-      "auto": 1
+      "auto": 2
     },
-    "stats_updated_at": "2026-12-12 21:05:03",
-    "utc": "2026-12-12T13:07:08Z",
-    "fetchedAt": "2026-12-12 21:07:08"
+    "stats_updated_at": "2026-12-12 21:10:48",
+    "utc": "2026-12-12T13:12:12Z",
+    "fetchedAt": "2026-12-12 21:12:12"
   },
   "egoViral": {
     "capturedAt": "12-12 10:00",
@@ -2665,8 +2665,8 @@
     }
   ],
   "host": {
-    "cpuPct": 54.8,
-    "memPct": 47.0,
+    "cpuPct": 65.3,
+    "memPct": 50.0,
     "diskFreeGb": 157.5,
     "diskUsedPct": 83.0
   },
