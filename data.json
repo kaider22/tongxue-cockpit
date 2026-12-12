@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-12 12:10:20",
+  "updatedAt": "2026-12-12 12:10:41",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 3812917,
-    "doctors": 3347645,
-    "students": 465272,
+    "total": 3813041,
+    "doctors": 3347739,
+    "students": 465302,
     "grassroots": 418248,
     "nsfc": 146407,
     "sent": 0,
@@ -1743,7 +1743,7 @@
       "name": "反重力 AI 算力池",
       "status": "运行充裕",
       "metric": "双子星5小时余 97.3% · 周余 99.1%",
-      "sub": "克劳德/GPT周余 100.0% · 本周调用 66 次（折合 $3.59）",
+      "sub": "克劳德/GPT周余 100.0% · 本周调用 70 次（折合 $3.76）",
       "pct": 97.3
     },
     {
@@ -1765,8 +1765,8 @@
     "rem5h": 97.3,
     "remWeek": 99.1,
     "claudeWeek": 100.0,
-    "weeklyCostUsd": 3.59,
-    "weeklyCalls": 66,
+    "weeklyCostUsd": 3.76,
+    "weeklyCalls": 70,
     "updatedAt": "12:10"
   },
   "processes": [
@@ -1792,10 +1792,10 @@
     }
   ],
   "host": {
-    "cpuPct": 58.2,
-    "memPct": 98.6,
-    "diskFreeGb": 151.5,
-    "diskUsedPct": 83.6
+    "cpuPct": 32.0,
+    "memPct": 89.7,
+    "diskFreeGb": 152.5,
+    "diskUsedPct": 83.5
   },
   "jobs": [
     {
