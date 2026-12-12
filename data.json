@@ -1,176 +1,176 @@
 {
-  "updatedAt": "2026-12-12 16:52:18",
+  "updatedAt": "2026-12-12 16:54:15",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 3921119,
-    "doctors": 3427964,
-    "students": 493155,
-    "grassroots": 423825,
-    "nsfc": 158119,
+    "total": 3922030,
+    "doctors": 3428570,
+    "students": 493460,
+    "grassroots": 423878,
+    "nsfc": 158163,
     "sent": 0,
-    "ratePerMin": 17,
-    "etaHours": 5959.7,
+    "ratePerMin": 229,
+    "etaHours": null,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 785039,
-        "students": 149864,
-        "total": 934903
+        "doctors": 785094,
+        "students": 149922,
+        "total": 935016
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 573196,
-        "students": 88181,
-        "total": 661377
+        "doctors": 573299,
+        "students": 88209,
+        "total": 661508
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 359698,
-        "students": 53845,
-        "total": 413543
+        "doctors": 359747,
+        "students": 53850,
+        "total": 413597
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 223867,
-        "students": 12546,
-        "total": 236413
+        "doctors": 223876,
+        "students": 12547,
+        "total": 236423
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 180436,
-        "students": 8586,
-        "total": 189022
+        "doctors": 180453,
+        "students": 8597,
+        "total": 189050
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 181131,
-        "students": 7026,
-        "total": 188157
+        "doctors": 181152,
+        "students": 7028,
+        "total": 188180
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 166269,
-        "students": 11016,
-        "total": 177285
+        "doctors": 166296,
+        "students": 11017,
+        "total": 177313
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 93017,
-        "students": 45123,
-        "total": 138140
+        "doctors": 93029,
+        "students": 45137,
+        "total": 138166
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 117636,
-        "students": 16755,
-        "total": 134391
+        "doctors": 117660,
+        "students": 16759,
+        "total": 134419
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 122263,
-        "students": 6019,
-        "total": 128282
+        "doctors": 122269,
+        "students": 6022,
+        "total": 128291
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 110996,
+        "doctors": 111006,
         "students": 10785,
-        "total": 121781
+        "total": 121791
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 88426,
-        "students": 19362,
-        "total": 107788
+        "doctors": 88447,
+        "students": 19366,
+        "total": 107813
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 74082,
-        "students": 5315,
-        "total": 79397
+        "doctors": 74088,
+        "students": 5317,
+        "total": 79405
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 64713,
-        "students": 6574,
-        "total": 71287
+        "doctors": 64716,
+        "students": 6577,
+        "total": 71293
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 60834,
-        "students": 10269,
-        "total": 71103
+        "doctors": 60836,
+        "students": 10271,
+        "total": 71107
       },
       {
         "key": "kr",
         "name": "韩国",
         "doctors": 54746,
-        "students": 11121,
-        "total": 65867
+        "students": 11123,
+        "total": 65869
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 40942,
-        "students": 7090,
-        "total": 48032
+        "doctors": 40946,
+        "students": 7096,
+        "total": 48042
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 33664,
-        "students": 4539,
-        "total": 38203
+        "doctors": 33667,
+        "students": 4541,
+        "total": 38208
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 30447,
-        "students": 5740,
-        "total": 36187
+        "doctors": 30461,
+        "students": 5744,
+        "total": 36205
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 14582,
+        "doctors": 14583,
         "students": 3927,
-        "total": 18509
+        "total": 18510
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 15532,
-        "students": 2615,
-        "total": 18147
+        "doctors": 15540,
+        "students": 2620,
+        "total": 18160
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 12162,
+        "doctors": 12164,
         "students": 1999,
-        "total": 14161
+        "total": 14163
       },
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 12148,
+        "doctors": 12151,
         "students": 1453,
-        "total": 13601
+        "total": 13604
       },
       {
         "key": "vn",
@@ -182,16 +182,16 @@
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 3088,
-        "students": 2192,
-        "total": 5280
+        "doctors": 3109,
+        "students": 2197,
+        "total": 5306
       },
       {
         "key": "ph",
         "name": "菲律宾",
-        "doctors": 2469,
+        "doctors": 2470,
         "students": 437,
-        "total": 2906
+        "total": 2907
       },
       {
         "key": "other",
@@ -1872,7 +1872,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-12 16:45:22",
+    "updatedAt": "2026-12-12 16:53:26",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -2036,25 +2036,172 @@
       ]
     },
     "workspace": {
-      "totalFiles": 0,
+      "totalFiles": 58,
       "pillars": [
         {
           "title": "医学科研 AI 知识库与技能 SOP",
           "tag": "核心知识底座",
-          "count": 0,
-          "items": []
+          "count": 32,
+          "items": [
+            {
+              "name": "24-国外医疗AI案例深度拆解.md",
+              "type": "file",
+              "url": "https://klow2l3q79.feishu.cn/file/SlOibgU2moUYJBxJ4njcySKinad",
+              "modified_time": "1792211703"
+            },
+            {
+              "name": "OpenClaw Medical Skills · 全球最大开源医学AI技能库（869个）",
+              "type": "doc",
+              "url": "https://my.feishu.cn/docx/QHgUdApzQoR0Fkx2G0mcnlaEnsh",
+              "modified_time": "2026-10-15T13:30:59+08:00"
+            },
+            {
+              "name": "仝学-ai教程",
+              "type": "wiki",
+              "url": "https://klow2l3q79.feishu.cn/wiki/QFsOwOaJhifSDkkXKnRcqTGVn8O",
+              "modified_time": "2026-10-20T19:15:54+08:00"
+            },
+            {
+              "name": "仝学笔记索引",
+              "type": "doc",
+              "url": "https://my.feishu.cn/base/UfZib0OuhaKfGdse43rcx24Ankb",
+              "modified_time": "2026-09-15T13:06:01+08:00"
+            },
+            {
+              "name": "医疗科研 Skill 结构化手册｜Codex 适配版、专业 SOP 与实测结果",
+              "type": "docx",
+              "url": "https://klow2l3q79.feishu.cn/docx/DudOdFM2soAdWOxYlmOcHCIBnNe",
+              "modified_time": "1792388277"
+            },
+            {
+              "name": "医疗科研 Skill 修改后原文｜临床照护/个人健康或非科研",
+              "type": "docx",
+              "url": "https://klow2l3q79.feishu.cn/docx/SlwHdqBWIoF6MAxFoKMcAjZinLg",
+              "modified_time": "1792217847"
+            },
+            {
+              "name": "医疗科研 Skill 修改后原文｜实验设计与湿实验",
+              "type": "docx",
+              "url": "https://klow2l3q79.feishu.cn/docx/EKPJdllyvojNs4xa02LctBl7nQh",
+              "modified_time": "1792217817"
+            },
+            {
+              "name": "医疗科研 Skill 修改后原文｜科研写作与可视化（1/2）",
+              "type": "docx",
+              "url": "https://klow2l3q79.feishu.cn/docx/GNWOdaimnogqWZxFz6zcJX9cnbd",
+              "modified_time": "1792217822"
+            }
+          ]
         },
         {
           "title": "宁夏 ISO 15189 医院检验科交付项目",
           "tag": "医院标杆项目",
-          "count": 0,
-          "items": []
+          "count": 13,
+          "items": [
+            {
+              "name": "ISO15189认可推行流程图",
+              "type": "apps",
+              "url": "https://klow2l3q79.feishu.link/app/app_17kk6ybbcma",
+              "modified_time": "1796723929"
+            },
+            {
+              "name": "宁夏15189 流程计划×准则条款 覆盖比对与缺项清单",
+              "type": "sheet",
+              "url": "https://klow2l3q79.feishu.cn/sheets/S3Y3s7lqZhpMIctSh3JcMIHbn2b",
+              "modified_time": "1796722795"
+            },
+            {
+              "name": "宁夏15189认可交付—数据缺口与资料收集清单",
+              "type": "sheet",
+              "url": "https://klow2l3q79.feishu.cn/sheets/RWeDsZKArhKSWit68p1caI15nPf",
+              "modified_time": "1796721788"
+            },
+            {
+              "name": "系统与 15189 交付文件对齐核查：待修改清单",
+              "type": "docx",
+              "url": "https://klow2l3q79.feishu.cn/docx/IoxXdaPF1olihXxKIZxcorJanGc",
+              "modified_time": "1796717615"
+            },
+            {
+              "name": "数据闭环方案：AI 填报、模板比对与院方校对",
+              "type": "docx",
+              "url": "https://klow2l3q79.feishu.cn/docx/AGBvdtaZXo4rRzxDqpecjUyhnvd",
+              "modified_time": "1796715657"
+            },
+            {
+              "name": "宁夏 15189 收到材料通读报告",
+              "type": "docx",
+              "url": "https://klow2l3q79.feishu.cn/docx/D9ladKYtlokmd0x7oyicXn85nRb",
+              "modified_time": "1796715087"
+            },
+            {
+              "name": "自查表怎么填：125 条自查项的分工与写法",
+              "type": "docx",
+              "url": "https://klow2l3q79.feishu.cn/docx/IMpedmnraoYtKkx4YDBctWxpnOb",
+              "modified_time": "1796713389"
+            },
+            {
+              "name": "质量手册资料收集表（院方填写版）",
+              "type": "docx",
+              "url": "https://klow2l3q79.feishu.cn/docx/CaYzdSSbmoAJCPxee1ZcKGuDnKf",
+              "modified_time": "1796713061"
+            }
+          ]
         },
         {
           "title": "海外拓客与历史多行业作战资产",
           "tag": "历史复盘资产",
-          "count": 0,
-          "items": []
+          "count": 12,
+          "items": [
+            {
+              "name": "海外过滤器销售作战中心 / Overseas Filter Sales OS",
+              "type": "folder",
+              "url": "https://klow2l3q79.feishu.cn/drive/folder/Hu68f8LPGlcrbAdZ8JQcApIAnLd",
+              "modified_time": "1782279472"
+            },
+            {
+              "name": "飞书 aily",
+              "type": "folder",
+              "url": "https://klow2l3q79.feishu.cn/drive/folder/LsX7fNlGnl2Q2qd9FdYcTv02ntg",
+              "modified_time": "1781941772"
+            },
+            {
+              "name": "蓝城机电",
+              "type": "folder",
+              "url": "https://klow2l3q79.feishu.cn/drive/folder/KkSufZbAWlI9SEdYCWmcNpg6nqf",
+              "modified_time": "1778572850"
+            },
+            {
+              "name": "神农耘村播班 · 单人独立操作落地练习手册（炎陵·自源村版）",
+              "type": "docx",
+              "url": "https://klow2l3q79.feishu.cn/docx/IDlednc2ko5KAxxgHXJcWLminZd",
+              "modified_time": "1796724955"
+            },
+            {
+              "name": "农产品短视频运营全流程教程：从0做账号到线上卖货",
+              "type": "docx",
+              "url": "https://klow2l3q79.feishu.cn/docx/SnDed9IYooF3wFxtRk8cw21enHe",
+              "modified_time": "1796719923"
+            },
+            {
+              "name": "科百特产品数据库",
+              "type": "bitable",
+              "url": "https://klow2l3q79.feishu.cn/base/PPzFbEqkbaVUn6s56VgcveJPnsb",
+              "modified_time": "1782314771"
+            },
+            {
+              "name": "美埃中国网站数据",
+              "type": "bitable",
+              "url": "https://klow2l3q79.feishu.cn/base/WI0UbclECaOJGns4c9mcQbNznYc",
+              "modified_time": "1782314587"
+            },
+            {
+              "name": "海外过滤器客户开发表",
+              "type": "bitable",
+              "url": "https://klow2l3q79.feishu.cn/base/JdnRbQ2RqaLMuesFiTfch6brnHf",
+              "modified_time": "1782275873"
+            }
+          ]
         }
       ]
     },
@@ -2070,37 +2217,37 @@
   "aiAdvice": [
     {
       "level": "立即执行",
-      "area": "小红书",
-      "title": "发布MedGemma与SCI图文",
-      "detail": "小红书高点击率，发布12篇MedGemma与SCI图文，提升曝光与互动，今日转化"
+      "area": "飞机私域",
+      "title": "私信跟进4位真实需求买家",
+      "detail": "已精准私信4位真实需求买家，今日需1对1跟进转化，加速成交。"
     },
     {
       "level": "立即执行",
-      "area": "飞机私域",
-      "title": "私信买家1对1",
-      "detail": "精准私信4位真实需求买家，提供双语资料，促进转化，今日执行"
-    },
-    {
-      "level": "今日转化",
       "area": "腾讯视频号",
-      "title": "发布3D科普视频",
-      "detail": "已发2条视频高转发，今日发布2条定时视频，利用微信社交强转发，今日转化"
+      "title": "优化视频号内容发布策略",
+      "detail": "视频号高转发率，今日需优化内容，增加互动，提升粉丝粘性。"
     },
     {
       "level": "今日转化",
-      "area": "抖音",
-      "title": "优化互动率",
-      "detail": "优化新作互动率，增加转发，今日转化"
+      "area": "小红书",
+      "title": "发布MedGemma与SCI图文草稿",
+      "detail": "草稿箱已备12篇MedGemma与SCI图文草稿，今日应发布以增曝光。"
     },
     {
       "level": "明日排期",
+      "area": "B站",
+      "title": "调整视频分区与内容策略",
+      "detail": "B站视频存在5大硬伤，明日需调整分区，优化内容，提升互动率。"
+    },
+    {
+      "level": "漏斗修复",
       "area": "油管",
-      "title": "打通导流漏斗",
-      "detail": "优化短视频向长视频导流，提升长视频播放，明日排期"
+      "title": "打通短视频向长视频导流",
+      "detail": "油管短视频已起量，需修复导流漏斗，推动长视频播放增长。"
     }
   ],
   "radar": {
-    "updatedAt": "2026-12-12 15:07:52",
+    "updatedAt": "2026-12-12 16:52:37",
     "topJournals": [
       {
         "pmid": "41421837",
@@ -2108,7 +2255,7 @@
         "date": "2026 Dec 20",
         "title": "The need for metabolic health stratification in global obesity forecasts - Authors' reply",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41421837/",
-        "hook": "45岁微胖谢顶急诊老医生：我每天都在和肥胖赛跑，却成了它的缩影",
+        "hook": "45岁微胖谢顶急诊老医生：我每天都在跟肥胖和代谢病打交道，却成了它们的活教材",
         "zhTitle": "全球肥胖预测需区分代谢健康"
       },
       {
@@ -2117,8 +2264,17 @@
         "date": "2026 Dec 20",
         "title": "Oral small-molecule GLP-1 receptor agonist for type 2 diabetes and obesity",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41421831/",
-        "hook": "45岁微胖谢顶急诊老医生：每天面对病人，自己却成了药效实验品",
-        "zhTitle": "口服GLP-1受体激动剂治疗2型糖尿病和肥胖"
+        "hook": "45岁微胖谢顶急诊老医生：每天面对生死，却败在了体重和血糖上",
+        "zhTitle": "口服小分子GLP-1受体激动剂治疗2型糖尿病和肥胖"
+      },
+      {
+        "pmid": "41275875",
+        "journal": "Lancet",
+        "date": "2026 Dec 20",
+        "title": "Orforglipron, an oral small-molecule GLP-1 receptor agonist, for the treatment of obesity in people with type 2 diabetes (ATTAIN-2): a phase 3, double-blind, randomised, multicentre, placebo-controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41275875/",
+        "hook": "45岁微胖谢顶急诊老医生：天天给病人开药，自己却成了新药试验对象",
+        "zhTitle": "口服小分子GLP-1受体激动剂或forglipron治疗2型糖尿病肥胖"
       },
       {
         "pmid": "41207308",
@@ -2126,8 +2282,8 @@
         "date": "2026 Dec 20",
         "title": "Amylin and the renin-angiotensin system: risk or opportunity in amylin-based therapy?",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41207308/",
-        "hook": "45岁微胖谢顶急诊老医生：每天研究别人，却忘了自己也是患者",
-        "zhTitle": "胰岛素相关系统与治疗风险机遇"
+        "hook": "45岁微胖谢顶急诊老医生：天天讲药理，自己却成了胰岛素相关病的活例子",
+        "zhTitle": "胰岛素相关肽与肾素-血管紧张素系统：风险还是机遇？"
       },
       {
         "pmid": "43166499",
@@ -2135,8 +2291,8 @@
         "date": "2026 Dec 12",
         "title": "Survodutide and the heart: cardiovascular safety established but MACE reduction unproven",
         "url": "https://pubmed.ncbi.nlm.nih.gov/43166499/",
-        "hook": "45岁微胖谢顶急诊老医生：新药安全，但离治愈我还有多远",
-        "zhTitle": "Survodutide心血管安全性确立但未减少MACE"
+        "hook": "45岁微胖谢顶急诊老医生：天天给病人讲心血管安全，自己却成了临床试验的活案例",
+        "zhTitle": "Survodutide与心脏：心血管安全性确立但未证明能减少主要不良事件"
       }
     ],
     "cnViral": [
@@ -2154,7 +2310,7 @@
         "tag": "抖音/视频号爆款对标",
         "title": "實習醫生第一天值夜班，全院主任心高高懸起，只因我一進急診室疑難雜症全自動迎刃而解！🩺🏥💥",
         "author": "世界短劇",
-        "viewsText": "45,857次观看",
+        "viewsText": "45,858次观看",
         "url": "https://www.youtube.com/watch?v=cD8JcUZVP_o",
         "zhTitle": "实习医生第一天值夜班，全院主任心高高悬起，只因我一进急诊室疑难杂症全自动迎刃而解！"
       },
@@ -2173,8 +2329,8 @@
         "source": "海外论坛求助",
         "sender": "u/PizzaNaan_",
         "text": "IMG with no research experience: Where do I start? — Hi everyone. I'm an IMG aiming for IM. I've never done re",
-        "advice": "从文献回顾开始，选择感兴趣的领域",
-        "zhText": "无科研经验的IMG如何开始",
+        "advice": "建议从文献综述开始，了解领域热点",
+        "zhText": "非科研背景的医学生不知如何开始研究",
         "isBuyer": true
       },
       {
@@ -2182,28 +2338,28 @@
         "sender": "u/Fun_Row_9945",
         "text": "Why do people in medicine gatekeep sm — I’ve noticed since I stated med school and especially during my UMSLE ",
         "advice": "适合做成 YouTube/X 英文教程并附免费模板导流 @MedPaperLab",
-        "zhText": "医学领域的壁垒问题",
+        "zhText": "抱怨医学界的排他性行为",
         "isBuyer": false
       },
       {
         "source": "海外论坛求助",
         "sender": "u/anaesthesia-doc96",
         "text": "Advice please — I’m a 2020 graduate img wondering whether to give Usmle. Have a few gap years and zero researc",
-        "advice": "考虑未来职业规划，决定是否参加",
-        "zhText": "2020届IMG是否参加USMLE",
+        "advice": "建议先参与小规模研究项目",
+        "zhText": "毕业多年未从事科研，考虑是否参加USMLE",
         "isBuyer": true
       },
       {
         "source": "海外论坛求助",
         "sender": "u/PrintOptimal6941",
         "text": "GI research — Looking for people interested in GI research! Hey everyone! I’m looking to connect with a few pe",
-        "advice": "明确研究方向，发布具体合作需求",
-        "zhText": "寻找胃肠病研究伙伴",
+        "advice": "建议明确研究方向，积极参加学术会议",
+        "zhText": "寻找胃肠研究合作伙伴",
         "isBuyer": true
       }
     ],
     "localizedBy": "本机免费模型 qwen2.5:14b",
-    "localizedAt": "2026-12-12 15:09"
+    "localizedAt": "2026-12-12 16:53"
   },
   "medgemma": {
     "model": "谷歌开源医疗多模态大模型 MedGemma 2（26B 混合专家版）",
@@ -2289,8 +2445,8 @@
     }
   ],
   "host": {
-    "cpuPct": 41.2,
-    "memPct": 70.0,
+    "cpuPct": 27.9,
+    "memPct": 35.0,
     "diskFreeGb": 166.9,
     "diskUsedPct": 82.0
   },
