@@ -148,7 +148,7 @@
 
   /* 左侧下方：特斯拉车机悬浮快控卡 */
   .left-cards { display: flex; flex-direction: column; gap: 12px; }
-  /* 左侧中部：9 大平台实时车道（真实数据） */
+  /* 左侧中部：10 大平台实时车道（真实数据） */
   .lane-wrap { flex: 1; min-height: 0; overflow: hidden; margin: 14px 0; display: flex; flex-direction: column; }
   #laneList { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
   .lane-hd { font-size: 12px; color: var(--text-2); display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
@@ -292,7 +292,7 @@
   .adv-area { font-size: 12px; color: var(--muted); }
   .adv-detail { font-size: 13px; color: var(--text-2); line-height: 1.58; }
 
-  /* 9大社媒矩阵卡片 */
+  /* 10大社媒矩阵卡片 */
   .social-card {
     background: var(--card);
     border-radius: var(--r);
@@ -520,7 +520,7 @@
       </div>
 
       <div class="lane-wrap">
-        <div class="lane-hd"><span>9 大平台实时车道</span><span id="laneSum">--</span></div>
+        <div class="lane-hd"><span>10 大平台实时车道</span><span id="laneSum">--</span></div>
         <div id="laneList"></div>
       </div>
 
@@ -692,7 +692,7 @@ function renderRight() {
 
     body.innerHTML = `
       <div class="grid-4">
-        <div class="stat-tile"><div class="st-k">9大社媒矩阵</div><div class="st-v num">6内 + 3外</div><div class="st-s">${(() => { const P = (d.egoSocial||{}).platforms||{}; const f = ["douyin","xhs","bili","channels","wechat_oa","zhihu","youtube","x"].reduce((a,k)=>a+((P[k]||{}).fans ?? (P[k]||{}).subs ?? (P[k]||{}).users ?? (P[k]||{}).followers ?? 0),0); return `8平台粉丝合计 ${f} · 后台实采 ${(d.egoSocial||{}).capturedAt||"--"}`; })()}</div></div>
+        <div class="stat-tile"><div class="st-k">10大社媒矩阵</div><div class="st-v num">6内 + 4外</div><div class="st-s">${(() => { const P = (d.egoSocial||{}).platforms||{}; const f = ["douyin","xhs","bili","channels","wechat_oa","zhihu","youtube","x","linkedin"].reduce((a,k)=>a+((P[k]||{}).fans ?? (P[k]||{}).subs ?? (P[k]||{}).users ?? (P[k]||{}).followers ?? 0),0); return `9平台粉丝合计 ${f} · 后台实采 ${(d.egoSocial||{}).capturedAt||"--"}`; })()}</div></div>
         <div class="stat-tile"><div class="st-k">双谷歌老号外发</div><div class="st-v num">${fmt(out.total)} 封</div><div class="st-s">今日 ${out.today}/120 · 10语种直达</div></div>
         <div class="stat-tile"><div class="st-k">飞机私域转化</div><div class="st-v num">${fmt(tg.reachJoined)} 人</div><div class="st-s">${tg.joinedCount}核心群 · ${(d.tgBuyers||[]).length}买家1对1</div></div>
         <div class="stat-tile"><div class="st-k">谷歌医疗大模型</div><div class="st-v num">4 / 4 全中</div><div class="st-s">55.8词/秒 · 数据零出院</div></div>
@@ -711,7 +711,7 @@ function renderRight() {
           </div>`).join("")}
       </div>
 
-      <div class="sec-title wide-only">9 大平台诊断与下一步<span>点击底部「9大社媒」看全部诊断</span></div>
+      <div class="sec-title wide-only">10 大平台诊断与下一步<span>点击底部「9大社媒」看全部诊断</span></div>
       <div class="grid-3 wide-only">
         ${(d.socialMatrix || []).map(s => `
           <div class="social-card">
@@ -732,8 +732,8 @@ function renderRight() {
   }
 
   else if (TAB === "social") {
-    titleEl.textContent = "9大社交媒体实时矩阵与运营建议";
-    subEl.textContent = "国内 6 平台（抖音/小红书/B站/视频号/公众号/知乎）+ 海外 3 平台（油管/飞机/X）";
+    titleEl.textContent = "10大社交媒体实时矩阵与运营建议";
+    subEl.textContent = "国内 6 平台（抖音/小红书/B站/视频号/公众号/知乎）+ 海外 4 平台（油管/飞机/X/领英）";
     body.innerHTML = `
       <div class="grid-3">
         ${(d.socialMatrix || []).map(s => `
