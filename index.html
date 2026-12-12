@@ -587,6 +587,10 @@
         <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg>
         全球学者库
       </button>
+      <button class="nav-btn" data-tab="feishu" onclick="switchTab('feishu')">
+        <svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z"/><path d="M4 10h16M10 10v10"/></svg>
+        飞书云端库
+      </button>
       <button class="nav-btn" data-tab="medgemma" onclick="switchTab('medgemma')">
         <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
         医疗大模型
@@ -1340,8 +1344,8 @@ function renderOverview(d) {
                 <div class="prog-doc" id="progDocBar" style="width:${docPct.toFixed(2)}%"></div>
                 <div class="prog-stu" id="progStuBar" style="width:${stuPct.toFixed(2)}%"></div>
               </div>
-              <div class="ck-sub num" style="display:flex;justify-content:space-between;">
-                <span>基层医生 ${fmt(crm.grassroots)}</span>
+              <div class="ck-sub num" style="display:flex;justify-content:space-between;align-items:center;">
+                <span>基层医生 ${fmt(crm.grassroots)} · <a href="javascript:void(0)" onclick="event.stopPropagation();switchTab('feishu')" style="color:var(--cyan);text-decoration:none;">飞书云端 ${(d.feishuCloud&&d.feishuCloud.workspace)?d.feishuCloud.workspace.totalFiles:58} 资产 →</a></span>
                 <span id="syncSub">最近同步 ${(d.updatedAt || "").slice(11, 16)}</span>
               </div>
             </div>
@@ -1544,6 +1548,82 @@ function renderSubView(d) {
             <div style="display:flex;flex-direction:column;gap:14px;">
               <div class="glass panel stagger" style="--i:1"><div class="ph"><span class="ph-title">飞机 1v1 真实需求买家（${buyers.length}位）</span></div>${buyers.map(b=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-sub);font-size:14px;"><span>${b.name}</span><span class="tag emerald">已私信跟进</span></div>`).join("")}</div>
               <div class="glass panel stagger" style="--i:2"><div class="ph"><span class="ph-title">双谷歌老号发信实盘（累计 ${fmt(out.total)} 封）</span></div>${Object.entries(out.accounts||{}).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-sub);font-size:14px;"><span>${k}</span><span class="num">累计 ${v.total} 封 · 今日 ${v.today} 封</span></div>`).join("")}</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  } else if (TAB === "feishu") {
+    const fc = d.feishuCloud || {}, crm = fc.crm || {}, cnt = crm.counts || {};
+    const ws = fc.workspace || {}, pillars = ws.pillars || [], gd = fc.gdriveBackup || {};
+    const recentInt = crm.recentInteractions || [], supp = crm.suppression || [], clients = crm.recentClients || [];
+    root.innerHTML = `
+      <div class="subview">
+        <div class="ph">
+          <span class="ph-title" style="font-size:22px;">飞书云端 CRM 多维表格 · 历史项目与知识库中枢</span>
+          <span class="ph-sub">账号：${fc.user || "罗辉"} · 已授权直连 · 最近同步 ${fc.updatedAt || "--"}</span>
+        </div>
+        <div class="subview-body">
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="glass glass-hover c-kpi stagger" style="--i:0;--accent:var(--cyan);">
+              <div class="ck-top"><span>飞书多维表格 · 外发触达流水</span><span class="tag emerald">云端实时</span></div>
+              <div class="ck-num num">${fmt(cnt.interactions || 0)}</div>
+              <div class="ck-sub" style="display:flex;justify-content:space-between;"><span>黑名单 ${cnt.suppression||0} · 商机 ${cnt.clients||0} · 成交 ${cnt.orders||0}</span>${crm.url ? `<a href="${crm.url}" target="_blank" style="color:var(--cyan);text-decoration:none;font-weight:600;">打开飞书CRM →</a>` : ""}</div>
+            </div>
+            <div class="glass glass-hover c-kpi stagger" style="--i:1;--accent:var(--indigo);">
+              <div class="ck-top"><span>飞书自建知识库与历史项目</span><span class="tag cyan">已盘点</span></div>
+              <div class="ck-num num">${fmt(ws.totalFiles || 0)}</div>
+              <div class="ck-sub">医学科研SOP · 宁夏15189 · 海外拓客资产</div>
+            </div>
+            <div class="glass glass-hover c-kpi stagger" style="--i:2;--accent:var(--emerald);">
+              <div class="ck-top"><span>30TB 谷歌云盘全量防丢热备</span><span class="tag emerald">${gd.coldPoolFileId ? "已上云" : "同步中"}</span></div>
+              <div class="ck-num num">30 TB</div>
+              <div class="ck-sub" style="display:flex;justify-content:space-between;"><span>${gd.schedule || "每日 03:30 自动热备"}</span>${gd.folderUrl ? `<a href="${gd.folderUrl}" target="_blank" style="color:var(--emerald);text-decoration:none;font-weight:600;">查看云盘 →</a>` : ""}</div>
+            </div>
+            <div class="glass glass-hover c-kpi stagger" style="--i:3;--accent:var(--gold);">
+              <div class="ck-top"><span>双云端防丢与防重发机制</span><span class="tag gold">零漏记</span></div>
+              <div class="ck-num num">4 表 + 2 看板</div>
+              <div class="ck-sub">群发/巡检自动写飞书 · 退订强制拦截</div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:16px;">
+            ${pillars.map((pl, idx) => `
+              <div class="glass panel stagger" style="--i:${idx+4};">
+                <div class="ph"><span class="ph-title">${pl.title}</span><span class="tag ${idx===0?'cyan':idx===1?'emerald':'gold'}">${pl.count} 份</span></div>
+                <div class="rad-stack">
+                  ${(pl.items || []).map(it => `
+                    <div class="rad-mini" style="padding:9px 12px;">
+                      <div class="rm-top"><span>${(it.type || "doc").toUpperCase()}</span><span style="color:var(--cyan);">直达飞书 ↗</span></div>
+                      <a class="rm-title" href="${it.url}" target="_blank" style="font-size:14px;">${it.name}</a>
+                    </div>`).join("")}
+                </div>
+              </div>`).join("")}
+          </div>
+
+          <div class="grid-2">
+            <div class="glass panel stagger" style="--i:7;">
+              <div class="ph"><span class="ph-title">飞书 CRM 最新医生触达查询（Top ${recentInt.length}）</span>${crm.url ? `<a class="ph-link" href="${crm.url}" target="_blank">在飞书打开完整 139 条 →</a>` : ""}</div>
+              ${recentInt.map(r => `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border-sub);font-size:13px;">
+                  <div style="min-width:0;flex:1;">
+                    <div style="color:var(--text);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.name || "医生"} <span style="color:var(--muted);font-weight:400;">(${r.contact})</span></div>
+                    <div style="color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.subject}</div>
+                  </div>
+                  <div style="text-align:right;flex-shrink:0;">
+                    <span class="tag ${r.outcome==='已送达'?'emerald':r.outcome==='客户已回复'?'cyan':'rose'}">${r.outcome || "已送达"}</span>
+                    <div style="font-size:11px;color:var(--muted);margin-top:3px;" class="num">${(r.time||"").slice(0,16)}</div>
+                  </div>
+                </div>`).join("")}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="glass panel stagger" style="--i:8;">
+                <div class="ph"><span class="ph-title">高意向商机与客户问题跟进（${cnt.clients || 0} 位）</span><span class="tag cyan">商机漏斗看板</span></div>
+                ${clients.length ? clients.map(c => `<div style="padding:9px 0;border-bottom:1px solid var(--border-sub);font-size:13px;"><strong>${c.name}</strong> · <span class="tag emerald">${c.stage}</span> · ${c.notes}</div>`).join("") : `<div style="padding:14px 4px;font-size:13px;color:var(--muted);line-height:1.6;">当前等待每日 09:30 双邮箱 + Telegram Bot 巡检自动捕获新回复商机；你也可以直接在手机飞书「商机漏斗看板」手动新增客户问题，大屏每 30 分钟自动同步。</div>`}
+              </div>
+              <div class="glass panel stagger" style="--i:9;">
+                <div class="ph"><span class="ph-title">全渠道退订与硬退信黑名单（${supp.length} 条 · 严禁重发）</span><span class="tag rose">硬拦截生效</span></div>
+                ${supp.map(s => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-sub);font-size:13px;"><span class="num">${s.email}</span><span class="tag ${s.reason.includes('退订')?'rose':'gold'}">${s.reason}</span></div>`).join("")}
+              </div>
             </div>
           </div>
         </div>
