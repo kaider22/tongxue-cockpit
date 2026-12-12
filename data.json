@@ -1,120 +1,120 @@
 {
-  "updatedAt": "2026-12-12 21:01:33",
+  "updatedAt": "2026-12-12 21:03:50",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 4061895,
-    "doctors": 3532002,
-    "students": 529893,
-    "grassroots": 430504,
-    "nsfc": 173919,
+    "total": 4062964,
+    "doctors": 3532763,
+    "students": 530201,
+    "grassroots": 430605,
+    "nsfc": 174007,
     "sent": 0,
-    "ratePerMin": 271,
-    "etaHours": 365.2,
+    "ratePerMin": 384,
+    "etaHours": 257.7,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 813150,
-        "students": 163070,
-        "total": 976220
+        "doctors": 813293,
+        "students": 163186,
+        "total": 976479
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 590985,
-        "students": 95687,
-        "total": 686672
+        "doctors": 591192,
+        "students": 95766,
+        "total": 686958
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 369523,
-        "students": 57651,
-        "total": 427174
+        "doctors": 369564,
+        "students": 57669,
+        "total": 427233
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 230117,
-        "students": 13107,
-        "total": 243224
+        "doctors": 230146,
+        "students": 13111,
+        "total": 243257
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 184940,
-        "students": 9333,
-        "total": 194273
+        "doctors": 184975,
+        "students": 9340,
+        "total": 194315
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 185121,
-        "students": 7392,
-        "total": 192513
+        "doctors": 185146,
+        "students": 7393,
+        "total": 192539
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 170607,
-        "students": 11835,
-        "total": 182442
+        "doctors": 170674,
+        "students": 11838,
+        "total": 182512
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 95510,
-        "students": 46642,
-        "total": 142152
+        "doctors": 95539,
+        "students": 46668,
+        "total": 142207
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 120543,
-        "students": 17719,
-        "total": 138262
+        "doctors": 120578,
+        "students": 17726,
+        "total": 138304
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 127089,
+        "doctors": 127110,
         "students": 6453,
-        "total": 133542
+        "total": 133563
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 114800,
-        "students": 11135,
-        "total": 125935
+        "doctors": 114818,
+        "students": 11136,
+        "total": 125954
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 91578,
-        "students": 21042,
-        "total": 112620
+        "doctors": 91614,
+        "students": 21060,
+        "total": 112674
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 75720,
-        "students": 5755,
-        "total": 81475
+        "doctors": 75723,
+        "students": 5769,
+        "total": 81492
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 66247,
-        "students": 7098,
-        "total": 73345
+        "doctors": 66266,
+        "students": 7101,
+        "total": 73367
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 61909,
-        "students": 10938,
-        "total": 72847
+        "doctors": 61913,
+        "students": 10939,
+        "total": 72852
       },
       {
         "key": "kr",
@@ -126,51 +126,51 @@
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 41976,
-        "students": 7608,
-        "total": 49584
+        "doctors": 41985,
+        "students": 7611,
+        "total": 49596
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 34955,
+        "doctors": 34966,
         "students": 4916,
-        "total": 39871
+        "total": 39882
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 31778,
-        "students": 6032,
-        "total": 37810
+        "doctors": 31786,
+        "students": 6037,
+        "total": 37823
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 14865,
+        "doctors": 14868,
         "students": 4095,
-        "total": 18960
+        "total": 18963
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 16048,
-        "students": 2890,
-        "total": 18938
+        "doctors": 16050,
+        "students": 2892,
+        "total": 18942
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 12643,
+        "doctors": 12656,
         "students": 2096,
-        "total": 14739
+        "total": 14752
       },
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 12376,
+        "doctors": 12379,
         "students": 1576,
-        "total": 13952
+        "total": 13955
       },
       {
         "key": "vn",
@@ -543,8 +543,39 @@
       "k2": "0粉 · 浏览0 · 搜索0 · 采集12-12 20:35",
       "diagnosis": "已完成主页专业改版（品牌头像+1584横幅+定制网址+精选白皮书+提供服务），首条合规动态跑出122次展示。",
       "advice": "按首周手册发布《MedGemma 2 离线AI白皮书》PDF滑动帖与《Case Report避坑》帖，每日合规加15位海外医生/IMG。"
+    },
+    {
+      "id": "web_portal",
+      "name": "官网独立站",
+      "region": "全球",
+      "account": "med.kaixinstudy.cn",
+      "state": "24×7在线",
+      "k1": "1 PV",
+      "l1": "4 篇同步帖 · 1 UV",
+      "k2": "8语(含阿语RTL) · 帖阅读 1 · 线索 0 · zh:1",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 1 PV / 1 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
+      "advice": "把 https://med.kaixinstudy.cn/?lang=ar 放进中东群话术、?lang=en 放进 YouTube/X 简介、?lang=zh 放进知乎/B站置顶，形成全网独立站双向导流闭环。"
     }
   ],
+  "webPortal": {
+    "ok": true,
+    "service": "tongxue-web",
+    "url": "https://med.kaixinstudy.cn/",
+    "languages": 8,
+    "bridge_loaded": true,
+    "web_leads_total": 0,
+    "posts_total": 4,
+    "latest_post": "MedGemma 2 (26B) Offline Clinical Test: 4 Real Cases & What Actually Broke",
+    "page_views": 1,
+    "unique_visitors": 1,
+    "post_reads": 1,
+    "lang_hits": {
+      "zh": 1
+    },
+    "stats_updated_at": "2026-12-12 21:03:14",
+    "utc": "2026-12-12T13:03:33Z",
+    "fetchedAt": "2026-12-12 21:03:33"
+  },
   "egoViral": {
     "capturedAt": "12-12 10:00",
     "keywords": [
@@ -2632,10 +2663,10 @@
     }
   ],
   "host": {
-    "cpuPct": 28.2,
-    "memPct": 25.0,
-    "diskFreeGb": 156.5,
-    "diskUsedPct": 83.1
+    "cpuPct": 100.2,
+    "memPct": 36.0,
+    "diskFreeGb": 157.5,
+    "diskUsedPct": 83.0
   },
   "jobs": [
     {
