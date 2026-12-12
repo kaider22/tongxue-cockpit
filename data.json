@@ -1,120 +1,120 @@
 {
-  "updatedAt": "2026-12-12 14:10:32",
+  "updatedAt": "2026-12-12 14:11:46",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 3883177,
-    "doctors": 3399398,
-    "students": 483779,
-    "grassroots": 422034,
-    "nsfc": 153721,
+    "total": 3883431,
+    "doctors": 3399585,
+    "students": 483846,
+    "grassroots": 422068,
+    "nsfc": 153722,
     "sent": 0,
-    "ratePerMin": 417,
-    "etaHours": 44.6,
+    "ratePerMin": 340,
+    "etaHours": null,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 777475,
-        "students": 146779,
-        "total": 924254
+        "doctors": 777488,
+        "students": 146791,
+        "total": 924279
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 568255,
-        "students": 85969,
-        "total": 654224
+        "doctors": 568314,
+        "students": 85999,
+        "total": 654313
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 356855,
-        "students": 52836,
-        "total": 409691
+        "doctors": 356879,
+        "students": 52841,
+        "total": 409720
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 222073,
+        "doctors": 222093,
         "students": 12359,
-        "total": 234432
+        "total": 234452
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 179254,
-        "students": 8386,
-        "total": 187640
+        "doctors": 179262,
+        "students": 8388,
+        "total": 187650
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 180009,
-        "students": 6906,
-        "total": 186915
+        "doctors": 180011,
+        "students": 6907,
+        "total": 186918
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 164950,
-        "students": 10793,
-        "total": 175743
+        "doctors": 164957,
+        "students": 10797,
+        "total": 175754
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 92295,
-        "students": 44751,
-        "total": 137046
+        "doctors": 92296,
+        "students": 44752,
+        "total": 137048
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 117009,
+        "doctors": 117014,
         "students": 16528,
-        "total": 133537
+        "total": 133542
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 120860,
+        "doctors": 120868,
         "students": 5939,
-        "total": 126799
+        "total": 126807
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 109930,
-        "students": 10694,
-        "total": 120624
+        "doctors": 109935,
+        "students": 10696,
+        "total": 120631
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 87585,
-        "students": 18912,
-        "total": 106497
+        "doctors": 87590,
+        "students": 18917,
+        "total": 106507
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 73615,
+        "doctors": 73624,
         "students": 5206,
-        "total": 78821
+        "total": 78830
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 64262,
-        "students": 6444,
-        "total": 70706
+        "doctors": 64266,
+        "students": 6446,
+        "total": 70712
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 60574,
+        "doctors": 60577,
         "students": 10094,
-        "total": 70668
+        "total": 70671
       },
       {
         "key": "kr",
@@ -126,30 +126,30 @@
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 40774,
+        "doctors": 40778,
         "students": 7019,
-        "total": 47793
+        "total": 47797
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 33130,
+        "doctors": 33131,
         "students": 4398,
-        "total": 37528
+        "total": 37529
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 30109,
-        "students": 5661,
-        "total": 35770
+        "doctors": 30110,
+        "students": 5662,
+        "total": 35772
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 14527,
-        "students": 3912,
-        "total": 18439
+        "doctors": 14528,
+        "students": 3913,
+        "total": 18441
       },
       {
         "key": "th",
@@ -161,37 +161,37 @@
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 12049,
+        "doctors": 12053,
         "students": 1945,
-        "total": 13994
+        "total": 13998
       },
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 12081,
+        "doctors": 12082,
         "students": 1422,
-        "total": 13503
+        "total": 13504
       },
       {
         "key": "vn",
         "name": "越南",
-        "doctors": 5767,
+        "doctors": 5768,
         "students": 883,
-        "total": 6650
+        "total": 6651
       },
       {
         "key": "id",
         "name": "印尼",
         "doctors": 3010,
-        "students": 2129,
-        "total": 5139
+        "students": 2130,
+        "total": 5140
       },
       {
         "key": "ph",
         "name": "菲律宾",
-        "doctors": 2450,
+        "doctors": 2451,
         "students": 431,
-        "total": 2881
+        "total": 2882
       },
       {
         "key": "other",
@@ -493,8 +493,8 @@
       "k1": "0",
       "l1": "关注者",
       "k2": "2回答/1文章/2高热草稿待审 · 更新12-12 13:34",
-      "diagnosis": "首批2篇高流量合规长回答草稿已落盘（瞄准11.2万观《AI医生会取代医生吗》与6189观《医学SCI怎么投》），锁定SCI(11亿)/国自然(3.4亿)/临床研究(4893万)/医学科研(2059万)大盘。",
-      "advice": "待老板审阅《知乎首批高流量回答草稿_20261212.md》后录入知乎草稿箱；后续按周更3篇覆盖国自然函评与专病库实测。"
+      "diagnosis": "已实地学完知乎官方规范(社区/医疗/AI细则)与4题同行拆解并落盘08手册；首批2篇回答升级至v3(过8条门禁)，新挖270万观国自然超级大题。",
+      "advice": "待老板审阅v3草稿后录入知乎草稿箱，并同步借「想法」拉升创作分(当前111/250冲Lv2)，第3篇直接打270万观国自然题。"
     },
     {
       "id": "youtube",
@@ -1850,8 +1850,8 @@
             "fit": "流量过小，勿单押，须挂SCI/医学科研大话题"
           }
         ],
-        "diagnosis": "首批2篇高流量合规长回答草稿已落盘（瞄准11.2万观《AI医生会取代医生吗》与6189观《医学SCI怎么投》），锁定SCI(11亿)/国自然(3.4亿)/临床研究(4893万)/医学科研(2059万)大盘。",
-        "advice": "待老板审阅《知乎首批高流量回答草稿_20261212.md》后录入知乎草稿箱；后续按周更3篇覆盖国自然函评与专病库实测。"
+        "diagnosis": "已实地学完知乎官方规范(社区/医疗/AI细则)与4题同行拆解并落盘08手册；首批2篇回答升级至v3(过8条门禁)，新挖270万观国自然超级大题。",
+        "advice": "待老板审阅v3草稿后录入知乎草稿箱，并同步借「想法」拉升创作分(当前111/250冲Lv2)，第3篇直接打270万观国自然题。"
       }
     }
   },
@@ -2077,10 +2077,10 @@
     }
   ],
   "host": {
-    "cpuPct": 39.8,
-    "memPct": 33.0,
+    "cpuPct": 36.6,
+    "memPct": 32.0,
     "diskFreeGb": 160.7,
-    "diskUsedPct": 82.6
+    "diskUsedPct": 82.7
   },
   "jobs": [
     {
