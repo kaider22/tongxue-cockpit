@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 21:55:49",
+  "updatedAt": "2026-12-12 21:56:23",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
     "total": 4087485,
@@ -8,8 +8,8 @@
     "grassroots": 431934,
     "nsfc": 175957,
     "sent": 0,
-    "ratePerMin": 764,
-    "etaHours": null,
+    "ratePerMin": 1380,
+    "etaHours": 71.4,
     "byCountry": [
       {
         "key": "cn",
@@ -595,8 +595,8 @@
       "pt": 3
     },
     "stats_updated_at": "2026-12-12 21:55:09",
-    "utc": "2026-12-12T13:55:43Z",
-    "fetchedAt": "2026-12-12 21:55:43"
+    "utc": "2026-12-12T13:55:59Z",
+    "fetchedAt": "2026-12-12 21:55:59"
   },
   "azureCloud": {
     "updatedAt": "2026-12-12 21:53:15",
@@ -927,11 +927,11 @@
     {
       "id": "mac",
       "name": "③ 老板主力 Mac 轻载指挥台",
-      "badge": "轻载在线 · 内存 34%",
+      "badge": "轻载在线 · 内存 41%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 28.1% · 硬盘余 155.3G",
+      "spec": "便携决策终端 · CPU 55.6% · 硬盘余 156.3G",
       "telemetry": "当前 5/5 引擎在线 · 明日接入 Windows 后卸载重 IO 任务",
-      "pct": 66.0,
+      "pct": 59.0,
       "role": "全局指挥 + 登录态把关 + 最终拍板",
       "tasks": [
         "Antigravity 1+3 四会话总控指挥（主管 / 素材工厂 / 国内6平台 / 海外4平台）",
@@ -3135,10 +3135,10 @@
     }
   ],
   "host": {
-    "cpuPct": 28.1,
-    "memPct": 34.0,
-    "diskFreeGb": 155.3,
-    "diskUsedPct": 83.2
+    "cpuPct": 55.6,
+    "memPct": 41.0,
+    "diskFreeGb": 156.3,
+    "diskUsedPct": 83.1
   },
   "jobs": [
     {
