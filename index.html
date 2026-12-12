@@ -119,8 +119,13 @@
   }
   .num { font-variant-numeric: tabular-nums; }
 
-  /* ===== 全屏 Three.js WebGL 底层 ===== */
-  #bg3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+  /* ===== 全屏 Three.js WebGL 底层（柔光克制，绝不抢数据视觉） ===== */
+  #bg3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: 0.42; transition: opacity 0.4s ease; }
+  html[data-theme="light"] #bg3d { opacity: 0.25; }
+  html[data-motion="still"] #bg3d { opacity: 0.14; }
+  html[data-motion="still"] *, html[data-motion="still"] *::before, html[data-motion="still"] *::after {
+    animation-play-state: paused !important;
+  }
   .vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: var(--vignette); transition: background 0.45s ease; }
 
   /* ===== 一屏锁定总框架（零滚动） ===== */
@@ -182,12 +187,7 @@
   .eng.on { color: var(--text); }
   .eng.off { color: var(--rose); }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); position: relative; }
-  .eng.on .dot { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
-  .eng.on .dot::after {
-    content: ""; position: absolute; inset: -3px; border-radius: 50%;
-    border: 1px solid var(--emerald); animation: radarPing 2.4s var(--ease-spring) infinite;
-  }
-  @keyframes radarPing { 0% { transform: scale(0.7); opacity: 0.85; } 100% { transform: scale(2.2); opacity: 0; } }
+  .eng.on .dot { background: var(--emerald); box-shadow: 0 0 6px var(--emerald); }
   .eng.off .dot { background: var(--rose); }
 
   .ai-badge {
@@ -225,40 +225,18 @@
   .glass > * { position: relative; z-index: 1; }
   .glass-hover:hover { border-color: var(--border-bright); background: var(--glass-hover); transform: translateY(-1.5px); }
 
-  /* 核心 C 位 360° 极光旋转流光描边 */
-  .glass-hero { background: var(--glass-hero); border: 1px solid transparent; }
-  .glass-hero::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.6px;
-    background: conic-gradient(
-      from var(--beam-angle),
-      rgba(56, 189, 248, 0.14) 0deg,
-      rgba(56, 189, 248, 0.14) 248deg,
-      var(--cyan) 310deg,
-      var(--gold) 345deg,
-      rgba(56, 189, 248, 0.14) 360deg
-    );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
-    pointer-events: none; animation: beamOrbit 6.5s linear infinite; z-index: 2;
-  }
-  @keyframes beamOrbit { to { --beam-angle: 360deg; } }
+  /* 核心 C 位高级静谧微光描边（不旋转炫光，久看不累眼） */
+  .glass-hero { background: var(--glass-hero); border: 1px solid rgba(56, 189, 248, 0.36); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 12px 34px rgba(14, 165, 233, 0.12); }
 
-  /* 交错弹性入场 */
-  .stagger { opacity: 0; transform: translateY(14px) scale(0.992); animation: springEnter 0.42s var(--ease-spring) forwards; animation-delay: calc(var(--i, 0) * 26ms); }
-  @keyframes springEnter { to { opacity: 1; transform: translateY(0) scale(1); } }
+  /* 轻柔入场（无夸张弹跳） */
+  .stagger { opacity: 0; transform: translateY(6px); animation: springEnter 0.28s ease-out forwards; animation-delay: calc(var(--i, 0) * 18ms); }
+  @keyframes springEnter { to { opacity: 1; transform: translateY(0); } }
 
-  /* 液态进度条流光 */
+  /* 静态清晰进度条（去掉反复闪过的扫光条，阅读不晃眼） */
   .prog-track, .geo-bg, .pm-bar { position: relative; overflow: hidden; }
   .prog-doc, .pm-fill { position: relative; overflow: hidden; }
-  .prog-doc::after, .pm-fill::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
-    transform: translateX(-100%); animation: liquidShimmer 3.8s ease-in-out infinite;
-  }
-  @keyframes liquidShimmer { 0% { transform: translateX(-120%); } 55% { transform: translateX(160%); } 100% { transform: translateX(160%); } }
 
-  .num-flash { animation: numGlow 0.9s var(--ease-spring); }
-  @keyframes numGlow { 0% { text-shadow: 0 0 22px var(--cyan); } 100% { text-shadow: none; } }
+  .num-flash { animation: none; }
 
   .tag { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; white-space: nowrap; }
   .tag.rose { background: var(--rose-soft); color: var(--rose-text); border: 1px solid rgba(225, 29, 72, 0.28); }
@@ -461,152 +439,172 @@
     100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25); }
   }
 
-  /* ===== 仝小博 2.0 专属动效 ===== */
-  .pet-arm-wave { animation: armWave 3.2s ease-in-out infinite; transform-origin: 30px 96px; }
-  @keyframes armWave { 0%,100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(12deg) translateY(-3px); } }
-  .pet-tab-float { animation: tabFloat 2.8s ease-in-out infinite; transform-origin: 112px 96px; }
-  @keyframes tabFloat { 0%,100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(-4px) rotate(-3deg); } }
-  .pet-ecg { stroke-dasharray: 48; animation: ecgFlow 2.2s linear infinite; }
-  @keyframes ecgFlow { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
-  .pet-ring-pulse { animation: thrustGlow 2.4s ease-in-out infinite; transform-origin: 70px 144px; }
-  @keyframes thrustGlow { 0%,100% { opacity: 0.55; transform: scaleX(0.92); } 50% { opacity: 0.95; transform: scaleX(1.08); } }
+  /* ===== 3D 盲盒级「小仝」品牌宠物（仝 = 人 + 工 = 人工智能） ===== */
+  .pet-3d-wrap {
+    position: relative; width: 108px; height: 112px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform 0.3s var(--ease-spring);
+  }
+  .pet-3d-wrap:hover { transform: translateY(-4px) scale(1.04); }
+  .pet-3d-img {
+    width: 104px; height: 104px; object-fit: contain; position: relative; z-index: 2;
+    animation: gentleBreath 4.8s ease-in-out infinite;
+    filter: drop-shadow(0 10px 18px rgba(56, 189, 248, 0.24));
+    user-select: none; pointer-events: none;
+  }
+  .pet-3d-shadow {
+    position: absolute; bottom: 2px; width: 64px; height: 10px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.45), transparent 72%);
+    z-index: 1;
+  }
+  @keyframes gentleBreath { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-3.5px); } }
 
-  /* ===== 数字员工 · 2.5D 虚拟办公室专属一屏 ===== */
+  /* ===== 腾讯马维斯级 · 3D 等距实景虚拟办公室（一屏零滚动） ===== */
   .office-shell {
     display: grid; grid-template-columns: 1fr 340px; gap: 14px;
     padding: 14px 18px 16px; height: 100%; min-height: 0; overflow: hidden;
   }
   .office-stage {
-    position: relative; display: flex; flex-direction: column; padding: 14px 16px; min-height: 0;
-    background:
-      radial-gradient(ellipse 68% 58% at 50% 50%, rgba(99, 102, 241, 0.14) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 78%),
-      linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-      var(--glass);
-    background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+    position: relative; display: flex; flex-direction: column; padding: 12px 14px; min-height: 0; overflow: hidden;
   }
-  html[data-theme="light"] .office-stage {
-    background:
-      radial-gradient(ellipse 68% 58% at 50% 50%, rgba(79, 70, 229, 0.09) 0%, rgba(2, 132, 199, 0.04) 45%, transparent 78%),
-      linear-gradient(rgba(2, 132, 199, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
-      var(--glass);
-    background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+  .office-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-shrink: 0;
   }
-  .office-floor-wrap { position: relative; flex: 1; min-height: 0; display: flex; }
-  .office-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-  .wire-path { fill: none; stroke: var(--cyan); stroke-width: 1.4; stroke-opacity: 0.25; }
-  .wire-pulse { fill: none; stroke: url(#wireGrad); stroke-width: 2.2; stroke-dasharray: 10 26; animation: wireFlow 2.6s linear infinite; }
-  @keyframes wireFlow { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+  .mode-pills { display: inline-flex; gap: 5px; padding: 3px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--border); }
+  .mode-btn {
+    border: 1px solid transparent; background: transparent; color: var(--text-2);
+    font-family: inherit; font-size: 11.5px; font-weight: 500; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .mode-btn:hover { color: var(--text); background: var(--subcard); }
+  .mode-btn.active { color: var(--text-strong); background: var(--cyan-soft); border-color: var(--border-bright); }
 
-  .office-grid {
-    position: relative; z-index: 1; flex: 1; min-height: 0;
-    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 12px;
+  /* 16:9 锁定实景舞台：确保 1920/2560/3440 任意屏幕工位坐标 100% 精准贴合家具 */
+  .diorama-viewport {
+    position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    border-radius: 13px; overflow: hidden; background: #070d18; border: 1px solid var(--border-sub);
   }
-  .desk {
-    padding: 11px 13px; border-radius: 14px; background: var(--glass);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between;
-    cursor: pointer; transition: all 0.24s var(--ease-spring); min-height: 0; position: relative; overflow: hidden;
+  .diorama-stage {
+    position: relative; width: 100%; max-height: 100%; aspect-ratio: 16 / 9;
+    margin: auto; overflow: hidden;
   }
-  .desk:hover { border-color: var(--border-bright); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(56, 189, 248, 0.14); }
-  .desk.selected {
-    border-color: var(--cyan);
-    background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.09));
-    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 12px 28px rgba(56, 189, 248, 0.2);
+  .diorama-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    user-select: none; pointer-events: none;
   }
-  .desk-hub {
-    background: linear-gradient(145deg, rgba(30, 58, 138, 0.34), rgba(88, 28, 135, 0.22));
-    border-color: rgba(129, 140, 248, 0.48);
-    align-items: center; text-align: center;
+  .diorama-zones {
+    position: absolute; inset: 0; pointer-events: none;
   }
-  html[data-theme="light"] .desk-hub {
-    background: linear-gradient(145deg, rgba(224, 242, 254, 0.92), rgba(237, 233, 254, 0.88));
+  .zone-tag {
+    position: absolute; transform: translate(-50%, -50%);
+    font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
+    color: rgba(226, 232, 240, 0.78); background: rgba(7, 13, 26, 0.62);
+    backdrop-filter: blur(8px); border: 1px solid rgba(148, 197, 255, 0.2);
+    padding: 2px 8px; border-radius: 999px; white-space: nowrap;
   }
-  .desk-hd { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
-  .desk-name { font-size: 13.5px; font-weight: 600; color: var(--text-strong); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-  .desk-code { font-size: 10px; color: var(--muted); font-family: ui-monospace, monospace; padding: 1px 6px; border-radius: 6px; background: var(--subcard); border: 1px solid var(--border-sub); }
-  .desk-stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 4px 0; position: relative; }
-  .desk-stage svg { width: 100%; max-width: 175px; height: 54px; overflow: visible; }
-  .desk-ft { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; }
-  .desk-val { font-size: 17px; font-weight: 600; color: var(--cyan-text); white-space: nowrap; }
-  .desk-act { font-size: 11px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .hub-orb { position: relative; width: 74px; height: 74px; display: grid; place-items: center; }
-  .hub-ring { position: absolute; inset: -4px; border-radius: 50%; border: 1.5px dashed rgba(56, 189, 248, 0.6); animation: spinSlow 14s linear infinite; }
-  .hub-ring-2 { position: absolute; inset: -11px; border-radius: 50%; border: 1px solid rgba(168, 85, 247, 0.35); animation: spinRev 20s linear infinite; }
-  .hub-logo { width: 52px; height: 52px; object-fit: contain; animation: petFloat 3.4s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(99, 102, 241, 0.6)); }
-  @keyframes spinSlow { to { transform: rotate(360deg); } }
-  @keyframes spinRev { to { transform: rotate(-360deg); } }
+  /* 活体 3D「小仝」数字员工角色（真实坐在工位/走动巡检/沙发喝咖啡） */
+  .iso-actor {
+    position: absolute; transform: translate(-50%, -78%);
+    display: flex; flex-direction: column; align-items: center; cursor: pointer;
+    transition: left 3.6s cubic-bezier(0.4, 0, 0.2, 1), top 3.6s cubic-bezier(0.4, 0, 0.2, 1), filter 0.25s ease;
+    z-index: 10; user-select: none;
+  }
+  .iso-actor:hover { z-index: 30; }
+  .iso-actor.selected { z-index: 35; }
+  .actor-ring {
+    position: absolute; bottom: 13px; width: 42px; height: 15px; border-radius: 50%;
+    border: 1.6px solid var(--ring-col, #38bdf8);
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--ring-col, #38bdf8) 38%, transparent), transparent 72%);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .iso-actor.selected .actor-ring {
+    transform: scale(1.26);
+    box-shadow: 0 0 18px var(--ring-col, #38bdf8);
+  }
+  .actor-sprite {
+    width: 56px; height: 56px; object-fit: contain; position: relative; z-index: 2;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    transition: transform 0.25s ease;
+  }
+  .iso-actor:hover .actor-sprite { transform: scale(1.1); }
+  .iso-actor.state-work .actor-sprite { animation: workBob 2.4s ease-in-out infinite; }
+  .iso-actor.state-sprint .actor-sprite { animation: workBob 1.15s ease-in-out infinite; }
+  .iso-actor.state-walk .actor-sprite { animation: walkStep 0.85s ease-in-out infinite; }
+  .iso-actor.state-chill .actor-sprite { animation: chillSway 4.2s ease-in-out infinite; }
+  @keyframes workBob { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }
+  @keyframes walkStep { 0%,100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+  @keyframes chillSway { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
 
-  /* 8 种工位标准动画 */
-  .anim-scan-beam { animation: scanY 2.2s ease-in-out infinite; }
-  @keyframes scanY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(24px); } }
-  .anim-scroll-lines { animation: scrollUp 2.8s linear infinite; }
-  @keyframes scrollUp { from { transform: translateY(0); } to { transform: translateY(-10px); } }
-  .anim-radar-sweep { animation: spinSlow 3.4s linear infinite; transform-origin: 40px 27px; }
-  .anim-blip-1 { animation: blip 2.4s ease-in-out infinite; }
-  .anim-blip-2 { animation: blip 2.4s ease-in-out 0.9s infinite; }
-  @keyframes blip { 0%,100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.25); } }
-  .anim-gear { animation: spinSlow 5s linear infinite; transform-origin: 108px 28px; }
-  .anim-doc-flow { animation: docSlide 2.6s ease-in-out infinite; }
-  @keyframes docSlide { 0% { transform: translateX(-8px); opacity: 0.3; } 50% { transform: translateX(8px); opacity: 1; } 100% { transform: translateX(20px); opacity: 0.2; } }
-  .anim-shield { animation: shieldPulse 2.8s ease-in-out infinite; transform-origin: 42px 27px; }
-  @keyframes shieldPulse { 0%,100% { transform: scale(0.96); opacity: 0.82; } 50% { transform: scale(1.06); opacity: 1; } }
-  .anim-page-flip { animation: pageFlip 2.6s ease-in-out infinite; transform-origin: 72px 28px; }
-  @keyframes pageFlip { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(0.25); } }
-  .anim-mag { animation: magMove 3.2s ease-in-out infinite; }
-  @keyframes magMove { 0%,100% { transform: translate(0, 0); } 50% { transform: translate(14px, -4px); } }
-  .anim-eq { animation: eqBounce 1.1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom; }
-  @keyframes eqBounce { from { transform: scaleY(0.32); } to { transform: scaleY(1); } }
-  .anim-rec { animation: recBlink 1.2s ease-in-out infinite; }
-  @keyframes recBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
-  .anim-lang-1 { animation: langFloat 3.6s ease-in-out infinite; }
-  .anim-lang-2 { animation: langFloat 3.6s ease-in-out 1.2s infinite; }
-  .anim-lang-3 { animation: langFloat 3.6s ease-in-out 2.4s infinite; }
-  @keyframes langFloat { 0%,100% { transform: translateY(2px); opacity: 0.55; } 50% { transform: translateY(-4px); opacity: 1; } }
-  .anim-dot-1 { animation: typeDot 1.3s infinite 0s; }
-  .anim-dot-2 { animation: typeDot 1.3s infinite 0.22s; }
-  .anim-dot-3 { animation: typeDot 1.3s infinite 0.44s; }
-  @keyframes typeDot { 0%,80%,100% { opacity: 0.28; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2.5px); } }
-  .anim-led-1 { animation: recBlink 1.5s infinite 0s; }
-  .anim-led-2 { animation: recBlink 1.9s infinite 0.4s; }
-  .anim-led-3 { animation: recBlink 1.2s infinite 0.8s; }
+  .actor-badge {
+    position: absolute; top: -4px; right: -4px; z-index: 4;
+    font-size: 11px; line-height: 1; padding: 3px 4px; border-radius: 999px;
+    background: rgba(8, 15, 30, 0.86); border: 1px solid var(--ring-col, #38bdf8);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+  }
+  .actor-label {
+    margin-top: -2px; z-index: 3;
+    font-size: 10.5px; font-weight: 600; color: #f8fafc;
+    background: rgba(7, 13, 26, 0.82); border: 1px solid rgba(148, 197, 255, 0.26);
+    padding: 1.5px 7px; border-radius: 999px; white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  }
+  .iso-actor.selected .actor-label {
+    background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: #7dd3fc; color: #ffffff;
+  }
+
+  /* 克制优雅的单气泡：同一时刻仅 1 个选中/焦点员工冒泡，不遮挡房间 */
+  .actor-bubble {
+    position: absolute; bottom: 72px; left: 50%; transform: translateX(-50%);
+    background: rgba(9, 16, 32, 0.92); backdrop-filter: blur(14px);
+    border: 1px solid rgba(56, 189, 248, 0.55); border-radius: 10px;
+    padding: 5px 10px; color: #f1f5f9; font-size: 11px; white-space: nowrap;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5); z-index: 40;
+    opacity: 0; pointer-events: none; transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+  .actor-bubble::after {
+    content: ""; position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%) rotate(45deg);
+    width: 8px; height: 8px; background: rgba(9, 16, 32, 0.92);
+    border-right: 1px solid rgba(56, 189, 248, 0.55); border-bottom: 1px solid rgba(56, 189, 248, 0.55);
+  }
+  .iso-actor.show-bubble .actor-bubble, .iso-actor:hover .actor-bubble {
+    opacity: 1; transform: translateX(-50%) translateY(-3px);
+  }
+  .actor-zzz {
+    position: absolute; top: -10px; right: -8px; font-size: 11px; font-weight: 700; color: #fde68a;
+    animation: zzzFloat 2.8s ease-in-out infinite; z-index: 5;
+  }
+  @keyframes zzzFloat { 0%,100% { transform: translate(0, 0); opacity: 0.4; } 50% { transform: translate(4px, -7px); opacity: 1; } }
 
   .office-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
   .roster-list { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
   .roster-row {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 8px 11px; border-radius: 10px; background: var(--subcard); border: 1px solid var(--border-sub);
-    cursor: pointer; transition: all 0.2s var(--ease-spring);
+    padding: 7px 10px; border-radius: 10px; background: var(--subcard); border: 1px solid var(--border-sub);
+    cursor: pointer; transition: all 0.2s ease;
   }
   .roster-row:hover { border-color: var(--border-bright); background: var(--subcard-hover); }
   .roster-row.selected { border-color: var(--cyan); background: var(--cyan-soft); }
   .rr-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .rr-name { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; }
-  .rr-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rr-name { font-size: 12.5px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  .rr-sub { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rr-val { font-size: 12px; font-weight: 600; color: var(--cyan-text); white-space: nowrap; }
-
-  .staff-spotlight { padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; flex-shrink: 0; }
+  .staff-spotlight { padding: 13px 15px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
   .spot-btn {
     border: 1px solid var(--border-bright); background: var(--cyan-soft); color: var(--cyan-text);
     font-family: inherit; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 10px;
-    cursor: pointer; transition: all 0.2s var(--ease-spring); width: 100%;
+    cursor: pointer; transition: all 0.2s ease; width: 100%;
   }
   .spot-btn:hover { background: var(--cyan); color: #020617; }
 
   @media (min-width: 2400px) {
-    .office-shell { grid-template-columns: 1fr 480px; gap: 20px; padding: 20px 28px; }
-    .office-grid { gap: 18px; }
-    .desk { padding: 16px 20px; border-radius: 16px; }
-    .desk-name { font-size: 18px; }
-    .desk-val { font-size: 24px; }
-    .desk-act { font-size: 14px; }
-    .desk-stage svg { max-width: 240px; height: 76px; }
-    .hub-orb { width: 106px; height: 106px; }
-    .hub-logo { width: 74px; height: 74px; }
-    .rr-name { font-size: 15px; }
-    .rr-val { font-size: 14px; }
+    .office-shell { grid-template-columns: 1fr 460px; gap: 20px; padding: 20px 28px; }
+    .actor-sprite { width: 78px; height: 78px; }
+    .actor-ring { width: 58px; height: 20px; bottom: 16px; }
+    .actor-label { font-size: 13px; padding: 2px 10px; }
+    .actor-bubble { bottom: 98px; font-size: 13px; padding: 6px 13px; }
+    .zone-tag { font-size: 12px; padding: 3px 11px; }
+    .pet-3d-wrap { width: 144px; height: 148px; }
+    .pet-3d-img { width: 138px; height: 138px; }
   }
 
   /* ===== 外接 3440×1440 带鱼屏比例 ===== */
@@ -753,6 +751,9 @@
       <div class="eng-dots" id="engDots"></div>
       <div class="ai-badge" id="aiBadge">本地 AI</div>
       <div class="clock-box num" id="liveClock">--:--:--</div>
+      <button class="ctrl-btn" id="motionBtn" onclick="toggleMotion()" title="切换柔动 / 静谧模式（防干扰观看）">
+        <span id="motionLabel">柔动</span>
+      </button>
       <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" title="切换明亮 / 深色风格">
         <svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <span id="themeLabel">明亮</span>
@@ -765,136 +766,18 @@
 </div>
 
 <template id="petTpl">
-<!-- ===== 仝学专属 AI 数字伙伴：仝小博 2.0（蓝紫莫比乌斯品牌美学 · 眼球追踪 · 心电脉动 · 互动摸头） ===== -->
+<!-- ===== 仝学专属 3D 盲盒级品牌宠物「小仝」（仝 = 上「人」+ 下「工」= 人工智能 AI） ===== -->
 <div class="pet-dock" id="petDock">
   <div class="pet-bubble" id="petBubble" style="width:100%;padding:7px 9px;">
     <div class="pet-bubble-hd" style="margin-bottom:2px;gap:4px;">
-      <span style="white-space:nowrap;">✦ 仝小博</span>
+      <span style="white-space:nowrap;">✦ 小仝 · 人+工</span>
       <span class="ph-link" style="font-size:10px;white-space:nowrap;" onclick="switchTab('office')">办公室 →</span>
     </div>
     <div id="petSay" style="font-size:11px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">8 位数字员工全员在岗</div>
   </div>
-  <div class="pet-avatar" id="petAvatar" title="点击互动 · 与仝小博打招呼">
-    <svg viewBox="0 0 140 156" width="100%" height="100%" fill="none">
-      <defs>
-        <!-- 莫比乌斯官方蓝紫渐变 -->
-        <linearGradient id="txMobius" x1="20" y1="10" x2="120" y2="130" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#38bdf8"/>
-          <stop offset="52%" stop-color="#4f46e5"/>
-          <stop offset="100%" stop-color="#a855f7"/>
-        </linearGradient>
-        <linearGradient id="txMobiusLight" x1="28" y1="14" x2="112" y2="30" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#7dd3fc"/>
-          <stop offset="55%" stop-color="#818cf8"/>
-          <stop offset="100%" stop-color="#d8b4fe"/>
-        </linearGradient>
-        <!-- 3D 精密白瓷壳体高光 -->
-        <radialGradient id="txShell" cx="38%" cy="28%" r="72%">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="58%" stop-color="#eef5ff"/>
-          <stop offset="88%" stop-color="#c9defa"/>
-          <stop offset="100%" stop-color="#9cbcf0"/>
-        </radialGradient>
-        <!-- 深空液态玻璃面罩 -->
-        <linearGradient id="txVisor" x1="36" y1="42" x2="104" y2="86" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#071326"/>
-          <stop offset="55%" stop-color="#0d1e3a"/>
-          <stop offset="100%" stop-color="#191947"/>
-        </linearGradient>
-        <!-- 反重力底盘柔光 -->
-        <radialGradient id="txFloorGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.62"/>
-          <stop offset="55%" stop-color="#6366f1" stop-opacity="0.28"/>
-          <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
-        </radialGradient>
-        <!-- 眼部荧光 -->
-        <radialGradient id="txEyeGlow" cx="40%" cy="35%" r="65%">
-          <stop offset="0%" stop-color="#e0f7ff"/>
-          <stop offset="55%" stop-color="#38bdf8"/>
-          <stop offset="100%" stop-color="#6366f1"/>
-        </radialGradient>
-      </defs>
-
-      <!-- 反重力浮空光盘底座 -->
-      <ellipse class="pet-ring-pulse" cx="70" cy="144" rx="38" ry="8.5" fill="url(#txFloorGlow)"/>
-      <ellipse cx="70" cy="143" rx="22" ry="3.5" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.2"/>
-
-      <g class="pet-body-float">
-        <!-- 头顶悬浮官方蓝紫莫比乌斯能量光环 -->
-        <g class="pet-halo-spin" style="transform-origin:70px 21px;">
-          <ellipse cx="70" cy="21" rx="26" ry="7.5" stroke="url(#txMobiusLight)" stroke-width="3.2" opacity="0.92"/>
-          <ellipse cx="70" cy="21" rx="18" ry="4.5" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.8"/>
-          <circle cx="96" cy="20" r="3.4" fill="#38bdf8"/>
-          <circle cx="44" cy="22" r="2.8" fill="#c084fc"/>
-        </g>
-
-        <!-- 磁悬浮左手（友好轻摆） -->
-        <g class="pet-arm-wave">
-          <path d="M26 98 C20 92, 20 82, 27 80 C33 78, 37 86, 35 95 C34 100, 29 102, 26 98 Z" fill="url(#txShell)" stroke="url(#txMobiusLight)" stroke-width="1.4"/>
-          <circle cx="28" cy="87" r="2.5" fill="#38bdf8" opacity="0.85"/>
-        </g>
-
-        <!-- 磁悬浮右手 + 全息科研数据平板 -->
-        <g class="pet-tab-float">
-          <path d="M114 98 C120 93, 120 84, 113 82 C108 81, 104 88, 106 96 C107 101, 111 102, 114 98 Z" fill="url(#txShell)" stroke="url(#txMobiusLight)" stroke-width="1.4"/>
-          <!-- 迷你发光全息屏 -->
-          <rect x="114" y="64" width="20" height="24" rx="4.5" transform="rotate(9 124 76)" fill="rgba(14, 28, 56, 0.85)" stroke="#38bdf8" stroke-width="1.3"/>
-          <line x1="118" y1="71" x2="128" y2="73" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
-          <line x1="117" y1="76" x2="125" y2="77.5" stroke="#a855f7" stroke-width="1.6" stroke-linecap="round"/>
-          <line x1="116" y1="81" x2="127" y2="83" stroke="#34d399" stroke-width="1.6" stroke-linecap="round"/>
-        </g>
-
-        <!-- 悬浮流线白瓷机身（EVE × 未来医疗舱质感） -->
-        <path d="M40 90 C38 82, 102 82, 100 90 L96 118 C94 131, 83 137, 70 137 C57 137, 46 131, 44 118 Z" fill="url(#txShell)" stroke="url(#txMobiusLight)" stroke-width="1.6"/>
-        <!-- 蓝紫肩甲装饰弧 -->
-        <path d="M42 93 Q70 103 98 93" stroke="url(#txMobius)" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.88"/>
-        <!-- 胸口莫比乌斯能量核心（心跳呼吸） -->
-        <g class="pet-heart-pulse" style="transform-origin:70px 113px;">
-          <circle cx="70" cy="113" r="10.5" fill="#0b1830" stroke="url(#txMobius)" stroke-width="2"/>
-          <path d="M70 106 L76.5 117.5 L63.5 117.5 Z" stroke="url(#txMobiusLight)" stroke-width="2" stroke-linejoin="round" fill="rgba(56,189,248,0.22)"/>
-          <circle cx="70" cy="113.5" r="2.2" fill="#34d399"/>
-        </g>
-
-        <!-- 两侧声学感应耳舱（蓝紫发光环） -->
-        <rect x="21" y="54" width="10" height="22" rx="5" fill="url(#txMobius)" stroke="#bae6fd" stroke-width="1.2"/>
-        <rect x="109" y="54" width="10" height="22" rx="5" fill="url(#txMobius)" stroke="#bae6fd" stroke-width="1.2"/>
-        <line x1="26" y1="60" x2="26" y2="70" stroke="#e0f7ff" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="114" y1="60" x2="114" y2="70" stroke="#e0f7ff" stroke-width="1.8" stroke-linecap="round"/>
-
-        <!-- 精密圆润白瓷头盔 -->
-        <rect x="28" y="34" width="84" height="54" rx="27" fill="url(#txShell)" stroke="url(#txMobiusLight)" stroke-width="1.8"/>
-        <!-- 顶部镜面高光条 -->
-        <path d="M48 39 Q70 35 92 39" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
-
-        <!-- 曲面深空玻璃面罩 -->
-        <rect x="36" y="43" width="68" height="37" rx="18.5" fill="url(#txVisor)" stroke="url(#txMobius)" stroke-width="1.8"/>
-        <!-- 面罩柔和斜向玻璃反光 -->
-        <path d="M46 47 Q58 44 68 47" stroke="#ffffff" stroke-opacity="0.26" stroke-width="2" stroke-linecap="round"/>
-
-        <!-- 正常灵动双瞳（实时追踪鼠标 + 自然眨眼） -->
-        <g id="petEyesNormal" class="pet-blink" style="transform-origin:70px 60px;">
-          <g id="petEyeL" transform="translate(55, 60)">
-            <ellipse cx="0" cy="0" rx="6.2" ry="7.6" fill="url(#txEyeGlow)"/>
-            <circle cx="-2" cy="-2.4" r="2" fill="#ffffff"/>
-            <circle cx="2" cy="2.2" r="1" fill="#e0f7ff" opacity="0.85"/>
-          </g>
-          <g id="petEyeR" transform="translate(85, 60)">
-            <ellipse cx="0" cy="0" rx="6.2" ry="7.6" fill="url(#txEyeGlow)"/>
-            <circle cx="-2" cy="-2.4" r="2" fill="#ffffff"/>
-            <circle cx="2" cy="2.2" r="1" fill="#e0f7ff" opacity="0.85"/>
-          </g>
-        </g>
-
-        <!-- 摸头开心星光弯月笑眼 -->
-        <g id="petEyesHappy" style="display:none;">
-          <path d="M48 61 Q55 52 62 61" stroke="#7dd3fc" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-          <path d="M78 61 Q85 52 92 61" stroke="#c084fc" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-        </g>
-
-        <!-- 面罩底部实时微光心电脉冲线（医疗科研身份标志） -->
-        <path class="pet-ecg" d="M51 73 L61 73 L64 69 L67 76 L70 70 L73 74 L77 73 L89 73" stroke="#34d399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
-      </g>
-    </svg>
+  <div class="pet-3d-wrap" id="petAvatar" title="小仝（仝 = 人 + 工 = AI）· 点击互动">
+    <div class="pet-3d-shadow"></div>
+    <img class="pet-3d-img" src="./assets/xiaotong-3d.png" alt="小仝 · 仝学科研 AI 伙伴">
   </div>
 </div>
 </template>
@@ -1121,32 +1004,37 @@ if (renderer) {
   });
 
   const clock = new THREE.Clock();
-  (function animate() {
+  let lastBgRender = 0;
+  (function animate(now) {
     requestAnimationFrame(animate);
-    const dt = Math.min(clock.getDelta(), 0.05);
-    const t = clock.elapsedTime;
-    const rateFactor = 0.72 + Math.min(1.8, (window.__MINER_RATE || 400) / 900);
+    const isStill = document.documentElement.getAttribute('data-motion') === 'still';
+    if (isStill && lastBgRender > 0) return;
+    // 24fps 柔和帧率 + 极慢漂移，彻底杜绝背景抢镜与视觉疲劳
+    if (now - lastBgRender < 42) return;
+    lastBgRender = now;
+    const dt = Math.min(clock.getDelta(), 0.05) * 0.28;
+    const t = clock.elapsedTime * 0.26;
+    const rateFactor = 0.55;
 
     waveMat.uniforms.uTime.value = t;
     waveMat.uniforms.uSpeed.value = rateFactor;
     dnaMat.uniforms.uTime.value = t;
-    dnaGroup.rotation.x = 0.2 + t * 0.11 * rateFactor;
-    dnaGroup.position.y = 3 + Math.sin(t * 0.42) * 1.1;
+    dnaGroup.rotation.x = 0.2 + t * 0.14;
+    dnaGroup.position.y = 3 + Math.sin(t * 0.42) * 0.5;
 
     for (const pk of packets) {
-      pk.u = (pk.u + dt * pk.spd * rateFactor) % 1;
+      pk.u = (pk.u + dt * pk.spd) % 1;
       pk.curve.getPointAt(pk.u, pk.mesh.position);
-      pk.mesh.scale.setScalar(0.65 + Math.sin(pk.u * Math.PI) * 0.85);
+      pk.mesh.scale.setScalar(0.55 + Math.sin(pk.u * Math.PI) * 0.45);
     }
 
-    camera.position.x += (mx * 3.4 - camera.position.x) * 0.032;
-    camera.position.y += (9 - my * 1.8 - camera.position.y) * 0.032;
+    camera.position.x += (mx * 1.4 - camera.position.x) * 0.025;
+    camera.position.y += (9 - my * 0.8 - camera.position.y) * 0.025;
     camera.lookAt(0, -1, -10);
 
-    // 黑暗模式启用电影级 UnrealBloomPass；明亮模式直出保证白瓷清透锐利
     if (composer && !IS_LIGHT) composer.render();
     else renderer.render(scene, camera);
-  })();
+  })(0);
 }
 </script>
 
@@ -1187,7 +1075,23 @@ function toggleTheme() {
   applyTheme(saved === "light" ? "light" : "dark");
 })();
 
-/* ===== 2. 仝小博（Dr. Tong）活体桌宠交互引擎 ===== */
+function applyMotion(mode) {
+  const isStill = mode === "still";
+  document.documentElement.setAttribute("data-motion", isStill ? "still" : "calm");
+  localStorage.setItem("tx_cockpit_motion", isStill ? "still" : "calm");
+  const ml = document.getElementById("motionLabel");
+  if (ml) ml.textContent = isStill ? "静谧" : "柔动";
+}
+function toggleMotion() {
+  const cur = document.documentElement.getAttribute("data-motion");
+  applyMotion(cur === "still" ? "calm" : "still");
+}
+(function initMotion() {
+  const saved = new URLSearchParams(location.search).get("motion") || localStorage.getItem("tx_cockpit_motion") || "calm";
+  applyMotion(saved === "still" ? "still" : "calm");
+})();
+
+/* ===== 2. 仝小博（小仝 · 人+工=AI）互动 ===== */
 let petMsgIdx = 0;
 function getPetLines() {
   if (!DATA) return ["仝小博已上岗，正在连线实时数据中～"];
@@ -1250,7 +1154,7 @@ function mountPetInCabin() {
     if (nE && hE) { nE.style.display = "none"; hE.style.display = "block"; setTimeout(() => { nE.style.display = "block"; hE.style.display = "none"; }, 950); }
     cabin.querySelector("#petBubble")?.classList.remove("hidden");
     nextPetLine();
-    ["✦", "🧬", "★"].forEach((ch, idx) => {
+    ["仝", "AI", "✦"].forEach((ch, idx) => {
       const sp = document.createElement("span");
       sp.className = "pet-spark";
       sp.textContent = ch;
@@ -1300,9 +1204,14 @@ function switchTab(t) {
 let sparkRaf = null;
 function startSparkLoop() {
   if (sparkRaf) cancelAnimationFrame(sparkRaf);
+  let lastDraw = 0;
   const draw = (now) => {
     const c = document.getElementById("sparkCanvas");
     if (!c || TAB !== "overview") return;
+    const isStill = document.documentElement.getAttribute("data-motion") === "still";
+    if (isStill && lastDraw > 0) { sparkRaf = requestAnimationFrame(draw); return; }
+    if (now - lastDraw < 66 && lastDraw > 0) { sparkRaf = requestAnimationFrame(draw); return; }
+    lastDraw = now;
     if (RATE_HISTORY.length >= 2) {
       const isLight = document.documentElement.getAttribute("data-theme") === "light";
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1659,209 +1568,148 @@ function renderOverview(d) {
   startSparkLoop();
 }
 
+let OFFICE_MODE = "work"; // work | sprint | coffee
+let PATROL_STEP = 0;
+let PATROL_TIMER = null;
+
+// 精准对齐 virtual-office-3d.jpg 16:9 房间家具坐标（百分比）
+const OFFICE_SPOTS = {
+  indexer:   { x: 30.8, y: 41.2, col: "#38bdf8", badge: "📚", short: "文献小仝", chill: { x: 25.0, y: 63.0 } },
+  cohort:    { x: 37.6, y: 36.0, col: "#34d399", badge: "🎯", short: "洞察小仝", chill: { x: 31.2, y: 70.5 } },
+  journal:   { x: 43.2, y: 31.2, col: "#f5c451", badge: "📖", short: "顶刊小仝", chill: { x: 27.6, y: 66.2 } },
+  specdb:    { x: 66.5, y: 37.2, col: "#60a5fa", badge: "🛡️", short: "专病小仝", chill: { x: 40.0, y: 72.8 } },
+  studio:    { x: 78.2, y: 45.2, col: "#c084fc", badge: "🎬", short: "视觉小仝", chill: { x: 35.8, y: 70.0 } },
+  portal:    { x: 64.5, y: 62.4, col: "#22d3ee", badge: "🌐", short: "门户小仝", chill: { x: 56.2, y: 58.2 } },
+  concierge: { x: 71.2, y: 66.8, col: "#4ade80", badge: "💬", short: "顾问小仝", chill: { x: 52.8, y: 62.5 } },
+  chief:     { x: 50.0, y: 55.2, col: "#818cf8", badge: "👑", short: "总控小仝", chill: { x: 22.8, y: 61.0 } },
+  gpu:       { x: 35.2, y: 70.8, col: "#fbbf24", badge: "⚡", short: "算力小仝", sprint: { x: 58.8, y: 35.2 } },
+};
+const PATROL_WAYPOINTS = [
+  { x: 50.0, y: 55.2, msg: "中央全息台统筹 8 员进度" },
+  { x: 36.2, y: 45.8, msg: "巡检文献与课题区运转良好" },
+  { x: 58.5, y: 44.8, msg: "核验专病安全舱零出院红线" },
+  { x: 61.5, y: 58.8, msg: "巡检国际接待台与多语门户" },
+  { x: 25.5, y: 64.2, msg: "顺路去咖啡吧给团队加杯美式 ☕" },
+];
+
+function setOfficeMode(m) {
+  OFFICE_MODE = m;
+  if (TAB === "office" && DATA) updateOfficeActors(DATA);
+}
+
 function selectStaff(id) {
   SELECTED_STAFF = id;
   if (TAB === "office" && DATA) renderOffice(DATA);
 }
 
-function deskAnimSvg(kind) {
-  if (kind === "scan") {
-    return `<svg viewBox="0 0 160 54" fill="none">
-      <rect x="10" y="6" width="64" height="40" rx="6" fill="rgba(15,23,42,0.55)" stroke="rgba(56,189,248,0.45)"/>
-      <g class="anim-scroll-lines">
-        <rect x="17" y="13" width="38" height="3" rx="1.5" fill="#38bdf8" opacity="0.85"/>
-        <rect x="17" y="20" width="48" height="3" rx="1.5" fill="#818cf8" opacity="0.7"/>
-        <rect x="17" y="27" width="32" height="3" rx="1.5" fill="#34d399" opacity="0.8"/>
-        <rect x="17" y="34" width="44" height="3" rx="1.5" fill="#38bdf8" opacity="0.6"/>
-      </g>
-      <rect class="anim-scan-beam" x="12" y="10" width="60" height="2.5" rx="1" fill="#38bdf8" opacity="0.9"/>
-      <path d="M78 26 L102 26" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 4" class="wire-pulse"/>
-      <ellipse cx="128" cy="14" rx="20" ry="6" fill="rgba(56,189,248,0.22)" stroke="#38bdf8"/>
-      <path d="M108 14 V38 C108 42 148 42 148 38 V14" stroke="#38bdf8" fill="rgba(56,189,248,0.08)"/>
-      <path d="M108 26 C108 30 148 30 148 26" stroke="#818cf8" stroke-opacity="0.6"/>
-    </svg>`;
-  }
-  if (kind === "radar") {
-    return `<svg viewBox="0 0 160 54" fill="none">
-      <circle cx="40" cy="27" r="22" stroke="rgba(56,189,248,0.35)" fill="rgba(15,23,42,0.45)"/>
-      <circle cx="40" cy="27" r="14" stroke="rgba(56,189,248,0.25)"/>
-      <circle cx="40" cy="27" r="6" stroke="rgba(56,189,248,0.25)"/>
-      <g class="anim-radar-sweep">
-        <path d="M40 27 L40 5 A22 22 0 0 1 59 16 Z" fill="rgba(52,211,153,0.34)"/>
-        <line x1="40" y1="27" x2="40" y2="5" stroke="#34d399" stroke-width="1.8"/>
-      </g>
-      <circle class="anim-blip-1" cx="49" cy="18" r="3" fill="#34d399"/>
-      <circle class="anim-blip-2" cx="29" cy="34" r="2.8" fill="#f5c451"/>
-      <rect x="76" y="10" width="72" height="14" rx="4" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.4)"/>
-      <circle cx="84" cy="17" r="2.5" fill="#34d399"/><rect x="91" y="15.5" width="46" height="3" rx="1.5" fill="#6ee7b7"/>
-      <rect x="76" y="30" width="72" height="14" rx="4" fill="rgba(245,196,81,0.12)" stroke="rgba(245,196,81,0.4)"/>
-      <circle cx="84" cy="37" r="2.5" fill="#f5c451"/><rect x="91" y="35.5" width="38" height="3" rx="1.5" fill="#fde68a"/>
-    </svg>`;
-  }
-  if (kind === "shield") {
-    return `<svg viewBox="0 0 160 54" fill="none">
-      <g class="anim-shield">
-        <path d="M42 7 L60 13 V27 C60 37 52 44 42 48 C32 44 24 37 24 27 V13 Z" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.8"/>
-        <rect x="36" y="25" width="12" height="10" rx="2" fill="#34d399"/>
-        <path d="M39 25 V21 A3 3 0 0 1 45 21 V25" stroke="#34d399" stroke-width="1.8"/>
-      </g>
-      <rect class="anim-doc-flow" x="68" y="18" width="20" height="18" rx="3" fill="rgba(129,140,248,0.28)" stroke="#818cf8"/>
-      <g class="anim-gear">
-        <circle cx="108" cy="28" r="10" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
-        <circle cx="108" cy="28" r="4" fill="#a855f7"/>
-      </g>
-      <rect x="126" y="12" width="24" height="30" rx="4" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
-      <line x1="131" y1="20" x2="145" y2="20" stroke="#6ee7b7" stroke-width="2"/>
-      <line x1="131" y1="27" x2="142" y2="27" stroke="#6ee7b7" stroke-width="2"/>
-      <line x1="131" y1="34" x2="145" y2="34" stroke="#6ee7b7" stroke-width="2"/>
-    </svg>`;
-  }
-  if (kind === "read") {
-    return `<svg viewBox="0 0 160 54" fill="none">
-      <rect x="24" y="10" width="48" height="36" rx="4" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.5)"/>
-      <rect class="anim-page-flip" x="72" y="10" width="48" height="36" rx="4" fill="rgba(129,140,248,0.16)" stroke="#818cf8"/>
-      <line x1="32" y1="20" x2="62" y2="20" stroke="#7dd3fc" stroke-width="2"/>
-      <line x1="32" y1="28" x2="58" y2="28" stroke="#7dd3fc" stroke-width="2" opacity="0.7"/>
-      <line x1="32" y1="36" x2="50" y2="36" stroke="#34d399" stroke-width="2"/>
-      <g class="anim-mag">
-        <circle cx="98" cy="24" r="10" fill="rgba(56,189,248,0.2)" stroke="#f5c451" stroke-width="2"/>
-        <line x1="105" y1="31" x2="114" y2="40" stroke="#f5c451" stroke-width="2.6" stroke-linecap="round"/>
-      </g>
-    </svg>`;
-  }
-  if (kind === "render") {
-    return `<svg viewBox="0 0 160 54" fill="none">
-      <rect x="12" y="8" width="136" height="38" rx="7" fill="rgba(15,23,42,0.5)" stroke="rgba(168,85,247,0.45)"/>
-      <circle class="anim-rec" cx="24" cy="17" r="3.2" fill="#fb7185"/>
-      <text x="31" y="20" fill="#fda4af" font-size="8" font-weight="700">60FPS</text>
-      <rect class="anim-eq" x="66" y="14" width="6" height="22" rx="2" fill="#38bdf8" style="animation-delay:0s"/>
-      <rect class="anim-eq" x="76" y="12" width="6" height="24" rx="2" fill="#818cf8" style="animation-delay:0.18s"/>
-      <rect class="anim-eq" x="86" y="16" width="6" height="20" rx="2" fill="#a855f7" style="animation-delay:0.36s"/>
-      <rect class="anim-eq" x="96" y="11" width="6" height="25" rx="2" fill="#38bdf8" style="animation-delay:0.54s"/>
-      <rect class="anim-eq" x="106" y="15" width="6" height="21" rx="2" fill="#34d399" style="animation-delay:0.72s"/>
-      <rect class="anim-eq" x="116" y="13" width="6" height="23" rx="2" fill="#f5c451" style="animation-delay:0.25s"/>
-      <rect class="anim-eq" x="126" y="17" width="6" height="19" rx="2" fill="#38bdf8" style="animation-delay:0.6s"/>
-      <rect x="20" y="39" width="120" height="3" rx="1.5" fill="rgba(255,255,255,0.12)"/>
-      <rect x="20" y="39" width="84" height="3" rx="1.5" fill="url(#wireGrad)"/>
-    </svg>`;
-  }
-  if (kind === "globe") {
-    return `<svg viewBox="0 0 160 54" fill="none">
-      <circle cx="48" cy="27" r="20" stroke="#38bdf8" stroke-width="1.6" fill="rgba(56,189,248,0.1)"/>
-      <ellipse cx="48" cy="27" rx="10" ry="20" stroke="#818cf8" stroke-width="1.3"/>
-      <line x1="28" y1="27" x2="68" y2="27" stroke="#38bdf8" stroke-opacity="0.6"/>
-      <line x1="31" y1="18" x2="65" y2="18" stroke="#38bdf8" stroke-opacity="0.4"/>
-      <line x1="31" y1="36" x2="65" y2="36" stroke="#38bdf8" stroke-opacity="0.4"/>
-      <g class="anim-lang-1"><rect x="80" y="7" width="28" height="15" rx="7" fill="rgba(2,132,199,0.85)" stroke="#38bdf8"/><text x="94" y="17" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="600">EN</text></g>
-      <g class="anim-lang-2"><rect x="114" y="16" width="32" height="15" rx="7" fill="rgba(124,58,237,0.85)" stroke="#a855f7"/><text x="130" y="26" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="600">العربية</text></g>
-      <g class="anim-lang-3"><rect x="84" y="31" width="32" height="15" rx="7" fill="rgba(5,150,105,0.85)" stroke="#34d399"/><text x="100" y="41" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="600">中文</text></g>
-    </svg>`;
-  }
-  if (kind === "chat") {
-    return `<svg viewBox="0 0 160 54" fill="none">
-      <rect x="16" y="8" width="66" height="22" rx="10" fill="rgba(56,189,248,0.18)" stroke="#38bdf8"/>
-      <circle class="anim-dot-1" cx="38" cy="19" r="2.8" fill="#7dd3fc"/>
-      <circle class="anim-dot-2" cx="49" cy="19" r="2.8" fill="#7dd3fc"/>
-      <circle class="anim-dot-3" cx="60" cy="19" r="2.8" fill="#7dd3fc"/>
-      <rect x="76" y="25" width="68" height="21" rx="10" fill="rgba(52,211,153,0.18)" stroke="#34d399"/>
-      <line x1="88" y1="35.5" x2="132" y2="35.5" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round"/>
-      <circle class="anim-blip-1" cx="148" cy="14" r="4" fill="#34d399"/>
-    </svg>`;
-  }
-  // rack (三端算力机房)
-  return `<svg viewBox="0 0 160 54" fill="none">
-    <rect x="16" y="6" width="128" height="12" rx="4" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.45)"/>
-    <circle class="anim-led-1" cx="26" cy="12" r="2.6" fill="#34d399"/><rect x="35" y="10.5" width="44" height="3" rx="1.5" fill="#7dd3fc"/><text x="136" y="14.5" text-anchor="end" fill="#6ee7b7" font-size="7.5">CLOUD</text>
-    <rect x="16" y="21" width="128" height="12" rx="4" fill="rgba(245,196,81,0.12)" stroke="rgba(245,196,81,0.45)"/>
-    <circle class="anim-led-2" cx="26" cy="27" r="2.6" fill="#f5c451"/><rect x="35" y="25.5" width="52" height="3" rx="1.5" fill="#fde68a"/><text x="136" y="29.5" text-anchor="end" fill="#fde68a" font-size="7.5">GPU</text>
-    <rect x="16" y="36" width="128" height="12" rx="4" fill="rgba(129,140,248,0.14)" stroke="rgba(129,140,248,0.45)"/>
-    <circle class="anim-led-3" cx="26" cy="42" r="2.6" fill="#38bdf8"/><rect x="35" y="40.5" width="38" height="3" rx="1.5" fill="#c7d2fe"/><text x="136" y="44.5" text-anchor="end" fill="#c7d2fe" font-size="7.5">CTRL</text>
-  </svg>`;
+function updateOfficeActors(d) {
+  document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === OFFICE_MODE));
+  const staff = d.digitalStaff || [];
+  const byId = Object.fromEntries(staff.map(s => [s.id, s]));
+  const ids = ["chief", "indexer", "cohort", "specdb", "journal", "studio", "portal", "concierge", "gpu"];
+  ids.forEach(id => {
+    const el = document.getElementById("actor-" + id);
+    if (!el) return;
+    const sp = OFFICE_SPOTS[id];
+    let x = sp.x, y = sp.y, stateCls = "state-work", bubbleTxt = (byId[id] || {}).action || "";
+    const zzz = el.querySelector(".actor-zzz");
+    if (id === "gpu") {
+      if (OFFICE_MODE === "sprint") {
+        x = sp.sprint.x; y = sp.sprint.y; stateCls = "state-sprint"; bubbleTxt = "就位机房 · 备战明日接入！";
+        if (zzz) zzz.style.display = "none";
+      } else {
+        stateCls = "state-chill"; bubbleTxt = "沙发蓄力待命 · 明日 GPU 上岗 ☕";
+        if (zzz) zzz.style.display = "block";
+      }
+    } else if (OFFICE_MODE === "coffee" && ["indexer", "cohort", "journal", "studio", "chief"].includes(id)) {
+      x = sp.chill.x; y = sp.chill.y; stateCls = "state-chill";
+      bubbleTxt = id === "chief" ? "大家歇会儿，我请喝手冲 ☕" : "咖啡吧小憩中 · 后台自动守护 ☕";
+      if (zzz) zzz.style.display = (id === "studio") ? "block" : "none";
+    } else if (OFFICE_MODE === "sprint") {
+      stateCls = "state-sprint";
+      if (zzz) zzz.style.display = "none";
+    } else if (id === "chief") {
+      const wp = PATROL_WAYPOINTS[PATROL_STEP % PATROL_WAYPOINTS.length];
+      x = wp.x; y = wp.y; stateCls = "state-walk"; bubbleTxt = wp.msg;
+      if (zzz) zzz.style.display = "none";
+    } else {
+      if (zzz) zzz.style.display = "none";
+    }
+    el.style.left = x + "%";
+    el.style.top = y + "%";
+    el.classList.remove("state-work", "state-sprint", "state-walk", "state-chill");
+    el.classList.add(stateCls);
+    const bub = el.querySelector(".actor-bubble");
+    if (bub && bubbleTxt) bub.textContent = bubbleTxt;
+  });
+}
+
+function startOfficePatrol() {
+  if (PATROL_TIMER) clearInterval(PATROL_TIMER);
+  PATROL_TIMER = setInterval(() => {
+    if (TAB !== "office" || !DATA) return;
+    if (document.documentElement.getAttribute("data-motion") === "still") return;
+    PATROL_STEP++;
+    updateOfficeActors(DATA);
+  }, 6000);
 }
 
 function renderOffice(d) {
   const staff = d.digitalStaff || [];
-  const byId = Object.fromEntries(staff.map(s => [s.id, s]));
+  const gpuExtra = {
+    id: "gpu", name: "本地 GPU 算力官", code: "TX-09", zone: "咖啡沙发休息区",
+    node: "明日上线 · 8G 独显", online: false, tab: "compute",
+    action: "沙发蓄力待命 · 明日上线本地渲染与隐私推理",
+    metric: "明日上岗", sub: "32G 内存 · 8G 独显 · 加密专线直连",
+    duty: "明日开机接入后承接本地隐私推理、飞书容灾、60fps 视频渲染与院内实景演示。"
+  };
+  const allStaff = [...staff, gpuExtra];
+  const byId = Object.fromEntries(allStaff.map(s => [s.id, s]));
   const sel = byId[SELECTED_STAFF] || staff[0] || {};
-  const az = d.azureCloud || {};
   const onlineN = staff.filter(s => s.online).length;
 
-  const deskCard = (s) => {
-    if (!s) return "";
-    return `
-      <div class="desk ${sel.id === s.id ? 'selected' : ''}" onclick="selectStaff('${s.id}')">
-        <div class="desk-hd">
-          <span class="desk-name"><span class="s10-dot" style="background:${s.online?'var(--emerald)':'var(--rose)'};"></span>${s.name}</span>
-          <span class="desk-code">${s.code}</span>
-        </div>
-        <div class="desk-stage">${deskAnimSvg(s.anim)}</div>
-        <div class="desk-ft">
-          <span class="desk-val num">${s.metric}</span>
-          <span class="desk-act">${s.action}</span>
-        </div>
-      </div>`;
-  };
-
-  const chief = byId.chief || staff[0] || {};
   document.getElementById("appRoot").innerHTML = `
     <div class="office-shell">
       <section class="glass office-stage stagger" style="--i:0;">
-        <div class="ph" style="margin-bottom:10px;">
-          <span class="ph-title" style="font-size:16px;">仝学科研 · 24h 数字员工虚拟办公室</span>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="tag emerald">${onlineN}/${staff.length} 实时在岗</span>
-            <span class="tag cyan">云地协同 · 零人工值守</span>
+        <div class="office-toolbar">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="ph-title" style="font-size:15px;">仝学科研 · 3D 实景数字办公室</span>
+            <span class="tag emerald">${onlineN} 在岗 · 1 待命</span>
+          </div>
+          <div class="mode-pills">
+            <button class="mode-btn ${OFFICE_MODE==='work'?'active':''}" data-mode="work" onclick="setOfficeMode('work')">💼 正常办公</button>
+            <button class="mode-btn ${OFFICE_MODE==='sprint'?'active':''}" data-mode="sprint" onclick="setOfficeMode('sprint')">🚀 全员冲刺</button>
+            <button class="mode-btn ${OFFICE_MODE==='coffee'?'active':''}" data-mode="coffee" onclick="setOfficeMode('coffee')">☕ 咖啡摸鱼</button>
           </div>
         </div>
-        <div class="office-floor-wrap">
-          <svg class="office-wires" viewBox="0 0 900 600" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="wireGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="50%" stop-color="#6366f1"/>
-                <stop offset="100%" stop-color="#a855f7"/>
-              </linearGradient>
-            </defs>
-            <path class="wire-path" d="M450 300 L150 100 M450 300 L450 100 M450 300 L750 100 M450 300 L150 300 M450 300 L750 300 M450 300 L150 500 M450 300 L450 500 M450 300 L750 500"/>
-            <path class="wire-pulse" d="M450 300 L150 100 M450 300 L450 100 M450 300 L750 100 M450 300 L150 300 M450 300 L750 300 M450 300 L150 500 M450 300 L450 500 M450 300 L750 500"/>
-          </svg>
 
-          <div class="office-grid">
-            ${deskCard(byId.indexer)}
-            ${deskCard(byId.cohort)}
-            ${deskCard(byId.specdb)}
-
-            ${deskCard(byId.journal)}
-            <div class="desk desk-hub ${sel.id === chief.id ? 'selected' : ''}" onclick="selectStaff('${chief.id || 'chief'}')">
-              <div class="desk-hd">
-                <span class="desk-name"><span class="s10-dot"></span>${chief.name || '总控调度官'}</span>
-                <span class="desk-code">${chief.code || 'TX-01'}</span>
-              </div>
-              <div class="hub-orb">
-                <div class="hub-ring"></div>
-                <div class="hub-ring-2"></div>
-                <img class="hub-logo" src="./assets/tongxue-logo.png" alt="仝学科研">
-              </div>
-              <div class="desk-ft" style="justify-content:center;gap:10px;">
-                <span class="desk-val num">${chief.metric || '5/5 在岗'}</span>
-                <span class="desk-act">${chief.sub || '中央全息调度'}</span>
-              </div>
+        <div class="diorama-viewport">
+          <div class="diorama-stage">
+            <img class="diorama-bg" src="./assets/virtual-office-3d.jpg" alt="仝学科研 3D 虚拟办公室">
+            <div class="diorama-zones">
+              <span class="zone-tag" style="left:36%;top:22%;">文献与课题区</span>
+              <span class="zone-tag" style="left:64%;top:20%;">院内安全舱</span>
+              <span class="zone-tag" style="left:82%;top:31%;">3D 影视工坊</span>
+              <span class="zone-tag" style="left:21%;top:50%;">咖啡休息区</span>
+              <span class="zone-tag" style="left:75%;top:76%;">全球接待台</span>
             </div>
-            ${deskCard(byId.studio)}
 
-            ${deskCard(byId.portal)}
-            ${deskCard(byId.concierge)}
-            <div class="desk" onclick="switchTab('compute')">
-              <div class="desk-hd">
-                <span class="desk-name"><span class="s10-dot"></span>云地算力机房</span>
-                <span class="desk-code">INFRA</span>
-              </div>
-              <div class="desk-stage">${deskAnimSvg('rack')}</div>
-              <div class="desk-ft">
-                <span class="desk-val num">云 ${az.servicesAlive||7}/${az.servicesTotal||7}</span>
-                <span class="desk-act">海外云 · 本地 GPU · 指挥端</span>
-              </div>
-            </div>
+            ${allStaff.map(s => {
+              const sp = OFFICE_SPOTS[s.id];
+              if (!sp) return "";
+              const isSel = sel.id === s.id;
+              return `
+                <div class="iso-actor ${isSel ? 'selected show-bubble' : ''}" id="actor-${s.id}"
+                     style="left:${sp.x}%;top:${sp.y}%;--ring-col:${sp.col};"
+                     onclick="selectStaff('${s.id}')">
+                  <div class="actor-bubble">${s.action}</div>
+                  <span class="actor-zzz" style="display:${s.id==='gpu'?'block':'none'};">Zzz</span>
+                  <span class="actor-badge">${sp.badge}</span>
+                  <div class="actor-ring"></div>
+                  <img class="actor-sprite" src="./assets/xiaotong-sprite.png" alt="${s.name}">
+                  <span class="actor-label">${sp.short}</span>
+                </div>`;
+            }).join("")}
           </div>
         </div>
       </section>
@@ -1869,46 +1717,49 @@ function renderOffice(d) {
       <aside class="office-side">
         <section class="glass staff-spotlight stagger" style="--i:1;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:16px;font-weight:700;color:var(--text-strong);">${sel.name || ''} <span class="desk-code">${sel.code || ''}</span></span>
-            <span class="tag emerald">${sel.node || '24×7 在线'}</span>
+            <span style="font-size:15.5px;font-weight:700;color:var(--text-strong);">${sel.name || ''} <span class="desk-code">${sel.code || ''}</span></span>
+            <span class="tag ${sel.online?'emerald':'gold'}">${sel.node || '待命'}</span>
           </div>
-          <div style="padding:8px 10px;border-radius:10px;background:var(--subcard);border:1px solid var(--border-sub);display:flex;justify-content:center;">
-            ${sel.anim === 'hub'
-              ? `<div class="hub-orb" style="width:62px;height:62px;"><div class="hub-ring"></div><img class="hub-logo" style="width:44px;height:44px;" src="./assets/tongxue-logo.png"></div>`
-              : `<div style="width:180px;">${deskAnimSvg(sel.anim || 'scan')}</div>`}
+          <div style="display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:11px;background:var(--subcard);border:1px solid var(--border-sub);">
+            <img src="./assets/xiaotong-3d.png" alt="小仝" style="width:62px;height:62px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 10px rgba(56,189,248,0.28));">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:22px;font-weight:600;color:var(--cyan-text);line-height:1.15;" class="num">${sel.metric || ''}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">${sel.zone || ''} · ${sel.sub || ''}</div>
+            </div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline;">
-            <span style="font-size:24px;font-weight:600;color:var(--cyan-text);" class="num">${sel.metric || ''}</span>
-            <span style="font-size:11.5px;color:var(--muted);">${sel.zone || ''}</span>
-          </div>
-          <div style="font-size:12px;color:var(--emerald-text);background:var(--emerald-soft);padding:6px 10px;border-radius:8px;">正在执行：${sel.action || ''}</div>
-          <div style="font-size:12px;color:var(--text-2);line-height:1.5;">${sel.duty || ''}</div>
-          <div style="font-size:11px;color:var(--muted);">${sel.sub || ''}</div>
-          <button class="spot-btn" onclick="switchTab('${sel.tab || 'overview'}')">查看对应业务面板 →</button>
+          <div style="font-size:12px;color:var(--emerald-text);background:var(--emerald-soft);padding:6px 10px;border-radius:8px;">此刻状态：${sel.action || ''}</div>
+          <div style="font-size:12px;color:var(--text-2);line-height:1.48;">${sel.duty || ''}</div>
+          <button class="spot-btn" onclick="switchTab('${sel.tab || 'overview'}')">进入业务面板 →</button>
         </section>
 
         <section class="glass panel stagger" style="--i:2;flex:1;min-height:0;">
-          <div class="ph" style="margin-bottom:8px;">
-            <span class="ph-title">8 位数字员工花名册</span>
-            <span class="ph-sub">点击切换工位</span>
+          <div class="ph" style="margin-bottom:7px;">
+            <span class="ph-title">小仝数字团队（点击定位）</span>
+            <span class="ph-sub">仝 = 人 + 工</span>
           </div>
           <div class="roster-list">
-            ${staff.map(s => `
-              <div class="roster-row ${sel.id === s.id ? 'selected' : ''}" onclick="selectStaff('${s.id}')">
-                <div class="rr-left">
-                  <span class="s10-dot" style="background:${s.online?'var(--emerald)':'var(--rose)'};"></span>
-                  <div style="min-width:0;">
-                    <div class="rr-name">${s.name} <span style="font-size:10px;color:var(--muted);font-weight:400;">${s.code}</span></div>
-                    <div class="rr-sub">${s.action}</div>
+            ${allStaff.map(s => {
+              const sp = OFFICE_SPOTS[s.id] || {};
+              return `
+                <div class="roster-row ${sel.id === s.id ? 'selected' : ''}" onclick="selectStaff('${s.id}')">
+                  <div class="rr-left">
+                    <span style="font-size:13px;">${sp.badge || '✦'}</span>
+                    <div style="min-width:0;">
+                      <div class="rr-name">${s.name}</div>
+                      <div class="rr-sub">${s.action}</div>
+                    </div>
                   </div>
-                </div>
-                <span class="rr-val num">${s.metric}</span>
-              </div>`).join("")}
+                  <span class="rr-val num">${s.metric}</span>
+                </div>`;
+            }).join("")}
           </div>
         </section>
       </aside>
     </div>`;
+
   BUILT_TAB = "office";
+  updateOfficeActors(d);
+  startOfficePatrol();
 }
 
 function renderSubView(d) {
