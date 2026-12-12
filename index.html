@@ -158,18 +158,18 @@
   .brand-sub { font-size: 11px; color: var(--cyan); letter-spacing: 0.06em; opacity: 0.92; white-space: nowrap; }
 
   nav.nav-pill {
-    display: flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px;
+    display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px;
     background: var(--pill-bg); border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 var(--highlight); overflow-x: auto; max-width: 100%;
+    box-shadow: inset 0 1px 0 var(--highlight); flex-shrink: 0;
   }
   .nav-btn {
-    display: inline-flex; align-items: center; gap: 5px;
+    display: inline-flex; align-items: center; gap: 4px;
     border: 1px solid transparent; background: transparent; color: var(--text-2);
-    font-family: inherit; font-size: 12.5px; font-weight: 500;
-    padding: 6px 10px; border-radius: 999px; cursor: pointer;
+    font-family: inherit; font-size: 12px; font-weight: 500;
+    padding: 5px 8px; border-radius: 999px; cursor: pointer;
     transition: all 0.22s var(--ease-spring); white-space: nowrap;
   }
-  .nav-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.78; }
+  .nav-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.78; }
   .nav-btn:hover { color: var(--text); background: var(--subcard); }
   .nav-btn:active { transform: scale(0.97); }
   .nav-btn.active {
@@ -181,9 +181,9 @@
   html[data-theme="light"] .nav-btn.active { background: #ffffff; color: #0284c7; box-shadow: 0 3px 10px rgba(2, 132, 199, 0.14); }
   .nav-btn.active svg { opacity: 1; stroke: var(--cyan); }
 
-  .top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .eng-dots {
-    display: flex; align-items: center; gap: 10px; padding: 5px 12px; border-radius: 999px;
+    display: flex; align-items: center; gap: 7px; padding: 4px 9px; border-radius: 999px; font-size: 11px;
     background: var(--pill-bg); border: 1px solid var(--border);
   }
   .eng { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-2); }
@@ -2365,18 +2365,18 @@ function renderSubView(d) {
             <span class="ph-title" style="font-size:20px;">工作计划与已完成交付总览</span>
             ${ownerBadge("总控调度官 · 全域协同", "TX-01")}
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${[["all","全部"],["completed","✅ 已完成"],["active","⚡ 进行中"],["planned","📅 明日/本周计划"],["deadline","⏰ 到期日历"]].map(([k,lbl]) =>
-              `<button class="chip-btn ${PLAN_FILTER===k?'active':''}" onclick="setPlanFilter('${k}')">${lbl}</button>`
+          <div class="filter-bar">
+            ${[["all","全部"],["completed","已完成"],["active","进行中"],["planned","明日/本周"],["deadline","到期日历"]].map(([k,lbl]) =>
+              `<button class="flt-btn ${PLAN_FILTER===k?'active':''}" onclick="setPlanFilter('${k}')">${lbl}</button>`
             ).join("")}
           </div>
         </div>
         <div class="subview-body">
-          <div class="kpi-strip stagger" style="--i:0">
-            <div class="glass kpi-mini"><div class="km-lbl">本轮已完成里程碑</div><div class="km-val num" style="color:var(--emerald);">${sum.completed||0} 项</div><div class="km-sub">全量通过发布前自检</div></div>
-            <div class="glass kpi-mini"><div class="km-lbl">后台持续运转中</div><div class="km-val num" style="color:var(--cyan);">${sum.active||0} 条</div><div class="km-sub">邮件 / 归档 / 学者索引</div></div>
-            <div class="glass kpi-mini"><div class="km-lbl">明日 / 本周核心计划</div><div class="km-val num" style="color:var(--gold);">${sum.planned||0} 项</div><div class="km-sub">Windows 接入 + 专职学习专员</div></div>
-            <div class="glass kpi-mini"><div class="km-lbl">内容生产工单闭环</div><div class="km-val num">${sum.jobsDone||0} / ${sum.jobsTotal||jobs.length}</div><div class="km-sub">到期提醒节点 ${sum.deadlines||0} 项</div></div>
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="glass c-kpi stagger" style="--i:0;--accent:var(--emerald);"><div class="ck-top"><span>本轮已完成里程碑</span><span class="tag emerald">100% 自检</span></div><div class="ck-num num">${sum.completed||0}<small style="font-size:13px;color:var(--muted);margin-left:4px;">项</small></div><div class="ck-sub">全部通过发布前全量 QA</div></div>
+            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--cyan);"><div class="ck-top"><span>后台持续运转中</span><span class="tag cyan">24h 自动</span></div><div class="ck-num num">${sum.active||0}<small style="font-size:13px;color:var(--muted);margin-left:4px;">条</small></div><div class="ck-sub">双号发信 · 30TB 归档 · 学者库</div></div>
+            <div class="glass c-kpi stagger" style="--i:2;--accent:var(--gold);"><div class="ck-top"><span>明日 / 本周核心计划</span><span class="tag gold">P0 优先</span></div><div class="ck-num num">${sum.planned||0}<small style="font-size:13px;color:var(--muted);margin-left:4px;">项</small></div><div class="ck-sub">Windows 接入 + 专职学习专员</div></div>
+            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--indigo);"><div class="ck-top"><span>内容生产工单闭环</span><span class="tag cyan">到期 ${sum.deadlines||0} 项</span></div><div class="ck-num num">${sum.jobsDone||0} / ${sum.jobsTotal||jobs.length}</div><div class="ck-sub">已入库/公开/草稿工单进度</div></div>
           </div>
 
           <div class="grid-2" style="grid-template-columns:1.35fr 0.95fr;align-items:start;">
@@ -2441,11 +2441,11 @@ function renderSubView(d) {
           <span class="tag ${wdOk?'emerald':'gold'}">零算力总监工：${wd.overall_health||"HEALTHY"} · 0 AI Token</span>
         </div>
         <div class="subview-body">
-          <div class="kpi-strip stagger" style="--i:0">
-            <div class="glass kpi-mini"><div class="km-lbl">计算主机节点</div><div class="km-val num">${sum.nodesOnline||2} / ${sum.nodesTotal||3}</div><div class="km-sub">另 1 隔离节点物理保护</div></div>
-            <div class="glass kpi-mini"><div class="km-lbl">视觉创作月度弹药池</div><div class="km-val num" style="color:var(--emerald);">${fmt(sum.flowCreditsAvail||33827)} 点</div><div class="km-sub">月刷新 ~${fmt(sum.flowMonthlyPool||51000)} 点 · 无损配乐无限</div></div>
-            <div class="glass kpi-mini"><div class="km-lbl">云端 30TB 冷备空间</div><div class="km-val num" style="color:var(--cyan);">${sum.gdriveUsedGb||19.3} GB</div><div class="km-sub">总额度 30,720 GB（余 99.9%）</div></div>
-            <div class="glass kpi-mini"><div class="km-lbl">官网频道与数字员工</div><div class="km-val num">${sum.portalChannels||4} 频道 · ${sum.staffTotal||9} 员</div><div class="km-sub">全站 8 语 + 5 大免费科研工具</div></div>
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="glass c-kpi stagger" style="--i:0;--accent:var(--cyan);"><div class="ck-top"><span>计算主机节点</span><span class="tag emerald">云地互监</span></div><div class="ck-num num">${sum.nodesOnline||2} / ${sum.nodesTotal||3}</div><div class="ck-sub">另 1 隔离节点物理保护</div></div>
+            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--emerald);"><div class="ck-top"><span>视觉创作月度弹药</span><span class="tag emerald">串行调度</span></div><div class="ck-num num">${fmt(sum.flowCreditsAvail||33827)}<small style="font-size:13px;color:var(--muted);margin-left:4px;">点</small></div><div class="ck-sub">月池 ~${fmt(sum.flowMonthlyPool||51000)} 点 · 无损配乐无限</div></div>
+            <div class="glass c-kpi stagger" style="--i:2;--accent:var(--indigo);"><div class="ck-top"><span>云端 30TB 冷备仓</span><span class="tag cyan">余 99.9%</span></div><div class="ck-num num">${sum.gdriveUsedGb||19.3}<small style="font-size:13px;color:var(--muted);margin-left:4px;">GB</small></div><div class="ck-sub">总额度 30,720 GB (30 TB)</div></div>
+            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--gold);"><div class="ck-top"><span>官网频道与数字员工</span><span class="tag gold">全绿在线</span></div><div class="ck-num num">${sum.portalChannels||4} 频道 · ${sum.staffTotal||9} 员</div><div class="ck-sub">8 语官网 + 5 大免费科研工具</div></div>
           </div>
 
           <div class="ph" style="margin-bottom:8px;"><span class="ph-title" style="font-size:15px;">一、计算终端与云服务器集群（3 活跃 + 1 物理隔离）</span></div>
