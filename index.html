@@ -126,6 +126,9 @@
   html[data-motion="still"] *, html[data-motion="still"] *::before, html[data-motion="still"] *::after {
     animation-play-state: paused !important;
   }
+  html[data-motion="still"] .stagger {
+    opacity: 1 !important; transform: none !important; animation: none !important;
+  }
   .vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: var(--vignette); transition: background 0.45s ease; }
 
   /* ===== 一屏锁定总框架（零滚动） ===== */
