@@ -1,197 +1,197 @@
 {
-  "updatedAt": "2026-12-12 21:56:23",
+  "updatedAt": "2026-12-12 21:58:42",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 4087485,
-    "doctors": 3551406,
-    "students": 536079,
-    "grassroots": 431934,
-    "nsfc": 175957,
+    "total": 4089154,
+    "doctors": 3552676,
+    "students": 536478,
+    "grassroots": 432034,
+    "nsfc": 176104,
     "sent": 0,
-    "ratePerMin": 1380,
-    "etaHours": 71.4,
+    "ratePerMin": 920,
+    "etaHours": null,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 816874,
-        "students": 165051,
-        "total": 981925
+        "doctors": 817166,
+        "students": 165162,
+        "total": 982328
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 594604,
-        "students": 97096,
-        "total": 691700
+        "doctors": 594841,
+        "students": 97184,
+        "total": 692025
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 371472,
-        "students": 58300,
-        "total": 429772
+        "doctors": 371600,
+        "students": 58332,
+        "total": 429932
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 231195,
-        "students": 13203,
-        "total": 244398
+        "doctors": 231275,
+        "students": 13206,
+        "total": 244481
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 186087,
-        "students": 9447,
-        "total": 195534
+        "doctors": 186183,
+        "students": 9464,
+        "total": 195647
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 185900,
-        "students": 7453,
-        "total": 193353
+        "doctors": 185942,
+        "students": 7454,
+        "total": 193396
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 171691,
-        "students": 11970,
-        "total": 183661
+        "doctors": 171744,
+        "students": 11978,
+        "total": 183722
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 95955,
-        "students": 46935,
-        "total": 142890
+        "doctors": 95988,
+        "students": 46943,
+        "total": 142931
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 121254,
-        "students": 17880,
-        "total": 139134
+        "doctors": 121273,
+        "students": 17886,
+        "total": 139159
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 128047,
-        "students": 6508,
-        "total": 134555
+        "doctors": 128091,
+        "students": 6512,
+        "total": 134603
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 115511,
-        "students": 11206,
-        "total": 126717
+        "doctors": 115545,
+        "students": 11210,
+        "total": 126755
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 92241,
-        "students": 21308,
-        "total": 113549
+        "doctors": 92301,
+        "students": 21322,
+        "total": 113623
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 76006,
-        "students": 5829,
-        "total": 81835
+        "doctors": 76015,
+        "students": 5844,
+        "total": 81859
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 66682,
-        "students": 7222,
-        "total": 73904
+        "doctors": 66703,
+        "students": 7227,
+        "total": 73930
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 62078,
-        "students": 10989,
-        "total": 73067
+        "doctors": 62090,
+        "students": 10996,
+        "total": 73086
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 56999,
-        "students": 12116,
-        "total": 69115
+        "doctors": 57018,
+        "students": 12140,
+        "total": 69158
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 42193,
-        "students": 7716,
-        "total": 49909
+        "doctors": 42216,
+        "students": 7721,
+        "total": 49937
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 35335,
-        "students": 4979,
-        "total": 40314
+        "doctors": 35363,
+        "students": 4985,
+        "total": 40348
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 32021,
-        "students": 6133,
-        "total": 38154
+        "doctors": 32032,
+        "students": 6140,
+        "total": 38172
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 14946,
+        "doctors": 14952,
         "students": 4143,
-        "total": 19089
+        "total": 19095
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 16126,
-        "students": 2936,
-        "total": 19062
+        "doctors": 16130,
+        "students": 2948,
+        "total": 19078
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 12718,
+        "doctors": 12719,
         "students": 2120,
-        "total": 14838
+        "total": 14839
       },
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 12481,
-        "students": 1610,
-        "total": 14091
+        "doctors": 12490,
+        "students": 1626,
+        "total": 14116
       },
       {
         "key": "vn",
         "name": "越南",
-        "doctors": 5967,
+        "doctors": 5971,
         "students": 962,
-        "total": 6929
+        "total": 6933
       },
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 3496,
-        "students": 2486,
-        "total": 5982
+        "doctors": 3498,
+        "students": 2492,
+        "total": 5990
       },
       {
         "key": "ph",
         "name": "菲律宾",
-        "doctors": 2564,
+        "doctors": 2567,
         "students": 464,
-        "total": 3028
+        "total": 3031
       },
       {
         "key": "other",
@@ -550,10 +550,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "24×7在线",
-      "k1": "73 PV",
-      "l1": "4 篇同步帖 · 20 UV",
-      "k2": "8语(含阿语RTL) · 帖阅读 7 · 线索 0 · auto:31 hospital:8 zh:6 post:6",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 73 PV / 20 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
+      "k1": "74 PV",
+      "l1": "4 篇同步帖 · 21 UV",
+      "k2": "8语(含阿语RTL) · 帖阅读 7 · 线索 0 · auto:32 hospital:8 zh:6 post:6",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 74 PV / 21 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
       "advice": "把 https://med.kaixinstudy.cn/?lang=ar 放进中东群话术、?lang=en 放进 YouTube/X 简介、?lang=zh 放进知乎/B站置顶，形成全网独立站双向导流闭环。"
     },
     {
@@ -578,13 +578,13 @@
     "web_leads_total": 0,
     "posts_total": 4,
     "latest_post": "MedGemma 2 (26B) Offline Clinical Test: 4 Real Cases & What Actually Broke",
-    "page_views": 73,
-    "unique_visitors": 20,
+    "page_views": 74,
+    "unique_visitors": 21,
     "post_reads": 7,
     "lang_hits": {
       "zh": 6,
       "ar": 4,
-      "auto": 31,
+      "auto": 32,
       "post": 6,
       "hospital": 8,
       "fr": 3,
@@ -594,9 +594,9 @@
       "ja": 3,
       "pt": 3
     },
-    "stats_updated_at": "2026-12-12 21:55:09",
-    "utc": "2026-12-12T13:55:59Z",
-    "fetchedAt": "2026-12-12 21:55:59"
+    "stats_updated_at": "2026-12-12 21:56:22",
+    "utc": "2026-12-12T13:58:28Z",
+    "fetchedAt": "2026-12-12 21:58:28"
   },
   "azureCloud": {
     "updatedAt": "2026-12-12 21:53:15",
@@ -927,11 +927,11 @@
     {
       "id": "mac",
       "name": "③ 老板主力 Mac 轻载指挥台",
-      "badge": "轻载在线 · 内存 41%",
+      "badge": "轻载在线 · 内存 42%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 55.6% · 硬盘余 156.3G",
+      "spec": "便携决策终端 · CPU 51.5% · 硬盘余 157.2G",
       "telemetry": "当前 5/5 引擎在线 · 明日接入 Windows 后卸载重 IO 任务",
-      "pct": 59.0,
+      "pct": 58.0,
       "role": "全局指挥 + 登录态把关 + 最终拍板",
       "tasks": [
         "Antigravity 1+3 四会话总控指挥（主管 / 素材工厂 / 国内6平台 / 海外4平台）",
@@ -2953,6 +2953,193 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/43166499/",
         "hook": "45岁微胖谢顶急诊老医生：新药能救命，但别太当真",
         "zhTitle": "Survodutide对心脏的安全性及减少心血管事件的证据不足"
+      },
+      {
+        "journal": "The Lancet",
+        "title": "[Comment] Survodutide and the heart: cardiovascular safety established but MACE reduction unproven",
+        "summary": "Cardiovascular outcomes trials of obesity drugs no longer ask only whether a treatment is safe. SELECT1 showed that semaglutide reduces major adverse cardiovascular events (MACE) by 20% in people living with obesity and established cardiova",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02309-3/fulltext?rss=yes",
+        "published": "2026-12-12",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 97,
+        "keywords": [
+          "obesity",
+          "semaglutide",
+          "tirzepatide"
+        ]
+      },
+      {
+        "journal": "JAMA",
+        "title": "Why Do COVID-19 Shots Trigger a Fever for Some?",
+        "summary": "This Medical News article discusses a study that linked the gut microbiome to fever after COVID-19 vaccination.",
+        "url": "https://jamanetwork.com/journals/jama/fullarticle/2856877",
+        "published": "Tue, 08 Dec 2026 00:00:00",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 93,
+        "keywords": [
+          "gut",
+          "microbiome",
+          "covid"
+        ]
+      },
+      {
+        "journal": "The Lancet",
+        "title": "[Comment] Seasonal mass vaccination for malaria control in west Africa",
+        "summary": "For over a decade, progress towards the elimination of malaria has slowed and funding has become constrained, creating an urgent need to layer available interventions to maximise impact. Recent advancements in malaria prevention include WHO",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)01870-2/fulltext?rss=yes",
+        "published": "2026-11-19T23:30:01Z",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 86,
+        "keywords": [
+          "aging",
+          "vaccine"
+        ]
+      },
+      {
+        "journal": "JAMA",
+        "title": "Personalized mRNA Cancer Vaccine Reduces Melanoma Recurrence Risk",
+        "summary": "A personalized messenger RNA (mRNA) cancer vaccine significantly lowered the risk of disease recurrence or death in patients with high-risk melanoma, a phase 3 trial found.",
+        "url": "https://jamanetwork.com/journals/jama/fullarticle/2856885",
+        "published": "Tue, 08 Dec 2026 00:00:00",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 86,
+        "keywords": [
+          "cancer",
+          "vaccine"
+        ]
+      },
+      {
+        "journal": "Nature Medicine",
+        "title": "Delivering on the promise of cancer vaccines",
+        "summary": "",
+        "url": "https://www.nature.com/articles/s41591-026-04827-3",
+        "published": "2026-12-11",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 86,
+        "keywords": [
+          "cancer",
+          "vaccine"
+        ]
+      },
+      {
+        "journal": "The Lancet",
+        "title": "[Comment] Lula's victory is a defeat for neofascism and a guarantee for democracy and the universal right to health",
+        "summary": "On Oct 25, 2026, Brazilian voters re-elected President Lula for another 4-year term (2027–30). After losing in the first round, Lula gained an additional 10·4 million votes in the second round.1 A victory for the candidate, but also a trium",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02350-0/fulltext?rss=yes",
+        "published": "2026-12-01T23:30:02Z",
+        "track": "临床AI/科研(B站/知乎/YouTube/独立站)",
+        "score": 80,
+        "keywords": [
+          "ai"
+        ]
+      },
+      {
+        "journal": "Nature",
+        "title": "Briefing Chat: Live from the world’s biggest AI conference",
+        "summary": "",
+        "url": "https://www.nature.com/articles/d41586-026-04071-2",
+        "published": "2026-12-11",
+        "track": "临床AI/科研(B站/知乎/YouTube/独立站)",
+        "score": 80,
+        "keywords": [
+          "ai"
+        ]
+      },
+      {
+        "journal": "Nature",
+        "title": "Three maths problems AI is yet to crack: ‘twin primes’, polynomials and well-behaved shapes",
+        "summary": "",
+        "url": "https://www.nature.com/articles/d41586-026-03914-2",
+        "published": "2026-12-11",
+        "track": "临床AI/科研(B站/知乎/YouTube/独立站)",
+        "score": 80,
+        "keywords": [
+          "ai"
+        ]
+      },
+      {
+        "journal": "NEJM",
+        "title": "Durvalumab, Tremelimumab, and Enfortumab Vedotin in Muscle-Invasive Bladder Cancer",
+        "summary": "New England Journal of Medicine, Volume 395, Issue 23, Page 2306-2318, December 10, 2026.",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2608323?af=R&rss=currentIssue",
+        "published": "2026-10-24T02:31:02Z",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "cancer"
+        ]
+      },
+      {
+        "journal": "NEJM",
+        "title": "Giredestrant in the Treatment of ER-Positive, HER2-Negative Early Breast Cancer",
+        "summary": "New England Journal of Medicine, Volume 395, Issue 23, Page 2293-2305, December 10, 2026.",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2608669?af=R&rss=currentIssue",
+        "published": "2026-11-25T10:00:00Z",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "cancer"
+        ]
+      },
+      {
+        "journal": "The Lancet",
+        "title": "[Editorial] Health and science after the US midterm elections",
+        "summary": "The US midterm elections of November, 2026, offered a moment of hope amid a crisis in US science and health. President Trump's policies are interrupting care, aid, and research around the world. Mass federal layoffs, funding cuts, and the p",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02505-5/fulltext?rss=yes",
+        "published": "2026-12-12",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "aging"
+        ]
+      },
+      {
+        "journal": "The Lancet",
+        "title": "[Comment] Preparing for dialysis when dialysis might never begin?",
+        "summary": "For older people (aged ≥80 years) with frailty or multimorbidity living with kidney failure, choosing a care pathway could involve deciding whether to prepare for dialysis long before it is needed. Preparation involves education, appointmen",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02004-0/fulltext?rss=yes",
+        "published": "2026-11-06T23:30:01Z",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "aging"
+        ]
+      },
+      {
+        "journal": "The Lancet",
+        "title": "[Comment] Offline: How to defeat diabetes",
+        "summary": "On Sept 20, 2011, I sat in a windowless overflow room at the UN General Assembly in New York applauding the adoption of a Political Declaration of the High-Level Meeting of the General Assembly on the Prevention and Control of Non-Communica",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02506-7/fulltext?rss=yes",
+        "published": "2026-12-12",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "diabetes"
+        ]
+      },
+      {
+        "journal": "JAMA",
+        "title": "Updated Guidance Released for Type 2 Diabetes Care",
+        "summary": "The American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD) released a joint consensus statement offering updated clinical guidance for type 2 diabetes.",
+        "url": "https://jamanetwork.com/journals/jama/fullarticle/2856884",
+        "published": "Tue, 08 Dec 2026 00:00:00",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "diabetes"
+        ]
+      },
+      {
+        "journal": "JAMA",
+        "title": "Report of Committee on Otorhinologic Hygiene of Swimming",
+        "summary": "H. M. Taylor, Chairman., Hill Hastings., M. F. Arbuckle., Lee M. Hurd., and Ralph A. Fenton.",
+        "url": "https://jamanetwork.com/journals/jama/fullarticle/2856717",
+        "published": "Tue, 08 Dec 2026 00:00:00",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "hair"
+        ]
       }
     ],
     "cnViral": [
@@ -3016,10 +3203,65 @@
         "advice": "建议发布具体研究项目信息吸引志同道合者",
         "zhText": "寻找对GI研究感兴趣的人",
         "isBuyer": true
+      },
+      {
+        "source": "国内临床重点专科",
+        "title": "武汉儿童医院儿科获批国家临床重点专科建设项目- 湖北日报新闻客户端 - 湖北日报传媒集团",
+        "detail": "Sun, 19 Jul 2026 07:00",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1QbXZhMkZWT3lLcTZicTNEb2Fpd1Ficm5TWFBKaVZldnpJd0tvV3NDX1BHMFFGX3ZzajJUVTNlLThWc2ZkZEljaUl2UjVTZE9QajUyREYwa3E1aG9UZ3c?oc=5"
+      },
+      {
+        "source": "国内临床重点专科",
+        "title": "喜报！松桃中医院成功入选贵州省“筑峰计划” - Sohu",
+        "detail": "Mon, 30 Nov 2026 04:15",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMmhJay1sMjdyRVhtVTVsd1JFQUVsTGxmUkxOMHRHVHNtclFmQmdCRWpva0dKMXdLTU5zXzB2VjJfZW1FVTI1S0hEa1BtVFlaMEJqeFdXN1B6YW9mT0ZPZkVIUk5GYlV0anR5eHU3RE5RcnVwUkwtc1paLS1xemsxRVFLbUxiM1hJeVBVSA?oc=5"
+      },
+      {
+        "source": "国内临床重点专科",
+        "title": "2026年国家临床重点专科建设项目来了（附名单） - QQ News",
+        "detail": "Wed, 22 Apr 2026 07:00",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0yZm5aZGdXMzZYTndHeVZROGV1YzBNUFZOTGFkQXVPNWZHaVJnT1hqNVdBMVJhc2FBcHBmRk5TR2UyM0hqOXJQR3Q2OE5EMkdDVVJxdHJn?oc=5"
+      },
+      {
+        "source": "国内临床重点专科",
+        "title": "6+2！东台市人民医院康复医学科入选省中医重点专科建设单位 - 凤凰网",
+        "detail": "Thu, 29 Oct 2026 07:00",
+        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE90N2ttY1RYbGU0ekR4Vjk1VDNPWjNHYVVsT0lCMzItdnZUbUR6VGh4UVVQVkloYlN1dFFZSDJIaWprb0NVdGdvekdFUzM?oc=5"
+      },
+      {
+        "source": "医院专病库动态",
+        "title": "医渡科技(02158)与江苏省肿瘤医院达成战略合作，共建医疗大数据与人工智能联合创新平台-证券之星 - 证券之星",
+        "detail": "Mon, 07 Dec 2026 01:08",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE45YXIzVUQ5QVVKRU4tRmJ5S1lBS1NDdU5FTzl2bG4xRk9fR2RmWnNWa0U1TXVVaVVrbjhvM3JIOFR1UVJISFFpVWtDMWRlamNwdHlUdzc5T1NIZWV4VHc?oc=5"
+      },
+      {
+        "source": "医院专病库动态",
+        "title": "医疗AI跑进专病赛道，为何你的就医体验没跟上？ - 新湖南",
+        "detail": "Thu, 26 Nov 2026 12:03",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1OLW9JUTBIX3FmUmlnbWpTeC1ydHhxT2tPdjNJaTJMWE10MlJXa2JvNTlPSVh2YWcyczUyNnE1LVVSTlkyN040SGx1UFJFejdwekJ5UTg5VEtsWWZld0R3?oc=5"
+      },
+      {
+        "source": "GitHub",
+        "title": "maziyarpanahi/openmed (★6,209)",
+        "detail": "Local-first healthcare AI: clinical NER and HIPAA PII de-identification on hardware you control. 2,200+ medical models, 35 model-backed PII languages, and Python, MLX, Android and browser runtimes. Ap",
+        "url": "https://github.com/maziyarpanahi/openmed"
+      },
+      {
+        "source": "HN (36↑)",
+        "title": "Show HN: Evidex – AI Clinical Search (RAG over PubMed/OpenAlex and SOAP Notes)",
+        "detail": "41 comments",
+        "url": "https://www.getevidex.com"
+      },
+      {
+        "source": "HN (79↑)",
+        "title": "Launch HN: WorkDone (YC X25) – AI Audit of Medical Charts",
+        "detail": "60 comments",
+        "url": "https://news.ycombinator.com/item?id=44063000"
       }
     ],
     "localizedBy": "本机免费模型 qwen2.5:14b",
-    "localizedAt": "2026-12-12 21:55"
+    "localizedAt": "2026-12-12 21:55",
+    "b2bNews": []
   },
   "medgemma": {
     "model": "医院院内离线专病数据库与科研一体机方案",
@@ -3135,10 +3377,10 @@
     }
   ],
   "host": {
-    "cpuPct": 55.6,
-    "memPct": 41.0,
-    "diskFreeGb": 156.3,
-    "diskUsedPct": 83.1
+    "cpuPct": 51.5,
+    "memPct": 42.0,
+    "diskFreeGb": 157.2,
+    "diskUsedPct": 83.0
   },
   "jobs": [
     {
