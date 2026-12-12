@@ -439,24 +439,94 @@
     100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25); }
   }
 
-  /* ===== 3D 盲盒级「小仝」品牌宠物（仝 = 人 + 工 = 人工智能） ===== */
-  .pet-3d-wrap {
-    position: relative; width: 108px; height: 112px; display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: transform 0.3s var(--ease-spring);
+  /* ===== 全屏自由拖拽 3D「小仝」AI 实时反馈浮窗（Antigravity / Codex 风格） ===== */
+  .floating-pet {
+    position: fixed; right: 26px; bottom: 26px; z-index: 95;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    user-select: none; touch-action: none;
   }
-  .pet-3d-wrap:hover { transform: translateY(-4px) scale(1.04); }
+  .floating-pet.dragging { cursor: grabbing; }
+  .floating-pet.dragging .pet-3d-img { animation: none; transform: scale(1.06); }
+  .pet-3d-wrap {
+    position: relative; width: 88px; height: 92px; display: flex; align-items: center; justify-content: center;
+    cursor: grab; transition: transform 0.25s var(--ease-spring);
+  }
+  .pet-3d-wrap:active { cursor: grabbing; }
+  .pet-3d-wrap:hover { transform: translateY(-3px) scale(1.05); }
   .pet-3d-img {
-    width: 104px; height: 104px; object-fit: contain; position: relative; z-index: 2;
+    width: 84px; height: 84px; object-fit: contain; position: relative; z-index: 2;
     animation: gentleBreath 4.8s ease-in-out infinite;
-    filter: drop-shadow(0 10px 18px rgba(56, 189, 248, 0.24));
+    filter: drop-shadow(0 10px 20px rgba(56, 189, 248, 0.34));
     user-select: none; pointer-events: none;
   }
   .pet-3d-shadow {
-    position: absolute; bottom: 2px; width: 64px; height: 10px; border-radius: 50%;
-    background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.45), transparent 72%);
+    position: absolute; bottom: 2px; width: 54px; height: 9px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.5), transparent 72%);
     z-index: 1;
   }
-  @keyframes gentleBreath { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-3.5px); } }
+  .pet-live-dot {
+    position: absolute; top: 8px; right: 6px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--emerald); border: 2px solid #040914; box-shadow: 0 0 10px var(--emerald); z-index: 4;
+  }
+  .pet-toast {
+    max-width: 248px; padding: 7px 11px; border-radius: 12px;
+    background: var(--pet-bubble-bg); backdrop-filter: blur(20px);
+    border: 1px solid var(--border-bright); box-shadow: var(--shadow);
+    font-size: 11.5px; color: var(--text); line-height: 1.45;
+    cursor: pointer; transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .pet-toast.hidden { opacity: 0; transform: translateY(6px); pointer-events: none; display: none; }
+  .pet-console {
+    width: 332px; border-radius: 16px; padding: 13px 14px;
+    background: var(--pet-bubble-bg); backdrop-filter: blur(26px) saturate(175%);
+    -webkit-backdrop-filter: blur(26px) saturate(175%);
+    border: 1px solid var(--border-bright); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+    display: none; flex-direction: column; gap: 10px;
+  }
+  .pet-console.open { display: flex; }
+  .pc-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border-sub); padding-bottom: 8px; }
+  .pc-title { font-size: 13px; font-weight: 700; color: var(--text-strong); display: flex; align-items: center; gap: 6px; }
+  .pc-feed { display: flex; flex-direction: column; gap: 6px; max-height: 185px; overflow-y: auto; scrollbar-width: none; }
+  .pc-item {
+    font-size: 11.5px; line-height: 1.45; padding: 6px 9px; border-radius: 9px;
+    background: var(--subcard); border: 1px solid var(--border-sub); color: var(--text);
+    display: flex; align-items: flex-start; gap: 7px;
+  }
+  .pc-time { font-size: 10px; color: var(--muted); font-family: ui-monospace, monospace; flex-shrink: 0; margin-top: 1px; }
+  .pc-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pc-chip {
+    border: 1px solid var(--border); background: var(--subcard); color: var(--cyan-text);
+    font-family: inherit; font-size: 11px; padding: 4px 9px; border-radius: 999px; cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .pc-chip:hover { border-color: var(--cyan); background: var(--cyan-soft); color: var(--text-strong); }
+  @keyframes gentleBreath { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
+
+  /* ===== 升级版二级子页通用视觉组件 ===== */
+  .sub-hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-shrink: 0; }
+  .sub-hd-l { display: flex; align-items: center; gap: 11px; }
+  .sub-owner {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 5px; border-radius: 999px;
+    background: var(--subcard); border: 1px solid var(--border); font-size: 11.5px; color: var(--text-2);
+  }
+  .sub-owner img { width: 20px; height: 20px; object-fit: contain; }
+  .filter-bar { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--border); }
+  .flt-btn {
+    border: 1px solid transparent; background: transparent; color: var(--text-2);
+    font-family: inherit; font-size: 12px; padding: 4px 12px; border-radius: 999px; cursor: pointer; transition: all 0.18s ease;
+  }
+  .flt-btn:hover { color: var(--text); }
+  .flt-btn.active { color: var(--text-strong); background: var(--cyan-soft); border-color: var(--border-bright); }
+  .sub-hero {
+    padding: 18px 22px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.12) 55%, rgba(168, 85, 247, 0.08));
+    border-color: rgba(129, 140, 248, 0.34);
+  }
+  .tier-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 9px; position: relative; }
+  .tier-card.featured { border-color: rgba(52, 211, 153, 0.55); background: linear-gradient(160deg, rgba(16, 185, 129, 0.12), var(--glass)); }
+  .topo-row { display: grid; grid-template-columns: 1fr 48px 1fr 48px 1fr; align-items: stretch; gap: 8px; margin-bottom: 14px; }
+  .topo-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--cyan); font-size: 10px; opacity: 0.85; }
+  .topo-line { width: 100%; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--indigo)); border-radius: 2px; }
 
   /* ===== 腾讯马维斯级 · 3D 等距实景虚拟办公室（一屏零滚动） ===== */
   .office-shell {
@@ -765,22 +835,41 @@
   <div id="appRoot" style="min-height:0;height:100%;overflow:hidden;"></div>
 </div>
 
-<template id="petTpl">
-<!-- ===== 仝学专属 3D 盲盒级品牌宠物「小仝」（仝 = 上「人」+ 下「工」= 人工智能 AI） ===== -->
-<div class="pet-dock" id="petDock">
-  <div class="pet-bubble" id="petBubble" style="width:100%;padding:7px 9px;">
-    <div class="pet-bubble-hd" style="margin-bottom:2px;gap:4px;">
-      <span style="white-space:nowrap;">✦ 小仝</span>
-      <span class="ph-link" style="font-size:10px;white-space:nowrap;" onclick="switchTab('office')">办公室 →</span>
+<!-- ===== 全屏自由拖拽 3D「小仝」AI 实时反馈浮窗（任意页面常驻 · 拖动不挡屏 · 点击展开实时动态流） ===== -->
+<div class="floating-pet" id="floatingPet">
+  <div class="pet-console" id="petConsole">
+    <div class="pc-hd">
+      <div class="pc-title">
+        <img src="./assets/tongxue-logo.png" style="width:18px;height:18px;object-fit:contain;">
+        小仝 · 实时 AI 反馈台
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="tag emerald" style="font-size:10px;padding:1px 7px;">LIVE</span>
+        <span style="cursor:pointer;color:var(--muted);font-size:14px;padding:0 3px;" onclick="togglePetConsole(false)">✕</span>
+      </div>
     </div>
-    <div id="petSay" style="font-size:11px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">8 位数字员工全员在岗</div>
+    <div class="pc-feed" id="petFeed"></div>
+    <div class="pc-chips">
+      <button class="pc-chip" onclick="petQuickAction('brief')">📊 实时战报</button>
+      <button class="pc-chip" onclick="petQuickAction('office')">🏢 进办公室</button>
+      <button class="pc-chip" onclick="petQuickAction('coffee')">☕ 全员喝咖啡</button>
+      <button class="pc-chip" onclick="petQuickAction('hospital')">🏥 专病库方案</button>
+      <button class="pc-chip" onclick="petQuickAction('still')">🔇 柔动/静谧</button>
+    </div>
   </div>
-  <div class="pet-3d-wrap" id="petAvatar" title="小仝（仝 = 人 + 工 = AI）· 点击互动">
+  <div class="pet-toast" id="petToast" onclick="togglePetConsole(true)">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px;">
+      <strong style="color:var(--cyan);font-size:11px;">✦ 小仝实时反馈</strong>
+      <span style="font-size:10px;color:var(--muted);">可拖移 · 点我展开</span>
+    </div>
+    <div id="petSay">8 位数字员工实时在岗，随时汇报动态</div>
+  </div>
+  <div class="pet-3d-wrap" id="petAvatar" title="按住拖动到任意位置 · 单击展开实时动态">
+    <span class="pet-live-dot"></span>
     <div class="pet-3d-shadow"></div>
     <img class="pet-3d-img" src="./assets/xiaotong-3d.png" alt="小仝 · 仝学科研 AI 伙伴">
   </div>
 </div>
-</template>
 
 <!-- ===== 模块 1：双主题自适应 Three.js GPU GLSL + UnrealBloomPass 引擎 ===== -->
 <script type="module">
@@ -1091,35 +1180,142 @@ function toggleMotion() {
   applyMotion(saved === "still" ? "still" : "calm");
 })();
 
-/* ===== 2. 仝小博（小仝 · 人+工=AI）互动 ===== */
-let petMsgIdx = 0;
-function getPetLines() {
-  if (!DATA) return ["仝小博已上岗，正在连线实时数据中～"];
-  const crm = DATA.emailCrm || {}, tg = DATA.telegram || {}, P = (DATA.egoSocial || {}).platforms || {};
-  const az = DATA.azureCloud || {}, lh = DATA.leadHunter || {}, wp = DATA.webPortal || {};
-  const procs = DATA.processes || [];
-  const alive = procs.filter(p => p.alive).length;
-  const topAdv = (DATA.aiAdvice || [])[0];
-  return [
-    `已索引 ${fmtW(crm.total)} 学者，实时 +${fmt(crm.ratePerMin || 0)}/分`,
-    `云端 ${az.servicesAlive || 7}/${az.servicesTotal || 7} 在线，8 员工全勤`,
-    `8 语官网 ${fmt(wp.page_views || 0)} PV，在研 ${fmt(lh.totalArchived || 0)} 项`,
-    `专病库 4/4 盲测 · 数据零出院`,
-    `点击「办公室」看全员实况`,
-  ];
-}
-function nextPetLine() {
-  const lines = getPetLines();
-  const el = document.getElementById("petSay");
-  if (el) el.textContent = lines[petMsgIdx % lines.length];
-  petMsgIdx++;
-}
-function togglePetBubble() {
-  document.getElementById("petBubble")?.classList.toggle("hidden");
-}
-setInterval(nextPetLine, 12000);
+/* ===== 2. 全屏自由拖拽 3D「小仝」实时 AI 反馈引擎（Antigravity / Codex 风格） ===== */
+let PET_OPEN = false;
+let PET_LAST_TOTAL = null;
+let PET_LAST_PV = null;
+const PET_LOGS = [];
+let PET_TOAST_TIMER = null;
 
-// 鼠标全局追踪：Linear 玻璃高光 + 仝小博双瞳实时看向鼠标！
+function pushPetLog(icon, text, showToast = false) {
+  const ts = new Date().toTimeString().slice(0, 8);
+  PET_LOGS.unshift({ ts, icon, text });
+  if (PET_LOGS.length > 18) PET_LOGS.pop();
+  renderPetFeed();
+  if (showToast && !PET_OPEN) {
+    const say = document.getElementById("petSay");
+    const toast = document.getElementById("petToast");
+    if (say) say.textContent = text;
+    if (toast) toast.classList.remove("hidden");
+    if (PET_TOAST_TIMER) clearTimeout(PET_TOAST_TIMER);
+    PET_TOAST_TIMER = setTimeout(() => {
+      if (!PET_OPEN) document.getElementById("petToast")?.classList.add("hidden");
+    }, 6500);
+  }
+}
+
+function renderPetFeed() {
+  const el = document.getElementById("petFeed");
+  if (!el) return;
+  el.innerHTML = PET_LOGS.map(x => `
+    <div class="pc-item">
+      <span class="pc-time">${x.ts}</span>
+      <span>${x.icon} ${x.text}</span>
+    </div>`).join("");
+}
+
+function togglePetConsole(forceState) {
+  PET_OPEN = (typeof forceState === "boolean") ? forceState : !PET_OPEN;
+  const con = document.getElementById("petConsole");
+  const toast = document.getElementById("petToast");
+  if (con) con.classList.toggle("open", PET_OPEN);
+  if (toast) toast.classList.toggle("hidden", PET_OPEN);
+  if (PET_OPEN) renderPetFeed();
+}
+
+function petQuickAction(act) {
+  if (!DATA) return;
+  const crm = DATA.emailCrm || {}, az = DATA.azureCloud || {}, lh = DATA.leadHunter || {}, wp = DATA.webPortal || {};
+  if (act === "brief") {
+    pushPetLog("📊", `全局实况：学者库 ${fmt(crm.total)}（+${fmt(crm.ratePerMin||0)}/分）、云端 ${az.servicesAlive||7}/${az.servicesTotal||7}、在研课题 ${lh.totalArchived||0} 项、官网 ${wp.page_views||0} PV`);
+  } else if (act === "office") {
+    switchTab("office");
+    pushPetLog("🏢", "已切换至 3D 实景数字办公室");
+  } else if (act === "coffee") {
+    switchTab("office");
+    setOfficeMode("coffee");
+    pushPetLog("☕", "已招呼数字员工前往咖啡吧小憩，后台核心守护保持运行");
+  } else if (act === "hospital") {
+    switchTab("medgemma");
+    pushPetLog("🏥", "已打开医院专病库方案屏（4/4 盲测 · 37.75s · 数据零出院）");
+  } else if (act === "still") {
+    toggleMotion();
+    const isStill = document.documentElement.getAttribute("data-motion") === "still";
+    pushPetLog(isStill ? "🔇" : "✨", isStill ? "已切至静谧无扰模式（零动画）" : "已切至柔动模式");
+  }
+}
+
+function syncPetTelemetry(d) {
+  const crm = d.emailCrm || {}, wp = d.webPortal || {}, az = d.azureCloud || {}, lh = d.leadHunter || {};
+  if (PET_LOGS.length === 0) {
+    pushPetLog("✓", `文献小仝同步中：主库 ${fmt(crm.total)} + 云端 ${fmt(az.cloudRows||0)}`, false);
+    pushPetLog("✓", `临床洞察官已收录 ${lh.totalArchived||0} 项课题（三甲 ${lh.chinaHospitals||0} · 中东 ${lh.middleEastHospitals||0}）`, false);
+    pushPetLog("✓", `海外云端 ${az.servicesAlive||7}/${az.servicesTotal||7} 核心服务健康，8 语官网 ${wp.page_views||0} PV`, false);
+    pushPetLog("⏳", "本地 GPU 节点（8G 独显/32G 内存）脚本就绪，待明日接入", false);
+    const say = document.getElementById("petSay");
+    if (say) say.textContent = `学者库 ${fmtW(crm.total)} · 云端 ${az.servicesAlive||7}/${az.servicesTotal||7} 正常`;
+  } else {
+    if (PET_LAST_TOTAL != null && crm.total > PET_LAST_TOTAL) {
+      pushPetLog("⚡", `文献小仝新增索引 +${fmt(crm.total - PET_LAST_TOTAL)} 位学者（总库 ${fmt(crm.total)}）`, true);
+    }
+    if (PET_LAST_PV != null && (wp.page_views || 0) > PET_LAST_PV) {
+      pushPetLog("🌐", `多语官网新增访客 +${(wp.page_views || 0) - PET_LAST_PV} PV（累计 ${wp.page_views} PV）`, true);
+    }
+  }
+  PET_LAST_TOTAL = crm.total;
+  PET_LAST_PV = wp.page_views || 0;
+}
+
+(function initFloatingPet() {
+  const dock = document.getElementById("floatingPet");
+  const avatar = document.getElementById("petAvatar");
+  if (!dock || !avatar) return;
+  // 恢复上次拖动位置
+  try {
+    const pos = JSON.parse(localStorage.getItem("tx_pet_pos") || "null");
+    if (pos && typeof pos.left === "number" && typeof pos.top === "number") {
+      dock.style.right = "auto"; dock.style.bottom = "auto";
+      dock.style.left = Math.max(12, Math.min(window.innerWidth - 110, pos.left)) + "px";
+      dock.style.top = Math.max(70, Math.min(window.innerHeight - 110, pos.top)) + "px";
+      dock.style.alignItems = pos.left < window.innerWidth / 2 ? "flex-start" : "flex-end";
+    }
+  } catch (e) {}
+
+  let dragging = false, moved = false, startX = 0, startY = 0, origL = 0, origT = 0;
+  avatar.addEventListener("pointerdown", e => {
+    dragging = true; moved = false;
+    startX = e.clientX; startY = e.clientY;
+    const r = dock.getBoundingClientRect();
+    origL = r.left; origT = r.top;
+    dock.classList.add("dragging");
+    avatar.setPointerCapture(e.pointerId);
+  });
+  avatar.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (Math.hypot(dx, dy) > 5) moved = true;
+    if (!moved) return;
+    const nl = Math.max(10, Math.min(window.innerWidth - dock.offsetWidth - 10, origL + dx));
+    const nt = Math.max(66, Math.min(window.innerHeight - dock.offsetHeight - 10, origT + dy));
+    dock.style.right = "auto"; dock.style.bottom = "auto";
+    dock.style.left = nl + "px"; dock.style.top = nt + "px";
+    dock.style.alignItems = nl < window.innerWidth / 2 ? "flex-start" : "flex-end";
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    dock.classList.remove("dragging");
+    if (moved) {
+      const r = dock.getBoundingClientRect();
+      localStorage.setItem("tx_pet_pos", JSON.stringify({ left: Math.round(r.left), top: Math.round(r.top) }));
+    } else {
+      togglePetConsole();
+    }
+  };
+  avatar.addEventListener("pointerup", endDrag);
+  avatar.addEventListener("pointercancel", endDrag);
+})();
+
 document.addEventListener("pointermove", e => {
   const el = e.target.closest?.(".glass");
   if (el) {
@@ -1127,45 +1323,7 @@ document.addEventListener("pointermove", e => {
     el.style.setProperty("--lx", (e.clientX - r.left) + "px");
     el.style.setProperty("--ly", (e.clientY - r.top) + "px");
   }
-  const av = document.getElementById("petAvatar");
-  if (av) {
-    const r = av.getBoundingClientRect();
-    const cx = r.left + r.width / 2, cy = r.top + r.height * 0.45;
-    const ang = Math.atan2(e.clientY - cy, e.clientX - cx);
-    const dist = Math.min(3.4, Math.hypot(e.clientX - cx, e.clientY - cy) / 90);
-    const ox = Math.cos(ang) * dist, oy = Math.sin(ang) * dist;
-    document.getElementById("petEyeL")?.setAttribute("transform", `translate(${(55 + ox).toFixed(1)}, ${(60 + oy).toFixed(1)})`);
-    document.getElementById("petEyeR")?.setAttribute("transform", `translate(${(85 + ox).toFixed(1)}, ${(60 + oy).toFixed(1)})`);
-  }
 }, { passive: true });
-
-function mountPetInCabin() {
-  const cabin = document.getElementById("petCabin");
-  const tpl = document.getElementById("petTpl");
-  if (!cabin || !tpl) return;
-  cabin.innerHTML = tpl.innerHTML;
-  const av = cabin.querySelector("#petAvatar");
-  if (!av) return;
-  av.style.cursor = "pointer";
-  av.title = "点击摸头与「仝小博」互动";
-  av.addEventListener("click", () => {
-    av.classList.remove("hop"); void av.offsetWidth; av.classList.add("hop");
-    const nE = cabin.querySelector("#petEyesNormal"), hE = cabin.querySelector("#petEyesHappy");
-    if (nE && hE) { nE.style.display = "none"; hE.style.display = "block"; setTimeout(() => { nE.style.display = "block"; hE.style.display = "none"; }, 950); }
-    cabin.querySelector("#petBubble")?.classList.remove("hidden");
-    nextPetLine();
-    ["仝", "AI", "✦"].forEach((ch, idx) => {
-      const sp = document.createElement("span");
-      sp.className = "pet-spark";
-      sp.textContent = ch;
-      sp.style.color = idx === 0 ? "var(--cyan)" : "var(--gold)";
-      sp.style.setProperty("--dx", ((idx - 1) * 28 + (Math.random() - 0.5) * 14) + "px");
-      sp.style.setProperty("--dy", (-34 - Math.random() * 24) + "px");
-      av.appendChild(sp);
-      setTimeout(() => sp.remove(), 950);
-    });
-  });
-}
 
 /* ===== 3. Stripe 指数缓动数字滚动 + 60fps 涟漪脉冲示波器 ===== */
 function animateNumber(elId, target, suffix = "") {
@@ -1536,35 +1694,30 @@ function renderOverview(d) {
           </div>
         </section>
 
-        <div class="bottom-right-split">
-          <section class="glass panel stagger" style="--i:6">
-            <div class="ph">
-              <span class="ph-title">专科动态</span>
-              <span class="tag emerald" style="cursor:pointer;" onclick="switchTab('radar')">${(d.leadHunter||{}).totalArchived||0} 项</span>
-            </div>
-            <div class="rad-stack">
-              ${buyersOnly.map(o => `
-                <div class="rad-mini">
-                  <div class="rm-top"><span>${o.source}</span><span class="tag emerald">动态</span></div>
-                  ${o.url ? `<a class="rm-title" href="${o.url}" target="_blank">${o.zhText || o.text || o.title || ""}</a>` : `<div class="rm-title">${o.zhText || o.text || o.title || ""}</div>`}
-                  <div class="rm-hook">${o.advice || (o.detail || "").slice(0, 24)}</div>
-                </div>`).join("")}
-            </div>
-          </section>
-          <section class="glass panel stagger" style="--i:7;padding:14px 16px;" id="petCabin"></section>
-        </div>
+        <section class="glass panel stagger" style="--i:6">
+          <div class="ph">
+            <span class="ph-title">专科与国际动态</span>
+            <span class="tag emerald" style="cursor:pointer;" onclick="switchTab('radar')">${(d.leadHunter||{}).totalArchived||0} 项课题 →</span>
+          </div>
+          <div class="rad-stack">
+            ${buyersOnly.map(o => `
+              <div class="rad-mini">
+                <div class="rm-top"><span>${o.source}</span><span class="tag emerald">动态</span></div>
+                ${o.url ? `<a class="rm-title" href="${o.url}" target="_blank">${o.zhText || o.text || o.title || ""}</a>` : `<div class="rm-title">${o.zhText || o.text || o.title || ""}</div>`}
+                <div class="rm-hook">${o.advice || (o.detail || "").slice(0, 36)}</div>
+              </div>`).join("")}
+          </div>
+        </section>
       </aside>
     </div>`;
 
   BUILT_TAB = "overview";
-  mountPetInCabin();
   animateNumber("nHeroTotal", total);
   animateNumber("nDoc", crm.doctors);
   animateNumber("nStu", crm.students);
   animateNumber("nNsfc", crm.nsfc);
   animateNumber("nTgReach", tg.reachJoined);
   animateNumber("nSocial7d", social7d);
-  nextPetLine();
   startSparkLoop();
 }
 
@@ -1762,137 +1915,251 @@ function renderOffice(d) {
   startOfficePatrol();
 }
 
+let SOCIAL_FLT = "all";
+let RADAR_FLT = "all";
+let FEISHU_SUB = "int";
+let CRM_SEARCH = "";
+
+function setSocialFlt(v) { SOCIAL_FLT = v; BUILT_TAB = null; renderSubView(DATA); }
+function setRadarFlt(v) { RADAR_FLT = v; BUILT_TAB = null; renderSubView(DATA); }
+function setFeishuSub(v) { FEISHU_SUB = v; BUILT_TAB = null; renderSubView(DATA); }
+function setCrmSearch(v) { CRM_SEARCH = (v || "").trim().toLowerCase(); BUILT_TAB = null; renderSubView(DATA); }
+
+function ownerBadge(role, tabCode) {
+  return `<span class="sub-owner" style="cursor:pointer;" onclick="switchTab('office')" title="前往 3D 数字办公室查看值守员工">
+    <img src="./assets/xiaotong-sprite.png" alt="小仝">
+    <span>${role} · ${tabCode}</span>
+  </span>`;
+}
+
 function renderSubView(d) {
   const root = document.getElementById("appRoot");
   if (TAB === "office") { renderOffice(d); return; }
+
+  /* ===== TAB 3: 12 渠道矩阵（升级：KPI 顶带 + 分组筛选 + 3日节奏 + 外链直达） ===== */
   if (TAB === "social") {
+    const sm = d.socialMatrix || [];
     const cnSched = ((d.cnAssetsAudit || {}).schedule || []);
+    const P = (d.egoSocial || {}).platforms || {};
+    const wp = d.webPortal || {}, lh = d.leadHunter || {};
+    const social7d = ((P.douyin||{}).plays7d||0) + ((P.xhs||{}).impr7d||0);
+    const totalFans = ["douyin","xhs","bili","channels","wechat_oa","zhihu","youtube","x","linkedin"]
+      .reduce((a, k) => a + ((P[k] || {}).fans ?? (P[k] || {}).subs ?? (P[k] || {}).users ?? (P[k] || {}).followers ?? 0), 0);
+    const filtered = sm.filter(s => {
+      if (SOCIAL_FLT === "cn") return s.region === "国内";
+      if (SOCIAL_FLT === "overseas") return s.region === "海外";
+      if (SOCIAL_FLT === "portal") return s.id === "web_portal" || s.id === "hospital_b2b";
+      return true;
+    });
+    const extUrl = (id) => id === "web_portal" ? "https://med.kaixinstudy.cn" : id === "hospital_b2b" ? "https://med.kaixinstudy.cn/hospital-solution" : "";
     root.innerHTML = `
       <div class="subview">
-        <div class="ph"><span class="ph-title" style="font-size:20px;">12 渠道矩阵</span><span class="ph-sub">6 国内 · 4 海外 · 2 官网 · 视觉制作官 & 多语门户官值守</span></div>
+        <div class="sub-hd">
+          <div class="sub-hd-l">
+            <span class="ph-title" style="font-size:20px;">12 渠道增长矩阵</span>
+            ${ownerBadge("视觉制作官 · 多语门户官", "TX-06 / TX-07")}
+          </div>
+          <div class="filter-bar">
+            <button class="flt-btn ${SOCIAL_FLT==='all'?'active':''}" onclick="setSocialFlt('all')">全部 12</button>
+            <button class="flt-btn ${SOCIAL_FLT==='cn'?'active':''}" onclick="setSocialFlt('cn')">国内 6</button>
+            <button class="flt-btn ${SOCIAL_FLT==='overseas'?'active':''}" onclick="setSocialFlt('overseas')">海外 4</button>
+            <button class="flt-btn ${SOCIAL_FLT==='portal'?'active':''}" onclick="setSocialFlt('portal')">官网与专病</button>
+          </div>
+        </div>
         <div class="subview-body">
-          ${cnSched.length ? `
-          <div style="margin-bottom:14px;">
-            <div class="ph" style="margin-bottom:8px;"><span class="ph-title" style="font-size:15px;">三日排期</span><span class="ph-sub">国内 6 平台节奏</span></div>
-            <div class="grid-3">
-              ${cnSched.map((day, di) => `
-                <div class="glass soc-card stagger" style="--i:${di};padding:12px 14px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                    <strong style="font-size:14px;">${day.date}</strong>
-                    <span class="tag ${day.dayKey==='today'?'emerald':'cyan'}">${day.badge}</span>
-                  </div>
-                  <div style="display:flex;flex-direction:column;gap:6px;">
-                    ${(day.items||[]).map(it => `
-                      <div style="font-size:12px;line-height:1.4;padding:5px 8px;border-radius:8px;background:var(--subcard);border:1px solid var(--border-sub);">
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
-                          <strong style="color:var(--text-strong);">${it.platform}</strong>
-                          <span style="font-size:11px;font-weight:600;color:${it.done?'var(--hook-green)':'var(--cyan)'};">${it.quota}</span>
-                        </div>
-                        <div style="color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.task}</div>
-                      </div>`).join("")}
-                  </div>
-                </div>`).join("")}
-            </div>
-          </div>` : ""}
-          <div class="grid-4">
-            ${(d.socialMatrix || []).map((s, idx) => `
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="glass c-kpi stagger" style="--i:0;--accent:var(--cyan);"><div class="ck-top"><span>7 日核心曝光</span><span class="tag cyan">国内双引擎</span></div><div class="ck-num num">${fmt(social7d)}</div><div class="ck-sub">抖音 + 小红书实盘曝光</div></div>
+            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--emerald);"><div class="ck-top"><span>多语官网门户</span><span class="tag emerald">8 语 SEO/GEO</span></div><div class="ck-num num">${fmt(wp.page_views||0)}<small style="font-size:13px;color:var(--muted);margin-left:4px;">PV</small></div><div class="ck-sub">${wp.posts_total||4} 篇同步专栏 · <a href="https://med.kaixinstudy.cn" target="_blank" style="color:var(--cyan);text-decoration:none;">访问门户 ↗</a></div></div>
+            <div class="glass c-kpi stagger" style="--i:2;--accent:var(--gold);"><div class="ck-top"><span>国际社群覆盖</span><span class="tag gold">Telegram</span></div><div class="ck-num num">${fmt((d.telegram||{}).reachJoined||0)}</div><div class="ck-sub">${(d.telegram||{}).joinedCount||9} 国际医学群 · 粉丝合计 ${totalFans}</div></div>
+            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--indigo);"><div class="ck-top"><span>医院专病课题</span><span class="tag cyan">B2B 门户</span></div><div class="ck-num num">${fmt(lh.totalArchived||0)}<small style="font-size:13px;color:var(--muted);margin-left:4px;">项</small></div><div class="ck-sub">三甲 ${lh.chinaHospitals||0} · 中东 ${lh.middleEastHospitals||0} · <a href="https://med.kaixinstudy.cn/hospital-solution" target="_blank" style="color:var(--cyan);text-decoration:none;">方案页 ↗</a></div></div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:14px;">
+            ${filtered.map((s, idx) => {
+              const u = extUrl(s.id);
+              return `
               <div class="glass glass-hover soc-card stagger" style="--i:${idx};padding:13px 15px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong style="font-size:15px;">${s.name}</strong>
+                  <strong style="font-size:15px;">${s.name} <span style="font-size:11px;color:var(--muted);font-weight:400;">· ${s.region}</span></strong>
                   <span class="tag ${/起量|高点击|核心|在线|已满|收官/.test(s.state)?'emerald':'cyan'}">${s.state}</span>
                 </div>
-                <div><div style="font-size:26px;font-weight:300;color:var(--text-strong);" class="num">${s.k1} <span style="font-size:12px;color:var(--muted);">${s.l1}</span></div><div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.k2}</div></div>
-                <div class="soc-adv" style="font-size:11.5px;padding:6px 9px;">${s.advice}</div>
-              </div>`).join("")}
+                <div>
+                  <div style="font-size:26px;font-weight:300;color:var(--text-strong);" class="num">${s.k1} <span style="font-size:12px;color:var(--muted);">${s.l1}</span></div>
+                  <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.k2}</div>
+                </div>
+                <div class="soc-adv" style="font-size:11.5px;padding:6px 9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${s.advice}</div>
+                ${u ? `<a href="${u}" target="_blank" style="font-size:11.5px;color:var(--cyan);text-decoration:none;margin-top:auto;">直达在线门户 ↗</a>` : ""}
+              </div>`;
+            }).join("")}
           </div>
+
+          ${cnSched.length ? `
+          <div class="ph" style="margin-bottom:8px;"><span class="ph-title" style="font-size:15px;">国内 6 平台三日排期</span><span class="ph-sub">先存草稿 · 审核后发</span></div>
+          <div class="grid-3">
+            ${cnSched.map((day, di) => `
+              <div class="glass soc-card stagger" style="--i:${di};padding:12px 14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <strong style="font-size:14px;">${day.date}</strong>
+                  <span class="tag ${day.dayKey==='today'?'emerald':'cyan'}">${day.badge}</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  ${(day.items||[]).map(it => `
+                    <div style="font-size:12px;padding:5px 8px;border-radius:8px;background:var(--subcard);border:1px solid var(--border-sub);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                      <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>${it.platform}</strong> · <span style="color:var(--muted);">${it.task}</span></span>
+                      <span style="font-size:11px;font-weight:600;flex-shrink:0;color:${it.done?'var(--hook-green)':'var(--cyan)'};">${it.quota}</span>
+                    </div>`).join("")}
+                </div>
+              </div>`).join("")}
+          </div>` : ""}
         </div>
       </div>`;
+
+  /* ===== TAB 4: 前沿与洞察（升级：4 KPI 顶带 + 分类筛选 + 评分条 + 直链） ===== */
   } else if (TAB === "radar") {
     const r = d.radar || {}, V = d.egoViral || {}, bp = V.byPlatform || {}, lh = d.leadHunter || {};
-    const topPis = (lh.topLeads || []).slice(0, 6);
-    const viralCards = (p) => (bp[p] || []).map(v => `
-      <div class="glass glass-hover soc-card" style="margin-bottom:8px;padding:12px 14px;">
-        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);"><span>${p} · ${v.author}</span><span class="tag cyan num">${fmtW(v.metric)}${v.metricLabel}</span></div>
-        ${v.url ? `<a href="${v.url}" target="_blank" style="color:var(--text);font-size:13.5px;text-decoration:none;">${v.title}</a>` : `<div style="color:var(--text);font-size:13.5px;">${v.title}</div>`}
-      </div>`).join("");
+    const topPis = (lh.topLeads || []).slice(0, 9);
+    const viralList = [
+      ...(bp["抖音"] || []).map(v => ({ ...v, p: "抖音" })),
+      ...(bp["B站"] || []).map(v => ({ ...v, p: "B站" })),
+      ...(bp["小红书"] || []).map(v => ({ ...v, p: "小红书" })),
+    ];
     root.innerHTML = `
       <div class="subview">
-        <div class="ph"><span class="ph-title" style="font-size:20px;">前沿与洞察</span><span class="ph-sub">临床洞察官 & 顶刊前沿官 24h 值守 · 更新 ${(r.updatedAt||"--").slice(5,16)}</span></div>
+        <div class="sub-hd">
+          <div class="sub-hd-l">
+            <span class="ph-title" style="font-size:20px;">前沿与临床洞察</span>
+            ${ownerBadge("临床洞察官 · 顶刊前沿官", "TX-03 / TX-05")}
+          </div>
+          <div class="filter-bar">
+            <button class="flt-btn ${RADAR_FLT==='all'?'active':''}" onclick="setRadarFlt('all')">全景</button>
+            <button class="flt-btn ${RADAR_FLT==='pi'?'active':''}" onclick="setRadarFlt('pi')">临床课题 (${lh.totalArchived||0})</button>
+            <button class="flt-btn ${RADAR_FLT==='journal'?'active':''}" onclick="setRadarFlt('journal')">五大顶刊 (${(r.topJournals||[]).length})</button>
+            <button class="flt-btn ${RADAR_FLT==='viral'?'active':''}" onclick="setRadarFlt('viral')">科普标杆</button>
+          </div>
+        </div>
         <div class="subview-body">
-          ${topPis.length ? `
-          <div style="margin-bottom:14px;">
-            <div class="ph" style="margin-bottom:8px;">
-              <span class="ph-title" style="font-size:15px;">临床课题洞察（${lh.totalArchived||0} 项 · 三甲 ${lh.chinaHospitals||0} · 中东 ${lh.middleEastHospitals||0}）</span>
-              <span class="tag emerald">已同步飞书</span>
-            </div>
-            <div class="grid-3">
-              ${topPis.map((p, idx) => `
-                <div class="glass glass-hover soc-card stagger" style="--i:${idx};padding:11px 13px;gap:5px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                    <strong style="font-size:13.5px;color:var(--text-strong);">${p.pi_name || "临床 PI"}</strong>
-                    <span class="tag ${p.region==='国内三甲医院'?'rose':p.region==='中东医院'?'gold':'cyan'}">${p.region || p.source}</span>
-                  </div>
-                  <div style="font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.hospital || ""}</div>
-                  <a href="${p.url}" target="_blank" style="color:var(--cyan);font-size:12px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.title || ""} ↗</a>
-                  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);"><span>${p.service_fit || "专病库建设"}</span><span class="tag emerald">${p.score || 80}分</span></div>
-                </div>`).join("")}
-            </div>
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="glass c-kpi stagger" style="--i:0;--accent:var(--emerald);"><div class="ck-top"><span>在研临床课题</span><span class="tag emerald">24h 监测</span></div><div class="ck-num num">${lh.totalArchived||0}</div><div class="ck-sub">高匹配度自动同步飞书</div></div>
+            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--rose);"><div class="ck-top"><span>国内三甲医院</span><span class="tag rose">重点专科</span></div><div class="ck-num num">${lh.chinaHospitals||0}</div><div class="ck-sub">新立项队列与专病库需求</div></div>
+            <div class="glass c-kpi stagger" style="--i:2;--accent:var(--gold);"><div class="ck-top"><span>中东医学中心</span><span class="tag gold">沙特/阿联酋</span></div><div class="ck-num num">${lh.middleEastHospitals||0}</div><div class="ck-sub">匹配多语阿语 RTL 门户</div></div>
+            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--cyan);"><div class="ck-top"><span>五大顶刊追踪</span><span class="tag cyan">08:30 早报</span></div><div class="ck-num num">${(r.topJournals||[]).length}</div><div class="ck-sub">NEJM · Lancet · JAMA · Nature</div></div>
+          </div>
+
+          ${(RADAR_FLT === "all" || RADAR_FLT === "pi") && topPis.length ? `
+          <div class="ph" style="margin-bottom:8px;"><span class="ph-title" style="font-size:15px;">临床课题协作推荐（Top ${RADAR_FLT==='pi'?topPis.length:6}）</span><span class="ph-sub">更新 ${(lh.updatedAt||"--").slice(5,16)}</span></div>
+          <div class="grid-3" style="margin-bottom:16px;">
+            ${(RADAR_FLT === "pi" ? topPis : topPis.slice(0, 6)).map((p, idx) => `
+              <div class="glass glass-hover soc-card stagger" style="--i:${idx};padding:12px 14px;gap:6px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="font-size:14px;color:var(--text-strong);">${p.pi_name || "临床 PI"}</strong>
+                  <span class="tag ${p.region==='国内三甲医院'?'rose':p.region==='中东医院'?'gold':'cyan'}">${p.region || p.source}</span>
+                </div>
+                <div style="font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.hospital || ""}</div>
+                <a href="${p.url}" target="_blank" style="color:var(--cyan);font-size:12.5px;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${p.title || ""} ↗</a>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:auto;">
+                  <span style="font-size:11px;color:var(--text-2);flex-shrink:0;">${p.service_fit || "专病库"}</span>
+                  <div class="pm-bar" style="flex:1;"><div class="pm-fill" style="width:${Math.min(100, p.score||80)}%;background:linear-gradient(90deg,#059669,#34d399);"></div></div>
+                  <span class="num" style="font-size:11px;color:var(--emerald-text);font-weight:600;">${p.score||80}</span>
+                </div>
+              </div>`).join("")}
           </div>` : ""}
+
+          ${RADAR_FLT === "journal" ? `
           <div class="grid-3">
-            <div class="stagger" style="--i:0"><div class="ph"><span class="ph-title">五大顶刊（${(r.topJournals||[]).length} 篇）</span></div>${(r.topJournals||[]).slice(0, 8).map(j=>`<div class="glass glass-hover soc-card" style="margin-bottom:8px;padding:12px 14px;"><div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);"><span>${j.journal}</span><span>${j.date || (j.published||"").slice(0,10)}</span></div><a href="${j.url}" target="_blank" style="color:var(--text);font-size:13.5px;text-decoration:none;">${j.zhTitle||j.title}</a></div>`).join("")}</div>
-            <div class="stagger" style="--i:1"><div class="ph"><span class="ph-title">科普标杆</span></div>${viralCards("抖音")}${viralCards("B站")}${viralCards("小红书")}</div>
-            <div class="stagger" style="--i:2"><div class="ph"><span class="ph-title">专科与行业动态</span></div>${(r.overseasSignals||[]).slice(0, 8).map(o=>`<div class="glass glass-hover soc-card" style="margin-bottom:8px;padding:12px 14px;"><div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);"><span>${o.source}</span><span class="tag emerald">洞察</span></div>${o.url ? `<a href="${o.url}" target="_blank" style="color:var(--text);font-size:13px;line-height:1.45;text-decoration:none;">${o.zhText||o.text||o.title||""} ↗</a>` : `<div style="color:var(--text);font-size:13px;">${o.zhText||o.text||o.title||""}</div>`}</div>`).join("")}</div>
-          </div>
+            ${(r.topJournals||[]).map((j, i) => `
+              <div class="glass glass-hover soc-card stagger" style="--i:${i};padding:13px 15px;">
+                <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);"><span class="tag cyan">${j.journal}</span><span>${j.date || (j.published||"").slice(0,10)}</span></div>
+                <a href="${j.url}" target="_blank" style="color:var(--text);font-size:14px;line-height:1.45;text-decoration:none;">${j.zhTitle||j.title} ↗</a>
+                <div style="font-size:11.5px;color:var(--emerald-text);margin-top:auto;">${j.hook || j.track || "医学前沿"}</div>
+              </div>`).join("")}
+          </div>` : RADAR_FLT === "viral" ? `
+          <div class="grid-3">
+            ${viralList.map((v, i) => `
+              <div class="glass glass-hover soc-card stagger" style="--i:${i};padding:13px 15px;">
+                <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);"><span>${v.p} · ${v.author}</span><span class="tag cyan num">${fmtW(v.metric)}${v.metricLabel}</span></div>
+                ${v.url ? `<a href="${v.url}" target="_blank" style="color:var(--text);font-size:14px;text-decoration:none;">${v.title} ↗</a>` : `<div style="color:var(--text);font-size:14px;">${v.title}</div>`}
+              </div>`).join("")}
+          </div>` : RADAR_FLT === "all" ? `
+          <div class="grid-3">
+            <div><div class="ph"><span class="ph-title">五大顶刊（Top 6）</span></div>${(r.topJournals||[]).slice(0, 6).map(j=>`<div class="glass glass-hover soc-card" style="margin-bottom:8px;padding:11px 13px;"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);"><span>${j.journal}</span><span>${j.date || (j.published||"").slice(0,10)}</span></div><a href="${j.url}" target="_blank" style="color:var(--text);font-size:13px;text-decoration:none;">${j.zhTitle||j.title} ↗</a></div>`).join("")}</div>
+            <div><div class="ph"><span class="ph-title">科普标杆</span></div>${viralList.slice(0, 6).map(v=>`<div class="glass glass-hover soc-card" style="margin-bottom:8px;padding:11px 13px;"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);"><span>${v.p} · ${v.author}</span><span class="tag cyan num">${fmtW(v.metric)}${v.metricLabel}</span></div>${v.url?`<a href="${v.url}" target="_blank" style="color:var(--text);font-size:13px;text-decoration:none;">${v.title} ↗</a>`:`<div style="font-size:13px;">${v.title}</div>`}</div>`).join("")}</div>
+            <div><div class="ph"><span class="ph-title">医院专科与行业动态</span></div>${(r.overseasSignals||[]).slice(0, 6).map(o=>`<div class="glass glass-hover soc-card" style="margin-bottom:8px;padding:11px 13px;"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);"><span>${o.source}</span><span class="tag emerald">动态</span></div>${o.url?`<a href="${o.url}" target="_blank" style="color:var(--text);font-size:13px;text-decoration:none;">${o.zhText||o.text||o.title||""} ↗</a>`:`<div style="font-size:13px;">${o.zhText||o.text||o.title||""}</div>`}</div>`).join("")}</div>
+          </div>` : ""}
         </div>
       </div>`;
+
+  /* ===== TAB 5: 全球学者库（升级：4 KPI 顶带 + 27 国实时检索 + 双端索引概览） ===== */
   } else if (TAB === "crm") {
-    const crm = d.emailCrm || {}, out = d.emailOutreach || {}, buyers = d.tgBuyers || [];
-    const cs = crm.byCountry || [], maxC = Math.max(...cs.map(c=>c.total||0), 1);
+    const crm = d.emailCrm || {}, out = d.emailOutreach || {}, buyers = d.tgBuyers || [], az = d.azureCloud || {};
+    const cs = (crm.byCountry || []).filter(c => !CRM_SEARCH || (c.name || "").toLowerCase().includes(CRM_SEARCH));
+    const maxC = Math.max(...(crm.byCountry || []).map(c=>c.total||0), 1);
     root.innerHTML = `
       <div class="subview">
-        <div class="ph"><span class="ph-title" style="font-size:20px;">全球学者库（27 国）</span><span class="ph-sub">文献索引官 & 国际学术顾问值守 · ${fmt(crm.total)} 人 · +${fmt(crm.ratePerMin)}/分</span></div>
+        <div class="sub-hd">
+          <div class="sub-hd-l">
+            <span class="ph-title" style="font-size:20px;">全球医学学者库（27 国）</span>
+            ${ownerBadge("文献索引官 · 国际学术顾问", "TX-02 / TX-08")}
+          </div>
+          <input value="${CRM_SEARCH}" oninput="setCrmSearch(this.value)" placeholder="筛选国家/语区…" style="background:var(--pill-bg);border:1px solid var(--border);color:var(--text);padding:6px 13px;border-radius:999px;font-size:12px;outline:none;width:190px;">
+        </div>
         <div class="subview-body">
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="glass c-kpi stagger" style="--i:0;--accent:var(--cyan);"><div class="ck-top"><span>本地学者主库</span><span class="tag cyan">+${fmt(crm.ratePerMin)}/分</span></div><div class="ck-num num">${fmt(crm.total)}</div><div class="ck-sub">医生 ${fmt(crm.doctors)} · 医学生 ${fmt(crm.students)}</div></div>
+            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--indigo);"><div class="ck-top"><span>云端增量索引</span><span class="tag emerald">24×7 同步</span></div><div class="ck-num num">${fmt(az.cloudRows||0)}</div><div class="ck-sub">海外云节点持续并行收录</div></div>
+            <div class="glass c-kpi stagger" style="--i:2;--accent:var(--gold);"><div class="ck-top"><span>国自然学者库</span><span class="tag gold">高客单重点</span></div><div class="ck-num num">${fmt(crm.nsfc)}</div><div class="ck-sub">基层医生 ${fmt(crm.grassroots)}</div></div>
+            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--emerald);"><div class="ck-top"><span>官方学术通讯</span><span class="tag emerald">${buyers.length} 深度对接</span></div><div class="ck-num num">${fmt(out.total)}</div><div class="ck-sub">已过滤免打扰 ${out.suppressed||0} 条</div></div>
+          </div>
+
           <div class="grid-2">
-            <div class="glass panel stagger" style="--i:0"><div class="ph"><span class="ph-title">27 国分布</span></div>${cs.map(c=>`<div class="geo-row" style="padding:6px 0;"><span style="color:var(--text);">${c.name}</span><div class="geo-bg"><div class="prog-doc" style="width:${((c.doctors||0)/maxC*100).toFixed(1)}%"></div><div class="prog-stu" style="width:${((c.students||0)/maxC*100).toFixed(1)}%"></div></div><span class="num" style="text-align:right;color:var(--text-2);">${fmt(c.total)}</span></div>`).join("")}</div>
+            <div class="glass panel stagger" style="--i:4">
+              <div class="ph"><span class="ph-title">27 国/语区学者分布（${cs.length}）</span><span class="ph-sub">蓝=医生 · 绿=医学生</span></div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                ${cs.map(c=>`<div class="geo-row" style="padding:5px 0;"><span style="color:var(--text);font-weight:500;">${c.name}</span><div class="geo-bg"><div class="prog-doc" style="width:${((c.doctors||0)/maxC*100).toFixed(1)}%"></div><div class="prog-stu" style="width:${((c.students||0)/maxC*100).toFixed(1)}%"></div></div><span class="num" style="text-align:right;color:var(--text-2);">${fmt(c.total)}</span></div>`).join("")}
+              </div>
+            </div>
             <div style="display:flex;flex-direction:column;gap:14px;">
-              <div class="glass panel stagger" style="--i:1"><div class="ph"><span class="ph-title">深度对接学者（${buyers.length} 位）</span></div>${buyers.map(b=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border-sub);font-size:13.5px;"><span>${b.name}</span><span class="tag emerald">跟进中</span></div>`).join("")}</div>
-              <div class="glass panel stagger" style="--i:2"><div class="ph"><span class="ph-title">官方学术通讯（${fmt(out.total)} 封）</span></div>${Object.entries(out.accounts||{}).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border-sub);font-size:13.5px;"><span>${k}</span><span class="num">累计 ${v.total} · 今日 ${v.today}</span></div>`).join("")}</div>
+              <div class="glass panel stagger" style="--i:5">
+                <div class="ph"><span class="ph-title">国际高意向学者 1v1 对接（${buyers.length}）</span><span class="tag emerald">顾问跟进</span></div>
+                ${buyers.map(b=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border-sub);font-size:13.5px;"><span>${b.name}</span><span class="tag emerald">跟进中</span></div>`).join("")}
+              </div>
+              <div class="glass panel stagger" style="--i:6">
+                <div class="ph"><span class="ph-title">官方学术通讯通道（累计 ${fmt(out.total)} 封）</span><span class="tag cyan">合规送达</span></div>
+                ${Object.entries(out.accounts||{}).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border-sub);font-size:13.5px;"><span>${k}</span><span class="num">累计 ${v.total} · 今日 ${v.today}</span></div>`).join("")}
+              </div>
+              <div class="glass panel stagger" style="--i:7">
+                <div class="ph"><span class="ph-title">国际医学社群覆盖（${(d.telegram||{}).joinedCount||9} 群）</span><span class="tag gold num">${fmt((d.telegram||{}).reachJoined||0)} 人</span></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  ${((d.telegram||{}).groups||[]).slice(0, 6).map(g => `<div style="padding:7px 10px;border-radius:9px;background:var(--subcard);border:1px solid var(--border-sub);display:flex;justify-content:space-between;font-size:12px;"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${g.handle}</span><span class="num" style="color:var(--cyan-text);">${fmt(g.members)}</span></div>`).join("")}
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>`;
+
+  /* ===== TAB 6: 飞书协作与知识库（升级：顶部数字员工徽章 + 3 大知识支柱 + 底部标签切换零冗长） ===== */
   } else if (TAB === "feishu") {
     const fc = d.feishuCloud || {}, crm = fc.crm || {}, cnt = crm.counts || {};
     const ws = fc.workspace || {}, pillars = ws.pillars || [], gd = fc.gdriveBackup || {};
     const recentInt = crm.recentInteractions || [], supp = crm.suppression || [], clients = crm.recentClients || [];
     root.innerHTML = `
       <div class="subview">
-        <div class="ph">
-          <span class="ph-title" style="font-size:20px;">飞书协作与知识库</span>
-          <span class="ph-sub">总控调度官实时同步 · ${(fc.updatedAt || "--").slice(5,16)}</span>
+        <div class="sub-hd">
+          <div class="sub-hd-l">
+            <span class="ph-title" style="font-size:20px;">飞书协作与容灾中枢</span>
+            ${ownerBadge("总控调度官", "TX-01")}
+          </div>
+          <div style="display:flex;gap:8px;">
+            ${crm.url ? `<a href="${crm.url}" target="_blank" class="ctrl-btn" style="text-decoration:none;">打开飞书多维表 ↗</a>` : ""}
+            ${gd.folderUrl ? `<a href="${gd.folderUrl}" target="_blank" class="ctrl-btn" style="text-decoration:none;">30TB 云盘防丢库 ↗</a>` : ""}
+          </div>
         </div>
         <div class="subview-body">
           <div class="grid-4" style="margin-bottom:14px;">
-            <div class="glass glass-hover c-kpi stagger" style="--i:0;--accent:var(--cyan);">
-              <div class="ck-top"><span>学术沟通记录</span><span class="tag emerald">实时</span></div>
-              <div class="ck-num num">${fmt(cnt.interactions || 0)}</div>
-              <div class="ck-sub" style="display:flex;justify-content:space-between;"><span>意向 ${cnt.clients||0} · 免打扰 ${cnt.suppression||0}</span>${crm.url ? `<a href="${crm.url}" target="_blank" style="color:var(--cyan);text-decoration:none;">打开飞书 →</a>` : ""}</div>
-            </div>
-            <div class="glass glass-hover c-kpi stagger" style="--i:1;--accent:var(--indigo);">
-              <div class="ck-top"><span>知识资产</span><span class="tag cyan">已盘点</span></div>
-              <div class="ck-num num">${fmt(ws.totalFiles || 0)}</div>
-              <div class="ck-sub">科研 SOP · 历史项目</div>
-            </div>
-            <div class="glass glass-hover c-kpi stagger" style="--i:2;--accent:var(--emerald);">
-              <div class="ck-top"><span>云端容灾</span><span class="tag emerald">已上云</span></div>
-              <div class="ck-num num">30 TB</div>
-              <div class="ck-sub" style="display:flex;justify-content:space-between;"><span>每日 03:30 热备</span>${gd.folderUrl ? `<a href="${gd.folderUrl}" target="_blank" style="color:var(--emerald);text-decoration:none;">云盘 →</a>` : ""}</div>
-            </div>
-            <div class="glass glass-hover c-kpi stagger" style="--i:3;--accent:var(--gold);">
-              <div class="ck-top"><span>多维表结构</span><span class="tag gold">零漏记</span></div>
-              <div class="ck-num num">4 表 2 看板</div>
-              <div class="ck-sub">自动同步 · 合规过滤</div>
-            </div>
+            <div class="glass c-kpi stagger" style="--i:0;--accent:var(--cyan);"><div class="ck-top"><span>学术沟通记录</span><span class="tag emerald">云端实时</span></div><div class="ck-num num">${fmt(cnt.interactions || 0)}</div><div class="ck-sub">双向自动回写飞书 CRM</div></div>
+            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--gold);"><div class="ck-top"><span>高意向合作商机</span><span class="tag gold">商机看板</span></div><div class="ck-num num">${fmt(cnt.clients || 0)}</div><div class="ck-sub">医院课题与学术咨询自动入池</div></div>
+            <div class="glass c-kpi stagger" style="--i:2;--accent:var(--indigo);"><div class="ck-top"><span>知识资产沉淀</span><span class="tag cyan">已盘点</span></div><div class="ck-num num">${fmt(ws.totalFiles || 0)}</div><div class="ck-sub">科研 SOP · 历史交付文档</div></div>
+            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--emerald);"><div class="ck-top"><span>30TB 云端防丢</span><span class="tag emerald">每日热备</span></div><div class="ck-num num">30 TB</div><div class="ck-sub">03:30 线上热备 · 免打扰 ${cnt.suppression||0}</div></div>
           </div>
 
           <div class="grid-3" style="margin-bottom:14px;">
@@ -1908,91 +2175,159 @@ function renderSubView(d) {
               </div>`).join("")}
           </div>
 
-          <div class="grid-2">
-            <div class="glass panel stagger" style="--i:7;">
-              <div class="ph"><span class="ph-title">最新沟通记录</span>${crm.url ? `<a class="ph-link" href="${crm.url}" target="_blank">全部 →</a>` : ""}</div>
-              ${recentInt.slice(0, 6).map(r => `
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border-sub);font-size:12.5px;">
-                  <div style="min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>${r.name || "学者"}</strong> · <span style="color:var(--muted);">${r.subject}</span></div>
-                  <span class="tag ${r.outcome==='已送达'?'emerald':'cyan'}">${r.outcome || "已送达"}</span>
-                </div>`).join("")}
-            </div>
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              <div class="glass panel stagger" style="--i:8;">
-                <div class="ph"><span class="ph-title">高意向合作（${cnt.clients || 0}）</span><span class="tag cyan">商机</span></div>
-                ${clients.slice(0, 4).map(c => `<div style="padding:7px 0;border-bottom:1px solid var(--border-sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>${c.name}</strong> · <span class="tag emerald">${c.stage}</span></div>`).join("")}
+          <div class="glass panel stagger" style="--i:7;">
+            <div class="ph" style="margin-bottom:10px;">
+              <div class="filter-bar">
+                <button class="flt-btn ${FEISHU_SUB==='int'?'active':''}" onclick="setFeishuSub('int')">最新沟通 (${recentInt.length})</button>
+                <button class="flt-btn ${FEISHU_SUB==='cli'?'active':''}" onclick="setFeishuSub('cli')">高意向合作 (${clients.length})</button>
+                <button class="flt-btn ${FEISHU_SUB==='sup'?'active':''}" onclick="setFeishuSub('sup')">免打扰合规 (${supp.length})</button>
               </div>
-              <div class="glass panel stagger" style="--i:9;">
-                <div class="ph"><span class="ph-title">免打扰名录（${supp.length}）</span><span class="tag rose">合规</span></div>
-                ${supp.slice(0, 4).map(s => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border-sub);font-size:12px;"><span class="num">${s.email}</span><span class="tag gray">${s.reason}</span></div>`).join("")}
-              </div>
+              <span class="ph-sub">同步 ${(fc.updatedAt || "--").slice(5,16)}</span>
             </div>
+            ${FEISHU_SUB === "int" ? `
+              <div class="grid-2">
+                ${recentInt.slice(0, 8).map(r => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 11px;border-radius:9px;background:var(--subcard);border:1px solid var(--border-sub);font-size:12.5px;">
+                    <div style="min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>${r.name || "学者"}</strong> · <span style="color:var(--muted);">${r.subject}</span></div>
+                    <span class="tag ${r.outcome==='已送达'?'emerald':'cyan'}">${r.outcome || "已送达"}</span>
+                  </div>`).join("")}
+              </div>` : FEISHU_SUB === "cli" ? `
+              <div class="grid-2">
+                ${clients.map(c => `
+                  <div style="padding:9px 12px;border-radius:9px;background:var(--subcard);border:1px solid var(--border-sub);font-size:12.5px;display:flex;flex-direction:column;gap:4px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${c.name}</strong><span class="tag emerald">${c.stage}</span></div>
+                    <div style="font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.notes || ""}</div>
+                  </div>`).join("")}
+              </div>` : `
+              <div class="grid-3">
+                ${supp.map(s => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border-radius:9px;background:var(--subcard);border:1px solid var(--border-sub);font-size:12px;"><span class="num">${s.email}</span><span class="tag rose">${s.reason}</span></div>`).join("")}
+              </div>`}
           </div>
         </div>
       </div>`;
+
+  /* ===== TAB 7: 医院专病库方案（升级：面向医院主任的高管级展示屏 · 零技术底牌泄露） ===== */
   } else if (TAB === "medgemma") {
     const mg = d.medgemma || {}, tiers = mg.tiers || [];
     root.innerHTML = `
       <div class="subview">
-        <div class="ph">
-          <span class="ph-title" style="font-size:20px;">医院专病库方案</span>
-          <span class="ph-sub">专病库工程师值守 · 物理断网 · 数据零出院 · <a href="${mg.portalUrl || 'https://med.kaixinstudy.cn/hospital-solution'}" target="_blank" style="color:var(--cyan);text-decoration:none;">方案门户 ↗</a></span>
+        <div class="sub-hd">
+          <div class="sub-hd-l">
+            <span class="ph-title" style="font-size:20px;">医院院内专病数据库方案</span>
+            ${ownerBadge("专病库工程师", "TX-04")}
+          </div>
+          <a href="${mg.portalUrl || 'https://med.kaixinstudy.cn/hospital-solution'}" target="_blank" class="ctrl-btn" style="text-decoration:none;border-color:var(--border-bright);color:var(--cyan-text);">打开对外方案门户 ↗</a>
         </div>
         <div class="subview-body">
-          <div class="grid-4" style="margin-bottom:14px;">
-            <div class="glass c-kpi stagger" style="--i:0;--accent:var(--emerald);"><div class="ck-top"><span>影像盲测</span></div><div class="ck-num num">${mg.imagingAcc||"4/4"}</div><div class="ck-sub">4 科脱敏全命中</div></div>
-            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--cyan);"><div class="ck-top"><span>响应速度</span></div><div class="ck-num num" style="font-size:24px;">毫秒级</div><div class="ck-sub">软硬一体院内运行</div></div>
-            <div class="glass c-kpi stagger" style="--i:2;--accent:var(--gold);"><div class="ck-top"><span>病历建表</span></div><div class="ck-num num">${mg.extractSec||"37.75秒"}</div><div class="ck-sub">自动结构化入库</div></div>
-            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--indigo);"><div class="ck-top"><span>隐私合规</span></div><div class="ck-num num" style="font-size:26px;">零出院</div><div class="ck-sub">100% 物理断网</div></div>
+          <div class="glass sub-hero stagger" style="--i:0;">
+            <div style="display:flex;align-items:center;gap:16px;">
+              <img src="./assets/tongxue-logo.png" alt="仝学科研" style="width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(99,102,241,0.45));">
+              <div>
+                <div style="font-size:18px;font-weight:700;color:var(--text-strong);margin-bottom:4px;">软硬一体院内交付 · 物理断网运行 · 原始患者数据零出院</div>
+                <div style="font-size:13px;color:var(--text-2);">专为临床科室主任与学科带头人打造：历史病历秒级结构化建库、重点专科验收支撑与高水平论文科研闭环。</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-shrink:0;">
+              <span class="tag emerald">等保与伦理合规</span>
+              <span class="tag cyan">100% 院内本地</span>
+            </div>
           </div>
-          ${tiers.length ? `
+
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--emerald);"><div class="ck-top"><span>4 科影像盲测</span><span class="tag emerald">零提示</span></div><div class="ck-num num">${mg.imagingAcc||"4/4"}</div><div class="ck-sub">放射 · 病理 · 心电 · 皮肤全中</div></div>
+            <div class="glass c-kpi stagger" style="--i:2;--accent:var(--cyan);"><div class="ck-top"><span>院内响应速度</span><span class="tag cyan">断网本地</span></div><div class="ck-num num" style="font-size:26px;">毫秒级</div><div class="ck-sub">无需公有云 · 科室机房独立运行</div></div>
+            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--gold);"><div class="ck-top"><span>病历结构化建表</span><span class="tag gold">实测均值</span></div><div class="ck-num num">${mg.extractSec||"37.75秒"}</div><div class="ck-sub">非结构化病历直出标准科研库</div></div>
+            <div class="glass c-kpi stagger" style="--i:4;--accent:var(--indigo);"><div class="ck-top"><span>数据隐私底线</span><span class="tag emerald">物理隔离</span></div><div class="ck-num num" style="font-size:26px;">零出院</div><div class="ck-sub">全流程操作可审计可追溯</div></div>
+          </div>
+
+          <div class="ph" style="margin-bottom:8px;"><span class="ph-title" style="font-size:15px;">A / B / C 三档分级交付体系</span><span class="ph-sub">按科室规模按需选配</span></div>
           <div class="grid-3" style="margin-bottom:14px;">
             ${tiers.map((t, i) => `
-              <div class="glass glass-hover soc-card stagger" style="--i:${i+4};padding:14px 16px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:15px;">${t.name}</strong><span class="tag ${i===1?'emerald':'cyan'}">${t.target}</span></div>
-                <div class="soc-diag" style="border:none;font-size:13px;">${t.deliverable}</div>
+              <div class="glass glass-hover tier-card ${i===1?'featured':''} stagger" style="--i:${i+5};">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:16px;color:var(--text-strong);">${t.name}</strong>
+                  <span class="tag ${i===1?'emerald':'cyan'}">${i===1?'主推 · ':''}${t.target}</span>
+                </div>
+                <div style="font-size:13px;color:var(--text-2);line-height:1.55;">${t.deliverable}</div>
               </div>`).join("")}
-          </div>` : ""}
-          <div class="grid-2">${(mg.benchmarks||[]).map((b,i)=>`<div class="glass glass-hover soc-card stagger" style="--i:${i+7};padding:14px 16px;"><div style="display:flex;justify-content:space-between;"><strong style="font-size:15px;">${b.dept}</strong><span class="tag emerald">${b.result}</span></div><div class="soc-diag" style="border:none;font-size:12.5px;">${b.detail}</div></div>`).join("")}</div>
+          </div>
+
+          <div class="ph" style="margin-bottom:8px;"><span class="ph-title" style="font-size:15px;">临床实证能力</span></div>
+          <div class="grid-2">
+            ${(mg.benchmarks||[]).map((b,i)=>`
+              <div class="glass glass-hover soc-card stagger" style="--i:${i+8};padding:13px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:14.5px;">${b.dept}</strong><span class="tag emerald">${b.result}</span></div>
+                <div style="font-size:12.5px;color:var(--text-2);line-height:1.5;">${b.detail}</div>
+              </div>`).join("")}
+          </div>
         </div>
       </div>`;
+
+  /* ===== TAB 8: 云地协同架构（升级：可视化三端拓扑流 + 算力仪表 + 7云端服务灯） ===== */
   } else if (TAB === "compute") {
     const pools = d.computePools || [], procs = d.processes || [], host = d.host || {};
     const nodes = d.infraNodes || [], az = d.azureCloud || {};
     const azSvcLabels = [
-      ["web", "8 语学术门户"], ["nginx", "HTTPS 网关"], ["tgbot", "国际学术助手"],
+      ["web", "8 语学术门户"], ["nginx", "HTTPS 安全网关"], ["tgbot", "国际学术助手"],
       ["miner", "文献索引引擎"], ["radar", "科研需求监测"], ["leadHunter", "临床课题洞察"], ["trendRadar", "五大顶刊雷达"],
     ];
+    const nodeCard = (n, i) => !n ? "" : `
+      <div class="glass glass-hover soc-card stagger" style="--i:${i};padding:14px 16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <strong style="font-size:15px;color:var(--text-strong);">${n.name}</strong>
+          <span class="tag ${n.status==='online'?'emerald':n.status==='pending'?'gold':'rose'}">${n.badge}</span>
+        </div>
+        <div style="font-size:12px;color:var(--cyan);">${n.role}</div>
+        <div style="font-size:11.5px;color:var(--muted);" class="num">${n.telemetry}</div>
+        <div style="display:flex;flex-direction:column;gap:4px;margin-top:2px;">
+          ${(n.tasks||[]).map(t => `<div style="font-size:11.5px;color:var(--text-2);line-height:1.4;padding:4px 8px;border-radius:6px;background:var(--subcard);">• ${t}</div>`).join("")}
+        </div>
+      </div>`;
     root.innerHTML = `
       <div class="subview">
-        <div class="ph"><span class="ph-title" style="font-size:20px;">云地协同架构</span><span class="ph-sub">海外云 ${az.servicesAlive||7}/${az.servicesTotal||7} 在线 · 本地 GPU 明日上线 · 指挥端轻载</span></div>
+        <div class="sub-hd">
+          <div class="sub-hd-l">
+            <span class="ph-title" style="font-size:20px;">云地协同计算架构</span>
+            ${ownerBadge("总控调度官 · 算力小仝", "TX-01 / TX-09")}
+          </div>
+          <span class="tag emerald">海外云 ${az.servicesAlive||7}/${az.servicesTotal||7} · 指挥端轻载 ${Math.round(host.memPct||0)}%</span>
+        </div>
         <div class="subview-body">
-          <div class="grid-3" style="margin-bottom:14px;">
-            ${nodes.map((n, i) => `
-              <div class="glass glass-hover soc-card stagger" style="--i:${i};padding:13px 15px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                  <strong style="font-size:15px;">${n.name}</strong>
-                  <span class="tag ${n.status==='online'?'emerald':n.status==='pending'?'gold':'rose'}">${n.badge}</span>
-                </div>
-                <div style="font-size:12px;color:var(--cyan);">${n.role}</div>
-                <div style="display:flex;flex-direction:column;gap:4px;">
-                  ${(n.tasks||[]).map(t => `<div style="font-size:11.5px;color:var(--text-2);line-height:1.4;padding:4px 8px;border-radius:6px;background:var(--subcard);">• ${t}</div>`).join("")}
-                </div>
+          <div class="topo-row">
+            ${nodeCard(nodes[0], 0)}
+            <div class="topo-link"><span>加密专线</span><div class="topo-line"></div><span>双向同步</span></div>
+            ${nodeCard(nodes[1], 1)}
+            <div class="topo-link"><span>异地直连</span><div class="topo-line"></div><span>随时指挥</span></div>
+            ${nodeCard(nodes[2], 2)}
+          </div>
+
+          <div class="grid-4" style="margin-bottom:14px;">
+            ${pools.map((p,i)=>`
+              <div class="glass glass-hover soc-card stagger" style="--i:${i+3};padding:12px 14px;">
+                <div style="display:flex;justify-content:space-between;"><strong style="font-size:14px;">${p.name}</strong><span class="tag ${i===2?'gold':'emerald'}">${p.status}</span></div>
+                <div style="font-size:18px;color:var(--text-strong);" class="num">${p.metric}</div>
+                <div style="font-size:11.5px;color:var(--muted);">${p.sub}</div>
+                <div class="pm-bar"><div class="pm-fill" style="width:${Math.min(100,p.pct||0)}%;"></div></div>
               </div>`).join("")}
           </div>
 
-          <div class="grid-4" style="margin-bottom:14px;">${pools.map((p,i)=>`<div class="glass glass-hover soc-card stagger" style="--i:${i+3};padding:12px 14px;"><div style="display:flex;justify-content:space-between;"><strong style="font-size:14px;">${p.name}</strong><span class="tag ${i===2?'gold':'emerald'}">${p.status}</span></div><div style="font-size:17px;color:var(--text-strong);" class="num">${p.metric}</div><div class="pm-bar"><div class="pm-fill" style="width:${Math.min(100,p.pct||0)}%;"></div></div></div>`).join("")}</div>
-
           <div class="grid-3">
             <div class="glass panel stagger" style="--i:7">
-              <div class="ph"><span class="ph-title">海外云 7 服务</span><span class="tag emerald">${az.servicesAlive||7}/${az.servicesTotal||7}</span></div>
+              <div class="ph"><span class="ph-title">海外云 7 大核心服务</span><span class="tag emerald">${az.servicesAlive||7}/${az.servicesTotal||7}</span></div>
               ${azSvcLabels.map(([k, lbl]) => {
                 const ok = (az.services || {})[k] !== false;
                 return `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border-sub);font-size:12.5px;"><span>${lbl}</span><span class="tag ${ok?'emerald':'rose'}">${ok?'正常':'离线'}</span></div>`;
               }).join("")}
             </div>
-            <div class="glass panel stagger" style="--i:8"><div class="ph"><span class="ph-title">核心引擎</span></div>${procs.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border-sub);font-size:13px;"><span>${p.name}</span><span class="tag ${p.alive?'emerald':'rose'}">${p.alive?'在线':'离线'}</span></div>`).join("")}</div>
-            <div class="glass panel stagger" style="--i:9"><div class="ph"><span class="ph-title">指挥端遥测</span></div><div class="rings" style="padding:14px 0;">${ringSvg(host.cpuPct,`${Math.round(host.cpuPct||0)}%`,"CPU","var(--cyan)")}${ringSvg(host.memPct,`${Math.round(host.memPct||0)}%`,"内存","var(--indigo)")}${ringSvg(host.diskUsedPct||65,`${host.diskFreeGb?Math.round(host.diskFreeGb):"--"}G`,"硬盘余","var(--emerald)")}</div><div style="font-size:11.5px;color:var(--muted);text-align:center;">云端内存 ${az.memUsedMb||750}/${az.memTotalMb||7880}MB · 盘余 ${az.disk||"24G"}</div></div>
+            <div class="glass panel stagger" style="--i:8">
+              <div class="ph"><span class="ph-title">核心业务引擎状态</span><span class="tag cyan">实时监测</span></div>
+              ${procs.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border-sub);font-size:12.5px;"><div><div style="color:var(--text);font-weight:500;">${p.name}</div><div style="font-size:11px;color:var(--muted);">${p.role}</div></div><span class="tag ${p.alive?'emerald':'rose'}">${p.alive?'在线':'离线'}</span></div>`).join("")}
+            </div>
+            <div class="glass panel stagger" style="--i:9">
+              <div class="ph"><span class="ph-title">移动指挥端遥测</span><span class="tag emerald">轻载运行</span></div>
+              <div class="rings" style="padding:14px 0;">${ringSvg(host.cpuPct,`${Math.round(host.cpuPct||0)}%`,"CPU","var(--cyan)")}${ringSvg(host.memPct,`${Math.round(host.memPct||0)}%`,"内存","var(--indigo)")}${ringSvg(host.diskUsedPct||65,`${host.diskFreeGb?Math.round(host.diskFreeGb):"--"}G`,"硬盘余","var(--emerald)")}</div>
+              <div style="font-size:11.5px;color:var(--muted);text-align:center;">海外云内存 ${az.memUsedMb||750}/${az.memTotalMb||7880}MB · 盘余 ${az.disk||"24G"}</div>
+            </div>
           </div>
         </div>
       </div>`;
@@ -2004,6 +2339,7 @@ function render() {
   if (!DATA) return;
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === TAB));
   renderTopBar(DATA);
+  syncPetTelemetry(DATA);
   if (TAB === "overview") renderOverview(DATA);
   else renderSubView(DATA);
 }
