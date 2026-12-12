@@ -1,120 +1,120 @@
 {
-  "updatedAt": "2026-12-12 20:16:37",
+  "updatedAt": "2026-12-12 20:17:12",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 4043911,
-    "doctors": 3518752,
-    "students": 525159,
-    "grassroots": 429288,
-    "nsfc": 172492,
+    "total": 4044357,
+    "doctors": 3519053,
+    "students": 525304,
+    "grassroots": 429335,
+    "nsfc": 172515,
     "sent": 0,
-    "ratePerMin": 444,
-    "etaHours": 223.6,
+    "ratePerMin": 535,
+    "etaHours": 185.5,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 810367,
-        "students": 161493,
-        "total": 971860
+        "doctors": 810435,
+        "students": 161521,
+        "total": 971956
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 588418,
-        "students": 94658,
-        "total": 683076
+        "doctors": 588474,
+        "students": 94690,
+        "total": 683164
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 368318,
-        "students": 57188,
-        "total": 425506
+        "doctors": 368355,
+        "students": 57213,
+        "total": 425568
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 229507,
-        "students": 13044,
-        "total": 242551
+        "doctors": 229516,
+        "students": 13048,
+        "total": 242564
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 184152,
-        "students": 9241,
-        "total": 193393
+        "doctors": 184165,
+        "students": 9247,
+        "total": 193412
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 184611,
-        "students": 7337,
-        "total": 191948
+        "doctors": 184617,
+        "students": 7339,
+        "total": 191956
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 169913,
-        "students": 11750,
-        "total": 181663
+        "doctors": 169922,
+        "students": 11753,
+        "total": 181675
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 95162,
+        "doctors": 95166,
         "students": 46472,
-        "total": 141634
+        "total": 141638
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 119958,
-        "students": 17551,
-        "total": 137509
+        "doctors": 119974,
+        "students": 17560,
+        "total": 137534
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 126652,
-        "students": 6421,
-        "total": 133073
+        "doctors": 126653,
+        "students": 6422,
+        "total": 133075
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 114418,
+        "doctors": 114424,
         "students": 11095,
-        "total": 125513
+        "total": 125519
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 91044,
-        "students": 20795,
-        "total": 111839
+        "doctors": 91061,
+        "students": 20810,
+        "total": 111871
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 75465,
-        "students": 5696,
-        "total": 81161
+        "doctors": 75468,
+        "students": 5697,
+        "total": 81165
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 65974,
+        "doctors": 65978,
         "students": 7025,
-        "total": 72999
+        "total": 73003
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 61771,
-        "students": 10864,
-        "total": 72635
+        "doctors": 61779,
+        "students": 10865,
+        "total": 72644
       },
       {
         "key": "kr",
@@ -126,30 +126,30 @@
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 41739,
+        "doctors": 41749,
         "students": 7471,
-        "total": 49210
+        "total": 49220
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 34819,
-        "students": 4885,
-        "total": 39704
+        "doctors": 34820,
+        "students": 4887,
+        "total": 39707
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 31498,
-        "students": 5962,
-        "total": 37460
+        "doctors": 31520,
+        "students": 5966,
+        "total": 37486
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 14795,
-        "students": 4069,
-        "total": 18864
+        "doctors": 14801,
+        "students": 4070,
+        "total": 18871
       },
       {
         "key": "th",
@@ -175,23 +175,23 @@
       {
         "key": "vn",
         "name": "越南",
-        "doctors": 5919,
-        "students": 946,
-        "total": 6865
+        "doctors": 5921,
+        "students": 948,
+        "total": 6869
       },
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 3385,
-        "students": 2374,
-        "total": 5759
+        "doctors": 3388,
+        "students": 2382,
+        "total": 5770
       },
       {
         "key": "ph",
         "name": "菲律宾",
         "doctors": 2546,
-        "students": 458,
-        "total": 3004
+        "students": 459,
+        "total": 3005
       },
       {
         "key": "other",
@@ -1877,7 +1877,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-12 20:14:41",
+    "updatedAt": "2026-12-12 20:16:56",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -1885,12 +1885,31 @@
       "url": "https://klow2l3q79.feishu.cn/base/JHNDbVIiwamXvMsCFxucPQR2nOg",
       "baseToken": "JHNDbVIiwamXvMsCFxucPQR2nOg",
       "counts": {
-        "clients": 0,
+        "clients": 2,
         "interactions": 139,
         "orders": 0,
         "suppression": 6
       },
-      "recentClients": [],
+      "recentClients": [
+        {
+          "name": "GenomeBeans (Bioinformatics SE)",
+          "stage": "新线索",
+          "role": "医学生/IMG",
+          "channel": "YouTube",
+          "country": "Overseas",
+          "email": "",
+          "notes": "[Bioinformatics SE 分=4] How do you determine whether single-cell RNA-seq clusters represen"
+        },
+        {
+          "name": "Lalithammbika S K (Bioinformatics SE)",
+          "stage": "新线索",
+          "role": "医学生/IMG",
+          "channel": "YouTube",
+          "country": "Overseas",
+          "email": "",
+          "notes": "[Bioinformatics SE 分=4] What should i need to do to become an NGS data Analyst? | 生信/单细胞/转"
+        }
+      ],
       "recentInteractions": [
         {
           "subject": "拜读您在 Cell discovery 的研究 + 离线医疗 AI 建专病库实测",
@@ -2430,7 +2449,7 @@
   "processes": [
     {
       "name": "1000万邮箱矿机",
-      "role": "本机+Azure云端双矿机(云+2,356)",
+      "role": "本机+Azure云端双矿机(云+195,007)",
       "alive": true
     },
     {
@@ -2450,7 +2469,7 @@
     }
   ],
   "host": {
-    "cpuPct": 29.1,
+    "cpuPct": 41.3,
     "memPct": 32.0,
     "diskFreeGb": 160.9,
     "diskUsedPct": 82.6
