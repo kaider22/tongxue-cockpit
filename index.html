@@ -565,45 +565,45 @@
         </svg>
       </div>
       <div>
-        <div class="brand-title">仝学科研 · 全球医学增长与 AI 指挥舱</div>
-        <div class="brand-sub">实时实证资产 · 12 通道增长矩阵 · 三机协同云地架构</div>
+        <div class="brand-title">仝学科研 · AI 指挥舱</div>
+        <div class="brand-sub">全球学者库 · 12 渠道 · 云地协同</div>
       </div>
     </div>
 
     <nav class="nav-pill">
       <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        全局指挥屏
+        总览
       </button>
       <button class="nav-btn" data-tab="social" onclick="switchTab('social')">
         <svg viewBox="0 0 24 24"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg>
-        12大通道
+        渠道
       </button>
       <button class="nav-btn" data-tab="radar" onclick="switchTab('radar')">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-4"/></svg>
-        前沿与洞察
+        洞察
       </button>
       <button class="nav-btn" data-tab="crm" onclick="switchTab('crm')">
         <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg>
-        全球学者库
+        学者库
       </button>
       <button class="nav-btn" data-tab="feishu" onclick="switchTab('feishu')">
         <svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z"/><path d="M4 10h16M10 10v10"/></svg>
-        飞书云端库
+        飞书库
       </button>
       <button class="nav-btn" data-tab="medgemma" onclick="switchTab('medgemma')">
         <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
-        医院专病库
+        专病库
       </button>
       <button class="nav-btn" data-tab="compute" onclick="switchTab('compute')">
         <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
-        系统架构
+        架构
       </button>
     </nav>
 
     <div class="top-right">
       <div class="eng-dots" id="engDots"></div>
-      <div class="ai-badge" id="aiBadge">本地隐私 AI 引擎在线</div>
+      <div class="ai-badge" id="aiBadge">本地 AI</div>
       <div class="clock-box num" id="liveClock">--:--:--</div>
       <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" title="切换明亮 / 深色风格">
         <svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -1229,12 +1229,12 @@ function ringSvg(pct, valText, label, color) {
 
 function renderTopBar(d) {
   const procs = d.processes || [];
-  const shortNames = ["文献索引", "云端服务", "学术顾问", "数据同步", "指挥屏"];
+  const shortNames = ["索引", "云端", "助手", "同步", "大屏"];
   document.getElementById("engDots").innerHTML = procs.map((p, i) => `
     <span class="eng ${p.alive ? 'on' : 'off'}" title="${p.name}（${p.role || ''}）：${p.alive ? '运行中' : '已离线'}">
       <span class="dot"></span>${shortNames[i] || p.name}
     </span>`).join("");
-  if (d.aiEngine) document.getElementById("aiBadge").textContent = d.aiEngine;
+  if (d.aiEngine) document.getElementById("aiBadge").textContent = "本地 AI";
 }
 
 function renderOverview(d) {
@@ -1267,12 +1267,12 @@ function renderOverview(d) {
     animateNumber("nNsfc", crm.nsfc);
     animateNumber("nTgReach", tg.reachJoined);
     animateNumber("nSocial7d", social7d);
-    const rb = document.getElementById("ratePill"); if (rb) rb.textContent = `+${fmt(crm.ratePerMin || 0)} 条/分`;
-    const gp = document.getElementById("goalTag"); if (gp) gp.textContent = `目标 1000 万 · ${pct.toFixed(1)}%`;
+    const rb = document.getElementById("ratePill"); if (rb) rb.textContent = `+${fmt(crm.ratePerMin || 0)}/分`;
+    const gp = document.getElementById("goalTag"); if (gp) gp.textContent = `${pct.toFixed(1)}% / 千万`;
     const pd = document.getElementById("progDocBar"), ps = document.getElementById("progStuBar");
     if (pd) pd.style.width = `${docPct.toFixed(2)}%`;
     if (ps) ps.style.width = `${stuPct.toFixed(2)}%`;
-    const st = document.getElementById("syncSub"); if (st) st.textContent = `最近同步 ${(d.updatedAt || "").slice(11, 16)}`;
+    const st = document.getElementById("syncSub"); if (st) st.textContent = `${(d.updatedAt || "").slice(11, 16)}`;
     return;
   }
 
@@ -1293,21 +1293,21 @@ function renderOverview(d) {
       <aside class="left-col">
         <section class="glass panel stagger" style="--i:1">
           <div class="ph">
-            <span class="ph-title">全球医学文献索引实时同步</span>
-            <span class="tag cyan num" id="ratePill">+${fmt(crm.ratePerMin || 0)} 条/分</span>
+            <span class="ph-title">文献索引</span>
+            <span class="tag cyan num" id="ratePill">+${fmt(crm.ratePerMin || 0)}/分</span>
           </div>
           <div style="flex:1;display:flex;align-items:center;"><canvas id="sparkCanvas"></canvas></div>
           <div class="miner-stats num">
-            <div class="ms-box"><div class="ms-v" style="color:var(--cyan);" id="nDoc">${fmt(crm.doctors)}</div><div class="ms-k">临床医生</div></div>
-            <div class="ms-box"><div class="ms-v" style="color:var(--emerald);" id="nStu">${fmt(crm.students)}</div><div class="ms-k">医学生 / IMG</div></div>
-            <div class="ms-box"><div class="ms-v" style="color:var(--gold);" id="nNsfc">${fmt(crm.nsfc)}</div><div class="ms-k">国自然学者</div></div>
+            <div class="ms-box"><div class="ms-v" style="color:var(--cyan);" id="nDoc">${fmt(crm.doctors)}</div><div class="ms-k">医生</div></div>
+            <div class="ms-box"><div class="ms-v" style="color:var(--emerald);" id="nStu">${fmt(crm.students)}</div><div class="ms-k">医学生</div></div>
+            <div class="ms-box"><div class="ms-v" style="color:var(--gold);" id="nNsfc">${fmt(crm.nsfc)}</div><div class="ms-k">国自然</div></div>
           </div>
         </section>
 
         <section class="glass panel stagger" style="--i:3">
           <div class="ph">
-            <span class="ph-title">云地算力集群与节点状态</span>
-            <span class="ph-link" onclick="switchTab('compute')">架构详情 →</span>
+            <span class="ph-title">算力状态</span>
+            <span class="ph-link" onclick="switchTab('compute')">架构 →</span>
           </div>
           <div class="pool-stack">
             ${pools.slice(0, 3).map((p, idx) => `
@@ -1321,13 +1321,13 @@ function renderOverview(d) {
 
         <section class="glass panel stagger" style="--i:5">
           <div class="ph">
-            <span class="ph-title">本机 Apple M5 遥测</span>
-            <span class="tag ${aliveN===procs.length?'emerald':'rose'}">${aliveN}/${procs.length} 引擎在线</span>
+            <span class="ph-title">本机状态</span>
+            <span class="tag ${aliveN===procs.length?'emerald':'rose'}">${aliveN}/${procs.length} 在线</span>
           </div>
           <div class="rings">
-            ${ringSvg(host.cpuPct, `${Math.round(host.cpuPct || 0)}%`, "处理器负载", "var(--cyan)")}
-            ${ringSvg(host.memPct, `${Math.round(host.memPct || 0)}%`, "统一内存", host.memPct > 92 ? "var(--gold)" : "var(--indigo)")}
-            ${ringSvg(host.diskUsedPct || 65, `${host.diskFreeGb ? Math.round(host.diskFreeGb) : "--"}G`, "硬盘余量", "var(--emerald)")}
+            ${ringSvg(host.cpuPct, `${Math.round(host.cpuPct || 0)}%`, "CPU", "var(--cyan)")}
+            ${ringSvg(host.memPct, `${Math.round(host.memPct || 0)}%`, "内存", host.memPct > 92 ? "var(--gold)" : "var(--indigo)")}
+            ${ringSvg(host.diskUsedPct || 65, `${host.diskFreeGb ? Math.round(host.diskFreeGb) : "--"}G`, "硬盘余", "var(--emerald)")}
           </div>
         </section>
       </aside>
@@ -1336,8 +1336,8 @@ function renderOverview(d) {
         <section class="c-kpi-row">
           <div class="glass glass-hero glass-hover c-kpi stagger" style="--i:0;" onclick="switchTab('crm')">
             <div class="ck-top">
-              <span>全球实证医学学者总资产（27 国）</span>
-              <span class="tag cyan num" id="goalTag">目标 1000 万 · ${pct.toFixed(1)}%</span>
+              <span>全球学者库（27 国）</span>
+              <span class="tag cyan num" id="goalTag">${pct.toFixed(1)}% / 千万</span>
             </div>
             <div class="ck-num mega num" id="nHeroTotal">${fmt(total)}</div>
             <div>
@@ -1346,36 +1346,36 @@ function renderOverview(d) {
                 <div class="prog-stu" id="progStuBar" style="width:${stuPct.toFixed(2)}%"></div>
               </div>
               <div class="ck-sub num" style="display:flex;justify-content:space-between;align-items:center;">
-                <span>基层医生 ${fmt(crm.grassroots)} · <a href="javascript:void(0)" onclick="event.stopPropagation();switchTab('feishu')" style="color:var(--cyan);text-decoration:none;">飞书云端 ${(d.feishuCloud&&d.feishuCloud.workspace)?d.feishuCloud.workspace.totalFiles:58} 资产 →</a></span>
-                <span id="syncSub">最近同步 ${(d.updatedAt || "").slice(11, 16)}</span>
+                <span>基层 ${fmt(crm.grassroots)} · <a href="javascript:void(0)" onclick="event.stopPropagation();switchTab('feishu')" style="color:var(--cyan);text-decoration:none;">飞书 ${(d.feishuCloud&&d.feishuCloud.workspace)?d.feishuCloud.workspace.totalFiles:58} 份 →</a></span>
+                <span id="syncSub">${(d.updatedAt || "").slice(11, 16)}</span>
               </div>
             </div>
           </div>
 
           <div class="glass glass-hover c-kpi stagger" style="--i:1;--accent:var(--emerald);" onclick="switchTab('crm')">
-            <div class="ck-top"><span>国际学术社群与沟通</span><span class="tag emerald">精准服务</span></div>
+            <div class="ck-top"><span>国际社群</span><span class="tag emerald">精准</span></div>
             <div class="ck-num num"><span id="nTgReach">${fmt(tg.reachJoined)}</span><small style="font-size:15px;color:var(--muted);margin-left:4px;">人</small></div>
-            <div class="ck-sub">国际学术群 ${tg.joinedCount} 个 · ${(d.tgBuyers||[]).length} 位深度对接<br>官方学术通讯累计 ${fmt(out.total)} 封</div>
+            <div class="ck-sub">${tg.joinedCount} 群 · ${(d.tgBuyers||[]).length} 深度对接<br>学术邮件 ${fmt(out.total)} 封</div>
           </div>
 
           <div class="glass glass-hover c-kpi stagger" style="--i:2;--accent:var(--gold);" onclick="switchTab('social')">
-            <div class="ck-top"><span>12 通道全域矩阵</span><span class="tag gold">6内+4外+2门户</span></div>
+            <div class="ck-top"><span>全域渠道</span><span class="tag gold">12 通道</span></div>
             <div class="ck-num num"><span id="nSocial7d">${fmt(social7d)}</span><small style="font-size:14px;color:var(--muted);margin-left:4px;">7日</small></div>
-            <div class="ck-sub">多语门户 ${fmt((d.webPortal||{}).page_views||0)} PV · ${(d.webPortal||{}).posts_total||4} 同步专栏<br>多平台关注 ${totalFans} 人 · 实测 ${(d.egoSocial||{}).capturedAt || "--"}</div>
+            <div class="ck-sub">官网 ${fmt((d.webPortal||{}).page_views||0)} PV · ${(d.webPortal||{}).posts_total||4} 专栏<br>多端粉丝 ${totalFans} 人</div>
           </div>
 
           <div class="glass glass-hover c-kpi stagger" style="--i:3;--accent:var(--indigo);" onclick="switchTab('medgemma')">
-            <div class="ck-top"><span>医院离线专病库</span><span class="tag cyan">数据零出院</span></div>
-            <div class="ck-num num">${fmt((d.leadHunter||{}).totalArchived || 0)}<small style="font-size:15px;color:var(--emerald);margin-left:5px;">项研究</small></div>
-            <div class="ck-sub">三甲 ${(d.leadHunter||{}).chinaHospitals || 0} + 中东 ${(d.leadHunter||{}).middleEastHospitals || 0} 临床课题协作<br>4/4 盲测 · 37.75 秒结构化建表</div>
+            <div class="ck-top"><span>医院专病库</span><span class="tag cyan">零出院</span></div>
+            <div class="ck-num num">${fmt((d.leadHunter||{}).totalArchived || 0)}<small style="font-size:15px;color:var(--emerald);margin-left:5px;">项</small></div>
+            <div class="ck-sub">三甲 ${(d.leadHunter||{}).chinaHospitals || 0} · 中东 ${(d.leadHunter||{}).middleEastHospitals || 0}<br>4/4 盲测 · 37.75s 入库</div>
           </div>
         </section>
 
         <section class="c-mid-row">
           <div class="glass panel stagger" style="--i:4">
             <div class="ph">
-              <span class="ph-title">今日重点推进事项（Top 3）</span>
-              <span class="ph-sub">本地隐私 AI 引擎实时分析</span>
+              <span class="ph-title">今日重点</span>
+              <span class="ph-sub">Top 3</span>
             </div>
             <div class="adv-stack">
               ${topAdvice.map(a => {
@@ -1386,7 +1386,7 @@ function renderOverview(d) {
                   <div class="adv-item" style="--bar:${bar};">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                       <span class="adv-t">${a.title}</span>
-                      <span class="tag ${cls}">${a.area} · ${a.level}</span>
+                      <span class="tag ${cls}">${a.level}</span>
                     </div>
                     <div class="adv-d">${a.detail}</div>
                   </div>`;
@@ -1396,8 +1396,8 @@ function renderOverview(d) {
 
           <div class="glass panel stagger" style="--i:5">
             <div class="ph">
-              <span class="ph-title">全球 27 国医学学者分布（Top 6）</span>
-              <span class="ph-link" onclick="switchTab('crm')">全部 27 国 →</span>
+              <span class="ph-title">27 国分布（Top 6）</span>
+              <span class="ph-link" onclick="switchTab('crm')">全部 →</span>
             </div>
             <div class="geo-list">
               ${countries.map(c => `
@@ -1411,7 +1411,7 @@ function renderOverview(d) {
                 </div>`).join("")}
             </div>
             <div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border-sub);display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
-              <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-right:5px;"></span>临床医生 ${fmt(crm.doctors)}</span>
+              <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-right:5px;"></span>医生 ${fmt(crm.doctors)}</span>
               <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--emerald);margin-right:5px;"></span>医学生 ${fmt(crm.students)}</span>
             </div>
           </div>
@@ -1419,8 +1419,8 @@ function renderOverview(d) {
 
         <section class="glass panel stagger" style="--i:6">
           <div class="ph">
-            <span class="ph-title">12 通道全域实时矩阵（国内 6 + 海外 4 + 8语官网 + 医院 B2B · 一屏全览）</span>
-            <span class="ph-link" onclick="switchTab('social')">查看深度诊断 →</span>
+            <span class="ph-title">12 通道实时概览</span>
+            <span class="ph-link" onclick="switchTab('social')">详情 →</span>
           </div>
           <div class="soc-10-grid">
             ${sm.slice(0, 12).map(s => `
@@ -1439,28 +1439,28 @@ function renderOverview(d) {
       <aside class="right-col">
         <section class="glass panel stagger" style="--i:2">
           <div class="ph">
-            <span class="ph-title">五大顶刊前沿精选（Top 2）</span>
-            <span class="ph-link" onclick="switchTab('radar')">全部 ${(r.topJournals||[]).length} 篇 →</span>
+            <span class="ph-title">顶刊精选</span>
+            <span class="ph-link" onclick="switchTab('radar')">${(r.topJournals||[]).length} 篇 →</span>
           </div>
           <div class="rad-stack">
             ${topJournals.map(j => `
               <div class="rad-mini">
                 <div class="rm-top"><span>${j.journal}</span><span>${j.date || (j.published || "").slice(0, 10)}</span></div>
                 <a class="rm-title" href="${j.url}" target="_blank">${j.zhTitle || j.title}</a>
-                <div class="rm-hook">${j.hook ? '3 秒钩子：' + j.hook : '适配赛道：' + (j.track || '医学科普')}</div>
+                <div class="rm-hook">${j.hook || j.track || '前沿医学'}</div>
               </div>`).join("")}
           </div>
         </section>
 
         <section class="glass panel stagger" style="--i:4">
           <div class="ph">
-            <span class="ph-title">医学科普影响力标杆（抖 / B / 红）</span>
-            <span class="ph-link" onclick="switchTab('radar')">完整洞察 →</span>
+            <span class="ph-title">科普标杆</span>
+            <span class="ph-link" onclick="switchTab('radar')">更多 →</span>
           </div>
           <div class="rad-stack">
             ${topVirals.map(v => `
               <div class="rad-mini">
-                <div class="rm-top"><span>${v.p} · ${v.author} · ${v.age || ""}</span><span class="tag cyan num">${fmtW(v.metric)}${v.metricLabel}</span></div>
+                <div class="rm-top"><span>${v.p} · ${v.author}</span><span class="tag cyan num">${fmtW(v.metric)}${v.metricLabel}</span></div>
                 ${v.url ? `<a class="rm-title" href="${v.url}" target="_blank">${v.title}</a>` : `<div class="rm-title">${v.title}</div>`}
               </div>`).join("")}
           </div>
@@ -1469,15 +1469,15 @@ function renderOverview(d) {
         <div class="bottom-right-split">
           <section class="glass panel stagger" style="--i:6">
             <div class="ph">
-              <span class="ph-title">医院专科建设 & 国际动态</span>
-              <span class="tag emerald" style="cursor:pointer;" onclick="switchTab('radar')">课题 ${(d.leadHunter||{}).totalArchived||0}</span>
+              <span class="ph-title">专科动态</span>
+              <span class="tag emerald" style="cursor:pointer;" onclick="switchTab('radar')">${(d.leadHunter||{}).totalArchived||0} 项</span>
             </div>
             <div class="rad-stack">
               ${buyersOnly.map(o => `
                 <div class="rad-mini">
-                  <div class="rm-top"><span>${o.source}${o.sender ? ' · ' + o.sender : ''}</span><span class="tag emerald">洞察</span></div>
+                  <div class="rm-top"><span>${o.source}</span><span class="tag emerald">动态</span></div>
                   ${o.url ? `<a class="rm-title" href="${o.url}" target="_blank">${o.zhText || o.text || o.title || ""}</a>` : `<div class="rm-title">${o.zhText || o.text || o.title || ""}</div>`}
-                  <div class="rm-hook">${o.advice || (o.detail || "").slice(0, 32)}</div>
+                  <div class="rm-hook">${o.advice || (o.detail || "").slice(0, 24)}</div>
                 </div>`).join("")}
             </div>
           </section>
