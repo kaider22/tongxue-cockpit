@@ -1500,20 +1500,44 @@ function renderOverview(d) {
 function renderSubView(d) {
   const root = document.getElementById("appRoot");
   if (TAB === "social") {
+    const cnSched = ((d.cnAssetsAudit || {}).schedule || []);
     root.innerHTML = `
       <div class="subview">
-        <div class="ph"><span class="ph-title" style="font-size:22px;">10 大社交媒体增长矩阵与深度诊断</span><span class="ph-sub">国内 6 平台 + 海外 4 平台 · ego 实采 ${(d.egoSocial||{}).capturedAt||"--"}</span></div>
+        <div class="ph"><span class="ph-title" style="font-size:22px;">10 大社交媒体增长矩阵与深度诊断</span><span class="ph-sub">国内 6 平台 + 海外 4 平台 · 实盘核查 ${(d.cnAssetsAudit||{}).updatedAt || (d.egoSocial||{}).capturedAt || "--"}</span></div>
         <div class="subview-body">
+          ${cnSched.length ? `
+          <div style="margin-bottom:16px;">
+            <div class="ph" style="margin-bottom:10px;"><span class="ph-title" style="font-size:16px;">📅 国内 6 平台三日作战排期（今日收官 · 明天 · 后天）</span><span class="ph-sub">${(d.cnAssetsAudit.summary||{}).note||""}</span></div>
+            <div class="grid-3">
+              ${cnSched.map((day, di) => `
+                <div class="glass soc-card stagger" style="--i:${di};padding:14px 16px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <strong style="font-size:15px;">${day.date}</strong>
+                    <span class="tag ${day.dayKey==='today'?'emerald':'cyan'}">${day.badge}</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px;">
+                    ${(day.items||[]).map(it => `
+                      <div style="font-size:12.5px;line-height:1.45;padding:6px 8px;border-radius:8px;background:rgba(148,163,184,0.08);border:1px solid rgba(148,163,184,0.14);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
+                          <strong style="color:var(--text-strong);">${it.platform}</strong>
+                          <span style="font-size:11px;font-weight:600;color:${it.done?'var(--hook-green)':'var(--cyan,#38bdf8)'};">${it.quota}</span>
+                        </div>
+                        <div style="color:var(--muted);">${it.task}</div>
+                      </div>`).join("")}
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>` : ""}
           <div class="grid-3">
             ${(d.socialMatrix || []).map((s, idx) => `
               <div class="glass glass-hover soc-card stagger" style="--i:${idx}">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <strong style="font-size:17px;">${s.name} <span style="font-size:12px;color:var(--muted);font-weight:400;">· ${s.region}</span></strong>
-                  <span class="tag ${/起量|高点击|核心|改版/.test(s.state)?'emerald':'cyan'}">${s.state}</span>
+                  <span class="tag ${/起量|高点击|核心|改版|已满|收官/.test(s.state)?'emerald':'cyan'}">${s.state}</span>
                 </div>
                 <div><div style="font-size:32px;font-weight:300;color:var(--text-strong);" class="num">${s.k1} <span style="font-size:13px;color:var(--muted);">${s.l1}</span></div><div style="font-size:12px;color:var(--muted);">${s.k2}</div></div>
                 <div class="soc-diag">诊断：${s.diagnosis}</div>
-                <div class="soc-adv">行动建议：${s.advice}</div>
+                <div class="soc-adv">排期与行动：${s.advice}</div>
               </div>`).join("")}
           </div>
         </div>
