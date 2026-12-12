@@ -1,190 +1,190 @@
 {
-  "updatedAt": "2026-12-12 14:34:06",
+  "updatedAt": "2026-12-12 14:36:57",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 3901509,
-    "doctors": 3413543,
-    "students": 487966,
-    "grassroots": 422748,
-    "nsfc": 156099,
+    "total": 3902512,
+    "doctors": 3414191,
+    "students": 488321,
+    "grassroots": 422833,
+    "nsfc": 156217,
     "sent": 0,
-    "ratePerMin": 140,
-    "etaHours": 130.8,
+    "ratePerMin": 266,
+    "etaHours": 68.8,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 781341,
-        "students": 148205,
-        "total": 929546
+        "doctors": 781479,
+        "students": 148361,
+        "total": 929840
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 570210,
-        "students": 86738,
-        "total": 656948
+        "doctors": 570382,
+        "students": 86828,
+        "total": 657210
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 358181,
-        "students": 53344,
-        "total": 411525
+        "doctors": 358242,
+        "students": 53359,
+        "total": 411601
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 223124,
-        "students": 12444,
-        "total": 235568
+        "doctors": 223146,
+        "students": 12445,
+        "total": 235591
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 179868,
+        "doctors": 179892,
         "students": 8500,
-        "total": 188368
+        "total": 188392
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 180664,
-        "students": 6968,
-        "total": 187632
+        "doctors": 180678,
+        "students": 6974,
+        "total": 187652
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 165582,
-        "students": 10907,
-        "total": 176489
+        "doctors": 165654,
+        "students": 10922,
+        "total": 176576
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 92665,
-        "students": 44888,
-        "total": 137553
+        "doctors": 92676,
+        "students": 44913,
+        "total": 137589
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 117251,
-        "students": 16622,
-        "total": 133873
+        "doctors": 117282,
+        "students": 16630,
+        "total": 133912
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 121650,
+        "doctors": 121657,
         "students": 5983,
-        "total": 127633
+        "total": 127640
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 110541,
-        "students": 10729,
-        "total": 121270
+        "doctors": 110561,
+        "students": 10730,
+        "total": 121291
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 87994,
-        "students": 19094,
-        "total": 107088
+        "doctors": 88011,
+        "students": 19098,
+        "total": 107109
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 73838,
-        "students": 5250,
-        "total": 79088
+        "doctors": 73850,
+        "students": 5256,
+        "total": 79106
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 64454,
-        "students": 6513,
-        "total": 70967
+        "doctors": 64465,
+        "students": 6520,
+        "total": 70985
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 60674,
-        "students": 10196,
-        "total": 70870
+        "doctors": 60677,
+        "students": 10197,
+        "total": 70874
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 54490,
-        "students": 10975,
-        "total": 65465
+        "doctors": 54495,
+        "students": 10977,
+        "total": 65472
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 40822,
-        "students": 7050,
-        "total": 47872
+        "doctors": 40828,
+        "students": 7052,
+        "total": 47880
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 33447,
+        "doctors": 33451,
         "students": 4488,
-        "total": 37935
+        "total": 37939
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 30270,
-        "students": 5692,
-        "total": 35962
+        "doctors": 30276,
+        "students": 5704,
+        "total": 35980
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 14558,
-        "students": 3915,
-        "total": 18473
+        "doctors": 14562,
+        "students": 3916,
+        "total": 18478
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 15479,
-        "students": 2573,
-        "total": 18052
+        "doctors": 15480,
+        "students": 2575,
+        "total": 18055
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 12104,
+        "doctors": 12105,
         "students": 1979,
-        "total": 14083
+        "total": 14084
       },
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 12102,
+        "doctors": 12103,
         "students": 1430,
-        "total": 13532
+        "total": 13533
       },
       {
         "key": "vn",
         "name": "越南",
-        "doctors": 5774,
+        "doctors": 5777,
         "students": 898,
-        "total": 6672
+        "total": 6675
       },
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 3040,
-        "students": 2135,
-        "total": 5175
+        "doctors": 3042,
+        "students": 2136,
+        "total": 5178
       },
       {
         "key": "ph",
@@ -2077,7 +2077,7 @@
     }
   ],
   "host": {
-    "cpuPct": 24.4,
+    "cpuPct": 26.2,
     "memPct": 29.0,
     "diskFreeGb": 167.2,
     "diskUsedPct": 81.9
