@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,28 +19,90 @@
     inherits: false;
   }
 
-  :root {
+  /* ===== 黑暗模式：Palantir × Apple 深空极光 ===== */
+  :root, html[data-theme="dark"] {
     --bg: #02040a;
+    --topbar-bg: rgba(5, 9, 17, 0.74);
+    --pill-bg: rgba(13, 20, 34, 0.78);
     --glass: rgba(10, 15, 26, 0.62);
-    --glass-hero: rgba(12, 22, 38, 0.74);
+    --glass-hero: linear-gradient(145deg, rgba(13, 27, 48, 0.84) 0%, rgba(8, 14, 26, 0.74) 100%);
     --glass-hover: rgba(18, 29, 48, 0.78);
+    --subcard: rgba(255, 255, 255, 0.03);
+    --subcard-hover: rgba(56, 189, 248, 0.09);
     --border: rgba(148, 197, 255, 0.14);
+    --border-sub: rgba(148, 197, 255, 0.09);
     --border-bright: rgba(56, 189, 248, 0.44);
     --highlight: rgba(255, 255, 255, 0.09);
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    --spot: rgba(56, 189, 248, 0.13);
+    --track: rgba(255, 255, 255, 0.08);
     --text: #f3f7fc;
+    --text-strong: #ffffff;
     --text-2: #a3b4cc;
     --muted: #64768f;
+    --mega-grad: linear-gradient(180deg, #ffffff 12%, #b5defa 100%);
     --cyan: #38bdf8;
     --cyan-soft: rgba(56, 189, 248, 0.14);
+    --cyan-text: #7dd3fc;
     --gold: #f5c451;
     --gold-soft: rgba(245, 196, 81, 0.15);
+    --gold-text: #fde68a;
     --emerald: #34d399;
     --emerald-soft: rgba(52, 211, 153, 0.14);
+    --emerald-text: #6ee7b7;
     --rose: #fb7185;
     --rose-soft: rgba(251, 113, 133, 0.16);
+    --rose-text: #fda4af;
     --indigo: #818cf8;
+    --adv-blue: #93c5fd;
+    --hook-green: #6ee7b7;
+    --vignette: radial-gradient(ellipse 74% 64% at 50% 48%, rgba(6, 18, 36, 0.04) 0%, rgba(2, 4, 10, 0.68) 100%), linear-gradient(180deg, rgba(2, 4, 10, 0.5) 0%, rgba(2, 4, 10, 0.02) 16%, rgba(2, 4, 10, 0.02) 84%, rgba(2, 4, 10, 0.58) 100%);
+    --btn-bg: rgba(18, 28, 44, 0.72);
+    --pet-bubble-bg: rgba(10, 17, 30, 0.88);
     --r: 15px;
     --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* ===== 明亮模式：Apple 白瓷 × 瑞士精密医疗实验室 ===== */
+  html[data-theme="light"] {
+    --bg: #eef4fb;
+    --topbar-bg: rgba(255, 255, 255, 0.78);
+    --pill-bg: rgba(232, 240, 250, 0.82);
+    --glass: rgba(255, 255, 255, 0.76);
+    --glass-hero: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 246, 255, 0.86) 100%);
+    --glass-hover: rgba(255, 255, 255, 0.92);
+    --subcard: rgba(241, 246, 253, 0.76);
+    --subcard-hover: rgba(224, 242, 254, 0.85);
+    --border: rgba(15, 23, 42, 0.09);
+    --border-sub: rgba(15, 23, 42, 0.075);
+    --border-bright: rgba(2, 132, 199, 0.42);
+    --highlight: rgba(255, 255, 255, 0.96);
+    --shadow: 0 12px 30px rgba(15, 36, 72, 0.075), 0 2px 6px rgba(15, 36, 72, 0.04);
+    --spot: rgba(2, 132, 199, 0.10);
+    --track: rgba(15, 23, 42, 0.08);
+    --text: #0f172a;
+    --text-strong: #091326;
+    --text-2: #475569;
+    --muted: #64748b;
+    --mega-grad: linear-gradient(180deg, #0b1f3a 10%, #0284c7 100%);
+    --cyan: #0284c7;
+    --cyan-soft: rgba(2, 132, 199, 0.11);
+    --cyan-text: #0369a1;
+    --gold: #d97706;
+    --gold-soft: rgba(217, 119, 6, 0.12);
+    --gold-text: #b45309;
+    --emerald: #059669;
+    --emerald-soft: rgba(5, 150, 105, 0.11);
+    --emerald-text: #047857;
+    --rose: #e11d48;
+    --rose-soft: rgba(225, 29, 72, 0.11);
+    --rose-text: #be123c;
+    --indigo: #4f46e5;
+    --adv-blue: #0369a1;
+    --hook-green: #047857;
+    --vignette: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(255, 255, 255, 0.05) 0%, rgba(219, 232, 248, 0.42) 100%);
+    --btn-bg: rgba(255, 255, 255, 0.85);
+    --pet-bubble-bg: rgba(255, 255, 255, 0.94);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -52,56 +114,43 @@
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow: hidden;
+    transition: background 0.45s ease, color 0.35s ease;
   }
   .num { font-variant-numeric: tabular-nums; }
 
-  /* ===== 全屏 Three.js WebGL GLSL + UnrealBloomPass 电影级底层 ===== */
+  /* ===== 全屏 Three.js WebGL 底层 ===== */
   #bg3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
-  .vignette {
-    position: fixed; inset: 0; z-index: 1; pointer-events: none;
-    background:
-      radial-gradient(ellipse 74% 64% at 50% 48%, rgba(6, 18, 36, 0.04) 0%, rgba(2, 4, 10, 0.68) 100%),
-      linear-gradient(180deg, rgba(2, 4, 10, 0.5) 0%, rgba(2, 4, 10, 0.02) 16%, rgba(2, 4, 10, 0.02) 84%, rgba(2, 4, 10, 0.58) 100%);
-  }
+  .vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: var(--vignette); transition: background 0.45s ease; }
 
   /* ===== 一屏锁定总框架（零滚动） ===== */
   .shell {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-rows: 60px 1fr;
-    height: 100vh;
-    width: 100vw;
-    overflow: hidden;
+    position: relative; z-index: 2;
+    display: grid; grid-template-rows: 60px 1fr;
+    height: 100vh; width: 100vw; overflow: hidden;
   }
 
   header.topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 22px;
-    background: rgba(5, 9, 17, 0.72);
-    backdrop-filter: blur(28px) saturate(165%);
-    -webkit-backdrop-filter: blur(28px) saturate(165%);
-    border-bottom: 1px solid var(--border);
-    gap: 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 22px; background: var(--topbar-bg);
+    backdrop-filter: blur(28px) saturate(165%); -webkit-backdrop-filter: blur(28px) saturate(165%);
+    border-bottom: 1px solid var(--border); gap: 14px;
+    transition: background 0.35s ease, border-color 0.35s ease;
   }
   .brand { display: flex; align-items: center; gap: 11px; }
   .brand-emblem {
     width: 34px; height: 34px; border-radius: 10px;
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(245, 196, 81, 0.16));
-    border: 1px solid rgba(56, 189, 248, 0.48);
+    background: linear-gradient(135deg, var(--cyan-soft), var(--gold-soft));
+    border: 1px solid var(--border-bright);
     display: grid; place-items: center;
-    box-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
-    flex-shrink: 0;
+    box-shadow: 0 0 18px var(--cyan-soft); flex-shrink: 0;
   }
   .brand-emblem svg { width: 20px; height: 20px; }
   .brand-title { font-size: 16px; font-weight: 600; letter-spacing: 0.03em; color: var(--text); white-space: nowrap; }
-  .brand-sub { font-size: 11px; color: var(--cyan); letter-spacing: 0.06em; opacity: 0.9; white-space: nowrap; }
+  .brand-sub { font-size: 11px; color: var(--cyan); letter-spacing: 0.06em; opacity: 0.92; white-space: nowrap; }
 
   nav.nav-pill {
     display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px;
-    background: rgba(13, 20, 34, 0.78); border: 1px solid var(--border);
+    background: var(--pill-bg); border: 1px solid var(--border);
     box-shadow: inset 0 1px 0 var(--highlight);
   }
   .nav-btn {
@@ -111,260 +160,199 @@
     padding: 6px 14px; border-radius: 999px; cursor: pointer;
     transition: all 0.22s var(--ease-spring); white-space: nowrap;
   }
-  .nav-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.78; transition: transform 0.22s var(--ease-spring); }
-  .nav-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+  .nav-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.78; }
+  .nav-btn:hover { color: var(--text); background: var(--subcard); }
   .nav-btn:active { transform: scale(0.97); }
   .nav-btn.active {
-    color: #fff;
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(56, 189, 248, 0.12));
-    border-color: rgba(56, 189, 248, 0.5);
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255,255,255,0.18);
+    color: var(--text-strong);
+    background: linear-gradient(135deg, var(--cyan-soft), rgba(56, 189, 248, 0.06));
+    border-color: var(--border-bright);
+    box-shadow: 0 2px 12px var(--cyan-soft);
   }
+  html[data-theme="light"] .nav-btn.active { background: #ffffff; color: #0284c7; box-shadow: 0 3px 10px rgba(2, 132, 199, 0.14); }
   .nav-btn.active svg { opacity: 1; stroke: var(--cyan); }
 
-  .top-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
   .eng-dots {
     display: flex; align-items: center; gap: 10px; padding: 5px 12px; border-radius: 999px;
-    background: rgba(13, 20, 34, 0.68); border: 1px solid var(--border);
+    background: var(--pill-bg); border: 1px solid var(--border);
   }
   .eng { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-2); }
   .eng.on { color: var(--text); }
   .eng.off { color: var(--rose); }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); position: relative; }
-  .eng.on .dot { background: var(--emerald); box-shadow: 0 0 10px rgba(52, 211, 153, 0.9); }
+  .eng.on .dot { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
   .eng.on .dot::after {
     content: ""; position: absolute; inset: -3px; border-radius: 50%;
-    border: 1px solid rgba(52, 211, 153, 0.65);
-    animation: radarPing 2.4s var(--ease-spring) infinite;
+    border: 1px solid var(--emerald); animation: radarPing 2.4s var(--ease-spring) infinite;
   }
-  @keyframes radarPing { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }
+  @keyframes radarPing { 0% { transform: scale(0.7); opacity: 0.85; } 100% { transform: scale(2.2); opacity: 0; } }
   .eng.off .dot { background: var(--rose); }
 
   .ai-badge {
-    font-size: 11px; color: var(--emerald); background: var(--emerald-soft);
+    font-size: 11px; color: var(--emerald-text); background: var(--emerald-soft);
     border: 1px solid rgba(52, 211, 153, 0.3); padding: 4px 11px; border-radius: 999px; white-space: nowrap;
   }
   .clock-box { font-size: 13px; color: var(--text-2); font-weight: 500; }
-  .fs-btn {
-    border: 1px solid var(--border); background: rgba(18, 28, 44, 0.72); color: var(--text);
-    font-family: inherit; font-size: 12px; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+
+  .ctrl-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    border: 1px solid var(--border); background: var(--btn-bg); color: var(--text);
+    font-family: inherit; font-size: 12px; font-weight: 500;
+    padding: 5px 12px; border-radius: 999px; cursor: pointer;
     transition: all 0.2s var(--ease-spring);
   }
-  .fs-btn:hover { border-color: var(--border-bright); background: rgba(56, 189, 248, 0.18); transform: translateY(-1px); }
-  .fs-btn:active { transform: scale(0.96); }
+  .ctrl-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ctrl-btn:hover { border-color: var(--border-bright); background: var(--cyan-soft); color: var(--cyan-text); transform: translateY(-1px); }
+  .ctrl-btn:active { transform: scale(0.96); }
 
-  /* ===== Linear / Apple 液态磨砂玻璃 + 鼠标聚光灯折射 ===== */
+  /* ===== 液态磨砂玻璃 + 鼠标聚光灯折射 ===== */
   .glass {
     background: var(--glass);
-    backdrop-filter: blur(22px) saturate(165%);
-    -webkit-backdrop-filter: blur(22px) saturate(165%);
-    border: 1px solid var(--border);
-    border-radius: var(--r);
-    box-shadow: inset 0 1px 0 var(--highlight), 0 14px 36px rgba(0, 0, 0, 0.42);
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.25s var(--ease-spring), background 0.25s var(--ease-spring), transform 0.25s var(--ease-spring);
+    backdrop-filter: blur(22px) saturate(165%); -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid var(--border); border-radius: var(--r);
+    box-shadow: inset 0 1px 0 var(--highlight), var(--shadow);
+    position: relative; overflow: hidden;
+    transition: border-color 0.25s var(--ease-spring), background 0.35s ease, transform 0.25s var(--ease-spring), box-shadow 0.35s ease;
   }
-  /* 鼠标聚光灯折射高光层（由全局 pointermove 驱动） */
   .glass::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    background: radial-gradient(420px circle at var(--lx, -200px) var(--ly, -200px), rgba(56, 189, 248, 0.13), transparent 55%);
-    transition: opacity 0.3s ease;
-    z-index: 0;
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(420px circle at var(--lx, -200px) var(--ly, -200px), var(--spot), transparent 55%);
+    transition: opacity 0.3s ease; z-index: 0;
   }
   .glass:hover::before { opacity: 1; }
   .glass > * { position: relative; z-index: 1; }
-  .glass-hover:hover {
-    border-color: var(--border-bright);
-    background: var(--glass-hover);
-    transform: translateY(-1.5px);
-  }
+  .glass-hover:hover { border-color: var(--border-bright); background: var(--glass-hover); transform: translateY(-1.5px); }
 
-  /* Stripe / Linear 招牌：核心 C 位主卡 360° 极光旋转流光描边 */
-  .glass-hero {
-    background: linear-gradient(145deg, rgba(13, 27, 48, 0.84) 0%, rgba(8, 14, 26, 0.74) 100%);
-    border: 1px solid transparent;
-  }
+  /* 核心 C 位 360° 极光旋转流光描边 */
+  .glass-hero { background: var(--glass-hero); border: 1px solid transparent; }
   .glass-hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1.5px;
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.6px;
     background: conic-gradient(
       from var(--beam-angle),
-      rgba(56, 189, 248, 0.12) 0deg,
-      rgba(56, 189, 248, 0.12) 250deg,
-      rgba(56, 189, 248, 0.95) 310deg,
-      rgba(245, 196, 81, 0.95) 345deg,
-      rgba(56, 189, 248, 0.12) 360deg
+      rgba(56, 189, 248, 0.14) 0deg,
+      rgba(56, 189, 248, 0.14) 248deg,
+      var(--cyan) 310deg,
+      var(--gold) 345deg,
+      rgba(56, 189, 248, 0.14) 360deg
     );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    animation: beamOrbit 6.5s linear infinite;
-    z-index: 2;
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none; animation: beamOrbit 6.5s linear infinite; z-index: 2;
   }
   @keyframes beamOrbit { to { --beam-angle: 360deg; } }
 
-  /* Apple / Linear 交错弹性波浪入场动画 */
-  .stagger {
-    opacity: 0;
-    transform: translateY(14px) scale(0.992);
-    animation: springEnter 0.65s var(--ease-spring) forwards;
-    animation-delay: calc(var(--i, 0) * 48ms);
-  }
-  @keyframes springEnter {
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
+  /* 交错弹性入场 */
+  .stagger { opacity: 0; transform: translateY(14px) scale(0.992); animation: springEnter 0.65s var(--ease-spring) forwards; animation-delay: calc(var(--i, 0) * 48ms); }
+  @keyframes springEnter { to { opacity: 1; transform: translateY(0) scale(1); } }
 
-  /* 液态进度条流光扫过 */
+  /* 液态进度条流光 */
   .prog-track, .geo-bg, .pm-bar { position: relative; overflow: hidden; }
   .prog-doc, .pm-fill { position: relative; overflow: hidden; }
   .prog-doc::after, .pm-fill::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.42) 50%, transparent 100%);
-    transform: translateX(-100%);
-    animation: liquidShimmer 3.8s ease-in-out infinite;
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
+    transform: translateX(-100%); animation: liquidShimmer 3.8s ease-in-out infinite;
   }
-  @keyframes liquidShimmer {
-    0% { transform: translateX(-120%); }
-    55% { transform: translateX(160%); }
-    100% { transform: translateX(160%); }
-  }
+  @keyframes liquidShimmer { 0% { transform: translateX(-120%); } 55% { transform: translateX(160%); } 100% { transform: translateX(160%); } }
 
-  /* 数字更新瞬间微光脉冲 */
   .num-flash { animation: numGlow 0.9s var(--ease-spring); }
-  @keyframes numGlow {
-    0% { text-shadow: 0 0 24px rgba(56, 189, 248, 0.95); }
-    100% { text-shadow: none; }
-  }
+  @keyframes numGlow { 0% { text-shadow: 0 0 22px var(--cyan); } 100% { text-shadow: none; } }
 
-  .tag {
-    display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
-    font-size: 11px; font-weight: 500; white-space: nowrap;
-  }
-  .tag.rose { background: var(--rose-soft); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.34); }
-  .tag.emerald { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.34); }
-  .tag.cyan { background: var(--cyan-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.34); }
-  .tag.gold { background: var(--gold-soft); color: #fde68a; border: 1px solid rgba(245, 196, 81, 0.34); }
-  .tag.gray { background: rgba(255, 255, 255, 0.07); color: var(--text-2); border: 1px solid rgba(255, 255, 255, 0.1); }
+  .tag { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+  .tag.rose { background: var(--rose-soft); color: var(--rose-text); border: 1px solid rgba(225, 29, 72, 0.28); }
+  .tag.emerald { background: var(--emerald-soft); color: var(--emerald-text); border: 1px solid rgba(5, 150, 105, 0.28); }
+  .tag.cyan { background: var(--cyan-soft); color: var(--cyan-text); border: 1px solid rgba(2, 132, 199, 0.28); }
+  .tag.gold { background: var(--gold-soft); color: var(--gold-text); border: 1px solid rgba(217, 119, 6, 0.28); }
+  .tag.gray { background: var(--subcard); color: var(--text-2); border: 1px solid var(--border); }
 
   .ph { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; flex-shrink: 0; }
   .ph-title { font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: 0.02em; display: flex; align-items: center; gap: 7px; }
-  .ph-title::before { content: ""; width: 3px; height: 13px; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+  .ph-title::before { content: ""; width: 3px; height: 13px; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
   .ph-sub { font-size: 11px; color: var(--muted); white-space: nowrap; }
-  .ph-link { font-size: 11px; color: var(--cyan); cursor: pointer; opacity: 0.85; transition: opacity 0.15s; }
+  .ph-link { font-size: 11px; color: var(--cyan); cursor: pointer; opacity: 0.88; }
   .ph-link:hover { opacity: 1; text-decoration: underline; }
 
-  /* ===== 总览一屏三栏锁定（主视图：零滚动！） ===== */
-  .overview-grid {
-    display: grid;
-    grid-template-columns: 330px 1fr 370px;
-    gap: 14px;
-    padding: 14px 18px 16px;
-    height: 100%;
-    min-height: 0;
-    overflow: hidden;
-  }
+  /* ===== 一屏零滚动三栏网格 ===== */
+  .overview-grid { display: grid; grid-template-columns: 330px 1fr 370px; gap: 14px; padding: 14px 18px 16px; height: 100%; min-height: 0; overflow: hidden; }
   .left-col { display: grid; grid-template-rows: 1.08fr 1.05fr 0.82fr; gap: 12px; min-height: 0; }
   .panel { padding: 14px 16px; display: flex; flex-direction: column; min-height: 0; }
   .center-col { display: grid; grid-template-rows: 158px 1fr 228px; gap: 12px; min-height: 0; min-width: 0; }
 
   .c-kpi-row { display: grid; grid-template-columns: 1.55fr 1fr 1fr 1fr; gap: 12px; min-height: 0; }
   .c-kpi { padding: 14px 18px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
-  .c-kpi:not(.glass-hero)::after {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, var(--accent, var(--cyan)), transparent 88%);
-  }
+  .c-kpi:not(.glass-hero)::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent, var(--cyan)), transparent 88%); }
   .ck-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-2); }
-  .ck-num { font-size: 34px; font-weight: 300; letter-spacing: -0.03em; color: #fff; line-height: 1.06; }
-  .ck-num.mega {
-    font-size: 48px; font-weight: 200;
-    background: linear-gradient(180deg, #ffffff 12%, #b5defa 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
+  .ck-num { font-size: 34px; font-weight: 300; letter-spacing: -0.03em; color: var(--text-strong); line-height: 1.06; }
+  .ck-num.mega { font-size: 48px; font-weight: 200; background: var(--mega-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .ck-sub { font-size: 11px; color: var(--muted); line-height: 1.38; }
 
-  .prog-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); display: flex; margin: 5px 0 4px; }
+  .prog-track { height: 7px; border-radius: 999px; background: var(--track); display: flex; margin: 5px 0 4px; }
   .prog-doc { height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); transition: width 0.8s var(--ease-spring); }
-  .prog-stu { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.8s var(--ease-spring); }
+  .prog-stu { height: 100%; background: linear-gradient(90deg, #059669, #34d399); transition: width 0.8s var(--ease-spring); }
 
   .c-mid-row { display: grid; grid-template-columns: 1.24fr 1fr; gap: 12px; min-height: 0; }
   .adv-stack { display: grid; grid-template-rows: repeat(3, 1fr); gap: 9px; flex: 1; min-height: 0; }
   .adv-item {
-    padding: 11px 14px 11px 16px;
-    background: rgba(255, 255, 255, 0.028); border: 1px solid rgba(148, 197, 255, 0.1);
-    border-radius: 11px; position: relative;
-    display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 0;
-    transition: border-color 0.2s var(--ease-spring), background 0.2s var(--ease-spring), transform 0.2s var(--ease-spring);
+    padding: 11px 14px 11px 16px; background: var(--subcard); border: 1px solid var(--border-sub);
+    border-radius: 11px; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 0;
+    transition: all 0.2s var(--ease-spring);
   }
-  .adv-item:hover { border-color: rgba(56, 189, 248, 0.36); background: rgba(56, 189, 248, 0.07); transform: translateX(3px); }
-  .adv-item::before {
-    content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0;
-    background: var(--bar, var(--cyan)); box-shadow: 0 0 10px var(--bar, var(--cyan));
-  }
+  .adv-item:hover { border-color: var(--border-bright); background: var(--subcard-hover); transform: translateX(3px); }
+  .adv-item::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--bar, var(--cyan)); box-shadow: 0 0 8px var(--bar, var(--cyan)); }
   .adv-t { font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .adv-d { font-size: 12px; color: var(--text-2); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
   .geo-list { display: flex; flex-direction: column; justify-content: space-between; flex: 1; min-height: 0; }
   .geo-row { display: grid; grid-template-columns: 74px 1fr 78px; align-items: center; gap: 10px; font-size: 12px; }
-  .geo-bg { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); display: flex; }
+  .geo-bg { height: 7px; border-radius: 999px; background: var(--track); display: flex; }
 
   .soc-10-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); gap: 9px; flex: 1; min-height: 0; }
   .s10 {
-    padding: 9px 11px; border-radius: 11px;
-    background: rgba(255, 255, 255, 0.028); border: 1px solid rgba(148, 197, 255, 0.1);
-    display: flex; flex-direction: column; justify-content: space-between;
-    cursor: pointer; transition: all 0.22s var(--ease-spring); min-width: 0;
+    padding: 9px 11px; border-radius: 11px; background: var(--subcard); border: 1px solid var(--border-sub);
+    display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+    transition: all 0.22s var(--ease-spring); min-width: 0;
   }
-  .s10:hover { border-color: var(--border-bright); background: rgba(56, 189, 248, 0.1); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+  .s10:hover { border-color: var(--border-bright); background: var(--subcard-hover); transform: translateY(-2px); }
   .s10-hd { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
   .s10-name { font-size: 12px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 5px; white-space: nowrap; }
-  .s10-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); flex-shrink: 0; }
+  .s10-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 6px var(--emerald); flex-shrink: 0; }
   .s10-st { font-size: 10px; color: var(--muted); white-space: nowrap; }
-  .s10-val { font-size: 20px; font-weight: 300; color: #fff; letter-spacing: -0.02em; line-height: 1.1; }
+  .s10-val { font-size: 20px; font-weight: 400; color: var(--text-strong); letter-spacing: -0.02em; line-height: 1.1; }
   .s10-val small { font-size: 10px; color: var(--muted); font-weight: 400; margin-left: 3px; }
-  .s10-act { font-size: 10px; color: #93c5fd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.92; }
+  .s10-act { font-size: 10px; color: var(--adv-blue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .right-col { display: grid; grid-template-rows: 1fr 1.15fr 0.85fr; gap: 12px; min-height: 0; }
   .rad-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; flex: 1; min-height: 0; }
   .rad-mini {
-    padding: 9px 12px; border-radius: 10px;
-    background: rgba(255, 255, 255, 0.028); border: 1px solid rgba(148, 197, 255, 0.09);
+    padding: 9px 12px; border-radius: 10px; background: var(--subcard); border: 1px solid var(--border-sub);
     display: flex; flex-direction: column; justify-content: center; gap: 4px; flex: 1; min-height: 0;
     transition: all 0.2s var(--ease-spring);
   }
-  .rad-mini:hover { border-color: var(--border-bright); background: rgba(56, 189, 248, 0.07); transform: translateX(-2px); }
+  .rad-mini:hover { border-color: var(--border-bright); background: var(--subcard-hover); transform: translateX(-2px); }
   .rm-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--muted); gap: 6px; }
   .rm-title { font-size: 12px; font-weight: 500; color: var(--text); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
   a.rm-title:hover { color: var(--cyan); text-decoration: underline; }
-  .rm-hook { font-size: 11px; color: #6ee7b7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rm-hook { font-size: 11px; color: var(--hook-green); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   #sparkCanvas { width: 100%; height: 68px; display: block; }
   .miner-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-  .ms-box { padding: 8px 6px; border-radius: 10px; text-align: center; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(148, 197, 255, 0.08); }
-  .ms-v { font-size: 15px; font-weight: 500; color: #fff; }
+  .ms-box { padding: 8px 6px; border-radius: 10px; text-align: center; background: var(--subcard); border: 1px solid var(--border-sub); }
+  .ms-v { font-size: 15px; font-weight: 600; color: var(--text-strong); }
   .ms-k { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
   .pool-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; flex: 1; min-height: 0; }
-  .pool-mini { padding: 8px 11px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(148, 197, 255, 0.08); display: flex; flex-direction: column; justify-content: center; gap: 4px; flex: 1; }
+  .pool-mini { padding: 8px 11px; border-radius: 10px; background: var(--subcard); border: 1px solid var(--border-sub); display: flex; flex-direction: column; justify-content: center; gap: 4px; flex: 1; }
   .pm-hd { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text); font-weight: 500; }
   .pm-val { font-size: 11px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pm-bar { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); }
+  .pm-bar { height: 5px; border-radius: 999px; background: var(--track); }
   .pm-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #38bdf8); transition: width 0.8s var(--ease-spring); }
 
   .rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: 1; align-items: center; }
-  .ring-item { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border-radius: 11px; background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(148, 197, 255, 0.07); }
+  .ring-item { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border-radius: 11px; background: var(--subcard); border: 1px solid var(--border-sub); }
   .ring-wrap { position: relative; width: 58px; height: 58px; display: grid; place-items: center; }
   .ring-svg { width: 58px; height: 58px; transform: rotate(-90deg); }
+  .ring-track-c { stroke: var(--track); }
   .ring-arc { transition: stroke-dashoffset 0.9s var(--ease-spring); }
   .ring-val { position: absolute; font-size: 13px; font-weight: 600; color: var(--text); }
   .ring-lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
@@ -376,10 +364,99 @@
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .soc-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
-  .soc-diag { font-size: 13px; color: var(--text-2); line-height: 1.52; padding-top: 7px; border-top: 1px solid rgba(148, 197, 255, 0.08); }
-  .soc-adv { font-size: 13px; color: #93c5fd; background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.18); padding: 8px 11px; border-radius: 10px; line-height: 1.48; }
+  .soc-diag { font-size: 13px; color: var(--text-2); line-height: 1.52; padding-top: 7px; border-top: 1px solid var(--border-sub); }
+  .soc-adv { font-size: 13px; color: var(--adv-blue); background: var(--cyan-soft); border: 1px solid rgba(56, 189, 248, 0.22); padding: 8px 11px; border-radius: 10px; line-height: 1.48; }
 
-  /* ===== 外接 3440×1440 超宽带鱼屏专属一屏零滚动比例 ===== */
+  /* ===== 仝学专属 AI 活体桌宠「仝小博 · Dr. Tong」 ===== */
+  .pet-dock {
+    position: fixed;
+    right: 26px;
+    bottom: 20px;
+    z-index: 40;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    user-select: none;
+    touch-action: none;
+  }
+  .pet-bubble {
+    max-width: 280px;
+    padding: 10px 14px;
+    border-radius: 14px 14px 4px 14px;
+    background: var(--pet-bubble-bg);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--border-bright);
+    box-shadow: var(--shadow), 0 0 22px var(--cyan-soft);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text);
+    transition: all 0.32s var(--ease-spring);
+    position: relative;
+  }
+  .pet-bubble-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cyan);
+  }
+  .pet-bubble-close {
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1;
+    padding: 0 2px;
+  }
+  .pet-bubble-close:hover { color: var(--text); }
+  .pet-bubble.hidden { opacity: 0; transform: translateY(8px) scale(0.95); pointer-events: none; }
+
+  .pet-avatar {
+    width: 112px;
+    height: 124px;
+    cursor: grab;
+    position: relative;
+    filter: drop-shadow(0 12px 22px rgba(2, 132, 199, 0.28));
+    transition: transform 0.25s var(--ease-spring);
+  }
+  .pet-avatar:active { cursor: grabbing; }
+  .pet-avatar:hover { transform: translateY(-4px) scale(1.04); }
+  .pet-avatar.hop { animation: petHop 0.56s var(--ease-spring); }
+  @keyframes petHop {
+    0% { transform: translateY(0) scale(1, 1); }
+    25% { transform: translateY(-18px) scale(0.94, 1.08); }
+    55% { transform: translateY(2px) scale(1.06, 0.94); }
+    100% { transform: translateY(0) scale(1, 1); }
+  }
+  .pet-body-float { animation: petFloat 3.6s ease-in-out infinite; transform-origin: center; }
+  @keyframes petFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+  .pet-halo-spin { animation: haloBreath 4.2s ease-in-out infinite; transform-origin: 64px 20px; }
+  @keyframes haloBreath { 0%,100% { transform: scale(1) rotate(-3deg); opacity: 0.92; } 50% { transform: scale(1.06) rotate(3deg); opacity: 1; } }
+  .pet-tail-wag { animation: tailWag 2.8s ease-in-out infinite; transform-origin: 90px 96px; }
+  @keyframes tailWag { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(10deg); } }
+  .pet-blink { animation: petBlink 4.8s infinite; transform-origin: center; }
+  @keyframes petBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
+  .pet-heart-pulse { animation: heartBeat 1.4s ease-in-out infinite; transform-origin: 64px 103px; }
+  @keyframes heartBeat { 0%,100% { transform: scale(1); opacity: 0.9; } 35% { transform: scale(1.26); opacity: 1; } }
+
+  /* 点击宠物的飘散 DNA 星星 */
+  .pet-spark {
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    font-size: 14px;
+    pointer-events: none;
+    animation: sparkFly 0.95s var(--ease-spring) forwards;
+  }
+  @keyframes sparkFly {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.6); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25); }
+  }
+
+  /* ===== 外接 3440×1440 带鱼屏比例 ===== */
   @media (min-width: 2400px) {
     .shell { grid-template-rows: 76px 1fr; }
     header.topbar { padding: 0 32px; }
@@ -392,7 +469,8 @@
     .eng { font-size: 14px; }
     .ai-badge { font-size: 13px; padding: 6px 14px; }
     .clock-box { font-size: 16px; }
-    .fs-btn { font-size: 14px; padding: 7px 16px; }
+    .ctrl-btn { font-size: 14px; padding: 7px 16px; }
+    .ctrl-btn svg { width: 16px; height: 16px; }
 
     .overview-grid { grid-template-columns: 600px 1fr 840px; gap: 20px; padding: 20px 28px 22px; }
     .left-col, .center-col, .right-col { gap: 18px; }
@@ -450,6 +528,12 @@
     .rm-top { font-size: 13px; }
     .rm-title { font-size: 17px; }
     .rm-hook { font-size: 14px; }
+
+    /* 带鱼屏宠物放大更具陪伴感 */
+    .pet-dock { right: 34px; bottom: 26px; gap: 14px; }
+    .pet-avatar { width: 142px; height: 156px; }
+    .pet-bubble { max-width: 340px; padding: 13px 17px; font-size: 14px; }
+    .pet-bubble-hd { font-size: 13px; }
   }
 
   @media (max-width: 1280px) {
@@ -463,7 +547,6 @@
 </head>
 <body>
 
-<!-- 全屏 Three.js GPU GLSL 流体波浪场 + HDR 脉冲数据包 + UnrealBloomPass -->
 <canvas id="bg3d"></canvas>
 <div class="vignette"></div>
 
@@ -474,8 +557,8 @@
         <svg viewBox="0 0 24 24" fill="none">
           <path d="M5 4c3 4 11 4 14 8s-11 4-14 8" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round"/>
           <path d="M19 4c-3 4-11 4-14 8s11 4 14 8" stroke="#f5c451" stroke-width="1.9" stroke-linecap="round"/>
-          <line x1="8.5" y1="8" x2="15.5" y2="8" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.3"/>
-          <line x1="8.5" y1="16" x2="15.5" y2="16" stroke="#f5c451" stroke-opacity="0.6" stroke-width="1.3"/>
+          <line x1="8.5" y1="8" x2="15.5" y2="8" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.3"/>
+          <line x1="8.5" y1="16" x2="15.5" y2="16" stroke="#f5c451" stroke-opacity="0.65" stroke-width="1.3"/>
         </svg>
       </div>
       <div>
@@ -515,14 +598,139 @@
       <div class="eng-dots" id="engDots"></div>
       <div class="ai-badge" id="aiBadge">本机 Qwen2.5-14B · 0 额度消耗</div>
       <div class="clock-box num" id="liveClock">--:--:--</div>
-      <button class="fs-btn" onclick="toggleFS()">全屏</button>
+      <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" title="切换明亮 / 深色风格">
+        <svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="themeLabel">明亮</span>
+      </button>
+      <button class="ctrl-btn" onclick="toggleFS()">全屏</button>
     </div>
   </header>
 
   <div id="appRoot" style="min-height:0;height:100%;overflow:hidden;"></div>
 </div>
 
-<!-- ===== 模块 1：电影级 Three.js GPU GLSL 流体波浪场 + HDR DNA 脉冲 + UnrealBloomPass ===== -->
+<!-- ===== 仝学专属 AI 活体宠物：仝小博（Dr. Tong） · 可点击互动、可拖拽、眼球追踪鼠标 ===== -->
+<div class="pet-dock" id="petDock">
+  <div class="pet-bubble" id="petBubble">
+    <div class="pet-bubble-hd">
+      <span>🩺 仝小博 · 仝学科研官</span>
+      <span class="pet-bubble-close" onclick="togglePetBubble()" title="收起/展开">✕</span>
+    </div>
+    <div id="petSay">正在实时监测全球医学学者库与 10 大社媒脉搏…</div>
+  </div>
+  <div class="pet-avatar" id="petAvatar" title="点击摸头互动 / 拖动可移动位置">
+    <svg viewBox="0 0 128 142" width="100%" height="100%" fill="none">
+      <defs>
+        <linearGradient id="petCoat" x1="28" y1="36" x2="100" y2="128" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="65%" stop-color="#eaf4ff"/>
+          <stop offset="100%" stop-color="#cfe4fa"/>
+        </linearGradient>
+        <linearGradient id="petEarGlow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#818cf8"/>
+        </linearGradient>
+        <linearGradient id="petGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fde68a"/>
+          <stop offset="100%" stop-color="#f59e0b"/>
+        </linearGradient>
+        <linearGradient id="petScreen" x1="36" y1="48" x2="92" y2="80" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0b172a"/>
+          <stop offset="100%" stop-color="#142947"/>
+        </linearGradient>
+        <radialGradient id="petShadow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- 悬浮光影底座 -->
+      <ellipse cx="64" cy="133" rx="34" ry="7" fill="url(#petShadow)"/>
+
+      <g class="pet-body-float">
+        <!-- 头顶悬浮青金 DNA 光环 -->
+        <g class="pet-halo-spin">
+          <ellipse cx="64" cy="19" rx="22" ry="6.5" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.85"/>
+          <ellipse cx="64" cy="19" rx="16" ry="4" stroke="#f5c451" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <circle cx="85" cy="18" r="3" fill="#f5c451"/>
+          <circle cx="43" cy="20" r="2.6" fill="#38bdf8"/>
+        </g>
+
+        <!-- 摇摆发光科技猫尾 -->
+        <path class="pet-tail-wag" d="M90 102 C110 98, 117 80, 108 69 C103 63, 97 69, 101 75 C105 82, 99 90, 89 94" stroke="url(#petEarGlow)" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+
+        <!-- 身体（白瓷白大褂轮廓） -->
+        <path d="M35 90 C33 74, 95 74, 93 90 L96 114 C96 123, 83 128, 64 128 C45 128, 32 123, 32 114 Z" fill="url(#petCoat)" stroke="#7dd3fc" stroke-width="1.5"/>
+        <!-- 白大褂 V 领与内搭深海蓝 -->
+        <path d="M51 85 L64 106 L77 85 Z" fill="#0f2544"/>
+        <path d="M47 85 L64 108 L57 110 L43 90 Z" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/>
+        <path d="M81 85 L64 108 L71 110 L85 90 Z" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/>
+        <!-- 金色小领结 -->
+        <path d="M58 88 L64 92 L58 96 Z M70 88 L64 92 L70 96 Z" fill="url(#petGold)"/>
+        <circle cx="64" cy="92" r="2.3" fill="#fff"/>
+        <!-- 发光听诊器（实时心跳脉冲核心） -->
+        <path d="M49 87 C45 99, 51 111, 64 111 C77 111, 83 99, 79 87" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <g class="pet-heart-pulse">
+          <circle cx="64" cy="111" r="6.2" fill="#0f2544" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="64" cy="111" r="2.7" fill="#34d399"/>
+        </g>
+
+        <!-- 圆润小手 -->
+        <ellipse cx="33" cy="103" rx="6.5" ry="9" transform="rotate(14 33 103)" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+        <ellipse cx="95" cy="103" rx="6.5" ry="9" transform="rotate(-14 95 103)" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+
+        <!-- 双猫耳（白瓷外框 + 科技青金耳内） -->
+        <path d="M35 48 L29 26 C28 22, 33 20, 36 23 L52 36 Z" fill="url(#petCoat)" stroke="#7dd3fc" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M36 42 L33 29 L46 37 Z" fill="url(#petEarGlow)" opacity="0.82"/>
+        <path d="M93 48 L99 26 C100 22, 95 20, 92 23 L76 36 Z" fill="url(#petCoat)" stroke="#7dd3fc" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M92 42 L95 29 L82 37 Z" fill="url(#petEarGlow)" opacity="0.82"/>
+
+        <!-- 圆润白瓷头部 -->
+        <rect x="26" y="33" width="76" height="56" rx="28" fill="url(#petCoat)" stroke="#7dd3fc" stroke-width="1.6"/>
+
+        <!-- 额头迷你「仝」医学星徽 -->
+        <path d="M64 38 L66 42 L70 42 L67 44.5 L68 48 L64 46 L60 48 L61 44.5 L58 42 L62 42 Z" fill="url(#petGold)" opacity="0.9"/>
+
+        <!-- 科技墨镜面罩（内嵌灵动眼球） -->
+        <rect x="35" y="48" width="58" height="31" rx="15.5" fill="url(#petScreen)" stroke="#38bdf8" stroke-width="1.4"/>
+        <!-- 镜面微光反光 -->
+        <path d="M43 52 Q52 50 58 52" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.8" stroke-linecap="round"/>
+
+        <!-- 正常灵动双瞳（实时追踪鼠标 + 定时眨眼） -->
+        <g id="petEyesNormal" class="pet-blink">
+          <g id="petEyeL" transform="translate(51, 63)">
+            <circle cx="0" cy="0" r="6.2" fill="#38bdf8"/>
+            <circle cx="0" cy="0" r="3.4" fill="#e0f7ff"/>
+            <circle cx="-2" cy="-2" r="1.6" fill="#ffffff"/>
+          </g>
+          <g id="petEyeR" transform="translate(77, 63)">
+            <circle cx="0" cy="0" r="6.2" fill="#38bdf8"/>
+            <circle cx="0" cy="0" r="3.4" fill="#e0f7ff"/>
+            <circle cx="-2" cy="-2" r="1.6" fill="#ffffff"/>
+          </g>
+        </g>
+
+        <!-- 摸头开心月牙笑眼（点击时短暂显示） -->
+        <g id="petEyesHappy" style="display:none;">
+          <path d="M45 64 Q51 56 57 64" stroke="#fde68a" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M71 64 Q77 56 83 64" stroke="#fde68a" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- 淡淡腮红 + 小猫微笑嘴 -->
+        <ellipse cx="42" cy="72" rx="4" ry="2.1" fill="#fb7185" opacity="0.45"/>
+        <ellipse cx="86" cy="72" rx="4" ry="2.1" fill="#fb7185" opacity="0.45"/>
+        <path d="M60 72 Q64 76 68 72" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+
+        <!-- 精致圆框学术金丝眼镜 -->
+        <circle cx="51" cy="63" r="10.5" stroke="#f5c451" stroke-width="1.5" stroke-opacity="0.82" fill="none"/>
+        <circle cx="77" cy="63" r="10.5" stroke="#f5c451" stroke-width="1.5" stroke-opacity="0.82" fill="none"/>
+        <line x1="61.5" y1="63" x2="66.5" y2="63" stroke="#f5c451" stroke-width="1.5" stroke-opacity="0.82"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- ===== 模块 1：双主题自适应 Three.js GPU GLSL + UnrealBloomPass 引擎 ===== -->
 <script type="module">
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -531,28 +739,25 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 window.__MINER_RATE = 600;
+let IS_LIGHT = document.documentElement.getAttribute('data-theme') === 'light';
 
 const canvas = document.getElementById('bg3d');
 let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-} catch (e) { console.warn('WebGL unavailable:', e); }
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { console.warn('WebGL unavailable:', e); }
 
 if (renderer) {
   const W = window.innerWidth, H = window.innerHeight;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(W, H);
-  renderer.setClearColor(0x02040a, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x02040a, 0.0085);
-
   const camera = new THREE.PerspectiveCamera(46, W / H, 0.1, 320);
   camera.position.set(0, 9, 62);
 
-  // 后期电影级 UnrealBloomPass（高阈值 0.65：仅让 HDR 能量光包和波峰发光，绝不糊屏！）
   let composer = null;
   try {
     composer = new EffectComposer(renderer);
@@ -561,22 +766,18 @@ if (renderer) {
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
     window.__BLOOM_PASS = bloom;
-  } catch (e) {
-    composer = null;
-  }
+  } catch (e) { composer = null; }
 
-  // ===== 1) GPU GLSL 6,400 颗 3D 丝绸生命数据波浪场 =====
+  // 1) GPU GLSL 6,400 颗丝绸生命数据波浪场（支持明暗双主题实时切色）
   const waveCols = 110, waveRows = 58, waveCount = waveCols * waveRows;
-  const wavePos = new Float32Array(waveCount * 3);
-  const waveSeed = new Float32Array(waveCount);
+  const wavePos = new Float32Array(waveCount * 3), waveSeed = new Float32Array(waveCount);
   let ptr = 0;
   for (let ix = 0; ix < waveCols; ix++) {
     for (let iz = 0; iz < waveRows; iz++) {
       wavePos[ptr * 3] = (ix / (waveCols - 1) - 0.5) * 185;
       wavePos[ptr * 3 + 1] = -18;
       wavePos[ptr * 3 + 2] = (iz / (waveRows - 1) - 0.5) * 95 - 14;
-      waveSeed[ptr] = Math.random();
-      ptr++;
+      waveSeed[ptr] = Math.random(); ptr++;
     }
   }
   const waveGeo = new THREE.BufferGeometry();
@@ -584,37 +785,24 @@ if (renderer) {
   waveGeo.setAttribute('aSeed', new THREE.BufferAttribute(waveSeed, 1));
 
   const waveMat = new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     uniforms: {
       uTime: { value: 0 },
       uSpeed: { value: 1.0 },
+      uLight: { value: IS_LIGHT ? 1.0 : 0.0 },
       uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
     },
     vertexShader: `
-      uniform float uTime;
-      uniform float uSpeed;
-      uniform float uPixelRatio;
-      attribute float aSeed;
-      varying float vElev;
-      varying float vPulse;
-
+      uniform float uTime; uniform float uSpeed; uniform float uPixelRatio;
+      attribute float aSeed; varying float vElev; varying float vPulse;
       void main() {
         vec3 p = position;
         float t = uTime * 0.55 * uSpeed;
-        float w1 = sin(p.x * 0.065 + t) * 3.8;
-        float w2 = cos(p.z * 0.085 - t * 0.85) * 3.0;
-        float w3 = sin((p.x + p.z) * 0.045 + t * 1.35) * 2.1;
-        float elev = w1 + w2 + w3;
+        float elev = sin(p.x * 0.065 + t) * 3.8 + cos(p.z * 0.085 - t * 0.85) * 3.0 + sin((p.x + p.z) * 0.045 + t * 1.35) * 2.1;
         p.y += elev;
-
-        // 沿 X 轴周期扫过的能量脉冲波峰（触发 HDR Bloom 泛光）
         float scanX = mod(uTime * 22.0, 210.0) - 105.0;
-        float distScan = abs(p.x - scanX);
-        vPulse = smoothstep(14.0, 0.0, distScan);
+        vPulse = smoothstep(14.0, 0.0, abs(p.x - scanX));
         vElev = (elev + 9.0) / 18.0;
-
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * mv;
         float sz = (1.6 + vElev * 2.6 + vPulse * 3.2 + aSeed * 0.9) * uPixelRatio;
@@ -622,33 +810,32 @@ if (renderer) {
       }
     `,
     fragmentShader: `
-      varying float vElev;
-      varying float vPulse;
+      uniform float uLight; varying float vElev; varying float vPulse;
       void main() {
         float d = length(gl_PointCoord - vec2(0.5));
         if (d > 0.5) discard;
         float glow = pow(1.0 - d * 2.0, 2.2);
-        vec3 deepBlue = vec3(0.05, 0.24, 0.52);
-        vec3 cyan = vec3(0.18, 0.78, 1.05);
-        vec3 goldHDR = vec3(1.85, 1.42, 0.55); // >1.0 触发电影级 UnrealBloomPass
-        vec3 col = mix(deepBlue, cyan, smoothstep(0.15, 0.85, vElev));
-        col = mix(col, goldHDR, vPulse * 0.78);
-        float alpha = glow * (0.28 + vElev * 0.45 + vPulse * 0.55);
-        gl_FragColor = vec4(col * (1.0 + vPulse * 1.15), alpha);
+        // 深色模式：深海蓝 -> 极光青 -> 金色 HDR
+        vec3 dCol = mix(vec3(0.05, 0.24, 0.52), vec3(0.18, 0.78, 1.05), smoothstep(0.15, 0.85, vElev));
+        dCol = mix(dCol, vec3(1.85, 1.42, 0.55), vPulse * 0.78) * (1.0 + vPulse * 1.15);
+        // 浅色模式：清透瑞士蓝 -> 钴蓝 -> 温暖琥珀金
+        vec3 lCol = mix(vec3(0.42, 0.68, 0.92), vec3(0.01, 0.48, 0.82), smoothstep(0.15, 0.85, vElev));
+        lCol = mix(lCol, vec3(0.88, 0.52, 0.05), vPulse * 0.85);
+        vec3 col = mix(dCol, lCol, uLight);
+        float alpha = glow * mix(0.28 + vElev * 0.45 + vPulse * 0.55, 0.22 + vElev * 0.34 + vPulse * 0.42, uLight);
+        gl_FragColor = vec4(col, alpha);
       }
     `,
   });
   scene.add(new THREE.Points(waveGeo, waveMat));
 
-  // ===== 2) GPU GLSL HDR 呼吸脉冲 DNA 双螺旋光束 =====
+  // 2) GPU GLSL DNA 双螺旋光束
   const dnaGroup = new THREE.Group();
-  dnaGroup.rotation.z = -0.26;
-  dnaGroup.position.set(0, 3, -12);
+  dnaGroup.rotation.z = -0.26; dnaGroup.position.set(0, 3, -12);
   scene.add(dnaGroup);
 
   const pairs = 180, span = 148, radius = 9.2, turns = 4.8;
-  const dnaPos = [], dnaPhase = [], dnaChain = [];
-  const rungPos = [];
+  const dnaPos = [], dnaPhase = [], dnaChain = [], rungPos = [];
   for (let i = 0; i < pairs; i++) {
     const u = i / (pairs - 1), x = (u - 0.5) * span, ang = u * Math.PI * 2 * turns;
     const y1 = Math.sin(ang) * radius, z1 = Math.cos(ang) * radius;
@@ -669,17 +856,12 @@ if (renderer) {
 
   const dnaMat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uTime: { value: 0 }, uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) } },
+    uniforms: { uTime: { value: 0 }, uLight: { value: IS_LIGHT ? 1.0 : 0.0 }, uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) } },
     vertexShader: `
-      uniform float uTime;
-      uniform float uPixelRatio;
-      attribute float aPhase;
-      attribute float aChain;
-      varying float vChain;
-      varying float vWave;
+      uniform float uTime; uniform float uPixelRatio;
+      attribute float aPhase; attribute float aChain; varying float vChain; varying float vWave;
       void main() {
         vChain = aChain;
-        // 沿 DNA 螺旋飞驰的高能信号脉冲
         float sig = fract(aPhase - uTime * 0.16);
         vWave = smoothstep(0.12, 0.0, sig) + smoothstep(0.92, 1.0, sig);
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
@@ -688,16 +870,16 @@ if (renderer) {
       }
     `,
     fragmentShader: `
-      varying float vChain;
-      varying float vWave;
+      uniform float uLight; varying float vChain; varying float vWave;
       void main() {
         float d = length(gl_PointCoord - vec2(0.5));
         if (d > 0.5) discard;
         float core = pow(1.0 - d * 2.0, 2.4);
-        vec3 c0 = vec3(0.22, 0.78, 1.05);
-        vec3 c1 = vec3(1.05, 0.80, 0.32);
-        vec3 col = mix(c0, c1, vChain) * (0.85 + vWave * 1.9);
-        gl_FragColor = vec4(col, core * (0.45 + vWave * 0.55));
+        vec3 dCol = mix(vec3(0.22, 0.78, 1.05), vec3(1.05, 0.80, 0.32), vChain) * (0.85 + vWave * 1.9);
+        vec3 lCol = mix(vec3(0.01, 0.52, 0.85), vec3(0.85, 0.52, 0.06), vChain);
+        vec3 col = mix(dCol, lCol, uLight);
+        float alpha = core * mix(0.45 + vWave * 0.55, 0.36 + vWave * 0.44, uLight);
+        gl_FragColor = vec4(col, alpha);
       }
     `,
   });
@@ -705,14 +887,13 @@ if (renderer) {
 
   const rungGeo = new THREE.BufferGeometry();
   rungGeo.setAttribute('position', new THREE.Float32BufferAttribute(rungPos, 3));
-  dnaGroup.add(new THREE.LineSegments(rungGeo, new THREE.LineBasicMaterial({
-    color: 0x38bdf8, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending
-  })));
+  const rungMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending });
+  dnaGroup.add(new THREE.LineSegments(rungGeo, rungMat));
 
-  // ===== 3) 26 条 3D 贝塞尔光轨 + HDR 疾驰数据光弹（触发真实电影辉光） =====
-  const curves = [];
+  // 3) 20 条 3D 贝塞尔光轨 + 数据光弹
+  const lineMats = [];
   const packets = [];
-  const pktGeo = new THREE.SphereGeometry(0.32, 10, 10);
+  const pktGeo = new THREE.SphereGeometry(0.34, 10, 10);
   for (let i = 0; i < 20; i++) {
     const sx = -90 + Math.random() * 40, ex = 50 + Math.random() * 45;
     const sy = -14 + Math.random() * 34, ey = -14 + Math.random() * 34;
@@ -723,17 +904,38 @@ if (renderer) {
       new THREE.Vector3(ex * 0.3, ey + (Math.random() - 0.5) * 26, mz + 10),
       new THREE.Vector3(ex, ey, mz - 10)
     );
-    curves.push(curve);
     const lGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(48));
-    scene.add(new THREE.Line(lGeo, new THREE.LineBasicMaterial({
-      color: i % 3 === 0 ? 0xf5c451 : 0x38bdf8, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending
-    })));
-    // HDR 过曝颜色激发 Bloom 拖尾光感
-    const mat = new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? new THREE.Color(2.2, 1.7, 0.6) : new THREE.Color(0.5, 1.8, 2.6) });
-    const mesh = new THREE.Mesh(pktGeo, mat);
+    const lMat = new THREE.LineBasicMaterial({ color: i % 3 === 0 ? 0xf5c451 : 0x38bdf8, transparent: true, opacity: 0.09, blending: THREE.AdditiveBlending });
+    lineMats.push({ mat: lMat, gold: i % 3 === 0 });
+    scene.add(new THREE.Line(lGeo, lMat));
+    const pMat = new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? new THREE.Color(2.2, 1.7, 0.6) : new THREE.Color(0.5, 1.8, 2.6) });
+    const mesh = new THREE.Mesh(pktGeo, pMat);
     scene.add(mesh);
-    packets.push({ mesh, curve, u: Math.random(), spd: 0.055 + Math.random() * 0.075 });
+    packets.push({ mesh, mat: pMat, gold: i % 3 === 0, curve, u: Math.random(), spd: 0.055 + Math.random() * 0.075 });
   }
+
+  function apply3DTheme(isLight) {
+    IS_LIGHT = isLight;
+    const bgHex = isLight ? 0xeef4fb : 0x02040a;
+    renderer.setClearColor(bgHex, 1);
+    scene.fog.color.setHex(bgHex);
+    scene.fog.density = isLight ? 0.0055 : 0.0085;
+    const blend = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+    waveMat.blending = blend; waveMat.uniforms.uLight.value = isLight ? 1.0 : 0.0; waveMat.needsUpdate = true;
+    dnaMat.blending = blend; dnaMat.uniforms.uLight.value = isLight ? 1.0 : 0.0; dnaMat.needsUpdate = true;
+    rungMat.blending = blend; rungMat.color.setHex(isLight ? 0x0284c7 : 0x38bdf8); rungMat.opacity = isLight ? 0.16 : 0.14;
+    for (const lm of lineMats) {
+      lm.mat.blending = blend;
+      lm.mat.color.setHex(isLight ? (lm.gold ? 0xd97706 : 0x0284c7) : (lm.gold ? 0xf5c451 : 0x38bdf8));
+      lm.mat.opacity = isLight ? 0.14 : 0.09;
+    }
+    for (const pk of packets) {
+      if (isLight) pk.mat.color.setHex(pk.gold ? 0xd97706 : 0x0284c7);
+      else pk.mat.color.setRGB(pk.gold ? 2.2 : 0.5, pk.gold ? 1.7 : 1.8, pk.gold ? 0.6 : 2.6);
+    }
+  }
+  window.__SET_3D_THEME = apply3DTheme;
+  apply3DTheme(IS_LIGHT);
 
   let mx = 0, my = 0;
   window.addEventListener('pointermove', e => {
@@ -765,21 +967,21 @@ if (renderer) {
     for (const pk of packets) {
       pk.u = (pk.u + dt * pk.spd * rateFactor) % 1;
       pk.curve.getPointAt(pk.u, pk.mesh.position);
-      const s = 0.65 + Math.sin(pk.u * Math.PI) * 0.85;
-      pk.mesh.scale.setScalar(s);
+      pk.mesh.scale.setScalar(0.65 + Math.sin(pk.u * Math.PI) * 0.85);
     }
 
     camera.position.x += (mx * 3.4 - camera.position.x) * 0.032;
     camera.position.y += (9 - my * 1.8 - camera.position.y) * 0.032;
     camera.lookAt(0, -1, -10);
 
-    if (composer) composer.render();
+    // 黑暗模式启用电影级 UnrealBloomPass；明亮模式直出保证白瓷清透锐利
+    if (composer && !IS_LIGHT) composer.render();
     else renderer.render(scene, camera);
   })();
 }
 </script>
 
-<!-- ===== 模块 2：Stripe/Linear 微交互 + 60fps 涟漪脉冲示波器 + 丝滑数字滚动 ===== -->
+<!-- ===== 模块 2：双主题控制 + 仝小博 AI 活体宠物 + 实时指挥舱渲染 ===== -->
 <script>
 let DATA = null;
 let TAB = "overview";
@@ -790,16 +992,126 @@ const NUM_STATE = {};
 const fmt = n => (n == null || isNaN(n)) ? "--" : Number(n).toLocaleString("zh-CN");
 const fmtW = n => n >= 10000 ? (n / 10000).toFixed(1) + "万" : String(n || 0);
 
-// Linear 鼠标聚光灯玻璃追踪（单监听器零性能损耗）
+/* ===== 1. 明亮 / 黑暗双主题一键切换（支持 URL 参数与 localStorage 记忆） ===== */
+function applyTheme(theme) {
+  const isLight = theme === "light";
+  document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
+  localStorage.setItem("tx_cockpit_theme", isLight ? "light" : "dark");
+  const lbl = document.getElementById("themeLabel");
+  const ic = document.getElementById("themeIcon");
+  if (lbl) lbl.textContent = isLight ? "深色" : "明亮";
+  if (ic) {
+    ic.innerHTML = isLight
+      ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+  }
+  if (window.__SET_3D_THEME) window.__SET_3D_THEME(isLight);
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme");
+  applyTheme(cur === "light" ? "dark" : "light");
+}
+(function initTheme() {
+  const qp = new URLSearchParams(location.search).get("theme");
+  const saved = qp || localStorage.getItem("tx_cockpit_theme") || "dark";
+  applyTheme(saved === "light" ? "light" : "dark");
+})();
+
+/* ===== 2. 仝小博（Dr. Tong）活体桌宠交互引擎 ===== */
+let petMsgIdx = 0;
+function getPetLines() {
+  if (!DATA) return ["仝小博已上岗，正在连线实时数据中～"];
+  const crm = DATA.emailCrm || {}, tg = DATA.telegram || {}, P = (DATA.egoSocial || {}).platforms || {};
+  const procs = DATA.processes || [];
+  const alive = procs.filter(p => p.alive).length;
+  const topAdv = (DATA.aiAdvice || [])[0];
+  return [
+    `矿机全速运转中！全球学者已破 ${fmt(crm.total)}，刚才飙到 +${fmt(crm.ratePerMin || 0)} 条/分！`,
+    `后台 ${alive}/${procs.length} 引擎全绿在线，本机 Qwen 零消耗托管中，放心交给仝小博～`,
+    `抖音近 7 日 ${(P.douyin||{}).plays7d || "--"} 播，小红书封面点击率 ${(P.xhs||{}).ctr || "12.7"}%，领英白皮书也发出去啦！`,
+    `MedGemma 2 盲测 4/4 全中、55.8 词/秒、患者数据零出院，咱们的王牌真硬核！`,
+    topAdv ? `老板今日头等大事：【${topAdv.area}】${topAdv.title}！` : `飞机私域已触达 ${fmt(tg.reachJoined)} 位医学同行，4 位真实买家持续跟进中！`,
+  ];
+}
+function nextPetLine() {
+  const lines = getPetLines();
+  const el = document.getElementById("petSay");
+  if (el) el.textContent = lines[petMsgIdx % lines.length];
+  petMsgIdx++;
+}
+function togglePetBubble() {
+  document.getElementById("petBubble")?.classList.toggle("hidden");
+}
+setInterval(nextPetLine, 12000);
+
+// 鼠标全局追踪：Linear 玻璃高光 + 仝小博双瞳实时看向鼠标！
 document.addEventListener("pointermove", e => {
   const el = e.target.closest?.(".glass");
-  if (!el) return;
-  const r = el.getBoundingClientRect();
-  el.style.setProperty("--lx", (e.clientX - r.left) + "px");
-  el.style.setProperty("--ly", (e.clientY - r.top) + "px");
+  if (el) {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--lx", (e.clientX - r.left) + "px");
+    el.style.setProperty("--ly", (e.clientY - r.top) + "px");
+  }
+  const av = document.getElementById("petAvatar");
+  if (av) {
+    const r = av.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height * 0.45;
+    const ang = Math.atan2(e.clientY - cy, e.clientX - cx);
+    const dist = Math.min(3.4, Math.hypot(e.clientX - cx, e.clientY - cy) / 90);
+    const ox = Math.cos(ang) * dist, oy = Math.sin(ang) * dist;
+    document.getElementById("petEyeL")?.setAttribute("transform", `translate(${(51 + ox).toFixed(1)}, ${(63 + oy).toFixed(1)})`);
+    document.getElementById("petEyeR")?.setAttribute("transform", `translate(${(77 + ox).toFixed(1)}, ${(63 + oy).toFixed(1)})`);
+  }
 }, { passive: true });
 
-// Stripe 级指数缓动数字滚动插值（绝不生硬跳变！）
+// 点击摸头彩蛋 + 自由拖拽移动位置
+(function setupPetInteract() {
+  const dock = document.getElementById("petDock");
+  const av = document.getElementById("petAvatar");
+  if (!dock || !av) return;
+  let dragging = false, moved = false, sx = 0, sy = 0, origRight = 26, origBottom = 20;
+
+  av.addEventListener("pointerdown", e => {
+    dragging = true; moved = false; sx = e.clientX; sy = e.clientY;
+    const cs = getComputedStyle(dock);
+    origRight = parseFloat(cs.right) || 26;
+    origBottom = parseFloat(cs.bottom) || 20;
+    av.setPointerCapture(e.pointerId);
+  });
+  av.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.hypot(dx, dy) > 5) moved = true;
+    if (moved) {
+      dock.style.right = Math.max(10, Math.min(window.innerWidth - 160, origRight - dx)) + "px";
+      dock.style.bottom = Math.max(10, Math.min(window.innerHeight - 170, origBottom - dy)) + "px";
+    }
+  });
+  av.addEventListener("pointerup", () => {
+    if (!dragging) return;
+    dragging = false;
+    if (!moved) {
+      // 摸头彩蛋：开心跳起 + 弯弯笑眼 + 飘散星星 + 切换播报
+      av.classList.remove("hop"); void av.offsetWidth; av.classList.add("hop");
+      const nE = document.getElementById("petEyesNormal"), hE = document.getElementById("petEyesHappy");
+      if (nE && hE) { nE.style.display = "none"; hE.style.display = "block"; setTimeout(() => { nE.style.display = "block"; hE.style.display = "none"; }, 950); }
+      document.getElementById("petBubble")?.classList.remove("hidden");
+      nextPetLine();
+      ["✦", "🧬", "★"].forEach((ch, idx) => {
+        const sp = document.createElement("span");
+        sp.className = "pet-spark";
+        sp.textContent = ch;
+        sp.style.color = idx === 0 ? "#38bdf8" : "#f5c451";
+        sp.style.setProperty("--dx", ((idx - 1) * 28 + (Math.random() - 0.5) * 14) + "px");
+        sp.style.setProperty("--dy", (-34 - Math.random() * 24) + "px");
+        av.appendChild(sp);
+        setTimeout(() => sp.remove(), 950);
+      });
+    }
+  });
+})();
+
+/* ===== 3. Stripe 指数缓动数字滚动 + 60fps 涟漪脉冲示波器 ===== */
 function animateNumber(elId, target, suffix = "") {
   const el = document.getElementById(elId);
   if (!el || target == null || isNaN(target)) return;
@@ -810,13 +1122,11 @@ function animateNumber(elId, target, suffix = "") {
   if (prev != null && target > prev) {
     el.classList.remove("num-flash"); void el.offsetWidth; el.classList.add("num-flash");
   }
-  const dur = prev == null ? 950 : 750;
-  const t0 = performance.now();
+  const dur = prev == null ? 900 : 720, t0 = performance.now();
   (function step(now) {
     const p = Math.min(1, (now - t0) / dur);
     const ease = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-    const val = Math.round(from + (target - from) * ease);
-    el.textContent = fmt(val) + suffix;
+    el.textContent = fmt(Math.round(from + (target - from) * ease)) + suffix;
     if (p < 1) requestAnimationFrame(step);
   })(t0);
 }
@@ -830,13 +1140,11 @@ function toggleFS() {
 }
 
 function switchTab(t) {
-  TAB = t;
-  BUILT_TAB = null;
+  TAB = t; BUILT_TAB = null;
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
   render();
 }
 
-// 60fps 持续活体脉冲示波器（扩散同心涟漪 + 沿曲线流动的光包）
 let sparkRaf = null;
 function startSparkLoop() {
   if (sparkRaf) cancelAnimationFrame(sparkRaf);
@@ -844,6 +1152,7 @@ function startSparkLoop() {
     const c = document.getElementById("sparkCanvas");
     if (!c || TAB !== "overview") return;
     if (RATE_HISTORY.length >= 2) {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = c.clientWidth || 420, h = c.clientHeight || 110;
       if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
@@ -852,22 +1161,19 @@ function startSparkLoop() {
       const ctx = c.getContext("2d");
       ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
 
-      // 参考细网格
-      ctx.strokeStyle = "rgba(148,197,255,0.075)"; ctx.lineWidth = 1;
+      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.08)" : "rgba(148,197,255,0.08)"; ctx.lineWidth = 1;
       [0.22, 0.52, 0.82].forEach(f => { ctx.beginPath(); ctx.moveTo(0, h * f); ctx.lineTo(w, h * f); ctx.stroke(); });
 
       const t = now * 0.001;
-      const minV = Math.min(...RATE_HISTORY) * 0.78;
-      const maxV = Math.max(...RATE_HISTORY) * 1.12 || 100;
+      const minV = Math.min(...RATE_HISTORY) * 0.78, maxV = Math.max(...RATE_HISTORY) * 1.12 || 100;
       const pts = RATE_HISTORY.map((v, i) => ({
         x: (i / (RATE_HISTORY.length - 1)) * (w - 18) + 8,
         y: h - 12 - ((v - minV) / (maxV - minV || 1)) * (h - 26) + Math.sin(t * 2.2 + i * 0.55) * 1.6,
       }));
 
-      // 柔光渐变面积
       const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, "rgba(56, 189, 248, 0.34)");
-      grad.addColorStop(0.75, "rgba(56, 189, 248, 0.05)");
+      grad.addColorStop(0, isLight ? "rgba(2, 132, 199, 0.24)" : "rgba(56, 189, 248, 0.34)");
+      grad.addColorStop(0.75, isLight ? "rgba(2, 132, 199, 0.04)" : "rgba(56, 189, 248, 0.05)");
       grad.addColorStop(1, "rgba(56, 189, 248, 0)");
 
       ctx.beginPath(); ctx.moveTo(pts[0].x, h);
@@ -879,34 +1185,34 @@ function startSparkLoop() {
       ctx.lineTo(last.x, last.y); ctx.lineTo(last.x, h); ctx.closePath();
       ctx.fillStyle = grad; ctx.fill();
 
-      // 主光波线
       const sg = ctx.createLinearGradient(0, 0, w, 0);
-      sg.addColorStop(0, "#38bdf8"); sg.addColorStop(0.7, "#7dd3fc"); sg.addColorStop(1, "#f5c451");
+      sg.addColorStop(0, isLight ? "#0284c7" : "#38bdf8");
+      sg.addColorStop(0.7, isLight ? "#0ea5e9" : "#7dd3fc");
+      sg.addColorStop(1, isLight ? "#d97706" : "#f5c451");
       ctx.beginPath();
       pts.forEach((p, i) => {
-        if (i === 0) ctx.moveTo(p.x, p.y);
+        if (i === 0) ctx.lineTo(p.x, p.y);
         else { const pv = pts[i - 1]; ctx.quadraticCurveTo(pv.x, pv.y, (pv.x + p.x) / 2, (pv.y + p.y) / 2); }
       });
       ctx.lineTo(last.x, last.y);
       ctx.strokeStyle = sg; ctx.lineWidth = 2.4; ctx.stroke();
 
-      // 沿曲线飞驰的扫描光点
       const prog = (t * 0.38) % 1;
       const idx = Math.min(pts.length - 2, Math.floor(prog * (pts.length - 1)));
       const local = prog * (pts.length - 1) - idx;
       const sx = pts[idx].x + (pts[idx + 1].x - pts[idx].x) * local;
       const sy = pts[idx].y + (pts[idx + 1].y - pts[idx].y) * local;
       ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffffff"; ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 14; ctx.fill();
+      ctx.fillStyle = isLight ? "#0284c7" : "#ffffff"; ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 12; ctx.fill();
 
-      // 尾端呼吸扩散雷达涟漪
       const ping = (t * 0.9) % 1;
       ctx.shadowBlur = 0;
       ctx.beginPath(); ctx.arc(last.x, last.y, 4 + ping * 15, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(245, 196, 81, ${(1 - ping) * 0.72})`; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.strokeStyle = isLight ? `rgba(217, 119, 6, ${(1 - ping) * 0.65})` : `rgba(245, 196, 81, ${(1 - ping) * 0.72})`;
+      ctx.lineWidth = 1.6; ctx.stroke();
 
       ctx.beginPath(); ctx.arc(last.x, last.y, 4.5, 0, Math.PI * 2);
-      ctx.fillStyle = "#f5c451"; ctx.shadowColor = "#f5c451"; ctx.shadowBlur = 14; ctx.fill();
+      ctx.fillStyle = isLight ? "#d97706" : "#f5c451"; ctx.shadowColor = "#f5c451"; ctx.shadowBlur = 12; ctx.fill();
       ctx.restore();
     }
     sparkRaf = requestAnimationFrame(draw);
@@ -921,7 +1227,7 @@ function ringSvg(pct, valText, label, color) {
     <div class="ring-item">
       <div class="ring-wrap">
         <svg class="ring-svg" viewBox="0 0 60 60">
-          <circle cx="30" cy="30" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4.5"/>
+          <circle class="ring-track-c" cx="30" cy="30" r="${r}" fill="none" stroke-width="4.5"/>
           <circle class="ring-arc" cx="30" cy="30" r="${r}" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
         </svg>
         <span class="ring-val num">${valText}</span>
@@ -963,7 +1269,6 @@ function renderOverview(d) {
   }
   window.__MINER_RATE = crm.ratePerMin || 400;
 
-  // 若已在总览页，只做平滑数值滚动 + 无闪烁局部更新（避免 30s 刷新重播入场动画！）
   if (BUILT_TAB === "overview") {
     animateNumber("nHeroTotal", total);
     animateNumber("nDoc", crm.doctors);
@@ -971,15 +1276,12 @@ function renderOverview(d) {
     animateNumber("nNsfc", crm.nsfc);
     animateNumber("nTgReach", tg.reachJoined);
     animateNumber("nSocial7d", social7d);
-    const rb = document.getElementById("ratePill");
-    if (rb) rb.textContent = `+${fmt(crm.ratePerMin || 0)} 条/分`;
-    const gp = document.getElementById("goalTag");
-    if (gp) gp.textContent = `目标 500 万 · ${pct.toFixed(1)}%`;
+    const rb = document.getElementById("ratePill"); if (rb) rb.textContent = `+${fmt(crm.ratePerMin || 0)} 条/分`;
+    const gp = document.getElementById("goalTag"); if (gp) gp.textContent = `目标 500 万 · ${pct.toFixed(1)}%`;
     const pd = document.getElementById("progDocBar"), ps = document.getElementById("progStuBar");
     if (pd) pd.style.width = `${docPct.toFixed(2)}%`;
     if (ps) ps.style.width = `${stuPct.toFixed(2)}%`;
-    const st = document.getElementById("syncSub");
-    if (st) st.textContent = `最近同步 ${(d.updatedAt || "").slice(11, 16)}`;
+    const st = document.getElementById("syncSub"); if (st) st.textContent = `最近同步 ${(d.updatedAt || "").slice(11, 16)}`;
     return;
   }
 
@@ -1005,9 +1307,9 @@ function renderOverview(d) {
           </div>
           <div style="flex:1;display:flex;align-items:center;"><canvas id="sparkCanvas"></canvas></div>
           <div class="miner-stats num">
-            <div class="ms-box"><div class="ms-v" style="color:#38bdf8;" id="nDoc">${fmt(crm.doctors)}</div><div class="ms-k">临床医生</div></div>
-            <div class="ms-box"><div class="ms-v" style="color:#34d399;" id="nStu">${fmt(crm.students)}</div><div class="ms-k">医学生 / IMG</div></div>
-            <div class="ms-box"><div class="ms-v" style="color:#f5c451;" id="nNsfc">${fmt(crm.nsfc)}</div><div class="ms-k">国自然学者</div></div>
+            <div class="ms-box"><div class="ms-v" style="color:var(--cyan);" id="nDoc">${fmt(crm.doctors)}</div><div class="ms-k">临床医生</div></div>
+            <div class="ms-box"><div class="ms-v" style="color:var(--emerald);" id="nStu">${fmt(crm.students)}</div><div class="ms-k">医学生 / IMG</div></div>
+            <div class="ms-box"><div class="ms-v" style="color:var(--gold);" id="nNsfc">${fmt(crm.nsfc)}</div><div class="ms-k">国自然学者</div></div>
           </div>
         </section>
 
@@ -1021,7 +1323,7 @@ function renderOverview(d) {
               <div class="pool-mini">
                 <div class="pm-hd"><span>${p.name}</span><span class="tag ${idx===2?'cyan':'emerald'}">${p.status}</span></div>
                 <div class="pm-val num">${p.metric}</div>
-                <div class="pm-bar"><div class="pm-fill" style="width:${Math.min(100, p.pct || 0)}%;background:${idx===1?'linear-gradient(90deg,#d97706,#f5c451)':idx===2?'linear-gradient(90deg,#10b981,#34d399)':'linear-gradient(90deg,#2563eb,#38bdf8)'};"></div></div>
+                <div class="pm-bar"><div class="pm-fill" style="width:${Math.min(100, p.pct || 0)}%;background:${idx===1?'linear-gradient(90deg,#d97706,#f5c451)':idx===2?'linear-gradient(90deg,#059669,#34d399)':'linear-gradient(90deg,#2563eb,#38bdf8)'};"></div></div>
               </div>`).join("")}
           </div>
         </section>
@@ -1032,9 +1334,9 @@ function renderOverview(d) {
             <span class="tag ${aliveN===procs.length?'emerald':'rose'}">${aliveN}/${procs.length} 引擎在线</span>
           </div>
           <div class="rings">
-            ${ringSvg(host.cpuPct, `${Math.round(host.cpuPct || 0)}%`, "处理器负载", "#38bdf8")}
-            ${ringSvg(host.memPct, `${Math.round(host.memPct || 0)}%`, "统一内存", host.memPct > 92 ? "#f5c451" : "#818cf8")}
-            ${ringSvg(host.diskUsedPct || 65, `${host.diskFreeGb ? Math.round(host.diskFreeGb) : "--"}G`, "硬盘余量", "#34d399")}
+            ${ringSvg(host.cpuPct, `${Math.round(host.cpuPct || 0)}%`, "处理器负载", "var(--cyan)")}
+            ${ringSvg(host.memPct, `${Math.round(host.memPct || 0)}%`, "统一内存", host.memPct > 92 ? "var(--gold)" : "var(--indigo)")}
+            ${ringSvg(host.diskUsedPct || 65, `${host.diskFreeGb ? Math.round(host.diskFreeGb) : "--"}G`, "硬盘余量", "var(--emerald)")}
           </div>
         </section>
       </aside>
@@ -1059,19 +1361,19 @@ function renderOverview(d) {
             </div>
           </div>
 
-          <div class="glass glass-hover c-kpi stagger" style="--i:1;--accent:#34d399;" onclick="switchTab('crm')">
+          <div class="glass glass-hover c-kpi stagger" style="--i:1;--accent:var(--emerald);" onclick="switchTab('crm')">
             <div class="ck-top"><span>私域与外发转化</span><span class="tag emerald">核心变现</span></div>
             <div class="ck-num num"><span id="nTgReach">${fmt(tg.reachJoined)}</span><small style="font-size:15px;color:var(--muted);margin-left:4px;">人</small></div>
             <div class="ck-sub">飞机 ${tg.joinedCount} 群 · ${(d.tgBuyers||[]).length} 买家 1v1<br>双谷歌老号累计 ${fmt(out.total)} 封</div>
           </div>
 
-          <div class="glass glass-hover c-kpi stagger" style="--i:2;--accent:#f5c451;" onclick="switchTab('social')">
+          <div class="glass glass-hover c-kpi stagger" style="--i:2;--accent:var(--gold);" onclick="switchTab('social')">
             <div class="ck-top"><span>10 大社媒曝光</span><span class="tag gold">6 内 + 4 外</span></div>
             <div class="ck-num num"><span id="nSocial7d">${fmt(social7d)}</span><small style="font-size:14px;color:var(--muted);margin-left:4px;">7日</small></div>
             <div class="ck-sub">9 平台粉丝合计 ${totalFans} 人<br>ego 实采 ${(d.egoSocial||{}).capturedAt || "--"}</div>
           </div>
 
-          <div class="glass glass-hover c-kpi stagger" style="--i:3;--accent:#818cf8;" onclick="switchTab('medgemma')">
+          <div class="glass glass-hover c-kpi stagger" style="--i:3;--accent:var(--indigo);" onclick="switchTab('medgemma')">
             <div class="ck-top"><span>离线医疗大模型</span><span class="tag cyan">MedGemma 2</span></div>
             <div class="ck-num num">4 / 4<small style="font-size:15px;color:var(--emerald);margin-left:5px;">全中</small></div>
             <div class="ck-sub">单卡 55.8 词/秒 · 37.75 秒入库<br>完全断网 · 数据零出院</div>
@@ -1087,7 +1389,7 @@ function renderOverview(d) {
             <div class="adv-stack">
               ${topAdvice.map(a => {
                 const isHot = a.level === "立即执行", isMid = a.level === "今日转化";
-                const bar = isHot ? "#fb7185" : isMid ? "#34d399" : "#38bdf8";
+                const bar = isHot ? "var(--rose)" : isMid ? "var(--emerald)" : "var(--cyan)";
                 const cls = isHot ? "rose" : isMid ? "emerald" : "cyan";
                 return `
                   <div class="adv-item" style="--bar:${bar};">
@@ -1117,9 +1419,9 @@ function renderOverview(d) {
                   <span class="num" style="text-align:right;color:var(--text-2);">${fmt(c.total)}</span>
                 </div>`).join("")}
             </div>
-            <div style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(148,197,255,0.09);display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
-              <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#38bdf8;margin-right:5px;"></span>临床医生 ${fmt(crm.doctors)}</span>
-              <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#34d399;margin-right:5px;"></span>医学生 ${fmt(crm.students)}</span>
+            <div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border-sub);display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
+              <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-right:5px;"></span>临床医生 ${fmt(crm.doctors)}</span>
+              <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--emerald);margin-right:5px;"></span>医学生 ${fmt(crm.students)}</span>
             </div>
           </div>
         </section>
@@ -1197,6 +1499,7 @@ function renderOverview(d) {
   animateNumber("nNsfc", crm.nsfc);
   animateNumber("nTgReach", tg.reachJoined);
   animateNumber("nSocial7d", social7d);
+  nextPetLine();
   startSparkLoop();
 }
 
@@ -1214,7 +1517,7 @@ function renderSubView(d) {
                   <strong style="font-size:17px;">${s.name} <span style="font-size:12px;color:var(--muted);font-weight:400;">· ${s.region}</span></strong>
                   <span class="tag ${/起量|高点击|核心|改版/.test(s.state)?'emerald':'cyan'}">${s.state}</span>
                 </div>
-                <div><div style="font-size:32px;font-weight:300;color:#fff;" class="num">${s.k1} <span style="font-size:13px;color:var(--muted);">${s.l1}</span></div><div style="font-size:12px;color:var(--muted);">${s.k2}</div></div>
+                <div><div style="font-size:32px;font-weight:300;color:var(--text-strong);" class="num">${s.k1} <span style="font-size:13px;color:var(--muted);">${s.l1}</span></div><div style="font-size:12px;color:var(--muted);">${s.k2}</div></div>
                 <div class="soc-diag">诊断：${s.diagnosis}</div>
                 <div class="soc-adv">行动建议：${s.advice}</div>
               </div>`).join("")}
@@ -1226,16 +1529,16 @@ function renderSubView(d) {
     const viralCards = (p) => (bp[p] || []).map(v => `
       <div class="glass glass-hover soc-card" style="margin-bottom:10px;">
         <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>${p} · ${v.author} · ${v.age||""}</span><span class="tag cyan num">${fmtW(v.metric)}${v.metricLabel}</span></div>
-        ${v.url ? `<a href="${v.url}" target="_blank" style="color:#fff;font-size:15px;text-decoration:none;">${v.title}</a>` : `<div style="color:#fff;font-size:15px;">${v.title}</div>`}
+        ${v.url ? `<a href="${v.url}" target="_blank" style="color:var(--text);font-size:15px;text-decoration:none;">${v.title}</a>` : `<div style="color:var(--text);font-size:15px;">${v.title}</div>`}
       </div>`).join("");
     root.innerHTML = `
       <div class="subview">
         <div class="ph"><span class="ph-title" style="font-size:22px;">全网爆款与医学前沿完整雷达</span><span class="ph-sub">100% 真实原文直达 · 最近扫描 ${r.updatedAt||"--"}</span></div>
         <div class="subview-body">
           <div class="grid-3">
-            <div class="stagger" style="--i:0"><div class="ph"><span class="ph-title">顶刊前沿热点（${(r.topJournals||[]).length}篇）</span></div>${(r.topJournals||[]).map(j=>`<div class="glass glass-hover soc-card" style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>${j.journal}</span><span>${j.date}</span></div><a href="${j.url}" target="_blank" style="color:#fff;font-size:15px;text-decoration:none;">${j.zhTitle||j.title}</a><div class="soc-adv" style="color:#6ee7b7;background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.22);">3 秒钩子：${j.hook||""}</div></div>`).join("")}</div>
+            <div class="stagger" style="--i:0"><div class="ph"><span class="ph-title">顶刊前沿热点（${(r.topJournals||[]).length}篇）</span></div>${(r.topJournals||[]).map(j=>`<div class="glass glass-hover soc-card" style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>${j.journal}</span><span>${j.date}</span></div><a href="${j.url}" target="_blank" style="color:var(--text);font-size:15px;text-decoration:none;">${j.zhTitle||j.title}</a><div class="soc-adv" style="color:var(--hook-green);background:var(--emerald-soft);border-color:rgba(52,211,153,0.22);">3 秒钩子：${j.hook||""}</div></div>`).join("")}</div>
             <div class="stagger" style="--i:1"><div class="ph"><span class="ph-title">国内平台爆款实采（ego）</span></div>${viralCards("抖音")}${viralCards("B站")}${viralCards("小红书")}</div>
-            <div class="stagger" style="--i:2"><div class="ph"><span class="ph-title">海外科研实时求助商机</span></div>${(r.overseasSignals||[]).map(o=>`<div class="glass glass-hover soc-card" style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>${o.source} · ${o.sender||""}</span><span class="tag ${o.isBuyer===false?'gray':'emerald'}">${o.isBuyer===false?'非买家':'真实需求'}</span></div><div style="color:#fff;font-size:14px;line-height:1.5;">${o.zhText||o.text}</div>${o.advice?`<div class="soc-adv">跟进：${o.advice}</div>`:""}</div>`).join("")}</div>
+            <div class="stagger" style="--i:2"><div class="ph"><span class="ph-title">海外科研实时求助商机</span></div>${(r.overseasSignals||[]).map(o=>`<div class="glass glass-hover soc-card" style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>${o.source} · ${o.sender||""}</span><span class="tag ${o.isBuyer===false?'gray':'emerald'}">${o.isBuyer===false?'非买家':'真实需求'}</span></div><div style="color:var(--text);font-size:14px;line-height:1.5;">${o.zhText||o.text}</div>${o.advice?`<div class="soc-adv">跟进：${o.advice}</div>`:""}</div>`).join("")}</div>
           </div>
         </div>
       </div>`;
@@ -1247,10 +1550,10 @@ function renderSubView(d) {
         <div class="ph"><span class="ph-title" style="font-size:22px;">全球 27 国实证医学学者库与私域漏斗</span><span class="ph-sub">总库 ${fmt(crm.total)} · +${fmt(crm.ratePerMin)} 条/分</span></div>
         <div class="subview-body">
           <div class="grid-2">
-            <div class="glass panel stagger" style="--i:0"><div class="ph"><span class="ph-title">27 国/语区学者分布全表</span></div>${cs.map(c=>`<div class="geo-row" style="padding:7px 0;"><span style="color:#fff;">${c.name}</span><div class="geo-bg"><div class="prog-doc" style="width:${((c.doctors||0)/maxC*100).toFixed(1)}%"></div><div class="prog-stu" style="width:${((c.students||0)/maxC*100).toFixed(1)}%"></div></div><span class="num" style="text-align:right;color:var(--text-2);">${fmt(c.total)}</span></div>`).join("")}</div>
+            <div class="glass panel stagger" style="--i:0"><div class="ph"><span class="ph-title">27 国/语区学者分布全表</span></div>${cs.map(c=>`<div class="geo-row" style="padding:7px 0;"><span style="color:var(--text);">${c.name}</span><div class="geo-bg"><div class="prog-doc" style="width:${((c.doctors||0)/maxC*100).toFixed(1)}%"></div><div class="prog-stu" style="width:${((c.students||0)/maxC*100).toFixed(1)}%"></div></div><span class="num" style="text-align:right;color:var(--text-2);">${fmt(c.total)}</span></div>`).join("")}</div>
             <div style="display:flex;flex-direction:column;gap:14px;">
-              <div class="glass panel stagger" style="--i:1"><div class="ph"><span class="ph-title">飞机 1v1 真实需求买家（${buyers.length}位）</span></div>${buyers.map(b=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(148,197,255,0.08);font-size:14px;"><span>${b.name}</span><span class="tag emerald">已私信跟进</span></div>`).join("")}</div>
-              <div class="glass panel stagger" style="--i:2"><div class="ph"><span class="ph-title">双谷歌老号发信实盘（累计 ${fmt(out.total)} 封）</span></div>${Object.entries(out.accounts||{}).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(148,197,255,0.08);font-size:14px;"><span>${k}</span><span class="num">累计 ${v.total} 封 · 今日 ${v.today} 封</span></div>`).join("")}</div>
+              <div class="glass panel stagger" style="--i:1"><div class="ph"><span class="ph-title">飞机 1v1 真实需求买家（${buyers.length}位）</span></div>${buyers.map(b=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-sub);font-size:14px;"><span>${b.name}</span><span class="tag emerald">已私信跟进</span></div>`).join("")}</div>
+              <div class="glass panel stagger" style="--i:2"><div class="ph"><span class="ph-title">双谷歌老号发信实盘（累计 ${fmt(out.total)} 封）</span></div>${Object.entries(out.accounts||{}).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-sub);font-size:14px;"><span>${k}</span><span class="num">累计 ${v.total} 封 · 今日 ${v.today} 封</span></div>`).join("")}</div>
             </div>
           </div>
         </div>
@@ -1262,10 +1565,10 @@ function renderSubView(d) {
         <div class="ph"><span class="ph-title" style="font-size:22px;">离线临床多模态医疗大模型实测中心</span><span class="ph-sub">${mg.quant||""}</span></div>
         <div class="subview-body">
           <div class="grid-4">
-            <div class="glass c-kpi stagger" style="--i:0;--accent:#34d399;"><div class="ck-top"><span>4 科影像零提示盲测</span></div><div class="ck-num num">${mg.imagingAcc||"4/4"}</div><div class="ck-sub">放射/病理/心电/皮肤全命中</div></div>
-            <div class="glass c-kpi stagger" style="--i:1;--accent:#38bdf8;"><div class="ck-top"><span>单卡离线吞吐速度</span></div><div class="ck-num num">${mg.speed||"55.8词/秒"}</div><div class="ck-sub">单张 24G 显卡 / 128G 统一内存</div></div>
-            <div class="glass c-kpi stagger" style="--i:2;--accent:#f5c451;"><div class="ck-top"><span>病历结构化入库</span></div><div class="ck-num num">${mg.extractSec||"37.75秒"}</div><div class="ck-sub">自动转专病数据库 JSON</div></div>
-            <div class="glass c-kpi stagger" style="--i:3;--accent:#818cf8;"><div class="ck-top"><span>医院数据隐私安全</span></div><div class="ck-num num">零数据出院</div><div class="ck-sub">100% 离线断网运行</div></div>
+            <div class="glass c-kpi stagger" style="--i:0;--accent:var(--emerald);"><div class="ck-top"><span>4 科影像零提示盲测</span></div><div class="ck-num num">${mg.imagingAcc||"4/4"}</div><div class="ck-sub">放射/病理/心电/皮肤全命中</div></div>
+            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--cyan);"><div class="ck-top"><span>单卡离线吞吐速度</span></div><div class="ck-num num">${mg.speed||"55.8词/秒"}</div><div class="ck-sub">单张 24G 显卡 / 128G 统一内存</div></div>
+            <div class="glass c-kpi stagger" style="--i:2;--accent:var(--gold);"><div class="ck-top"><span>病历结构化入库</span></div><div class="ck-num num">${mg.extractSec||"37.75秒"}</div><div class="ck-sub">自动转专病数据库 JSON</div></div>
+            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--indigo);"><div class="ck-top"><span>医院数据隐私安全</span></div><div class="ck-num num">零数据出院</div><div class="ck-sub">100% 离线断网运行</div></div>
           </div>
           <div class="grid-2">${(mg.benchmarks||[]).map((b,i)=>`<div class="glass glass-hover soc-card stagger" style="--i:${i+4}"><div style="display:flex;justify-content:space-between;"><strong style="font-size:17px;">${b.dept}</strong><span class="tag emerald">${b.result}</span></div><div class="soc-diag" style="border:none;">${b.detail}</div></div>`).join("")}</div>
         </div>
@@ -1276,10 +1579,10 @@ function renderSubView(d) {
       <div class="subview">
         <div class="ph"><span class="ph-title" style="font-size:22px;">全局 AI 算力池与本机常驻引擎</span><span class="ph-sub">实时存活监控 · 0 虚假绿灯</span></div>
         <div class="subview-body">
-          <div class="grid-3" style="margin-bottom:16px;">${pools.map((p,i)=>`<div class="glass glass-hover soc-card stagger" style="--i:${i}"><div style="display:flex;justify-content:space-between;"><strong style="font-size:17px;">${p.name}</strong><span class="tag emerald">${p.status}</span></div><div style="font-size:22px;color:#fff;" class="num">${p.metric}</div><div style="font-size:13px;color:var(--text-2);">${p.sub}</div><div class="pm-bar"><div class="pm-fill" style="width:${Math.min(100,p.pct||0)}%;"></div></div></div>`).join("")}</div>
+          <div class="grid-3" style="margin-bottom:16px;">${pools.map((p,i)=>`<div class="glass glass-hover soc-card stagger" style="--i:${i}"><div style="display:flex;justify-content:space-between;"><strong style="font-size:17px;">${p.name}</strong><span class="tag emerald">${p.status}</span></div><div style="font-size:22px;color:var(--text-strong);" class="num">${p.metric}</div><div style="font-size:13px;color:var(--text-2);">${p.sub}</div><div class="pm-bar"><div class="pm-fill" style="width:${Math.min(100,p.pct||0)}%;"></div></div></div>`).join("")}</div>
           <div class="grid-2">
-            <div class="glass panel stagger" style="--i:3"><div class="ph"><span class="ph-title">后台常驻引擎真存活监控</span></div>${procs.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(148,197,255,0.08);"><div><div style="font-size:15px;">${p.name}</div><div style="font-size:12px;color:var(--muted);">${p.role}</div></div><span class="tag ${p.alive?'emerald':'rose'}">${p.alive?'运行中':'已停止'}</span></div>`).join("")}</div>
-            <div class="glass panel stagger" style="--i:4"><div class="ph"><span class="ph-title">本机 Apple M5 主机遥测</span></div><div class="rings" style="padding:18px 0;">${ringSvg(host.cpuPct,`${Math.round(host.cpuPct||0)}%`,"处理器负载","#38bdf8")}${ringSvg(host.memPct,`${Math.round(host.memPct||0)}%`,"统一内存","#818cf8")}${ringSvg(host.diskUsedPct||65,`${host.diskFreeGb?Math.round(host.diskFreeGb):"--"}G`,"硬盘余量","#34d399")}</div></div>
+            <div class="glass panel stagger" style="--i:3"><div class="ph"><span class="ph-title">后台常驻引擎真存活监控</span></div>${procs.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-sub);"><div><div style="font-size:15px;">${p.name}</div><div style="font-size:12px;color:var(--muted);">${p.role}</div></div><span class="tag ${p.alive?'emerald':'rose'}">${p.alive?'运行中':'已停止'}</span></div>`).join("")}</div>
+            <div class="glass panel stagger" style="--i:4"><div class="ph"><span class="ph-title">本机 Apple M5 主机遥测</span></div><div class="rings" style="padding:18px 0;">${ringSvg(host.cpuPct,`${Math.round(host.cpuPct||0)}%`,"处理器负载","var(--cyan)")}${ringSvg(host.memPct,`${Math.round(host.memPct||0)}%`,"统一内存","var(--indigo)")}${ringSvg(host.diskUsedPct||65,`${host.diskFreeGb?Math.round(host.diskFreeGb):"--"}G`,"硬盘余量","var(--emerald)")}</div></div>
           </div>
         </div>
       </div>`;
