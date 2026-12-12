@@ -1239,9 +1239,9 @@ function renderOverview(d) {
   const P = (d.egoSocial || {}).platforms || {};
 
   const total = crm.total || 0;
-  const pct = Math.min(100, (total / 5000000) * 100);
-  const docPct = Math.min(100, ((crm.doctors || 0) / 5000000) * 100);
-  const stuPct = Math.min(100 - docPct, ((crm.students || 0) / 5000000) * 100);
+  const pct = Math.min(100, (total / 10000000) * 100);
+  const docPct = Math.min(100, ((crm.doctors || 0) / 10000000) * 100);
+  const stuPct = Math.min(100 - docPct, ((crm.students || 0) / 10000000) * 100);
   const totalFans = ["douyin","xhs","bili","channels","wechat_oa","zhihu","youtube","x","linkedin"]
     .reduce((a, k) => a + ((P[k] || {}).fans ?? (P[k] || {}).subs ?? (P[k] || {}).users ?? (P[k] || {}).followers ?? 0), 0);
   const social7d = ((P.douyin||{}).plays7d||0) + ((P.xhs||{}).impr7d||0);
@@ -1263,7 +1263,7 @@ function renderOverview(d) {
     animateNumber("nTgReach", tg.reachJoined);
     animateNumber("nSocial7d", social7d);
     const rb = document.getElementById("ratePill"); if (rb) rb.textContent = `+${fmt(crm.ratePerMin || 0)} 条/分`;
-    const gp = document.getElementById("goalTag"); if (gp) gp.textContent = `目标 500 万 · ${pct.toFixed(1)}%`;
+    const gp = document.getElementById("goalTag"); if (gp) gp.textContent = `目标 1000 万 · ${pct.toFixed(1)}%`;
     const pd = document.getElementById("progDocBar"), ps = document.getElementById("progStuBar");
     if (pd) pd.style.width = `${docPct.toFixed(2)}%`;
     if (ps) ps.style.width = `${stuPct.toFixed(2)}%`;
@@ -1332,7 +1332,7 @@ function renderOverview(d) {
           <div class="glass glass-hero glass-hover c-kpi stagger" style="--i:0;" onclick="switchTab('crm')">
             <div class="ck-top">
               <span>全球实证医学学者总资产（27 国）</span>
-              <span class="tag cyan num" id="goalTag">目标 500 万 · ${pct.toFixed(1)}%</span>
+              <span class="tag cyan num" id="goalTag">目标 1000 万 · ${pct.toFixed(1)}%</span>
             </div>
             <div class="ck-num mega num" id="nHeroTotal">${fmt(total)}</div>
             <div>
