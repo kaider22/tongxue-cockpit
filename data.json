@@ -1,183 +1,183 @@
 {
-  "updatedAt": "2026-12-12 21:32:57",
+  "updatedAt": "2026-12-12 21:36:06",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 4075443,
-    "doctors": 3542269,
-    "students": 533174,
-    "grassroots": 431305,
-    "nsfc": 174991,
+    "total": 4076490,
+    "doctors": 3542997,
+    "students": 533493,
+    "grassroots": 431382,
+    "nsfc": 175024,
     "sent": 0,
-    "ratePerMin": 241,
-    "etaHours": 409.7,
+    "ratePerMin": 306,
+    "etaHours": 322.6,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 815094,
-        "students": 164299,
-        "total": 979393
+        "doctors": 815188,
+        "students": 164367,
+        "total": 979555
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 593103,
-        "students": 96450,
-        "total": 689553
+        "doctors": 593236,
+        "students": 96512,
+        "total": 689748
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 370558,
-        "students": 57951,
-        "total": 428509
+        "doctors": 370609,
+        "students": 57965,
+        "total": 428574
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 230614,
-        "students": 13142,
-        "total": 243756
+        "doctors": 230633,
+        "students": 13143,
+        "total": 243776
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 185529,
-        "students": 9402,
-        "total": 194931
+        "doctors": 185567,
+        "students": 9404,
+        "total": 194971
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 185505,
-        "students": 7428,
-        "total": 192933
+        "doctors": 185534,
+        "students": 7429,
+        "total": 192963
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 171401,
-        "students": 11915,
-        "total": 183316
+        "doctors": 171435,
+        "students": 11920,
+        "total": 183355
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 95742,
-        "students": 46798,
-        "total": 142540
+        "doctors": 95752,
+        "students": 46827,
+        "total": 142579
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 120956,
-        "students": 17807,
-        "total": 138763
+        "doctors": 120990,
+        "students": 17819,
+        "total": 138809
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 127518,
+        "doctors": 127531,
         "students": 6470,
-        "total": 133988
+        "total": 134001
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 115136,
+        "doctors": 115163,
         "students": 11174,
-        "total": 126310
+        "total": 126337
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 91887,
-        "students": 21149,
-        "total": 113036
+        "doctors": 91900,
+        "students": 21157,
+        "total": 113057
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 75869,
-        "students": 5789,
-        "total": 81658
+        "doctors": 75874,
+        "students": 5792,
+        "total": 81666
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 66544,
-        "students": 7181,
-        "total": 73725
+        "doctors": 66554,
+        "students": 7183,
+        "total": 73737
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 62000,
-        "students": 10966,
-        "total": 72966
+        "doctors": 62012,
+        "students": 10975,
+        "total": 72987
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 56783,
-        "students": 12058,
-        "total": 68841
+        "doctors": 56789,
+        "students": 12063,
+        "total": 68852
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 42114,
-        "students": 7669,
-        "total": 49783
+        "doctors": 42125,
+        "students": 7675,
+        "total": 49800
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 35116,
+        "doctors": 35121,
         "students": 4937,
-        "total": 40053
+        "total": 40058
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 31897,
-        "students": 6088,
-        "total": 37985
+        "doctors": 31940,
+        "students": 6101,
+        "total": 38041
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 14896,
+        "doctors": 14899,
         "students": 4105,
-        "total": 19001
+        "total": 19004
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 16084,
-        "students": 2909,
-        "total": 18993
+        "doctors": 16085,
+        "students": 2911,
+        "total": 18996
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 12682,
+        "doctors": 12683,
         "students": 2101,
-        "total": 14783
+        "total": 14784
       },
       {
         "key": "my",
         "name": "马来西亚",
         "doctors": 12421,
-        "students": 1586,
-        "total": 14007
+        "students": 1587,
+        "total": 14008
       },
       {
         "key": "vn",
         "name": "越南",
-        "doctors": 5952,
+        "doctors": 5958,
         "students": 954,
-        "total": 6906
+        "total": 6912
       },
       {
         "key": "id",
@@ -550,10 +550,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "24×7在线",
-      "k1": "29 PV",
-      "l1": "4 篇同步帖 · 14 UV",
-      "k2": "8语(含阿语RTL) · 帖阅读 7 · 线索 0 · auto:16 post:6 hospital:4 zh:2",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 29 PV / 14 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
+      "k1": "58 PV",
+      "l1": "4 篇同步帖 · 17 UV",
+      "k2": "8语(含阿语RTL) · 帖阅读 7 · 线索 0 · auto:27 post:6 hospital:6 zh:4",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 58 PV / 17 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
       "advice": "把 https://med.kaixinstudy.cn/?lang=ar 放进中东群话术、?lang=en 放进 YouTube/X 简介、?lang=zh 放进知乎/B站置顶，形成全网独立站双向导流闭环。"
     }
   ],
@@ -566,19 +566,25 @@
     "web_leads_total": 0,
     "posts_total": 4,
     "latest_post": "MedGemma 2 (26B) Offline Clinical Test: 4 Real Cases & What Actually Broke",
-    "page_views": 29,
-    "unique_visitors": 14,
+    "page_views": 58,
+    "unique_visitors": 17,
     "post_reads": 7,
     "lang_hits": {
-      "zh": 2,
-      "ar": 1,
-      "auto": 16,
+      "zh": 4,
+      "ar": 3,
+      "auto": 27,
       "post": 6,
-      "hospital": 4
+      "hospital": 6,
+      "fr": 2,
+      "es": 2,
+      "en": 2,
+      "de": 2,
+      "ja": 2,
+      "pt": 2
     },
-    "stats_updated_at": "2026-12-12 21:32:48",
-    "utc": "2026-12-12T13:32:48Z",
-    "fetchedAt": "2026-12-12 21:32:48"
+    "stats_updated_at": "2026-12-12 21:35:44",
+    "utc": "2026-12-12T13:36:03Z",
+    "fetchedAt": "2026-12-12 21:36:03"
   },
   "egoViral": {
     "capturedAt": "12-12 10:00",
@@ -2532,110 +2538,438 @@
     }
   ],
   "radar": {
-    "updatedAt": "2026-12-12 20:53:27",
+    "updatedAt": "2026-12-12 21:35:53",
     "topJournals": [
       {
-        "pmid": "41421837",
-        "journal": "Lancet",
-        "date": "2026 Dec 20",
-        "title": "The need for metabolic health stratification in global obesity forecasts - Authors' reply",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/41421837/",
-        "hook": "45岁微胖谢顶急诊老医生：我曾是健身达人，现在是‘油腻’中年？",
-        "zhTitle": "全球肥胖预测需区分代谢健康"
+        "journal": "The Lancet",
+        "title": "[Comment] Survodutide and the heart: cardiovascular safety established but MACE reduction unproven",
+        "summary": "Cardiovascular outcomes trials of obesity drugs no longer ask only whether a treatment is safe. SELECT1 showed that semaglutide reduces major adverse cardiovascular events (MACE) by 20% in people living with obesity and established cardiova",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02309-3/fulltext?rss=yes",
+        "published": "2026-12-12",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 97,
+        "keywords": [
+          "obesity",
+          "semaglutide",
+          "tirzepatide"
+        ]
       },
       {
-        "pmid": "41421831",
-        "journal": "Lancet",
-        "date": "2026 Dec 20",
-        "title": "Oral small-molecule GLP-1 receptor agonist for type 2 diabetes and obesity",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/41421831/",
-        "hook": "45岁微胖谢顶急诊老医生：每天吃药不如吃顿大餐，我该怎么办？",
-        "zhTitle": "口服小分子GLP-1受体激动剂治疗2型糖尿病和肥胖"
+        "journal": "JAMA",
+        "title": "Why Do COVID-19 Shots Trigger a Fever for Some?",
+        "summary": "This Medical News article discusses a study that linked the gut microbiome to fever after COVID-19 vaccination.",
+        "url": "https://jamanetwork.com/journals/jama/fullarticle/2856877",
+        "published": "Tue, 08 Dec 2026 00:00:00",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 93,
+        "keywords": [
+          "gut",
+          "microbiome",
+          "covid"
+        ]
       },
       {
-        "pmid": "41207308",
-        "journal": "Lancet",
-        "date": "2026 Dec 20",
-        "title": "Amylin and the renin-angiotensin system: risk or opportunity in amylin-based therapy?",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/41207308/",
-        "hook": "45岁微胖谢顶急诊老医生：当年的青春荷尔蒙，如今成了健康杀手？",
-        "zhTitle": "胰岛素分泌肽与肾素-血管紧张素系统"
+        "journal": "The Lancet",
+        "title": "[Comment] Seasonal mass vaccination for malaria control in west Africa",
+        "summary": "For over a decade, progress towards the elimination of malaria has slowed and funding has become constrained, creating an urgent need to layer available interventions to maximise impact. Recent advancements in malaria prevention include WHO",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)01870-2/fulltext?rss=yes",
+        "published": "2026-11-19T23:30:01Z",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 86,
+        "keywords": [
+          "aging",
+          "vaccine"
+        ]
       },
       {
-        "pmid": "43166499",
-        "journal": "Lancet",
-        "date": "2026 Dec 12",
-        "title": "Survodutide and the heart: cardiovascular safety established but MACE reduction unproven",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43166499/",
-        "hook": "45岁微胖谢顶急诊老医生：新药来了，但我的心脏还是老样子？",
-        "zhTitle": "Survodutide心血管安全性已确立但MACE降低未证实"
+        "journal": "JAMA",
+        "title": "Personalized mRNA Cancer Vaccine Reduces Melanoma Recurrence Risk",
+        "summary": "A personalized messenger RNA (mRNA) cancer vaccine significantly lowered the risk of disease recurrence or death in patients with high-risk melanoma, a phase 3 trial found.",
+        "url": "https://jamanetwork.com/journals/jama/fullarticle/2856885",
+        "published": "Tue, 08 Dec 2026 00:00:00",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 86,
+        "keywords": [
+          "cancer",
+          "vaccine"
+        ]
+      },
+      {
+        "journal": "Nature Medicine",
+        "title": "Delivering on the promise of cancer vaccines",
+        "summary": "",
+        "url": "https://www.nature.com/articles/s41591-026-04827-3",
+        "published": "2026-12-11",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 86,
+        "keywords": [
+          "cancer",
+          "vaccine"
+        ]
+      },
+      {
+        "journal": "The Lancet",
+        "title": "[Comment] Lula's victory is a defeat for neofascism and a guarantee for democracy and the universal right to health",
+        "summary": "On Oct 25, 2026, Brazilian voters re-elected President Lula for another 4-year term (2027–30). After losing in the first round, Lula gained an additional 10·4 million votes in the second round.1 A victory for the candidate, but also a trium",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02350-0/fulltext?rss=yes",
+        "published": "2026-12-01T23:30:02Z",
+        "track": "临床AI/科研(B站/知乎/YouTube/独立站)",
+        "score": 80,
+        "keywords": [
+          "ai"
+        ]
+      },
+      {
+        "journal": "Nature",
+        "title": "Briefing Chat: Live from the world’s biggest AI conference",
+        "summary": "",
+        "url": "https://www.nature.com/articles/d41586-026-04071-2",
+        "published": "2026-12-11",
+        "track": "临床AI/科研(B站/知乎/YouTube/独立站)",
+        "score": 80,
+        "keywords": [
+          "ai"
+        ]
+      },
+      {
+        "journal": "Nature",
+        "title": "Three maths problems AI is yet to crack: ‘twin primes’, polynomials and well-behaved shapes",
+        "summary": "",
+        "url": "https://www.nature.com/articles/d41586-026-03914-2",
+        "published": "2026-12-11",
+        "track": "临床AI/科研(B站/知乎/YouTube/独立站)",
+        "score": 80,
+        "keywords": [
+          "ai"
+        ]
+      },
+      {
+        "journal": "NEJM",
+        "title": "Durvalumab, Tremelimumab, and Enfortumab Vedotin in Muscle-Invasive Bladder Cancer",
+        "summary": "New England Journal of Medicine, Volume 395, Issue 23, Page 2306-2318, December 10, 2026.",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2608323?af=R&rss=currentIssue",
+        "published": "2026-10-24T02:31:02Z",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "cancer"
+        ]
+      },
+      {
+        "journal": "NEJM",
+        "title": "Giredestrant in the Treatment of ER-Positive, HER2-Negative Early Breast Cancer",
+        "summary": "New England Journal of Medicine, Volume 395, Issue 23, Page 2293-2305, December 10, 2026.",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2608669?af=R&rss=currentIssue",
+        "published": "2026-11-25T10:00:00Z",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "cancer"
+        ]
+      },
+      {
+        "journal": "The Lancet",
+        "title": "[Editorial] Health and science after the US midterm elections",
+        "summary": "The US midterm elections of November, 2026, offered a moment of hope amid a crisis in US science and health. President Trump's policies are interrupting care, aid, and research around the world. Mass federal layoffs, funding cuts, and the p",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02505-5/fulltext?rss=yes",
+        "published": "2026-12-12",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "aging"
+        ]
+      },
+      {
+        "journal": "The Lancet",
+        "title": "[Comment] Preparing for dialysis when dialysis might never begin?",
+        "summary": "For older people (aged ≥80 years) with frailty or multimorbidity living with kidney failure, choosing a care pathway could involve deciding whether to prepare for dialysis long before it is needed. Preparation involves education, appointmen",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02004-0/fulltext?rss=yes",
+        "published": "2026-11-06T23:30:01Z",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "aging"
+        ]
+      },
+      {
+        "journal": "The Lancet",
+        "title": "[Comment] Offline: How to defeat diabetes",
+        "summary": "On Sept 20, 2011, I sat in a windowless overflow room at the UN General Assembly in New York applauding the adoption of a Political Declaration of the High-Level Meeting of the General Assembly on the Prevention and Control of Non-Communica",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02506-7/fulltext?rss=yes",
+        "published": "2026-12-12",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "diabetes"
+        ]
+      },
+      {
+        "journal": "JAMA",
+        "title": "Updated Guidance Released for Type 2 Diabetes Care",
+        "summary": "The American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD) released a joint consensus statement offering updated clinical guidance for type 2 diabetes.",
+        "url": "https://jamanetwork.com/journals/jama/fullarticle/2856884",
+        "published": "Tue, 08 Dec 2026 00:00:00",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "diabetes"
+        ]
+      },
+      {
+        "journal": "JAMA",
+        "title": "Report of Committee on Otorhinologic Hygiene of Swimming",
+        "summary": "H. M. Taylor, Chairman., Hill Hastings., M. F. Arbuckle., Lee M. Hurd., and Ralph A. Fenton.",
+        "url": "https://jamanetwork.com/journals/jama/fullarticle/2856717",
+        "published": "Tue, 08 Dec 2026 00:00:00",
+        "track": "大众爆款(抖音/小红书/视频号)",
+        "score": 79,
+        "keywords": [
+          "hair"
+        ]
+      }
+    ],
+    "hospitalB2B": [
+      {
+        "tag": "国内临床重点专科",
+        "title": "武汉儿童医院儿科获批国家临床重点专科建设项目- 湖北日报新闻客户端 - 湖北日报传媒集团",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1QbXZhMkZWT3lLcTZicTNEb2Fpd1Ficm5TWFBKaVZldnpJd0tvV3NDX1BHMFFGX3ZzajJUVTNlLThWc2ZkZEljaUl2UjVTZE9QajUyREYwa3E1aG9UZ3c?oc=5",
+        "published": "Sun, 19 Jul 2026 07:00"
+      },
+      {
+        "tag": "国内临床重点专科",
+        "title": "喜报！松桃中医院成功入选贵州省“筑峰计划” - Sohu",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMmhJay1sMjdyRVhtVTVsd1JFQUVsTGxmUkxOMHRHVHNtclFmQmdCRWpva0dKMXdLTU5zXzB2VjJfZW1FVTI1S0hEa1BtVFlaMEJqeFdXN1B6YW9mT0ZPZkVIUk5GYlV0anR5eHU3RE5RcnVwUkwtc1paLS1xemsxRVFLbUxiM1hJeVBVSA?oc=5",
+        "published": "Mon, 30 Nov 2026 04:15"
+      },
+      {
+        "tag": "国内临床重点专科",
+        "title": "2026年国家临床重点专科建设项目来了（附名单） - QQ News",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0yZm5aZGdXMzZYTndHeVZROGV1YzBNUFZOTGFkQXVPNWZHaVJnT1hqNVdBMVJhc2FBcHBmRk5TR2UyM0hqOXJQR3Q2OE5EMkdDVVJxdHJn?oc=5",
+        "published": "Wed, 22 Apr 2026 07:00"
+      },
+      {
+        "tag": "国内临床重点专科",
+        "title": "6+2！东台市人民医院康复医学科入选省中医重点专科建设单位 - 凤凰网",
+        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE90N2ttY1RYbGU0ekR4Vjk1VDNPWjNHYVVsT0lCMzItdnZUbUR6VGh4UVVQVkloYlN1dFFZSDJIaWprb0NVdGdvekdFUzM?oc=5",
+        "published": "Thu, 29 Oct 2026 07:00"
+      },
+      {
+        "tag": "医院专病库动态",
+        "title": "医渡科技(02158)与江苏省肿瘤医院达成战略合作，共建医疗大数据与人工智能联合创新平台-证券之星 - 证券之星",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE45YXIzVUQ5QVVKRU4tRmJ5S1lBS1NDdU5FTzl2bG4xRk9fR2RmWnNWa0U1TXVVaVVrbjhvM3JIOFR1UVJISFFpVWtDMWRlamNwdHlUdzc5T1NIZWV4VHc?oc=5",
+        "published": "Mon, 07 Dec 2026 01:08"
+      },
+      {
+        "tag": "医院专病库动态",
+        "title": "医疗AI跑进专病赛道，为何你的就医体验没跟上？ - 新湖南",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1OLW9JUTBIX3FmUmlnbWpTeC1ydHhxT2tPdjNJaTJMWE10MlJXa2JvNTlPSVh2YWcyczUyNnE1LVVSTlkyN040SGx1UFJFejdwekJ5UTg5VEtsWWZld0R3?oc=5",
+        "published": "Thu, 26 Nov 2026 12:03"
+      },
+      {
+        "tag": "医院专病库动态",
+        "title": "高质量数据赋能眼科创新！拜耳与温州医科大学附属眼视光医院达成数据合作意向 - 上观新闻",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1vVzFyb2d6M3RnVDhURXd4TjZ6cUVxR0llVGRsMXJYWEFmaVkyRzMxMENSdUh0UFVBT2tnNVhDYVZLQ2xIcmxpQ1NNaDc3T083eE1PckxLTmhyUQ?oc=5",
+        "published": "Fri, 06 Nov 2026 08:00"
+      },
+      {
+        "tag": "医院专病库动态",
+        "title": "2026第三届肝病数字健康会议举行 DATA-LINK联合专项启动 - 中国科技网",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9BX3NIYUphaDJJVUZfazhqUHM1S09LQU5oY3Mtb3NnQmVFaEREZHhMLUZRZHVLSHJha3RVQUlJUzY2SldiWWY0UWRUSG02REhHSzhOOW5aUVoxNkZzYXpLdUJGSTk?oc=5",
+        "published": "Tue, 01 Sep 2026 07:00"
+      },
+      {
+        "tag": "医院AI本地部署",
+        "title": "本地化部署AI大模型：深度解析DeepSeek本地化实践路径 - Baidu AI Cloud",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBLRjZJTnBEOGNlQTJNQTZnM1ZUZ05ST1FHU3dEX3BvLW9KbkttcGhBWHZGTDN0T05pYWZIbGNmMDRhMGZVQkRJblBCWFFmNllYSXdtN0VjNDFubG8?oc=5",
+        "published": "Fri, 11 Dec 2026 03:51"
+      },
+      {
+        "tag": "医院AI本地部署",
+        "title": "蚂蚁百灵医疗模型的取舍：不做最大的，做放得进医院的 - 华尔街见闻",
+        "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9Pck1sYnNBZ0ZhRzIwVmNyOE9DRFhROXlmN2xwam9hbjF1ZXdUZllUcGlxSTVMTnBONWtSM1NIMUg1bGtDS0JFNlF5LVQ5ajJmOTQw?oc=5",
+        "published": "Tue, 24 Nov 2026 08:54"
+      },
+      {
+        "tag": "医院AI本地部署",
+        "title": "蚂蚁百灵全面开源医疗大模型，LingSante-3.1-flash 开放权重 - 腾讯新闻",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ETHVmUWpxZzRiQnpqb205VzZ0eF91WE1FamdVY1lhM19xa1NuZ2lPaG1rZjN6eEpPbjczRWppQTFwaVlNUVVCRHdSNGsxZmpwenhOM1VR?oc=5",
+        "published": "Mon, 23 Nov 2026 08:00"
+      },
+      {
+        "tag": "医院AI本地部署",
+        "title": "本地化大模型部署全攻略：从硬件适配到轻量化实践 - Baidu AI Cloud",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE11a2lRT18wZGhSMGxPcjAzZHhJc052b2lFQ0Z6dlRZdzNzaTRGbC14WlFhb2pnMFF4Q0ExbEJrTUZVcnhkd0V2YjlmbC05dGNTZjJsUTJBSkxJQmM?oc=5",
+        "published": "Fri, 09 Oct 2026 07:00"
+      },
+      {
+        "tag": "中东医院科研AI",
+        "title": "No Country Can Import Its Own Genome - Time Magazine",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOY1dNNFNPZEVDRllpc2FxcEhGRGI2cjJlVHR1VW5iYVdTa2daX0lBOWtOUnBlNlVvMFVHY0k0N1F1NFZfNlpkWmVQcHdJV2tWdjVKUVZJRmJwZ09CSWNvM2FjRjlYZzJHdFdvZ3RDQlhDc29KOTM3OFlBX000RHl6WkdEOEUwOWNSVjF5YVNtZXdUMkF1cGQ0UDhpODRHeWRMRG9LZXFkSVZvaW51cjFEdllnX3htQ19ueTUxOXdJcjJvS1U?oc=5",
+        "published": "Fri, 04 Dec 2026 03:50"
+      },
+      {
+        "tag": "中东医院科研AI",
+        "title": "AI applied to Saudi Arabia higher education: systematic literature review—SLR with PRISMA and VOSviewer - Frontiers",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOWEdRd0c2cURxY3FCV1NRaHlrajJmUmctS1M2cWczM19kTHkxdWpleGUtcU1HVVJCYy10YlpIX3pCdkpDNVR6U0dFOXdqS05qRDhYc2tLdlVwYk9FdnFlSE1tU3lYQjdKeTdMdzBpV0VyWFVQdV9ZVHhENkQ3dmV6TGpBeG5HY3FZR2ZYZEJqdw?oc=5",
+        "published": "Mon, 29 Jun 2026 17:49"
+      },
+      {
+        "tag": "中东医院科研AI",
+        "title": "Dubai’s rWGS Scale-Up Rewrites the Diagnostic Playbook — But the Data Infrastructure Problem Stays Unsolved - The Clinical Trial Vanguard",
+        "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNZXVYc2piNlkyR0pMQjYwcmxOcGhSQVJBaTU1NlBYaUFiUXp1ZWRRdUFMUFk0dTRqX205djdEMDVKcElKWVJGUzhybTR3Y3RIRUdfMC1kM3pKak9PMXYycldLbHJPemx2cml2Sm1IZHJ0VHZsUGRoZVVnOEp2VUZZNDNzMGV4czhSZnUzYmtCVi1TYjdnLVdtdU41SlFBdW5ic2ZHU0RKaDd6SzZ4Rkd6OTl2U2pfdGczSXRNQS1RRFJYVEthejNfd1Z2OVNFYzE0dWZDVU5HWmlvN2FpbExGeXV1SEI1aXY0XzAtR3VEamYzckFqaUlzWTVTbk55Zw?oc=5",
+        "published": "Sat, 29 Aug 2026 07:00"
+      },
+      {
+        "tag": "中东医院科研AI",
+        "title": "From shadow AI to trusted clinical intelligence: Advancing responsible AI adoption in UAE - Wolters Kluwer",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQZ1RVcjcwU0FLcTREbDFuQ0s2eURWbnJZM0dqUmFla1JSWGFtYzVmdVhxRjg4SWl2Ql9STDdUVFNjYnpjVG1MT244WnhhdlV4NG5JSmlvcUpXMG5qNkh4dEdoODRVbzhLdW1BRFVhNzN6MmpoT1M3RzlxRXFZcWhSZVZEdnJrTHk3V2V2NE1tSTRja28?oc=5",
+        "published": "Wed, 29 Jul 2026 07:00"
+      }
+    ],
+    "githubMedAI": [
+      {
+        "source": "GitHub",
+        "title": "maziyarpanahi/openmed (★6,209)",
+        "summary": "Local-first healthcare AI: clinical NER and HIPAA PII de-identification on hardware you control. 2,200+ medical models, 35 model-backed PII languages, and Python, MLX, Android and browser runtimes. Ap",
+        "url": "https://github.com/maziyarpanahi/openmed",
+        "stars": 6209,
+        "track": "开源医疗AI(B站/知乎/YouTube/独立站)"
+      }
+    ],
+    "hnMedical": [
+      {
+        "source": "HackerNews",
+        "title": "Show HN: Evidex – AI Clinical Search (RAG over PubMed/OpenAlex and SOAP Notes)",
+        "points": 36,
+        "comments": 41,
+        "url": "https://www.getevidex.com",
+        "hn_url": "https://news.ycombinator.com/item?id=46422812",
+        "track": "海外科技/医疗热议(X/YouTube/小红书)"
+      },
+      {
+        "source": "HackerNews",
+        "title": "Launch HN: WorkDone (YC X25) – AI Audit of Medical Charts",
+        "points": 79,
+        "comments": 60,
+        "url": "https://news.ycombinator.com/item?id=44063000",
+        "hn_url": "https://news.ycombinator.com/item?id=44063000",
+        "track": "海外科技/医疗热议(X/YouTube/小红书)"
       }
     ],
     "cnViral": [
       {
-        "platform": "全网高播对标",
-        "tag": "急诊老医生IP对标",
-        "title": "【脫髮科普】闢謠！熬夜真是導致脫髮的真兇嗎？遇到脫髮問題到底該怎麼辦？丨植髮醫生李丙雙",
-        "author": "美學植髮專家馬天順",
-        "viewsText": "188次观看",
-        "url": "https://www.youtube.com/watch?v=93M7DSXuETA",
-        "zhTitle": "脱发科普：辟谣！熬夜真是导致脱发的真凶吗？遇到脱发问题到底该怎么办？|植发医生李丙双"
+        "platform": "The Lancet",
+        "title": "[Comment] Survodutide and the heart: cardiovascular safety established but MACE reduction unproven",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02309-3/fulltext?rss=yes",
+        "tag": "顶刊大众痛点",
+        "score": 97
       },
       {
-        "platform": "全网高播对标",
-        "tag": "抖音/视频号爆款对标",
-        "title": "實習醫生第一天值夜班，全院主任心高高懸起，只因我一進急診室疑難雜症全自動迎刃而解！🩺🏥💥",
-        "author": "世界短劇",
-        "viewsText": "45,860次观看",
-        "url": "https://www.youtube.com/watch?v=cD8JcUZVP_o",
-        "zhTitle": "实习医生第一天值夜班，全院主任心高高悬起，只因我一进急诊室疑难杂症全自动迎刃而解！"
+        "platform": "JAMA",
+        "title": "Why Do COVID-19 Shots Trigger a Fever for Some?",
+        "url": "https://jamanetwork.com/journals/jama/fullarticle/2856877",
+        "tag": "顶刊大众痛点",
+        "score": 93
       },
       {
-        "platform": "全网高播对标",
-        "tag": "抖音/视频号爆款对标",
-        "title": "今天下夜班，急诊医生多巴胺要出去“玩”！",
-        "author": "最后一支多巴胺",
-        "viewsText": "无人观看",
-        "url": "https://www.youtube.com/watch?v=m0GtPu5FS4Q",
-        "zhTitle": "今天下夜班，急诊医生多巴胺要出去“玩”！"
+        "platform": "The Lancet",
+        "title": "[Comment] Seasonal mass vaccination for malaria control in west Africa",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)01870-2/fulltext?rss=yes",
+        "tag": "顶刊大众痛点",
+        "score": 86
+      },
+      {
+        "platform": "JAMA",
+        "title": "Personalized mRNA Cancer Vaccine Reduces Melanoma Recurrence Risk",
+        "url": "https://jamanetwork.com/journals/jama/fullarticle/2856885",
+        "tag": "顶刊大众痛点",
+        "score": 86
+      },
+      {
+        "platform": "Nature Medicine",
+        "title": "Delivering on the promise of cancer vaccines",
+        "url": "https://www.nature.com/articles/s41591-026-04827-3",
+        "tag": "顶刊大众痛点",
+        "score": 86
+      },
+      {
+        "platform": "NEJM",
+        "title": "Durvalumab, Tremelimumab, and Enfortumab Vedotin in Muscle-Invasive Bladder Cancer",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2608323?af=R&rss=currentIssue",
+        "tag": "顶刊大众痛点",
+        "score": 79
+      },
+      {
+        "platform": "NEJM",
+        "title": "Giredestrant in the Treatment of ER-Positive, HER2-Negative Early Breast Cancer",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2608669?af=R&rss=currentIssue",
+        "tag": "顶刊大众痛点",
+        "score": 79
+      },
+      {
+        "platform": "The Lancet",
+        "title": "[Editorial] Health and science after the US midterm elections",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02505-5/fulltext?rss=yes",
+        "tag": "顶刊大众痛点",
+        "score": 79
       }
     ],
     "overseasSignals": [
       {
-        "source": "海外论坛求助",
-        "sender": "u/PizzaNaan_",
-        "text": "IMG with no research experience: Where do I start? — Hi everyone. I'm an IMG aiming for IM. I've never done re",
-        "advice": "可以从临床观察入手，撰写Case Report积累经验",
-        "zhText": "非科研背景的医学生不知如何开始研究",
-        "isBuyer": true
+        "source": "国内临床重点专科",
+        "title": "武汉儿童医院儿科获批国家临床重点专科建设项目- 湖北日报新闻客户端 - 湖北日报传媒集团",
+        "detail": "Sun, 19 Jul 2026 07:00",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1QbXZhMkZWT3lLcTZicTNEb2Fpd1Ficm5TWFBKaVZldnpJd0tvV3NDX1BHMFFGX3ZzajJUVTNlLThWc2ZkZEljaUl2UjVTZE9QajUyREYwa3E1aG9UZ3c?oc=5"
       },
       {
-        "source": "海外论坛求助",
-        "sender": "u/Fun_Row_9945",
-        "text": "Why do people in medicine gatekeep sm — I’ve noticed since I stated med school and especially during my UMSLE ",
-        "advice": "适合做成 YouTube/X 英文教程并附免费模板导流 @MedPaperLab",
-        "zhText": "抱怨医学界的排他性行为",
-        "isBuyer": false
+        "source": "国内临床重点专科",
+        "title": "喜报！松桃中医院成功入选贵州省“筑峰计划” - Sohu",
+        "detail": "Mon, 30 Nov 2026 04:15",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMmhJay1sMjdyRVhtVTVsd1JFQUVsTGxmUkxOMHRHVHNtclFmQmdCRWpva0dKMXdLTU5zXzB2VjJfZW1FVTI1S0hEa1BtVFlaMEJqeFdXN1B6YW9mT0ZPZkVIUk5GYlV0anR5eHU3RE5RcnVwUkwtc1paLS1xemsxRVFLbUxiM1hJeVBVSA?oc=5"
       },
       {
-        "source": "海外论坛求助",
-        "sender": "u/anaesthesia-doc96",
-        "text": "Advice please — I’m a 2020 graduate img wondering whether to give Usmle. Have a few gap years and zero researc",
-        "advice": "建议先积累研究经验，再决定是否参加USMLE",
-        "zhText": "毕业后Gap Year，不知是否参加USMLE",
-        "isBuyer": true
+        "source": "国内临床重点专科",
+        "title": "2026年国家临床重点专科建设项目来了（附名单） - QQ News",
+        "detail": "Wed, 22 Apr 2026 07:00",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0yZm5aZGdXMzZYTndHeVZROGV1YzBNUFZOTGFkQXVPNWZHaVJnT1hqNVdBMVJhc2FBcHBmRk5TR2UyM0hqOXJQR3Q2OE5EMkdDVVJxdHJn?oc=5"
       },
       {
-        "source": "海外论坛求助",
-        "sender": "u/PrintOptimal6941",
-        "text": "GI research — Looking for people interested in GI research! Hey everyone! I’m looking to connect with a few pe",
-        "advice": "明确研究方向，寻找志同道合的伙伴",
-        "zhText": "寻找胃肠病研究伙伴",
-        "isBuyer": true
+        "source": "国内临床重点专科",
+        "title": "6+2！东台市人民医院康复医学科入选省中医重点专科建设单位 - 凤凰网",
+        "detail": "Thu, 29 Oct 2026 07:00",
+        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE90N2ttY1RYbGU0ekR4Vjk1VDNPWjNHYVVsT0lCMzItdnZUbUR6VGh4UVVQVkloYlN1dFFZSDJIaWprb0NVdGdvekdFUzM?oc=5"
+      },
+      {
+        "source": "医院专病库动态",
+        "title": "医渡科技(02158)与江苏省肿瘤医院达成战略合作，共建医疗大数据与人工智能联合创新平台-证券之星 - 证券之星",
+        "detail": "Mon, 07 Dec 2026 01:08",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE45YXIzVUQ5QVVKRU4tRmJ5S1lBS1NDdU5FTzl2bG4xRk9fR2RmWnNWa0U1TXVVaVVrbjhvM3JIOFR1UVJISFFpVWtDMWRlamNwdHlUdzc5T1NIZWV4VHc?oc=5"
+      },
+      {
+        "source": "医院专病库动态",
+        "title": "医疗AI跑进专病赛道，为何你的就医体验没跟上？ - 新湖南",
+        "detail": "Thu, 26 Nov 2026 12:03",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1OLW9JUTBIX3FmUmlnbWpTeC1ydHhxT2tPdjNJaTJMWE10MlJXa2JvNTlPSVh2YWcyczUyNnE1LVVSTlkyN040SGx1UFJFejdwekJ5UTg5VEtsWWZld0R3?oc=5"
+      },
+      {
+        "source": "GitHub",
+        "title": "maziyarpanahi/openmed (★6,209)",
+        "detail": "Local-first healthcare AI: clinical NER and HIPAA PII de-identification on hardware you control. 2,200+ medical models, 35 model-backed PII languages, and Python, MLX, Android and browser runtimes. Ap",
+        "url": "https://github.com/maziyarpanahi/openmed"
+      },
+      {
+        "source": "HN (36↑)",
+        "title": "Show HN: Evidex – AI Clinical Search (RAG over PubMed/OpenAlex and SOAP Notes)",
+        "detail": "41 comments",
+        "url": "https://www.getevidex.com"
+      },
+      {
+        "source": "HN (79↑)",
+        "title": "Launch HN: WorkDone (YC X25) – AI Audit of Medical Charts",
+        "detail": "60 comments",
+        "url": "https://news.ycombinator.com/item?id=44063000"
       }
-    ],
-    "localizedBy": "本机免费模型 qwen2.5:14b",
-    "localizedAt": "2026-12-12 20:54"
+    ]
   },
   "medgemma": {
     "model": "谷歌开源医疗多模态大模型 MedGemma 2（26B 混合专家版）",
@@ -2721,9 +3055,9 @@
     }
   ],
   "host": {
-    "cpuPct": 20.8,
-    "memPct": 37.0,
-    "diskFreeGb": 159.4,
+    "cpuPct": 27.0,
+    "memPct": 43.0,
+    "diskFreeGb": 159.3,
     "diskUsedPct": 82.8
   },
   "jobs": [
