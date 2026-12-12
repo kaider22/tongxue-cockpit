@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 16:17:33",
+  "updatedAt": "2026-12-12 16:52:18",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
     "total": 3921119,
@@ -14,114 +14,114 @@
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 785016,
-        "students": 149827,
-        "total": 934843
+        "doctors": 785039,
+        "students": 149864,
+        "total": 934903
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 573126,
-        "students": 88102,
-        "total": 661228
+        "doctors": 573196,
+        "students": 88181,
+        "total": 661377
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 359683,
-        "students": 53843,
-        "total": 413526
+        "doctors": 359698,
+        "students": 53845,
+        "total": 413543
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 223864,
-        "students": 12540,
-        "total": 236404
+        "doctors": 223867,
+        "students": 12546,
+        "total": 236413
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 180414,
-        "students": 8585,
-        "total": 188999
+        "doctors": 180436,
+        "students": 8586,
+        "total": 189022
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 181125,
-        "students": 7025,
-        "total": 188150
+        "doctors": 181131,
+        "students": 7026,
+        "total": 188157
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 166261,
+        "doctors": 166269,
         "students": 11016,
-        "total": 177277
+        "total": 177285
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 93015,
-        "students": 45120,
-        "total": 138135
+        "doctors": 93017,
+        "students": 45123,
+        "total": 138140
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 117630,
-        "students": 16749,
-        "total": 134379
+        "doctors": 117636,
+        "students": 16755,
+        "total": 134391
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 122257,
+        "doctors": 122263,
         "students": 6019,
-        "total": 128276
+        "total": 128282
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 110988,
-        "students": 10784,
-        "total": 121772
+        "doctors": 110996,
+        "students": 10785,
+        "total": 121781
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 88423,
-        "students": 19359,
-        "total": 107782
+        "doctors": 88426,
+        "students": 19362,
+        "total": 107788
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 74077,
+        "doctors": 74082,
         "students": 5315,
-        "total": 79392
+        "total": 79397
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 64710,
-        "students": 6573,
-        "total": 71283
+        "doctors": 64713,
+        "students": 6574,
+        "total": 71287
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 60832,
+        "doctors": 60834,
         "students": 10269,
-        "total": 71101
+        "total": 71103
       },
       {
         "key": "kr",
         "name": "韩国",
         "doctors": 54746,
-        "students": 11120,
-        "total": 65866
+        "students": 11121,
+        "total": 65867
       },
       {
         "key": "ir",
@@ -140,16 +140,16 @@
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 30445,
+        "doctors": 30447,
         "students": 5740,
-        "total": 36185
+        "total": 36187
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
         "doctors": 14582,
-        "students": 3926,
-        "total": 18508
+        "students": 3927,
+        "total": 18509
       },
       {
         "key": "th",
@@ -183,8 +183,8 @@
         "key": "id",
         "name": "印尼",
         "doctors": 3088,
-        "students": 2191,
-        "total": 5279
+        "students": 2192,
+        "total": 5280
       },
       {
         "key": "ph",
@@ -1872,7 +1872,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-12 15:25:13",
+    "updatedAt": "2026-12-12 16:45:22",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -2036,172 +2036,25 @@
       ]
     },
     "workspace": {
-      "totalFiles": 58,
+      "totalFiles": 0,
       "pillars": [
         {
           "title": "医学科研 AI 知识库与技能 SOP",
           "tag": "核心知识底座",
-          "count": 32,
-          "items": [
-            {
-              "name": "24-国外医疗AI案例深度拆解.md",
-              "type": "file",
-              "url": "https://klow2l3q79.feishu.cn/file/SlOibgU2moUYJBxJ4njcySKinad",
-              "modified_time": "1792211703"
-            },
-            {
-              "name": "OpenClaw Medical Skills · 全球最大开源医学AI技能库（869个）",
-              "type": "doc",
-              "url": "https://my.feishu.cn/docx/QHgUdApzQoR0Fkx2G0mcnlaEnsh",
-              "modified_time": "2026-10-15T13:30:59+08:00"
-            },
-            {
-              "name": "仝学-ai教程",
-              "type": "wiki",
-              "url": "https://klow2l3q79.feishu.cn/wiki/QFsOwOaJhifSDkkXKnRcqTGVn8O",
-              "modified_time": "2026-10-20T19:15:54+08:00"
-            },
-            {
-              "name": "仝学笔记索引",
-              "type": "doc",
-              "url": "https://my.feishu.cn/base/UfZib0OuhaKfGdse43rcx24Ankb",
-              "modified_time": "2026-09-15T13:06:01+08:00"
-            },
-            {
-              "name": "医疗科研 Skill 结构化手册｜Codex 适配版、专业 SOP 与实测结果",
-              "type": "docx",
-              "url": "https://klow2l3q79.feishu.cn/docx/DudOdFM2soAdWOxYlmOcHCIBnNe",
-              "modified_time": "1792388277"
-            },
-            {
-              "name": "医疗科研 Skill 修改后原文｜临床照护/个人健康或非科研",
-              "type": "docx",
-              "url": "https://klow2l3q79.feishu.cn/docx/SlwHdqBWIoF6MAxFoKMcAjZinLg",
-              "modified_time": "1792217847"
-            },
-            {
-              "name": "医疗科研 Skill 修改后原文｜实验设计与湿实验",
-              "type": "docx",
-              "url": "https://klow2l3q79.feishu.cn/docx/EKPJdllyvojNs4xa02LctBl7nQh",
-              "modified_time": "1792217817"
-            },
-            {
-              "name": "医疗科研 Skill 修改后原文｜科研写作与可视化（1/2）",
-              "type": "docx",
-              "url": "https://klow2l3q79.feishu.cn/docx/GNWOdaimnogqWZxFz6zcJX9cnbd",
-              "modified_time": "1792217822"
-            }
-          ]
+          "count": 0,
+          "items": []
         },
         {
           "title": "宁夏 ISO 15189 医院检验科交付项目",
           "tag": "医院标杆项目",
-          "count": 13,
-          "items": [
-            {
-              "name": "ISO15189认可推行流程图",
-              "type": "apps",
-              "url": "https://klow2l3q79.feishu.link/app/app_17kk6ybbcma",
-              "modified_time": "1796723929"
-            },
-            {
-              "name": "宁夏15189 流程计划×准则条款 覆盖比对与缺项清单",
-              "type": "sheet",
-              "url": "https://klow2l3q79.feishu.cn/sheets/S3Y3s7lqZhpMIctSh3JcMIHbn2b",
-              "modified_time": "1796722795"
-            },
-            {
-              "name": "宁夏15189认可交付—数据缺口与资料收集清单",
-              "type": "sheet",
-              "url": "https://klow2l3q79.feishu.cn/sheets/RWeDsZKArhKSWit68p1caI15nPf",
-              "modified_time": "1796721788"
-            },
-            {
-              "name": "系统与 15189 交付文件对齐核查：待修改清单",
-              "type": "docx",
-              "url": "https://klow2l3q79.feishu.cn/docx/IoxXdaPF1olihXxKIZxcorJanGc",
-              "modified_time": "1796717615"
-            },
-            {
-              "name": "数据闭环方案：AI 填报、模板比对与院方校对",
-              "type": "docx",
-              "url": "https://klow2l3q79.feishu.cn/docx/AGBvdtaZXo4rRzxDqpecjUyhnvd",
-              "modified_time": "1796715657"
-            },
-            {
-              "name": "宁夏 15189 收到材料通读报告",
-              "type": "docx",
-              "url": "https://klow2l3q79.feishu.cn/docx/D9ladKYtlokmd0x7oyicXn85nRb",
-              "modified_time": "1796715087"
-            },
-            {
-              "name": "自查表怎么填：125 条自查项的分工与写法",
-              "type": "docx",
-              "url": "https://klow2l3q79.feishu.cn/docx/IMpedmnraoYtKkx4YDBctWxpnOb",
-              "modified_time": "1796713389"
-            },
-            {
-              "name": "质量手册资料收集表（院方填写版）",
-              "type": "docx",
-              "url": "https://klow2l3q79.feishu.cn/docx/CaYzdSSbmoAJCPxee1ZcKGuDnKf",
-              "modified_time": "1796713061"
-            }
-          ]
+          "count": 0,
+          "items": []
         },
         {
           "title": "海外拓客与历史多行业作战资产",
           "tag": "历史复盘资产",
-          "count": 12,
-          "items": [
-            {
-              "name": "海外过滤器销售作战中心 / Overseas Filter Sales OS",
-              "type": "folder",
-              "url": "https://klow2l3q79.feishu.cn/drive/folder/Hu68f8LPGlcrbAdZ8JQcApIAnLd",
-              "modified_time": "1782279472"
-            },
-            {
-              "name": "飞书 aily",
-              "type": "folder",
-              "url": "https://klow2l3q79.feishu.cn/drive/folder/LsX7fNlGnl2Q2qd9FdYcTv02ntg",
-              "modified_time": "1781941772"
-            },
-            {
-              "name": "蓝城机电",
-              "type": "folder",
-              "url": "https://klow2l3q79.feishu.cn/drive/folder/KkSufZbAWlI9SEdYCWmcNpg6nqf",
-              "modified_time": "1778572850"
-            },
-            {
-              "name": "神农耘村播班 · 单人独立操作落地练习手册（炎陵·自源村版）",
-              "type": "docx",
-              "url": "https://klow2l3q79.feishu.cn/docx/IDlednc2ko5KAxxgHXJcWLminZd",
-              "modified_time": "1796724955"
-            },
-            {
-              "name": "农产品短视频运营全流程教程：从0做账号到线上卖货",
-              "type": "docx",
-              "url": "https://klow2l3q79.feishu.cn/docx/SnDed9IYooF3wFxtRk8cw21enHe",
-              "modified_time": "1796719923"
-            },
-            {
-              "name": "科百特产品数据库",
-              "type": "bitable",
-              "url": "https://klow2l3q79.feishu.cn/base/PPzFbEqkbaVUn6s56VgcveJPnsb",
-              "modified_time": "1782314771"
-            },
-            {
-              "name": "美埃中国网站数据",
-              "type": "bitable",
-              "url": "https://klow2l3q79.feishu.cn/base/WI0UbclECaOJGns4c9mcQbNznYc",
-              "modified_time": "1782314587"
-            },
-            {
-              "name": "海外过滤器客户开发表",
-              "type": "bitable",
-              "url": "https://klow2l3q79.feishu.cn/base/JdnRbQ2RqaLMuesFiTfch6brnHf",
-              "modified_time": "1782275873"
-            }
-          ]
+          "count": 0,
+          "items": []
         }
       ]
     },
@@ -2436,10 +2289,10 @@
     }
   ],
   "host": {
-    "cpuPct": 82.7,
-    "memPct": 68.0,
-    "diskFreeGb": 165.9,
-    "diskUsedPct": 82.1
+    "cpuPct": 41.2,
+    "memPct": 70.0,
+    "diskFreeGb": 166.9,
+    "diskUsedPct": 82.0
   },
   "jobs": [
     {
