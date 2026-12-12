@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>仝学科研 · 全球医学增长与 AI 指挥舱</title>
+<title>仝学科研 · AI 数字员工与增长指挥舱</title>
+<link rel="icon" type="image/png" href="./assets/favicon.png">
 <script type="importmap">
 {
   "imports": {
@@ -138,13 +139,13 @@
   }
   .brand { display: flex; align-items: center; gap: 11px; }
   .brand-emblem {
-    width: 34px; height: 34px; border-radius: 10px;
-    background: linear-gradient(135deg, var(--cyan-soft), var(--gold-soft));
-    border: 1px solid var(--border-bright);
+    width: 38px; height: 38px; border-radius: 11px; padding: 4px;
+    background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.14) 70%, rgba(15, 23, 42, 0.4));
+    border: 1px solid rgba(129, 140, 248, 0.42);
     display: grid; place-items: center;
-    box-shadow: 0 0 18px var(--cyan-soft); flex-shrink: 0;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.28); flex-shrink: 0;
   }
-  .brand-emblem svg { width: 20px; height: 20px; }
+  .brand-emblem img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(56, 189, 248, 0.4)); }
   .brand-title { font-size: 16px; font-weight: 600; letter-spacing: 0.03em; color: var(--text); white-space: nowrap; }
   .brand-sub { font-size: 11px; color: var(--cyan); letter-spacing: 0.06em; opacity: 0.92; white-space: nowrap; }
 
@@ -460,6 +461,154 @@
     100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25); }
   }
 
+  /* ===== 仝小博 2.0 专属动效 ===== */
+  .pet-arm-wave { animation: armWave 3.2s ease-in-out infinite; transform-origin: 30px 96px; }
+  @keyframes armWave { 0%,100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(12deg) translateY(-3px); } }
+  .pet-tab-float { animation: tabFloat 2.8s ease-in-out infinite; transform-origin: 112px 96px; }
+  @keyframes tabFloat { 0%,100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(-4px) rotate(-3deg); } }
+  .pet-ecg { stroke-dasharray: 48; animation: ecgFlow 2.2s linear infinite; }
+  @keyframes ecgFlow { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
+  .pet-ring-pulse { animation: thrustGlow 2.4s ease-in-out infinite; transform-origin: 70px 144px; }
+  @keyframes thrustGlow { 0%,100% { opacity: 0.55; transform: scaleX(0.92); } 50% { opacity: 0.95; transform: scaleX(1.08); } }
+
+  /* ===== 数字员工 · 2.5D 虚拟办公室专属一屏 ===== */
+  .office-shell {
+    display: grid; grid-template-columns: 1fr 340px; gap: 14px;
+    padding: 14px 18px 16px; height: 100%; min-height: 0; overflow: hidden;
+  }
+  .office-stage {
+    position: relative; display: flex; flex-direction: column; padding: 14px 16px; min-height: 0;
+    background:
+      radial-gradient(ellipse 68% 58% at 50% 50%, rgba(99, 102, 241, 0.14) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 78%),
+      linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+      var(--glass);
+    background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+  }
+  html[data-theme="light"] .office-stage {
+    background:
+      radial-gradient(ellipse 68% 58% at 50% 50%, rgba(79, 70, 229, 0.09) 0%, rgba(2, 132, 199, 0.04) 45%, transparent 78%),
+      linear-gradient(rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+      var(--glass);
+    background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+  }
+  .office-floor-wrap { position: relative; flex: 1; min-height: 0; display: flex; }
+  .office-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .wire-path { fill: none; stroke: var(--cyan); stroke-width: 1.4; stroke-opacity: 0.25; }
+  .wire-pulse { fill: none; stroke: url(#wireGrad); stroke-width: 2.2; stroke-dasharray: 10 26; animation: wireFlow 2.6s linear infinite; }
+  @keyframes wireFlow { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+
+  .office-grid {
+    position: relative; z-index: 1; flex: 1; min-height: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 12px;
+  }
+  .desk {
+    padding: 11px 13px; border-radius: 14px; background: var(--glass);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between;
+    cursor: pointer; transition: all 0.24s var(--ease-spring); min-height: 0; position: relative; overflow: hidden;
+  }
+  .desk:hover { border-color: var(--border-bright); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(56, 189, 248, 0.14); }
+  .desk.selected {
+    border-color: var(--cyan);
+    background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.09));
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 12px 28px rgba(56, 189, 248, 0.2);
+  }
+  .desk-hub {
+    background: linear-gradient(145deg, rgba(30, 58, 138, 0.34), rgba(88, 28, 135, 0.22));
+    border-color: rgba(129, 140, 248, 0.48);
+    align-items: center; text-align: center;
+  }
+  html[data-theme="light"] .desk-hub {
+    background: linear-gradient(145deg, rgba(224, 242, 254, 0.92), rgba(237, 233, 254, 0.88));
+  }
+  .desk-hd { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+  .desk-name { font-size: 13.5px; font-weight: 600; color: var(--text-strong); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .desk-code { font-size: 10px; color: var(--muted); font-family: ui-monospace, monospace; padding: 1px 6px; border-radius: 6px; background: var(--subcard); border: 1px solid var(--border-sub); }
+  .desk-stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 4px 0; position: relative; }
+  .desk-stage svg { width: 100%; max-width: 175px; height: 54px; overflow: visible; }
+  .desk-ft { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; }
+  .desk-val { font-size: 17px; font-weight: 600; color: var(--cyan-text); white-space: nowrap; }
+  .desk-act { font-size: 11px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .hub-orb { position: relative; width: 74px; height: 74px; display: grid; place-items: center; }
+  .hub-ring { position: absolute; inset: -4px; border-radius: 50%; border: 1.5px dashed rgba(56, 189, 248, 0.6); animation: spinSlow 14s linear infinite; }
+  .hub-ring-2 { position: absolute; inset: -11px; border-radius: 50%; border: 1px solid rgba(168, 85, 247, 0.35); animation: spinRev 20s linear infinite; }
+  .hub-logo { width: 52px; height: 52px; object-fit: contain; animation: petFloat 3.4s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(99, 102, 241, 0.6)); }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  @keyframes spinRev { to { transform: rotate(-360deg); } }
+
+  /* 8 种工位标准动画 */
+  .anim-scan-beam { animation: scanY 2.2s ease-in-out infinite; }
+  @keyframes scanY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(24px); } }
+  .anim-scroll-lines { animation: scrollUp 2.8s linear infinite; }
+  @keyframes scrollUp { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+  .anim-radar-sweep { animation: spinSlow 3.4s linear infinite; transform-origin: 40px 27px; }
+  .anim-blip-1 { animation: blip 2.4s ease-in-out infinite; }
+  .anim-blip-2 { animation: blip 2.4s ease-in-out 0.9s infinite; }
+  @keyframes blip { 0%,100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.25); } }
+  .anim-gear { animation: spinSlow 5s linear infinite; transform-origin: 108px 28px; }
+  .anim-doc-flow { animation: docSlide 2.6s ease-in-out infinite; }
+  @keyframes docSlide { 0% { transform: translateX(-8px); opacity: 0.3; } 50% { transform: translateX(8px); opacity: 1; } 100% { transform: translateX(20px); opacity: 0.2; } }
+  .anim-shield { animation: shieldPulse 2.8s ease-in-out infinite; transform-origin: 42px 27px; }
+  @keyframes shieldPulse { 0%,100% { transform: scale(0.96); opacity: 0.82; } 50% { transform: scale(1.06); opacity: 1; } }
+  .anim-page-flip { animation: pageFlip 2.6s ease-in-out infinite; transform-origin: 72px 28px; }
+  @keyframes pageFlip { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(0.25); } }
+  .anim-mag { animation: magMove 3.2s ease-in-out infinite; }
+  @keyframes magMove { 0%,100% { transform: translate(0, 0); } 50% { transform: translate(14px, -4px); } }
+  .anim-eq { animation: eqBounce 1.1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+  @keyframes eqBounce { from { transform: scaleY(0.32); } to { transform: scaleY(1); } }
+  .anim-rec { animation: recBlink 1.2s ease-in-out infinite; }
+  @keyframes recBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+  .anim-lang-1 { animation: langFloat 3.6s ease-in-out infinite; }
+  .anim-lang-2 { animation: langFloat 3.6s ease-in-out 1.2s infinite; }
+  .anim-lang-3 { animation: langFloat 3.6s ease-in-out 2.4s infinite; }
+  @keyframes langFloat { 0%,100% { transform: translateY(2px); opacity: 0.55; } 50% { transform: translateY(-4px); opacity: 1; } }
+  .anim-dot-1 { animation: typeDot 1.3s infinite 0s; }
+  .anim-dot-2 { animation: typeDot 1.3s infinite 0.22s; }
+  .anim-dot-3 { animation: typeDot 1.3s infinite 0.44s; }
+  @keyframes typeDot { 0%,80%,100% { opacity: 0.28; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2.5px); } }
+  .anim-led-1 { animation: recBlink 1.5s infinite 0s; }
+  .anim-led-2 { animation: recBlink 1.9s infinite 0.4s; }
+  .anim-led-3 { animation: recBlink 1.2s infinite 0.8s; }
+
+  .office-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .roster-list { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+  .roster-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 11px; border-radius: 10px; background: var(--subcard); border: 1px solid var(--border-sub);
+    cursor: pointer; transition: all 0.2s var(--ease-spring);
+  }
+  .roster-row:hover { border-color: var(--border-bright); background: var(--subcard-hover); }
+  .roster-row.selected { border-color: var(--cyan); background: var(--cyan-soft); }
+  .rr-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .rr-name { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  .rr-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rr-val { font-size: 12px; font-weight: 600; color: var(--cyan-text); white-space: nowrap; }
+
+  .staff-spotlight { padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; flex-shrink: 0; }
+  .spot-btn {
+    border: 1px solid var(--border-bright); background: var(--cyan-soft); color: var(--cyan-text);
+    font-family: inherit; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 10px;
+    cursor: pointer; transition: all 0.2s var(--ease-spring); width: 100%;
+  }
+  .spot-btn:hover { background: var(--cyan); color: #020617; }
+
+  @media (min-width: 2400px) {
+    .office-shell { grid-template-columns: 1fr 480px; gap: 20px; padding: 20px 28px; }
+    .office-grid { gap: 18px; }
+    .desk { padding: 16px 20px; border-radius: 16px; }
+    .desk-name { font-size: 18px; }
+    .desk-val { font-size: 24px; }
+    .desk-act { font-size: 14px; }
+    .desk-stage svg { max-width: 240px; height: 76px; }
+    .hub-orb { width: 106px; height: 106px; }
+    .hub-logo { width: 74px; height: 74px; }
+    .rr-name { font-size: 15px; }
+    .rr-val { font-size: 14px; }
+  }
+
   /* ===== 外接 3440×1440 带鱼屏比例 ===== */
   @media (min-width: 2400px) {
     .shell { grid-template-rows: 76px 1fr; }
@@ -557,16 +706,11 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-emblem">
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M5 4c3 4 11 4 14 8s-11 4-14 8" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round"/>
-          <path d="M19 4c-3 4-11 4-14 8s11 4 14 8" stroke="#f5c451" stroke-width="1.9" stroke-linecap="round"/>
-          <line x1="8.5" y1="8" x2="15.5" y2="8" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.3"/>
-          <line x1="8.5" y1="16" x2="15.5" y2="16" stroke="#f5c451" stroke-opacity="0.65" stroke-width="1.3"/>
-        </svg>
+        <img src="./assets/tongxue-logo.png" alt="仝学科研 Logo">
       </div>
       <div>
         <div class="brand-title">仝学科研 · AI 指挥舱</div>
-        <div class="brand-sub">全球学者库 · 12 渠道 · 云地协同</div>
+        <div class="brand-sub">以数据智能 · 赋能临床科研</div>
       </div>
     </div>
 
@@ -574,6 +718,10 @@
       <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         总览
+      </button>
+      <button class="nav-btn" data-tab="office" onclick="switchTab('office')">
+        <svg viewBox="0 0 24 24"><path d="M12 2L4 7v10l8 5 8-5V7l-8-5z"/><circle cx="12" cy="12" r="2.6"/></svg>
+        数字员工
       </button>
       <button class="nav-btn" data-tab="social" onclick="switchTab('social')">
         <svg viewBox="0 0 24 24"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg>
@@ -617,122 +765,134 @@
 </div>
 
 <template id="petTpl">
-<!-- ===== 仝学专属 AI 活体宠物：仝小博（Dr. Tong） · 可点击互动、可拖拽、眼球追踪鼠标 ===== -->
+<!-- ===== 仝学专属 AI 数字伙伴：仝小博 2.0（蓝紫莫比乌斯品牌美学 · 眼球追踪 · 心电脉动 · 互动摸头） ===== -->
 <div class="pet-dock" id="petDock">
   <div class="pet-bubble" id="petBubble">
     <div class="pet-bubble-hd">
-      <span>🩺 仝小博 · 仝学科研官</span>
-      <span class="tag cyan" style="font-size:10px;padding:1px 7px;">在线</span>
+      <span>✦ 仝小博 · AI 伴侣</span>
+      <span class="ph-link" style="font-size:10px;" onclick="switchTab('office')">进办公室 →</span>
     </div>
-    <div id="petSay" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">正在实时监测全球医学学者库与 10 大社媒脉搏…</div>
+    <div id="petSay" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">8 位数字员工全员在岗，随时为您护航临床科研～</div>
   </div>
-  <div class="pet-avatar" id="petAvatar" title="点击摸头互动 / 拖动可移动位置">
-    <svg viewBox="0 0 128 142" width="100%" height="100%" fill="none">
+  <div class="pet-avatar" id="petAvatar" title="点击互动 · 与仝小博打招呼">
+    <svg viewBox="0 0 140 156" width="100%" height="100%" fill="none">
       <defs>
-        <linearGradient id="petCoat" x1="28" y1="36" x2="100" y2="128" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="65%" stop-color="#eaf4ff"/>
-          <stop offset="100%" stop-color="#cfe4fa"/>
-        </linearGradient>
-        <linearGradient id="petEarGlow" x1="0" y1="0" x2="1" y2="1">
+        <!-- 莫比乌斯官方蓝紫渐变 -->
+        <linearGradient id="txMobius" x1="20" y1="10" x2="120" y2="130" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#38bdf8"/>
-          <stop offset="100%" stop-color="#818cf8"/>
+          <stop offset="52%" stop-color="#4f46e5"/>
+          <stop offset="100%" stop-color="#a855f7"/>
         </linearGradient>
-        <linearGradient id="petGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fde68a"/>
-          <stop offset="100%" stop-color="#f59e0b"/>
+        <linearGradient id="txMobiusLight" x1="28" y1="14" x2="112" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#7dd3fc"/>
+          <stop offset="55%" stop-color="#818cf8"/>
+          <stop offset="100%" stop-color="#d8b4fe"/>
         </linearGradient>
-        <linearGradient id="petScreen" x1="36" y1="48" x2="92" y2="80" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#0b172a"/>
-          <stop offset="100%" stop-color="#142947"/>
+        <!-- 3D 精密白瓷壳体高光 -->
+        <radialGradient id="txShell" cx="38%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="58%" stop-color="#eef5ff"/>
+          <stop offset="88%" stop-color="#c9defa"/>
+          <stop offset="100%" stop-color="#9cbcf0"/>
+        </radialGradient>
+        <!-- 深空液态玻璃面罩 -->
+        <linearGradient id="txVisor" x1="36" y1="42" x2="104" y2="86" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#071326"/>
+          <stop offset="55%" stop-color="#0d1e3a"/>
+          <stop offset="100%" stop-color="#191947"/>
         </linearGradient>
-        <radialGradient id="petShadow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
-          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+        <!-- 反重力底盘柔光 -->
+        <radialGradient id="txFloorGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.62"/>
+          <stop offset="55%" stop-color="#6366f1" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+        </radialGradient>
+        <!-- 眼部荧光 -->
+        <radialGradient id="txEyeGlow" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#e0f7ff"/>
+          <stop offset="55%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#6366f1"/>
         </radialGradient>
       </defs>
 
-      <!-- 悬浮光影底座 -->
-      <ellipse cx="64" cy="133" rx="34" ry="7" fill="url(#petShadow)"/>
+      <!-- 反重力浮空光盘底座 -->
+      <ellipse class="pet-ring-pulse" cx="70" cy="144" rx="38" ry="8.5" fill="url(#txFloorGlow)"/>
+      <ellipse cx="70" cy="143" rx="22" ry="3.5" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.2"/>
 
       <g class="pet-body-float">
-        <!-- 头顶悬浮青金 DNA 光环 -->
-        <g class="pet-halo-spin">
-          <ellipse cx="64" cy="19" rx="22" ry="6.5" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.85"/>
-          <ellipse cx="64" cy="19" rx="16" ry="4" stroke="#f5c451" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <circle cx="85" cy="18" r="3" fill="#f5c451"/>
-          <circle cx="43" cy="20" r="2.6" fill="#38bdf8"/>
+        <!-- 头顶悬浮官方蓝紫莫比乌斯能量光环 -->
+        <g class="pet-halo-spin" style="transform-origin:70px 21px;">
+          <ellipse cx="70" cy="21" rx="26" ry="7.5" stroke="url(#txMobiusLight)" stroke-width="3.2" opacity="0.92"/>
+          <ellipse cx="70" cy="21" rx="18" ry="4.5" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.8"/>
+          <circle cx="96" cy="20" r="3.4" fill="#38bdf8"/>
+          <circle cx="44" cy="22" r="2.8" fill="#c084fc"/>
         </g>
 
-        <!-- 摇摆发光科技猫尾 -->
-        <path class="pet-tail-wag" d="M90 102 C110 98, 117 80, 108 69 C103 63, 97 69, 101 75 C105 82, 99 90, 89 94" stroke="url(#petEarGlow)" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-
-        <!-- 身体（白瓷白大褂轮廓） -->
-        <path d="M35 90 C33 74, 95 74, 93 90 L96 114 C96 123, 83 128, 64 128 C45 128, 32 123, 32 114 Z" fill="url(#petCoat)" stroke="#7dd3fc" stroke-width="1.5"/>
-        <!-- 白大褂 V 领与内搭深海蓝 -->
-        <path d="M51 85 L64 106 L77 85 Z" fill="#0f2544"/>
-        <path d="M47 85 L64 108 L57 110 L43 90 Z" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/>
-        <path d="M81 85 L64 108 L71 110 L85 90 Z" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/>
-        <!-- 金色小领结 -->
-        <path d="M58 88 L64 92 L58 96 Z M70 88 L64 92 L70 96 Z" fill="url(#petGold)"/>
-        <circle cx="64" cy="92" r="2.3" fill="#fff"/>
-        <!-- 发光听诊器（实时心跳脉冲核心） -->
-        <path d="M49 87 C45 99, 51 111, 64 111 C77 111, 83 99, 79 87" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-        <g class="pet-heart-pulse">
-          <circle cx="64" cy="111" r="6.2" fill="#0f2544" stroke="#38bdf8" stroke-width="2"/>
-          <circle cx="64" cy="111" r="2.7" fill="#34d399"/>
+        <!-- 磁悬浮左手（友好轻摆） -->
+        <g class="pet-arm-wave">
+          <path d="M26 98 C20 92, 20 82, 27 80 C33 78, 37 86, 35 95 C34 100, 29 102, 26 98 Z" fill="url(#txShell)" stroke="url(#txMobiusLight)" stroke-width="1.4"/>
+          <circle cx="28" cy="87" r="2.5" fill="#38bdf8" opacity="0.85"/>
         </g>
 
-        <!-- 圆润小手 -->
-        <ellipse cx="33" cy="103" rx="6.5" ry="9" transform="rotate(14 33 103)" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
-        <ellipse cx="95" cy="103" rx="6.5" ry="9" transform="rotate(-14 95 103)" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+        <!-- 磁悬浮右手 + 全息科研数据平板 -->
+        <g class="pet-tab-float">
+          <path d="M114 98 C120 93, 120 84, 113 82 C108 81, 104 88, 106 96 C107 101, 111 102, 114 98 Z" fill="url(#txShell)" stroke="url(#txMobiusLight)" stroke-width="1.4"/>
+          <!-- 迷你发光全息屏 -->
+          <rect x="114" y="64" width="20" height="24" rx="4.5" transform="rotate(9 124 76)" fill="rgba(14, 28, 56, 0.85)" stroke="#38bdf8" stroke-width="1.3"/>
+          <line x1="118" y1="71" x2="128" y2="73" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="117" y1="76" x2="125" y2="77.5" stroke="#a855f7" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="116" y1="81" x2="127" y2="83" stroke="#34d399" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
 
-        <!-- 双猫耳（白瓷外框 + 科技青金耳内） -->
-        <path d="M35 48 L29 26 C28 22, 33 20, 36 23 L52 36 Z" fill="url(#petCoat)" stroke="#7dd3fc" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M36 42 L33 29 L46 37 Z" fill="url(#petEarGlow)" opacity="0.82"/>
-        <path d="M93 48 L99 26 C100 22, 95 20, 92 23 L76 36 Z" fill="url(#petCoat)" stroke="#7dd3fc" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M92 42 L95 29 L82 37 Z" fill="url(#petEarGlow)" opacity="0.82"/>
+        <!-- 悬浮流线白瓷机身（EVE × 未来医疗舱质感） -->
+        <path d="M40 90 C38 82, 102 82, 100 90 L96 118 C94 131, 83 137, 70 137 C57 137, 46 131, 44 118 Z" fill="url(#txShell)" stroke="url(#txMobiusLight)" stroke-width="1.6"/>
+        <!-- 蓝紫肩甲装饰弧 -->
+        <path d="M42 93 Q70 103 98 93" stroke="url(#txMobius)" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.88"/>
+        <!-- 胸口莫比乌斯能量核心（心跳呼吸） -->
+        <g class="pet-heart-pulse" style="transform-origin:70px 113px;">
+          <circle cx="70" cy="113" r="10.5" fill="#0b1830" stroke="url(#txMobius)" stroke-width="2"/>
+          <path d="M70 106 L76.5 117.5 L63.5 117.5 Z" stroke="url(#txMobiusLight)" stroke-width="2" stroke-linejoin="round" fill="rgba(56,189,248,0.22)"/>
+          <circle cx="70" cy="113.5" r="2.2" fill="#34d399"/>
+        </g>
 
-        <!-- 圆润白瓷头部 -->
-        <rect x="26" y="33" width="76" height="56" rx="28" fill="url(#petCoat)" stroke="#7dd3fc" stroke-width="1.6"/>
+        <!-- 两侧声学感应耳舱（蓝紫发光环） -->
+        <rect x="21" y="54" width="10" height="22" rx="5" fill="url(#txMobius)" stroke="#bae6fd" stroke-width="1.2"/>
+        <rect x="109" y="54" width="10" height="22" rx="5" fill="url(#txMobius)" stroke="#bae6fd" stroke-width="1.2"/>
+        <line x1="26" y1="60" x2="26" y2="70" stroke="#e0f7ff" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="114" y1="60" x2="114" y2="70" stroke="#e0f7ff" stroke-width="1.8" stroke-linecap="round"/>
 
-        <!-- 额头迷你「仝」医学星徽 -->
-        <path d="M64 38 L66 42 L70 42 L67 44.5 L68 48 L64 46 L60 48 L61 44.5 L58 42 L62 42 Z" fill="url(#petGold)" opacity="0.9"/>
+        <!-- 精密圆润白瓷头盔 -->
+        <rect x="28" y="34" width="84" height="54" rx="27" fill="url(#txShell)" stroke="url(#txMobiusLight)" stroke-width="1.8"/>
+        <!-- 顶部镜面高光条 -->
+        <path d="M48 39 Q70 35 92 39" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
 
-        <!-- 科技墨镜面罩（内嵌灵动眼球） -->
-        <rect x="35" y="48" width="58" height="31" rx="15.5" fill="url(#petScreen)" stroke="#38bdf8" stroke-width="1.4"/>
-        <!-- 镜面微光反光 -->
-        <path d="M43 52 Q52 50 58 52" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- 曲面深空玻璃面罩 -->
+        <rect x="36" y="43" width="68" height="37" rx="18.5" fill="url(#txVisor)" stroke="url(#txMobius)" stroke-width="1.8"/>
+        <!-- 面罩柔和斜向玻璃反光 -->
+        <path d="M46 47 Q58 44 68 47" stroke="#ffffff" stroke-opacity="0.26" stroke-width="2" stroke-linecap="round"/>
 
-        <!-- 正常灵动双瞳（实时追踪鼠标 + 定时眨眼） -->
-        <g id="petEyesNormal" class="pet-blink">
-          <g id="petEyeL" transform="translate(51, 63)">
-            <circle cx="0" cy="0" r="6.2" fill="#38bdf8"/>
-            <circle cx="0" cy="0" r="3.4" fill="#e0f7ff"/>
-            <circle cx="-2" cy="-2" r="1.6" fill="#ffffff"/>
+        <!-- 正常灵动双瞳（实时追踪鼠标 + 自然眨眼） -->
+        <g id="petEyesNormal" class="pet-blink" style="transform-origin:70px 60px;">
+          <g id="petEyeL" transform="translate(55, 60)">
+            <ellipse cx="0" cy="0" rx="6.2" ry="7.6" fill="url(#txEyeGlow)"/>
+            <circle cx="-2" cy="-2.4" r="2" fill="#ffffff"/>
+            <circle cx="2" cy="2.2" r="1" fill="#e0f7ff" opacity="0.85"/>
           </g>
-          <g id="petEyeR" transform="translate(77, 63)">
-            <circle cx="0" cy="0" r="6.2" fill="#38bdf8"/>
-            <circle cx="0" cy="0" r="3.4" fill="#e0f7ff"/>
-            <circle cx="-2" cy="-2" r="1.6" fill="#ffffff"/>
+          <g id="petEyeR" transform="translate(85, 60)">
+            <ellipse cx="0" cy="0" rx="6.2" ry="7.6" fill="url(#txEyeGlow)"/>
+            <circle cx="-2" cy="-2.4" r="2" fill="#ffffff"/>
+            <circle cx="2" cy="2.2" r="1" fill="#e0f7ff" opacity="0.85"/>
           </g>
         </g>
 
-        <!-- 摸头开心月牙笑眼（点击时短暂显示） -->
+        <!-- 摸头开心星光弯月笑眼 -->
         <g id="petEyesHappy" style="display:none;">
-          <path d="M45 64 Q51 56 57 64" stroke="#fde68a" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <path d="M71 64 Q77 56 83 64" stroke="#fde68a" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M48 61 Q55 52 62 61" stroke="#7dd3fc" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <path d="M78 61 Q85 52 92 61" stroke="#c084fc" stroke-width="3.2" stroke-linecap="round" fill="none"/>
         </g>
 
-        <!-- 淡淡腮红 + 小猫微笑嘴 -->
-        <ellipse cx="42" cy="72" rx="4" ry="2.1" fill="#fb7185" opacity="0.45"/>
-        <ellipse cx="86" cy="72" rx="4" ry="2.1" fill="#fb7185" opacity="0.45"/>
-        <path d="M60 72 Q64 76 68 72" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-
-        <!-- 精致圆框学术金丝眼镜 -->
-        <circle cx="51" cy="63" r="10.5" stroke="#f5c451" stroke-width="1.5" stroke-opacity="0.82" fill="none"/>
-        <circle cx="77" cy="63" r="10.5" stroke="#f5c451" stroke-width="1.5" stroke-opacity="0.82" fill="none"/>
-        <line x1="61.5" y1="63" x2="66.5" y2="63" stroke="#f5c451" stroke-width="1.5" stroke-opacity="0.82"/>
+        <!-- 面罩底部实时微光心电脉冲线（医疗科研身份标志） -->
+        <path class="pet-ecg" d="M51 73 L61 73 L64 69 L67 76 L70 70 L73 74 L77 73 L89 73" stroke="#34d399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
       </g>
     </svg>
   </div>
