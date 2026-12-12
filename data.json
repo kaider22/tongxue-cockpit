@@ -1,176 +1,176 @@
 {
-  "updatedAt": "2026-12-12 21:27:48",
+  "updatedAt": "2026-12-12 21:29:47",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 4073800,
-    "doctors": 3541038,
-    "students": 532762,
-    "grassroots": 431167,
-    "nsfc": 174856,
+    "total": 4074659,
+    "doctors": 3541691,
+    "students": 532968,
+    "grassroots": 431239,
+    "nsfc": 174926,
     "sent": 0,
-    "ratePerMin": 366,
+    "ratePerMin": 391,
     "etaHours": null,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 814899,
-        "students": 164095,
-        "total": 978994
+        "doctors": 814999,
+        "students": 164176,
+        "total": 979175
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 592770,
-        "students": 96341,
-        "total": 689111
+        "doctors": 592934,
+        "students": 96388,
+        "total": 689322
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 370434,
-        "students": 57914,
-        "total": 428348
+        "doctors": 370503,
+        "students": 57932,
+        "total": 428435
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 230553,
-        "students": 13139,
-        "total": 243692
+        "doctors": 230582,
+        "students": 13142,
+        "total": 243724
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 185423,
-        "students": 9387,
-        "total": 194810
+        "doctors": 185480,
+        "students": 9390,
+        "total": 194870
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 185444,
+        "doctors": 185479,
         "students": 7423,
-        "total": 192867
+        "total": 192902
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 171324,
-        "students": 11899,
-        "total": 183223
+        "doctors": 171372,
+        "students": 11906,
+        "total": 183278
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 95719,
-        "students": 46780,
-        "total": 142499
+        "doctors": 95728,
+        "students": 46786,
+        "total": 142514
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 120868,
-        "students": 17795,
-        "total": 138663
+        "doctors": 120889,
+        "students": 17801,
+        "total": 138690
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 127468,
+        "doctors": 127487,
         "students": 6469,
-        "total": 133937
+        "total": 133956
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 115088,
-        "students": 11170,
-        "total": 126258
+        "doctors": 115101,
+        "students": 11171,
+        "total": 126272
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 91845,
-        "students": 21139,
-        "total": 112984
+        "doctors": 91861,
+        "students": 21145,
+        "total": 113006
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 75852,
-        "students": 5786,
-        "total": 81638
+        "doctors": 75859,
+        "students": 5788,
+        "total": 81647
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 66504,
-        "students": 7164,
-        "total": 73668
+        "doctors": 66528,
+        "students": 7175,
+        "total": 73703
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 61980,
-        "students": 10962,
-        "total": 72942
+        "doctors": 61989,
+        "students": 10965,
+        "total": 72954
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 56778,
-        "students": 12055,
-        "total": 68833
+        "doctors": 56781,
+        "students": 12058,
+        "total": 68839
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 42092,
-        "students": 7666,
-        "total": 49758
+        "doctors": 42099,
+        "students": 7668,
+        "total": 49767
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 35101,
+        "doctors": 35112,
         "students": 4936,
-        "total": 40037
+        "total": 40048
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 31877,
-        "students": 6076,
-        "total": 37953
+        "doctors": 31882,
+        "students": 6079,
+        "total": 37961
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 14891,
-        "students": 4102,
-        "total": 18993
+        "doctors": 14893,
+        "students": 4103,
+        "total": 18996
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 16083,
-        "students": 2907,
-        "total": 18990
+        "doctors": 16084,
+        "students": 2908,
+        "total": 18992
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 12679,
+        "doctors": 12682,
         "students": 2101,
-        "total": 14780
+        "total": 14783
       },
       {
         "key": "my",
         "name": "马来西亚",
         "doctors": 12418,
-        "students": 1583,
-        "total": 14001
+        "students": 1584,
+        "total": 14002
       },
       {
         "key": "vn",
@@ -182,9 +182,9 @@
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 3477,
-        "students": 2439,
-        "total": 5916
+        "doctors": 3478,
+        "students": 2440,
+        "total": 5918
       },
       {
         "key": "ph",
@@ -550,10 +550,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "24×7在线",
-      "k1": "20 PV",
+      "k1": "21 PV",
       "l1": "4 篇同步帖 · 9 UV",
       "k2": "8语(含阿语RTL) · 帖阅读 7 · 线索 0 · auto:11 post:6 zh:2 ar:1",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 20 PV / 9 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 21 PV / 9 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
       "advice": "把 https://med.kaixinstudy.cn/?lang=ar 放进中东群话术、?lang=en 放进 YouTube/X 简介、?lang=zh 放进知乎/B站置顶，形成全网独立站双向导流闭环。"
     }
   ],
@@ -566,18 +566,19 @@
     "web_leads_total": 0,
     "posts_total": 4,
     "latest_post": "MedGemma 2 (26B) Offline Clinical Test: 4 Real Cases & What Actually Broke",
-    "page_views": 20,
+    "page_views": 21,
     "unique_visitors": 9,
     "post_reads": 7,
     "lang_hits": {
       "zh": 2,
       "ar": 1,
       "auto": 11,
-      "post": 6
+      "post": 6,
+      "hospital": 1
     },
-    "stats_updated_at": "2026-12-12 21:26:48",
-    "utc": "2026-12-12T13:27:36Z",
-    "fetchedAt": "2026-12-12 21:27:36"
+    "stats_updated_at": "2026-12-12 21:27:49",
+    "utc": "2026-12-12T13:29:41Z",
+    "fetchedAt": "2026-12-12 21:29:41"
   },
   "egoViral": {
     "capturedAt": "12-12 10:00",
@@ -2083,7 +2084,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-12 21:19:17",
+    "updatedAt": "2026-12-12 21:29:30",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -2091,12 +2092,66 @@
       "url": "https://klow2l3q79.feishu.cn/base/JHNDbVIiwamXvMsCFxucPQR2nOg",
       "baseToken": "JHNDbVIiwamXvMsCFxucPQR2nOg",
       "counts": {
-        "clients": 2,
+        "clients": 8,
         "interactions": 139,
         "orders": 0,
         "suppression": 6
       },
       "recentClients": [
+        {
+          "name": "Guoliang Li (国内三甲医院)",
+          "stage": "新线索",
+          "role": "临床医生/PI",
+          "channel": "ClinicalTrials(国内三甲医院)",
+          "country": "China",
+          "email": "guoliangli@xjtu.edu.cn",
+          "notes": "[NCT07948655 | 样本量:10000] Thyroid Function and Cardiovascular Disease: The Thy-CVD Cohort "
+        },
+        {
+          "name": "Study Director (中东医院)",
+          "stage": "新线索",
+          "role": "临床医生/PI",
+          "channel": "ClinicalTrials(中东医院)",
+          "country": "United Arab Emirates",
+          "email": "contact-us@sanofi.com",
+          "notes": "[NCT00358943 | 样本量:12000] International Collaborative Gaucher Group (ICGG) Gaucher Disease"
+        },
+        {
+          "name": "Scientific Officer (中东医院)",
+          "stage": "新线索",
+          "role": "临床医生/PI",
+          "channel": "ClinicalTrials(中东医院)",
+          "country": "Saudi Arabia",
+          "email": "office@inradnetwork.org",
+          "notes": "[NCT07213700 | 样本量:50000] InRAD Observational Study | 病种:Alzheimer's Disease(AD), Mild Cog"
+        },
+        {
+          "name": "Guoliang Li (国内三甲医院)",
+          "stage": "新线索",
+          "role": "临床医生/PI",
+          "channel": "ClinicalTrials(国内三甲医院)",
+          "country": "China",
+          "email": "guoliangli@xjtu.edu.cn",
+          "notes": "[NCT07939321 | 样本量:50000] Cardiovascular Risk and Outcomes in Patients With Cancer: The TR"
+        },
+        {
+          "name": "Douglas S Hawkins (中东医院)",
+          "stage": "新线索",
+          "role": "临床医生/PI",
+          "channel": "ClinicalTrials(中东医院)",
+          "country": "Saudi Arabia",
+          "email": "oncologyresearch@peds.uab.edu",
+          "notes": "[NCT02402244 | 样本量:75000] Project: Every Child for Younger Patients With Cancer | 病种:Adren"
+        },
+        {
+          "name": "Medtronic Product Surveillance Registry (中东医院)",
+          "stage": "新线索",
+          "role": "临床医生/PI",
+          "channel": "ClinicalTrials(中东医院)",
+          "country": "Saudi Arabia",
+          "email": "rs.productsurveillanceregistry@medtronic.com",
+          "notes": "[NCT01524276 | 样本量:100000] Product Surveillance Registry | 病种:Cardiac Rhythm Disorders, Ur"
+        },
         {
           "name": "GenomeBeans (Bioinformatics SE)",
           "stage": "新线索",
@@ -2646,7 +2701,7 @@
   "processes": [
     {
       "name": "1000万邮箱矿机",
-      "role": "本机+Azure云端双矿机(云+491,446)",
+      "role": "本机+Azure云端双矿机(云+502,290)",
       "alive": true
     },
     {
@@ -2666,8 +2721,8 @@
     }
   ],
   "host": {
-    "cpuPct": 38.7,
-    "memPct": 31.0,
+    "cpuPct": 31.8,
+    "memPct": 30.0,
     "diskFreeGb": 157.4,
     "diskUsedPct": 83.0
   },
