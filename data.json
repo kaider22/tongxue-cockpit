@@ -1,190 +1,190 @@
 {
-  "updatedAt": "2026-12-12 13:53:46",
+  "updatedAt": "2026-12-12 13:59:01",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 3872966,
-    "doctors": 3391386,
-    "students": 481580,
-    "grassroots": 421506,
-    "nsfc": 152513,
+    "total": 3879357,
+    "doctors": 3396576,
+    "students": 482781,
+    "grassroots": 421661,
+    "nsfc": 153532,
     "sent": 0,
-    "ratePerMin": 1122,
+    "ratePerMin": 1112,
     "etaHours": null,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 775209,
-        "students": 145907,
-        "total": 921116
+        "doctors": 776963,
+        "students": 146317,
+        "total": 923280
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 567020,
-        "students": 85574,
-        "total": 652594
+        "doctors": 567607,
+        "students": 85758,
+        "total": 653365
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 356034,
-        "students": 52557,
-        "total": 408591
+        "doctors": 356570,
+        "students": 52777,
+        "total": 409347
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 221636,
-        "students": 12335,
-        "total": 233971
+        "doctors": 221987,
+        "students": 12351,
+        "total": 234338
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 178893,
-        "students": 8328,
-        "total": 187221
+        "doctors": 179097,
+        "students": 8363,
+        "total": 187460
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 179741,
-        "students": 6898,
-        "total": 186639
+        "doctors": 179928,
+        "students": 6903,
+        "total": 186831
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 164586,
-        "students": 10734,
-        "total": 175320
+        "doctors": 164696,
+        "students": 10757,
+        "total": 175453
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 92097,
-        "students": 44665,
-        "total": 136762
+        "doctors": 92222,
+        "students": 44723,
+        "total": 136945
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 116851,
-        "students": 16486,
-        "total": 133337
+        "doctors": 116914,
+        "students": 16506,
+        "total": 133420
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 120446,
-        "students": 5911,
-        "total": 126357
+        "doctors": 120784,
+        "students": 5936,
+        "total": 126720
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 109618,
-        "students": 10673,
-        "total": 120291
+        "doctors": 109801,
+        "students": 10680,
+        "total": 120481
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 87350,
-        "students": 18828,
-        "total": 106178
+        "doctors": 87511,
+        "students": 18892,
+        "total": 106403
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 73489,
-        "students": 5177,
-        "total": 78666
+        "doctors": 73546,
+        "students": 5182,
+        "total": 78728
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 60497,
-        "students": 10076,
-        "total": 70573
+        "doctors": 60538,
+        "students": 10088,
+        "total": 70626
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 64152,
-        "students": 6404,
-        "total": 70556
+        "doctors": 64198,
+        "students": 6427,
+        "total": 70625
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 53955,
-        "students": 10784,
-        "total": 64739
+        "doctors": 54097,
+        "students": 10817,
+        "total": 64914
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 40717,
-        "students": 6982,
-        "total": 47699
+        "doctors": 40741,
+        "students": 7001,
+        "total": 47742
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 32956,
-        "students": 4378,
-        "total": 37334
+        "doctors": 33105,
+        "students": 4395,
+        "total": 37500
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 30024,
-        "students": 5652,
-        "total": 35676
+        "doctors": 30069,
+        "students": 5656,
+        "total": 35725
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 14506,
-        "students": 3907,
-        "total": 18413
+        "doctors": 14517,
+        "students": 3910,
+        "total": 18427
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 15386,
+        "doctors": 15410,
         "students": 2537,
-        "total": 17923
+        "total": 17947
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 11999,
-        "students": 1927,
-        "total": 13926
+        "doctors": 12035,
+        "students": 1936,
+        "total": 13971
       },
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 12066,
-        "students": 1412,
-        "total": 13478
+        "doctors": 12067,
+        "students": 1418,
+        "total": 13485
       },
       {
         "key": "vn",
         "name": "越南",
-        "doctors": 5754,
+        "doctors": 5764,
         "students": 879,
-        "total": 6633
+        "total": 6643
       },
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 2993,
-        "students": 2122,
-        "total": 5115
+        "doctors": 2998,
+        "students": 2125,
+        "total": 5123
       },
       {
         "key": "ph",
@@ -453,12 +453,12 @@
       "name": "B站",
       "region": "国内",
       "account": "UP主第5天",
-      "state": "待修分区",
+      "state": "已修分区",
       "k1": "187",
       "l1": "总播放",
-      "k2": "4已发/4草稿 · 0粉 · 3赞2藏 · 核查12-12 13:34",
-      "diagnosis": "官方显示「流量正常未限流」；低播主因是《真实论文解剖室》等2条被误投进「科技·软件应用」分区(tid=230)+标签含「终极版/1080P」+首条标题带「抖音/样片」拉偏人群。",
-      "advice": "立刻把2条误投视频改回「知识·科学科普/校园学习」分区、清掉「终极版/1080P」标签并改掉首条「抖音/样片」标题，同时发同名专栏撬动搜索。"
+      "k2": "4已发(全切知识区)/4草稿 · 0粉 · 3赞2藏 · 更新12-12 13:34",
+      "diagnosis": "已完成全面止血修复：4条视频全部从误投的「人工智能」分区切回「知识」(human_type2=1010)，清零「终极版/1080P/抖音/样片」等废词，首条已改干净标题待审核。",
+      "advice": "观察48小时「知识」分区重推后的曝光与封标点击变化；同步发布同名文献专栏（当前0篇）并在下支视频前3秒强化冲突留存。"
     },
     {
       "id": "channels",
@@ -489,12 +489,12 @@
       "name": "知乎",
       "region": "国内",
       "account": "Lv1 (创作分111)",
-      "state": "待打靶点",
+      "state": "2草稿待审",
       "k1": "0",
       "l1": "关注者",
-      "k2": "2回答/1文章 · 0粉0赞 · 核查12-12 13:34",
-      "diagnosis": "话题实测：SCI(11亿)/国自然(3.4亿)/临床研究(4893万)/医学科研(2059万)/人工智能与医疗(189万)体量最大；「病例报告」仅1.1万勿单押。",
-      "advice": "主攻「SCI(11亿)+国自然(3.4亿)+临床研究(4893万)+医学科研(2059万)」4大靶点，优先答《医学SCI怎么投》(6189观)与《AI医生会取代医生吗》(11.2万观)。"
+      "k2": "2回答/1文章/2高热草稿待审 · 更新12-12 13:34",
+      "diagnosis": "首批2篇高流量合规长回答草稿已落盘（瞄准11.2万观《AI医生会取代医生吗》与6189观《医学SCI怎么投》），锁定SCI(11亿)/国自然(3.4亿)/临床研究(4893万)/医学科研(2059万)大盘。",
+      "advice": "待老板审阅《知乎首批高流量回答草稿_20261212.md》后录入知乎草稿箱；后续按周更3篇覆盖国自然函评与专病库实测。"
     },
     {
       "id": "youtube",
@@ -1578,7 +1578,7 @@
     }
   },
   "cnAssetsAudit": {
-    "updatedAt": "2026-12-12 13:35",
+    "updatedAt": "2026-12-12 13:57",
     "source": "国内6平台运营总监 ego-browser 后台实测核查",
     "summary": {
       "publishedTotal": 25,
@@ -1693,7 +1693,7 @@
             "duration": "03:43",
             "title": "拿真实见刊 PubMed 论文逐行解剖：医学生 0 基础发 SCI，审稿人看哪 4 处？",
             "plays": 13,
-            "category": "科技·软件应用(tid=230,错误)",
+            "category": "知识(human_type2=1010,已修复)",
             "ctrStar": 2.6,
             "bounce3s": "38.5%",
             "avgPct": "19.4%"
@@ -1705,7 +1705,7 @@
             "title": "全球6.35亿人中招！弯腰坐着时，你的腰椎正扛着8倍压强",
             "plays": 13,
             "likes": 2,
-            "category": "科技·软件应用(tid=230,错误)"
+            "category": "知识(human_type2=1010,已修复)"
           },
           {
             "bvid": "BV16FCezpERj",
@@ -1715,6 +1715,7 @@
             "plays": 85,
             "likes": 1,
             "saves": 2,
+            "category": "知识(human_type2=1010,已修复)",
             "ctrStar": 3.9,
             "bounce3s": "40%"
           },
@@ -1722,13 +1723,13 @@
             "bvid": "BV1t7C8zsEv2",
             "time": "2026-12-08 21:10",
             "duration": "00:29",
-            "title": "抖音医疗科研_CART细胞高级感样片",
+            "title": "一针上百万的CAR-T细胞如何精准猎杀癌细胞？3D医学科普",
             "plays": 76,
-            "issue": "含竞品词「抖音」与「样片」"
+            "category": "知识(human_type2=1010,已修复·改名审核中)"
           }
         ],
-        "diagnosis": "官方显示「流量正常未限流」；低播主因是《真实论文解剖室》等2条被误投进「科技·软件应用」分区(tid=230)+标签含「终极版/1080P」+首条标题带「抖音/样片」拉偏人群。",
-        "advice": "立刻把2条误投视频改回「知识·科学科普/校园学习」分区、清掉「终极版/1080P」标签并改掉首条「抖音/样片」标题，同时发同名专栏撬动搜索。"
+        "diagnosis": "已完成全面止血修复：4条视频全部从误投的「人工智能」分区切回「知识」(human_type2=1010)，清零「终极版/1080P/抖音/样片」等废词，首条已改干净标题待审核。",
+        "advice": "观察48小时「知识」分区重推后的曝光与封标点击变化；同步发布同名文献专栏（当前0篇）并在下支视频前3秒强化冲突留存。"
       },
       "wechat_oa": {
         "published": 2,
@@ -1849,8 +1850,8 @@
             "fit": "流量过小，勿单押，须挂SCI/医学科研大话题"
           }
         ],
-        "diagnosis": "话题实测：SCI(11亿)/国自然(3.4亿)/临床研究(4893万)/医学科研(2059万)/人工智能与医疗(189万)体量最大；「病例报告」仅1.1万勿单押。",
-        "advice": "主攻「SCI(11亿)+国自然(3.4亿)+临床研究(4893万)+医学科研(2059万)」4大靶点，优先答《医学SCI怎么投》(6189观)与《AI医生会取代医生吗》(11.2万观)。"
+        "diagnosis": "首批2篇高流量合规长回答草稿已落盘（瞄准11.2万观《AI医生会取代医生吗》与6189观《医学SCI怎么投》），锁定SCI(11亿)/国自然(3.4亿)/临床研究(4893万)/医学科研(2059万)大盘。",
+        "advice": "待老板审阅《知乎首批高流量回答草稿_20261212.md》后录入知乎草稿箱；后续按周更3篇覆盖国自然函评与专病库实测。"
       }
     }
   },
@@ -2076,10 +2077,10 @@
     }
   ],
   "host": {
-    "cpuPct": 33.5,
-    "memPct": 67.0,
-    "diskFreeGb": 162.6,
-    "diskUsedPct": 82.5
+    "cpuPct": 25.8,
+    "memPct": 59.0,
+    "diskFreeGb": 167.7,
+    "diskUsedPct": 81.9
   },
   "jobs": [
     {
