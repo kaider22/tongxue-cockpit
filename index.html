@@ -767,12 +767,12 @@
 <template id="petTpl">
 <!-- ===== 仝学专属 AI 数字伙伴：仝小博 2.0（蓝紫莫比乌斯品牌美学 · 眼球追踪 · 心电脉动 · 互动摸头） ===== -->
 <div class="pet-dock" id="petDock">
-  <div class="pet-bubble" id="petBubble">
-    <div class="pet-bubble-hd">
-      <span>✦ 仝小博 · AI 伴侣</span>
-      <span class="ph-link" style="font-size:10px;" onclick="switchTab('office')">进办公室 →</span>
+  <div class="pet-bubble" id="petBubble" style="width:100%;padding:7px 9px;">
+    <div class="pet-bubble-hd" style="margin-bottom:2px;gap:4px;">
+      <span style="white-space:nowrap;">✦ 仝小博</span>
+      <span class="ph-link" style="font-size:10px;white-space:nowrap;" onclick="switchTab('office')">办公室 →</span>
     </div>
-    <div id="petSay" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">8 位数字员工全员在岗，随时为您护航临床科研～</div>
+    <div id="petSay" style="font-size:11px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">8 位数字员工全员在岗</div>
   </div>
   <div class="pet-avatar" id="petAvatar" title="点击互动 · 与仝小博打招呼">
     <svg viewBox="0 0 140 156" width="100%" height="100%" fill="none">
@@ -1197,11 +1197,11 @@ function getPetLines() {
   const alive = procs.filter(p => p.alive).length;
   const topAdv = (DATA.aiAdvice || [])[0];
   return [
-    `全球医学文献索引实时同步中！已收录 ${fmt(crm.total)} 位临床学者，云端增量索引 ${fmt(az.cloudRows || 0)} 条！`,
-    `海外云端 ${az.servicesAlive || 7}/${az.servicesTotal || 7} 核心服务全绿在线，多节点算力协同稳定运行！`,
-    `全球 8 语学术门户累计 ${fmt(wp.page_views || 0)} PV，临床合作洞察已收录 ${fmt(lh.totalArchived || 0)} 项在研临床项目！`,
-    `医院院内离线专病库 4 科影像盲测全中、37.75 秒病历结构化入库，原始数据 100% 留驻院内！`,
-    topAdv ? `今日重点推进：【${topAdv.area}】${topAdv.title}！` : `系统 ${alive}/${procs.length} 核心模块稳定在线，随时待命～`,
+    `已索引 ${fmtW(crm.total)} 学者，实时 +${fmt(crm.ratePerMin || 0)}/分`,
+    `云端 ${az.servicesAlive || 7}/${az.servicesTotal || 7} 在线，8 员工全勤`,
+    `8 语官网 ${fmt(wp.page_views || 0)} PV，在研 ${fmt(lh.totalArchived || 0)} 项`,
+    `专病库 4/4 盲测 · 数据零出院`,
+    `点击「办公室」看全员实况`,
   ];
 }
 function nextPetLine() {
@@ -1752,9 +1752,9 @@ function deskAnimSvg(kind) {
       <line x1="28" y1="27" x2="68" y2="27" stroke="#38bdf8" stroke-opacity="0.6"/>
       <line x1="31" y1="18" x2="65" y2="18" stroke="#38bdf8" stroke-opacity="0.4"/>
       <line x1="31" y1="36" x2="65" y2="36" stroke="#38bdf8" stroke-opacity="0.4"/>
-      <g class="anim-lang-1"><rect x="80" y="7" width="28" height="15" rx="7" fill="rgba(56,189,248,0.22)" stroke="#38bdf8"/><text x="94" y="17" text-anchor="middle" fill="#e0f7ff" font-size="8.5" font-weight="600">EN</text></g>
-      <g class="anim-lang-2"><rect x="114" y="16" width="32" height="15" rx="7" fill="rgba(168,85,247,0.24)" stroke="#a855f7"/><text x="130" y="26" text-anchor="middle" fill="#f3e8ff" font-size="8.5" font-weight="600">العربية</text></g>
-      <g class="anim-lang-3"><rect x="84" y="31" width="32" height="15" rx="7" fill="rgba(52,211,153,0.22)" stroke="#34d399"/><text x="100" y="41" text-anchor="middle" fill="#d1fae5" font-size="8.5" font-weight="600">中文</text></g>
+      <g class="anim-lang-1"><rect x="80" y="7" width="28" height="15" rx="7" fill="rgba(2,132,199,0.85)" stroke="#38bdf8"/><text x="94" y="17" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="600">EN</text></g>
+      <g class="anim-lang-2"><rect x="114" y="16" width="32" height="15" rx="7" fill="rgba(124,58,237,0.85)" stroke="#a855f7"/><text x="130" y="26" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="600">العربية</text></g>
+      <g class="anim-lang-3"><rect x="84" y="31" width="32" height="15" rx="7" fill="rgba(5,150,105,0.85)" stroke="#34d399"/><text x="100" y="41" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="600">中文</text></g>
     </svg>`;
   }
   if (kind === "chat") {
