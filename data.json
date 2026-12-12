@@ -1,176 +1,176 @@
 {
-  "updatedAt": "2026-12-12 21:58:42",
+  "updatedAt": "2026-12-12 21:59:30",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 4089154,
-    "doctors": 3552676,
-    "students": 536478,
-    "grassroots": 432034,
-    "nsfc": 176104,
+    "total": 4089449,
+    "doctors": 3552909,
+    "students": 536540,
+    "grassroots": 432055,
+    "nsfc": 176112,
     "sent": 0,
-    "ratePerMin": 920,
-    "etaHours": null,
+    "ratePerMin": 282,
+    "etaHours": 349.3,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 817166,
-        "students": 165162,
-        "total": 982328
+        "doctors": 817206,
+        "students": 165183,
+        "total": 982389
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 594841,
-        "students": 97184,
-        "total": 692025
+        "doctors": 594893,
+        "students": 97194,
+        "total": 692087
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 371600,
-        "students": 58332,
-        "total": 429932
+        "doctors": 371627,
+        "students": 58335,
+        "total": 429962
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 231275,
+        "doctors": 231285,
         "students": 13206,
-        "total": 244481
+        "total": 244491
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 186183,
-        "students": 9464,
-        "total": 195647
+        "doctors": 186195,
+        "students": 9466,
+        "total": 195661
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 185942,
-        "students": 7454,
-        "total": 193396
+        "doctors": 185960,
+        "students": 7455,
+        "total": 193415
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 171744,
-        "students": 11978,
-        "total": 183722
+        "doctors": 171756,
+        "students": 11983,
+        "total": 183739
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 95988,
-        "students": 46943,
-        "total": 142931
+        "doctors": 95993,
+        "students": 46947,
+        "total": 142940
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 121273,
-        "students": 17886,
-        "total": 139159
+        "doctors": 121276,
+        "students": 17888,
+        "total": 139164
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 128091,
+        "doctors": 128103,
         "students": 6512,
-        "total": 134603
+        "total": 134615
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 115545,
-        "students": 11210,
-        "total": 126755
+        "doctors": 115547,
+        "students": 11211,
+        "total": 126758
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 92301,
-        "students": 21322,
-        "total": 113623
+        "doctors": 92308,
+        "students": 21324,
+        "total": 113632
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 76015,
-        "students": 5844,
-        "total": 81859
+        "doctors": 76028,
+        "students": 5847,
+        "total": 81875
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 66703,
+        "doctors": 66707,
         "students": 7227,
-        "total": 73930
+        "total": 73934
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 62090,
+        "doctors": 62093,
         "students": 10996,
-        "total": 73086
+        "total": 73089
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 57018,
-        "students": 12140,
-        "total": 69158
+        "doctors": 57019,
+        "students": 12146,
+        "total": 69165
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 42216,
+        "doctors": 42220,
         "students": 7721,
-        "total": 49937
+        "total": 49941
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 35363,
+        "doctors": 35364,
         "students": 4985,
-        "total": 40348
+        "total": 40349
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 32032,
-        "students": 6140,
-        "total": 38172
+        "doctors": 32033,
+        "students": 6141,
+        "total": 38174
       },
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 14952,
+        "doctors": 14953,
         "students": 4143,
-        "total": 19095
+        "total": 19096
       },
       {
         "key": "th",
         "name": "泰国",
-        "doctors": 16130,
+        "doctors": 16132,
         "students": 2948,
-        "total": 19078
+        "total": 19080
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 12719,
+        "doctors": 12721,
         "students": 2120,
-        "total": 14839
+        "total": 14841
       },
       {
         "key": "my",
         "name": "马来西亚",
         "doctors": 12490,
-        "students": 1626,
-        "total": 14116
+        "students": 1627,
+        "total": 14117
       },
       {
         "key": "vn",
@@ -182,9 +182,9 @@
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 3498,
+        "doctors": 3499,
         "students": 2492,
-        "total": 5990
+        "total": 5991
       },
       {
         "key": "ph",
@@ -595,8 +595,8 @@
       "pt": 3
     },
     "stats_updated_at": "2026-12-12 21:56:22",
-    "utc": "2026-12-12T13:58:28Z",
-    "fetchedAt": "2026-12-12 21:58:28"
+    "utc": "2026-12-12T13:59:14Z",
+    "fetchedAt": "2026-12-12 21:59:14"
   },
   "azureCloud": {
     "updatedAt": "2026-12-12 21:53:15",
@@ -927,11 +927,11 @@
     {
       "id": "mac",
       "name": "③ 老板主力 Mac 轻载指挥台",
-      "badge": "轻载在线 · 内存 42%",
+      "badge": "轻载在线 · 内存 45%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 51.5% · 硬盘余 157.2G",
+      "spec": "便携决策终端 · CPU 53.1% · 硬盘余 157.3G",
       "telemetry": "当前 5/5 引擎在线 · 明日接入 Windows 后卸载重 IO 任务",
-      "pct": 58.0,
+      "pct": 55.0,
       "role": "全局指挥 + 登录态把关 + 最终拍板",
       "tasks": [
         "Antigravity 1+3 四会话总控指挥（主管 / 素材工厂 / 国内6平台 / 海外4平台）",
@@ -3377,9 +3377,9 @@
     }
   ],
   "host": {
-    "cpuPct": 51.5,
-    "memPct": 42.0,
-    "diskFreeGb": 157.2,
+    "cpuPct": 53.1,
+    "memPct": 45.0,
+    "diskFreeGb": 157.3,
     "diskUsedPct": 83.0
   },
   "jobs": [
