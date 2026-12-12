@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-12 13:04:28",
+  "updatedAt": "2026-12-12 13:04:53",
   "aiEngine": "本机 Ollama · qwen2.5:14b（0 反重力消耗）",
   "emailCrm": {
-    "total": 3837356,
-    "doctors": 3365272,
-    "students": 472084,
-    "grassroots": 419877,
+    "total": 3837608,
+    "doctors": 3365485,
+    "students": 472123,
+    "grassroots": 419891,
     "nsfc": 148793,
     "sent": 0,
-    "ratePerMin": 330,
-    "etaHours": null,
+    "ratePerMin": 427,
+    "etaHours": 45.4,
     "byCountry": [
       {
         "key": "cn",
@@ -1792,8 +1792,8 @@
     }
   ],
   "host": {
-    "cpuPct": 50.3,
-    "memPct": 97.0,
+    "cpuPct": 45.0,
+    "memPct": 94.2,
     "diskFreeGb": 157.3,
     "diskUsedPct": 83.0
   },
