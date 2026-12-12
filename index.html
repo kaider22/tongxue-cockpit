@@ -158,15 +158,15 @@
   .brand-sub { font-size: 11px; color: var(--cyan); letter-spacing: 0.06em; opacity: 0.92; white-space: nowrap; }
 
   nav.nav-pill {
-    display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px;
+    display: flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px;
     background: var(--pill-bg); border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 var(--highlight);
+    box-shadow: inset 0 1px 0 var(--highlight); overflow-x: auto; max-width: 100%;
   }
   .nav-btn {
-    display: inline-flex; align-items: center; gap: 6px;
+    display: inline-flex; align-items: center; gap: 5px;
     border: 1px solid transparent; background: transparent; color: var(--text-2);
-    font-family: inherit; font-size: 13px; font-weight: 500;
-    padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    font-family: inherit; font-size: 12.5px; font-weight: 500;
+    padding: 6px 10px; border-radius: 999px; cursor: pointer;
     transition: all 0.22s var(--ease-spring); white-space: nowrap;
   }
   .nav-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.78; }
@@ -818,6 +818,14 @@
         <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
         架构
       </button>
+      <button class="nav-btn" data-tab="plan" onclick="switchTab('plan')">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        计划交付
+      </button>
+      <button class="nav-btn" data-tab="resources" onclick="switchTab('resources')">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+        生产资料
+      </button>
     </nav>
 
     <div class="top-right">
@@ -1136,6 +1144,8 @@ let DATA = null;
 let TAB = new URLSearchParams(location.search).get("tab") || "overview";
 let BUILT_TAB = null;
 let SELECTED_STAFF = "indexer";
+let PLAN_FILTER = "all";
+function setPlanFilter(f) { PLAN_FILTER = f; if (DATA) renderSubView(DATA); }
 const RATE_HISTORY = [];
 const NUM_STATE = {};
 
@@ -2330,6 +2340,191 @@ function renderSubView(d) {
               <div class="ph"><span class="ph-title">移动指挥端遥测</span><span class="tag emerald">轻载运行</span></div>
               <div class="rings" style="padding:14px 0;">${ringSvg(host.cpuPct,`${Math.round(host.cpuPct||0)}%`,"CPU","var(--cyan)")}${ringSvg(host.memPct,`${Math.round(host.memPct||0)}%`,"内存","var(--indigo)")}${ringSvg(host.diskUsedPct||65,`${host.diskFreeGb?Math.round(host.diskFreeGb):"--"}G`,"硬盘余","var(--emerald)")}</div>
               <div style="font-size:11.5px;color:var(--muted);text-align:center;">海外云内存 ${az.memUsedMb||750}/${az.memTotalMb||7880}MB · 盘余 ${az.disk||"24G"}</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+
+  /* ===== TAB 9: 计划与交付中心（全工作室已完成战果 · 进行中任务 · 明日/本周排期 · 工单流水线） ===== */
+  } else if (TAB === "plan") {
+    const pd = d.planDeliverables || {};
+    const sum = pd.summary || {};
+    const allItems = pd.items || [];
+    const jobs = pd.jobs || d.jobs || [];
+    const filtered = PLAN_FILTER === "all" ? allItems : allItems.filter(x => x.cat === PLAN_FILTER);
+    const catMeta = {
+      completed: { lbl: "已完成", cls: "emerald" },
+      active:    { lbl: "进行中", cls: "cyan" },
+      planned:   { lbl: "待办排期", cls: "gold" },
+      deadline:  { lbl: "到期节点", cls: "rose" },
+    };
+    root.innerHTML = `
+      <div class="subview">
+        <div class="sub-hd">
+          <div class="sub-hd-l">
+            <span class="ph-title" style="font-size:20px;">工作计划与已完成交付总览</span>
+            ${ownerBadge("总控调度官 · 全域协同", "TX-01")}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${[["all","全部"],["completed","✅ 已完成"],["active","⚡ 进行中"],["planned","📅 明日/本周计划"],["deadline","⏰ 到期日历"]].map(([k,lbl]) =>
+              `<button class="chip-btn ${PLAN_FILTER===k?'active':''}" onclick="setPlanFilter('${k}')">${lbl}</button>`
+            ).join("")}
+          </div>
+        </div>
+        <div class="subview-body">
+          <div class="kpi-strip stagger" style="--i:0">
+            <div class="glass kpi-mini"><div class="km-lbl">本轮已完成里程碑</div><div class="km-val num" style="color:var(--emerald);">${sum.completed||0} 项</div><div class="km-sub">全量通过发布前自检</div></div>
+            <div class="glass kpi-mini"><div class="km-lbl">后台持续运转中</div><div class="km-val num" style="color:var(--cyan);">${sum.active||0} 条</div><div class="km-sub">邮件 / 归档 / 学者索引</div></div>
+            <div class="glass kpi-mini"><div class="km-lbl">明日 / 本周核心计划</div><div class="km-val num" style="color:var(--gold);">${sum.planned||0} 项</div><div class="km-sub">Windows 接入 + 专职学习专员</div></div>
+            <div class="glass kpi-mini"><div class="km-lbl">内容生产工单闭环</div><div class="km-val num">${sum.jobsDone||0} / ${sum.jobsTotal||jobs.length}</div><div class="km-sub">到期提醒节点 ${sum.deadlines||0} 项</div></div>
+          </div>
+
+          <div class="grid-2" style="grid-template-columns:1.35fr 0.95fr;align-items:start;">
+            <div class="glass panel stagger" style="--i:1">
+              <div class="ph"><span class="ph-title">战略计划与交付追踪（${filtered.length} 项）</span><span class="tag cyan">实时同步中台</span></div>
+              <div style="display:flex;flex-direction:column;gap:9px;margin-top:6px;">
+                ${filtered.map(it => {
+                  const m = catMeta[it.cat] || { lbl: it.cat, cls: "cyan" };
+                  return `
+                    <div style="padding:11px 14px;border-radius:10px;background:var(--subcard);border:1px solid var(--border-sub);display:flex;flex-direction:column;gap:5px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                          <span class="tag ${m.cls}">${m.lbl}</span>
+                          <span style="font-size:11.5px;color:var(--muted);" class="num">${it.date}</span>
+                          <strong style="font-size:14px;color:var(--text-strong);">${it.title}</strong>
+                        </div>
+                        <span class="tag" style="background:rgba(56,189,248,0.1);color:var(--cyan);">${it.metric||it.area}</span>
+                      </div>
+                      <div style="font-size:12.5px;color:var(--text-2);line-height:1.5;">${it.detail}</div>
+                      <div style="font-size:11px;color:var(--muted);">归口：${it.owner} · 模块：${it.area}</div>
+                    </div>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="glass panel stagger" style="--i:2">
+              <div class="ph"><span class="ph-title">内容工单流水线（JOB 实时台账）</span><span class="tag emerald">${jobs.length} 单</span></div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+                ${jobs.map(j => {
+                  const st = j.status || "";
+                  const isOk = st.includes("公开") || st.includes("完成") || st.includes("草稿");
+                  const isStop = st.includes("叫停") || st.includes("放弃");
+                  return `
+                    <div style="padding:10px 12px;border-radius:9px;background:var(--subcard);border:1px solid var(--border-sub);">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+                        <strong style="font-size:13px;color:var(--text-strong);">${j.id||""} · ${j.platform||j.channel||""}</strong>
+                        <span class="tag ${isStop?'rose':isOk?'emerald':'gold'}">${st||"推进中"}</span>
+                      </div>
+                      <div style="font-size:12px;color:var(--text-2);line-height:1.45;">${j.title||j.desc||""}</div>
+                    </div>`;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+
+  /* ===== TAB 10: 全量生产资料统一调度中心（主机 · 云盘 · 域名 · Flow/API 弹药 · 算力阶梯 · 心跳监工） ===== */
+  } else if (TAB === "resources") {
+    const pa = d.productionAssets || {};
+    const sum = pa.summary || {};
+    const hosts = pa.hosts || [], flow = pa.flowPool || [], stor = pa.storage || [], doms = pa.domains || [], tiers = pa.computeTiers || [];
+    const wd = d.watchdog || {};
+    const wdOk = (wd.overall_health || "HEALTHY") === "HEALTHY";
+    root.innerHTML = `
+      <div class="subview">
+        <div class="sub-hd">
+          <div class="sub-hd-l">
+            <span class="ph-title" style="font-size:20px;">全量生产资料总账与统一调度</span>
+            ${ownerBadge("生产资料总管家", "TX-01 / TX-07 / TX-09")}
+          </div>
+          <span class="tag ${wdOk?'emerald':'gold'}">零算力总监工：${wd.overall_health||"HEALTHY"} · 0 AI Token</span>
+        </div>
+        <div class="subview-body">
+          <div class="kpi-strip stagger" style="--i:0">
+            <div class="glass kpi-mini"><div class="km-lbl">计算主机节点</div><div class="km-val num">${sum.nodesOnline||2} / ${sum.nodesTotal||3}</div><div class="km-sub">另 1 隔离节点物理保护</div></div>
+            <div class="glass kpi-mini"><div class="km-lbl">视觉创作月度弹药池</div><div class="km-val num" style="color:var(--emerald);">${fmt(sum.flowCreditsAvail||33827)} 点</div><div class="km-sub">月刷新 ~${fmt(sum.flowMonthlyPool||51000)} 点 · 无损配乐无限</div></div>
+            <div class="glass kpi-mini"><div class="km-lbl">云端 30TB 冷备空间</div><div class="km-val num" style="color:var(--cyan);">${sum.gdriveUsedGb||19.3} GB</div><div class="km-sub">总额度 30,720 GB（余 99.9%）</div></div>
+            <div class="glass kpi-mini"><div class="km-lbl">官网频道与数字员工</div><div class="km-val num">${sum.portalChannels||4} 频道 · ${sum.staffTotal||9} 员</div><div class="km-sub">全站 8 语 + 5 大免费科研工具</div></div>
+          </div>
+
+          <div class="ph" style="margin-bottom:8px;"><span class="ph-title" style="font-size:15px;">一、计算终端与云服务器集群（3 活跃 + 1 物理隔离）</span></div>
+          <div class="grid-4" style="margin-bottom:14px;">
+            ${hosts.map((h,i) => `
+              <div class="glass glass-hover soc-card stagger" style="--i:${i+1};padding:13px 15px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="font-size:14.5px;color:var(--text-strong);">${h.name}</strong>
+                  <span class="tag ${h.status==='online'?'emerald':h.status==='pending'?'gold':'cyan'}">${h.badge}</span>
+                </div>
+                <div style="font-size:11.5px;color:var(--cyan);" class="num">${h.spec}</div>
+                <div style="font-size:12px;color:var(--text-2);line-height:1.45;">${h.role}</div>
+                <div style="font-size:11px;color:var(--muted);padding-top:4px;border-top:1px solid var(--border-sub);">规则：${h.rule}</div>
+              </div>`).join("")}
+          </div>
+
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="glass panel stagger" style="--i:5">
+              <div class="ph"><span class="ph-title">二、视觉 / 配乐 / API 串行弹药池（严禁并发）</span><span class="tag emerald">素材部独占</span></div>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px;">
+                ${flow.map(f => {
+                  const pct = Math.min(100, Math.round((f.avail / Math.max(1, f.monthly)) * 100));
+                  return `
+                    <div style="padding:11px 13px;border-radius:9px;background:var(--subcard);border:1px solid var(--border-sub);">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <div><strong style="font-size:13.5px;color:var(--text-strong);">${f.label}</strong> <span style="font-size:11.5px;color:var(--muted);">${f.account}</span></div>
+                        <span class="tag ${f.tone}">${f.order}</span>
+                      </div>
+                      <div style="display:flex;justify-content:space-between;font-size:12px;margin:6px 0 4px;" class="num">
+                        <span style="color:var(--text-strong);font-weight:600;">余 ${fmt(f.avail)} / ${fmt(f.monthly)} 点 (${pct}%)</span>
+                        <span style="color:var(--muted);">重置：${f.reset}</span>
+                      </div>
+                      <div class="pm-bar"><div class="pm-fill" style="width:${pct}%;"></div></div>
+                      <div style="font-size:11.5px;color:var(--text-2);margin-top:6px;">${f.perks}</div>
+                    </div>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="glass panel stagger" style="--i:6">
+              <div class="ph"><span class="ph-title">三、热 / 温 / 冷 4 层云端存储与容灾仓</span><span class="tag cyan">每日 03:30 热备</span></div>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px;">
+                ${stor.map(s => `
+                  <div style="padding:11px 13px;border-radius:9px;background:var(--subcard);border:1px solid var(--border-sub);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <strong style="font-size:13.5px;color:var(--text-strong);">${s.tier} · ${s.name}</strong>
+                      <span class="tag cyan">${s.used}</span>
+                    </div>
+                    <div style="font-size:11.5px;color:var(--muted);margin:4px 0;">容量：${s.cap}</div>
+                    <div class="pm-bar"><div class="pm-fill" style="width:${Math.max(3, s.pct||1)}%;"></div></div>
+                    <div style="font-size:11.5px;color:var(--text-2);margin-top:5px;">${s.role}</div>
+                  </div>`).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass panel stagger" style="--i:7">
+              <div class="ph"><span class="ph-title">四、域名、官网 4 频道与双端大屏入口</span><span class="tag emerald">全站 HTTPS</span></div>
+              ${doms.map(dm => `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-sub);">
+                  <div>
+                    <div style="font-size:13px;font-weight:500;color:var(--text-strong);">${dm.name}</div>
+                    <div style="font-size:11.5px;color:var(--muted);">${dm.detail}</div>
+                  </div>
+                  <a href="${dm.url}" target="_blank" rel="noopener" class="tag emerald" style="text-decoration:none;white-space:nowrap;">${dm.status} ↗</a>
+                </div>`).join("")}
+            </div>
+
+            <div class="glass panel stagger" style="--i:8">
+              <div class="ph"><span class="ph-title">五、四层零浪费算力阶梯（T0 → T3）</span><span class="tag gold">好钢用在刀刃</span></div>
+              ${tiers.map(t => `
+                <div style="padding:9px 0;border-bottom:1px solid var(--border-sub);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="font-size:13px;color:var(--text-strong);">${t.tier}</strong>
+                    <span class="tag cyan">${t.cost}</span>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--text-2);margin-top:3px;">${t.usage}</div>
+                </div>`).join("")}
             </div>
           </div>
         </div>
