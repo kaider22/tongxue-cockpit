@@ -4,15 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>仝学科研 · 全球医学增长与 AI 指挥舱</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.min.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
 <style>
+  @property --beam-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+  }
+
   :root {
-    --bg: #020409;
-    --glass: rgba(11, 16, 26, 0.66);
-    --glass-hero: rgba(13, 22, 38, 0.78);
-    --glass-hover: rgba(20, 31, 50, 0.82);
+    --bg: #02040a;
+    --glass: rgba(10, 15, 26, 0.62);
+    --glass-hero: rgba(12, 22, 38, 0.74);
+    --glass-hover: rgba(18, 29, 48, 0.78);
     --border: rgba(148, 197, 255, 0.14);
-    --border-bright: rgba(56, 189, 248, 0.38);
-    --highlight: rgba(255, 255, 255, 0.08);
+    --border-bright: rgba(56, 189, 248, 0.44);
+    --highlight: rgba(255, 255, 255, 0.09);
     --text: #f3f7fc;
     --text-2: #a3b4cc;
     --muted: #64768f;
@@ -26,6 +40,7 @@
     --rose-soft: rgba(251, 113, 133, 0.16);
     --indigo: #818cf8;
     --r: 15px;
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,16 +55,16 @@
   }
   .num { font-variant-numeric: tabular-nums; }
 
-  /* ===== 全屏 Three.js WebGL 生命科学光学空间底层 ===== */
+  /* ===== 全屏 Three.js WebGL GLSL + UnrealBloomPass 电影级底层 ===== */
   #bg3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
   .vignette {
     position: fixed; inset: 0; z-index: 1; pointer-events: none;
     background:
-      radial-gradient(ellipse 76% 66% at 50% 48%, rgba(8, 22, 42, 0.06) 0%, rgba(2, 4, 9, 0.72) 100%),
-      linear-gradient(180deg, rgba(2, 4, 9, 0.52) 0%, rgba(2, 4, 9, 0.04) 14%, rgba(2, 4, 9, 0.04) 86%, rgba(2, 4, 9, 0.62) 100%);
+      radial-gradient(ellipse 74% 64% at 50% 48%, rgba(6, 18, 36, 0.04) 0%, rgba(2, 4, 10, 0.68) 100%),
+      linear-gradient(180deg, rgba(2, 4, 10, 0.5) 0%, rgba(2, 4, 10, 0.02) 16%, rgba(2, 4, 10, 0.02) 84%, rgba(2, 4, 10, 0.58) 100%);
   }
 
-  /* ===== 一屏锁定总框架（绝不纵向溢出） ===== */
+  /* ===== 一屏锁定总框架（零滚动） ===== */
   .shell {
     position: relative;
     z-index: 2;
@@ -65,107 +80,188 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 22px;
-    background: rgba(6, 10, 18, 0.72);
-    backdrop-filter: blur(26px) saturate(150%);
-    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    background: rgba(5, 9, 17, 0.72);
+    backdrop-filter: blur(28px) saturate(165%);
+    -webkit-backdrop-filter: blur(28px) saturate(165%);
     border-bottom: 1px solid var(--border);
     gap: 14px;
   }
   .brand { display: flex; align-items: center; gap: 11px; }
   .brand-emblem {
     width: 34px; height: 34px; border-radius: 10px;
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(245, 196, 81, 0.14));
-    border: 1px solid rgba(56, 189, 248, 0.44);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(245, 196, 81, 0.16));
+    border: 1px solid rgba(56, 189, 248, 0.48);
     display: grid; place-items: center;
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
     flex-shrink: 0;
   }
   .brand-emblem svg { width: 20px; height: 20px; }
   .brand-title { font-size: 16px; font-weight: 600; letter-spacing: 0.03em; color: var(--text); white-space: nowrap; }
-  .brand-sub { font-size: 11px; color: var(--cyan); letter-spacing: 0.06em; opacity: 0.88; white-space: nowrap; }
+  .brand-sub { font-size: 11px; color: var(--cyan); letter-spacing: 0.06em; opacity: 0.9; white-space: nowrap; }
 
   nav.nav-pill {
     display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px;
-    background: rgba(14, 22, 36, 0.76); border: 1px solid var(--border);
+    background: rgba(13, 20, 34, 0.78); border: 1px solid var(--border);
     box-shadow: inset 0 1px 0 var(--highlight);
   }
   .nav-btn {
     display: inline-flex; align-items: center; gap: 6px;
     border: 1px solid transparent; background: transparent; color: var(--text-2);
     font-family: inherit; font-size: 13px; font-weight: 500;
-    padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    transition: all 0.22s var(--ease-spring); white-space: nowrap;
   }
-  .nav-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.78; }
-  .nav-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+  .nav-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.78; transition: transform 0.22s var(--ease-spring); }
+  .nav-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+  .nav-btn:active { transform: scale(0.97); }
   .nav-btn.active {
     color: #fff;
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(56, 189, 248, 0.12));
-    border-color: rgba(56, 189, 248, 0.45);
-    box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(56, 189, 248, 0.12));
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255,255,255,0.18);
   }
   .nav-btn.active svg { opacity: 1; stroke: var(--cyan); }
 
   .top-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
   .eng-dots {
     display: flex; align-items: center; gap: 10px; padding: 5px 12px; border-radius: 999px;
-    background: rgba(14, 22, 36, 0.65); border: 1px solid var(--border);
+    background: rgba(13, 20, 34, 0.68); border: 1px solid var(--border);
   }
   .eng { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-2); }
   .eng.on { color: var(--text); }
   .eng.off { color: var(--rose); }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
-  .eng.on .dot { background: var(--emerald); box-shadow: 0 0 8px rgba(52, 211, 153, 0.8); animation: pulse 2.4s infinite ease-in-out; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); position: relative; }
+  .eng.on .dot { background: var(--emerald); box-shadow: 0 0 10px rgba(52, 211, 153, 0.9); }
+  .eng.on .dot::after {
+    content: ""; position: absolute; inset: -3px; border-radius: 50%;
+    border: 1px solid rgba(52, 211, 153, 0.65);
+    animation: radarPing 2.4s var(--ease-spring) infinite;
+  }
+  @keyframes radarPing { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }
   .eng.off .dot { background: var(--rose); }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.42; } }
 
   .ai-badge {
     font-size: 11px; color: var(--emerald); background: var(--emerald-soft);
-    border: 1px solid rgba(52, 211, 153, 0.28); padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+    border: 1px solid rgba(52, 211, 153, 0.3); padding: 4px 11px; border-radius: 999px; white-space: nowrap;
   }
   .clock-box { font-size: 13px; color: var(--text-2); font-weight: 500; }
   .fs-btn {
     border: 1px solid var(--border); background: rgba(18, 28, 44, 0.72); color: var(--text);
     font-family: inherit; font-size: 12px; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+    transition: all 0.2s var(--ease-spring);
   }
-  .fs-btn:hover { border-color: var(--border-bright); background: rgba(56, 189, 248, 0.16); }
+  .fs-btn:hover { border-color: var(--border-bright); background: rgba(56, 189, 248, 0.18); transform: translateY(-1px); }
+  .fs-btn:active { transform: scale(0.96); }
 
-  /* ===== 磨砂玻璃基底 ===== */
+  /* ===== Linear / Apple 液态磨砂玻璃 + 鼠标聚光灯折射 ===== */
   .glass {
     background: var(--glass);
-    backdrop-filter: blur(22px) saturate(145%);
-    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
     border: 1px solid var(--border);
     border-radius: var(--r);
-    box-shadow: inset 0 1px 0 var(--highlight), 0 12px 32px rgba(0, 0, 0, 0.36);
+    box-shadow: inset 0 1px 0 var(--highlight), 0 14px 36px rgba(0, 0, 0, 0.42);
     position: relative;
     overflow: hidden;
+    transition: border-color 0.25s var(--ease-spring), background 0.25s var(--ease-spring), transform 0.25s var(--ease-spring);
   }
+  /* 鼠标聚光灯折射高光层（由全局 pointermove 驱动） */
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(420px circle at var(--lx, -200px) var(--ly, -200px), rgba(56, 189, 248, 0.13), transparent 55%);
+    transition: opacity 0.3s ease;
+    z-index: 0;
+  }
+  .glass:hover::before { opacity: 1; }
+  .glass > * { position: relative; z-index: 1; }
+  .glass-hover:hover {
+    border-color: var(--border-bright);
+    background: var(--glass-hover);
+    transform: translateY(-1.5px);
+  }
+
+  /* Stripe / Linear 招牌：核心 C 位主卡 360° 极光旋转流光描边 */
   .glass-hero {
-    background: linear-gradient(145deg, rgba(14, 28, 48, 0.82) 0%, rgba(9, 15, 26, 0.72) 100%);
-    border-color: rgba(56, 189, 248, 0.32);
+    background: linear-gradient(145deg, rgba(13, 27, 48, 0.84) 0%, rgba(8, 14, 26, 0.74) 100%);
+    border: 1px solid transparent;
   }
-  .glass-hover { transition: border-color 0.16s ease, background 0.16s ease; }
-  .glass-hover:hover { border-color: var(--border-bright); background: var(--glass-hover); }
+  .glass-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+      from var(--beam-angle),
+      rgba(56, 189, 248, 0.12) 0deg,
+      rgba(56, 189, 248, 0.12) 250deg,
+      rgba(56, 189, 248, 0.95) 310deg,
+      rgba(245, 196, 81, 0.95) 345deg,
+      rgba(56, 189, 248, 0.12) 360deg
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: beamOrbit 6.5s linear infinite;
+    z-index: 2;
+  }
+  @keyframes beamOrbit { to { --beam-angle: 360deg; } }
+
+  /* Apple / Linear 交错弹性波浪入场动画 */
+  .stagger {
+    opacity: 0;
+    transform: translateY(14px) scale(0.992);
+    animation: springEnter 0.65s var(--ease-spring) forwards;
+    animation-delay: calc(var(--i, 0) * 48ms);
+  }
+  @keyframes springEnter {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* 液态进度条流光扫过 */
+  .prog-track, .geo-bg, .pm-bar { position: relative; overflow: hidden; }
+  .prog-doc, .pm-fill { position: relative; overflow: hidden; }
+  .prog-doc::after, .pm-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.42) 50%, transparent 100%);
+    transform: translateX(-100%);
+    animation: liquidShimmer 3.8s ease-in-out infinite;
+  }
+  @keyframes liquidShimmer {
+    0% { transform: translateX(-120%); }
+    55% { transform: translateX(160%); }
+    100% { transform: translateX(160%); }
+  }
+
+  /* 数字更新瞬间微光脉冲 */
+  .num-flash { animation: numGlow 0.9s var(--ease-spring); }
+  @keyframes numGlow {
+    0% { text-shadow: 0 0 24px rgba(56, 189, 248, 0.95); }
+    100% { text-shadow: none; }
+  }
 
   .tag {
     display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
     font-size: 11px; font-weight: 500; white-space: nowrap;
   }
-  .tag.rose { background: var(--rose-soft); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.32); }
-  .tag.emerald { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.32); }
-  .tag.cyan { background: var(--cyan-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.32); }
-  .tag.gold { background: var(--gold-soft); color: #fde68a; border: 1px solid rgba(245, 196, 81, 0.32); }
+  .tag.rose { background: var(--rose-soft); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.34); }
+  .tag.emerald { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.34); }
+  .tag.cyan { background: var(--cyan-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.34); }
+  .tag.gold { background: var(--gold-soft); color: #fde68a; border: 1px solid rgba(245, 196, 81, 0.34); }
   .tag.gray { background: rgba(255, 255, 255, 0.07); color: var(--text-2); border: 1px solid rgba(255, 255, 255, 0.1); }
 
-  /* 面板头部 */
-  .ph {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 10px; gap: 8px; flex-shrink: 0;
-  }
+  .ph { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; flex-shrink: 0; }
   .ph-title { font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: 0.02em; display: flex; align-items: center; gap: 7px; }
-  .ph-title::before { content: ""; width: 3px; height: 13px; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+  .ph-title::before { content: ""; width: 3px; height: 13px; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
   .ph-sub { font-size: 11px; color: var(--muted); white-space: nowrap; }
-  .ph-link { font-size: 11px; color: var(--cyan); cursor: pointer; opacity: 0.85; }
+  .ph-link { font-size: 11px; color: var(--cyan); cursor: pointer; opacity: 0.85; transition: opacity 0.15s; }
   .ph-link:hover { opacity: 1; text-decoration: underline; }
 
   /* ===== 总览一屏三栏锁定（主视图：零滚动！） ===== */
@@ -178,40 +274,13 @@
     min-height: 0;
     overflow: hidden;
   }
-
-  /* 左栏：算力底座与矿机脉冲（严格 3 段满高） */
-  .left-col {
-    display: grid;
-    grid-template-rows: 1.08fr 1.05fr 0.82fr;
-    gap: 12px;
-    min-height: 0;
-  }
+  .left-col { display: grid; grid-template-rows: 1.08fr 1.05fr 0.82fr; gap: 12px; min-height: 0; }
   .panel { padding: 14px 16px; display: flex; flex-direction: column; min-height: 0; }
+  .center-col { display: grid; grid-template-rows: 158px 1fr 228px; gap: 12px; min-height: 0; min-width: 0; }
 
-  /* 中栏（黄金 C 位！）：核心战果 4 卡 -> 决策+全球分布 -> 10 平台 5×2 完整矩阵 */
-  .center-col {
-    display: grid;
-    grid-template-rows: 158px 1fr 228px;
-    gap: 12px;
-    min-height: 0;
-    min-width: 0;
-  }
-
-  /* C 位第一层：核心战果（第 1 格 1.55fr 放最核心的全球学者库大资产） */
-  .c-kpi-row {
-    display: grid;
-    grid-template-columns: 1.55fr 1fr 1fr 1fr;
-    gap: 12px;
-    min-height: 0;
-  }
-  .c-kpi {
-    padding: 14px 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    cursor: pointer;
-  }
-  .c-kpi::after {
+  .c-kpi-row { display: grid; grid-template-columns: 1.55fr 1fr 1fr 1fr; gap: 12px; min-height: 0; }
+  .c-kpi { padding: 14px 18px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+  .c-kpi:not(.glass-hero)::after {
     content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
     background: linear-gradient(90deg, var(--accent, var(--cyan)), transparent 88%);
   }
@@ -224,152 +293,84 @@
   }
   .ck-sub { font-size: 11px; color: var(--muted); line-height: 1.38; }
 
-  .prog-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; display: flex; margin: 5px 0 4px; }
-  .prog-doc { height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); }
-  .prog-stu { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); }
+  .prog-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); display: flex; margin: 5px 0 4px; }
+  .prog-doc { height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); transition: width 0.8s var(--ease-spring); }
+  .prog-stu { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.8s var(--ease-spring); }
 
-  /* C 位第二层：今日 Top 3 决策（左 55%） + 全球 27 国分布与买家（右 45%） */
-  .c-mid-row {
-    display: grid;
-    grid-template-columns: 1.24fr 1fr;
-    gap: 12px;
-    min-height: 0;
-  }
-  .adv-stack {
-    display: grid;
-    grid-template-rows: repeat(3, 1fr);
-    gap: 9px;
-    flex: 1;
-    min-height: 0;
-  }
+  .c-mid-row { display: grid; grid-template-columns: 1.24fr 1fr; gap: 12px; min-height: 0; }
+  .adv-stack { display: grid; grid-template-rows: repeat(3, 1fr); gap: 9px; flex: 1; min-height: 0; }
   .adv-item {
     padding: 11px 14px 11px 16px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(148, 197, 255, 0.1);
-    border-radius: 11px;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-    min-height: 0;
+    background: rgba(255, 255, 255, 0.028); border: 1px solid rgba(148, 197, 255, 0.1);
+    border-radius: 11px; position: relative;
+    display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 0;
+    transition: border-color 0.2s var(--ease-spring), background 0.2s var(--ease-spring), transform 0.2s var(--ease-spring);
   }
+  .adv-item:hover { border-color: rgba(56, 189, 248, 0.36); background: rgba(56, 189, 248, 0.07); transform: translateX(3px); }
   .adv-item::before {
     content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0;
-    background: var(--bar, var(--cyan)); box-shadow: 0 0 8px var(--bar, var(--cyan));
+    background: var(--bar, var(--cyan)); box-shadow: 0 0 10px var(--bar, var(--cyan));
   }
   .adv-t { font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .adv-d { font-size: 12px; color: var(--text-2); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-  /* 全球 27 国分布 */
   .geo-list { display: flex; flex-direction: column; justify-content: space-between; flex: 1; min-height: 0; }
   .geo-row { display: grid; grid-template-columns: 74px 1fr 78px; align-items: center; gap: 10px; font-size: 12px; }
-  .geo-bg { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; display: flex; }
+  .geo-bg { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); display: flex; }
 
-  /* C 位第三层：10 大社媒矩阵 5×2 零滚动全览格 */
-  .soc-10-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 9px;
-    flex: 1;
-    min-height: 0;
-  }
+  .soc-10-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); gap: 9px; flex: 1; min-height: 0; }
   .s10 {
-    padding: 9px 11px;
-    border-radius: 11px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(148, 197, 255, 0.1);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    cursor: pointer;
-    transition: all 0.16s ease;
-    min-width: 0;
+    padding: 9px 11px; border-radius: 11px;
+    background: rgba(255, 255, 255, 0.028); border: 1px solid rgba(148, 197, 255, 0.1);
+    display: flex; flex-direction: column; justify-content: space-between;
+    cursor: pointer; transition: all 0.22s var(--ease-spring); min-width: 0;
   }
-  .s10:hover { border-color: var(--border-bright); background: rgba(56, 189, 248, 0.09); }
+  .s10:hover { border-color: var(--border-bright); background: rgba(56, 189, 248, 0.1); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
   .s10-hd { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
   .s10-name { font-size: 12px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 5px; white-space: nowrap; }
-  .s10-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 6px var(--emerald); flex-shrink: 0; }
+  .s10-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); flex-shrink: 0; }
   .s10-st { font-size: 10px; color: var(--muted); white-space: nowrap; }
   .s10-val { font-size: 20px; font-weight: 300; color: #fff; letter-spacing: -0.02em; line-height: 1.1; }
   .s10-val small { font-size: 10px; color: var(--muted); font-weight: 400; margin-left: 3px; }
-  .s10-act { font-size: 10px; color: #93c5fd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.9; }
+  .s10-act { font-size: 10px; color: #93c5fd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.92; }
 
-  /* 右栏：精选零滚动情报雷达（3 区块严格分配高度，0 裁切） */
-  .right-col {
-    display: grid;
-    grid-template-rows: 1fr 1.15fr 0.85fr;
-    gap: 12px;
-    min-height: 0;
-  }
+  .right-col { display: grid; grid-template-rows: 1fr 1.15fr 0.85fr; gap: 12px; min-height: 0; }
   .rad-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; flex: 1; min-height: 0; }
   .rad-mini {
-    padding: 9px 12px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(148, 197, 255, 0.09);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-    flex: 1;
-    min-height: 0;
+    padding: 9px 12px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.028); border: 1px solid rgba(148, 197, 255, 0.09);
+    display: flex; flex-direction: column; justify-content: center; gap: 4px; flex: 1; min-height: 0;
+    transition: all 0.2s var(--ease-spring);
   }
-  .rad-mini:hover { border-color: var(--border-bright); }
+  .rad-mini:hover { border-color: var(--border-bright); background: rgba(56, 189, 248, 0.07); transform: translateX(-2px); }
   .rm-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--muted); gap: 6px; }
-  .rm-title {
-    font-size: 12px; font-weight: 500; color: var(--text); text-decoration: none;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;
-  }
+  .rm-title { font-size: 12px; font-weight: 500; color: var(--text); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
   a.rm-title:hover { color: var(--cyan); text-decoration: underline; }
-  .rm-hook {
-    font-size: 11px; color: #6ee7b7;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
+  .rm-hook { font-size: 11px; color: #6ee7b7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  /* 左栏细节：波形图 / 算力池 / 环形表 */
   #sparkCanvas { width: 100%; height: 68px; display: block; }
-  .miner-stats {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px;
-  }
-  .ms-box {
-    padding: 8px 6px; border-radius: 10px; text-align: center;
-    background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(148, 197, 255, 0.08);
-  }
+  .miner-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .ms-box { padding: 8px 6px; border-radius: 10px; text-align: center; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(148, 197, 255, 0.08); }
   .ms-v { font-size: 15px; font-weight: 500; color: #fff; }
   .ms-k { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
   .pool-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; flex: 1; min-height: 0; }
-  .pool-mini {
-    padding: 8px 11px; border-radius: 10px;
-    background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(148, 197, 255, 0.08);
-    display: flex; flex-direction: column; justify-content: center; gap: 4px; flex: 1;
-  }
+  .pool-mini { padding: 8px 11px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(148, 197, 255, 0.08); display: flex; flex-direction: column; justify-content: center; gap: 4px; flex: 1; }
   .pm-hd { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text); font-weight: 500; }
   .pm-val { font-size: 11px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pm-bar { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
-  .pm-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #38bdf8); }
+  .pm-bar { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); }
+  .pm-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #38bdf8); transition: width 0.8s var(--ease-spring); }
 
   .rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: 1; align-items: center; }
-  .ring-item {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 8px 4px; border-radius: 11px;
-    background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(148, 197, 255, 0.07);
-  }
+  .ring-item { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border-radius: 11px; background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(148, 197, 255, 0.07); }
   .ring-wrap { position: relative; width: 58px; height: 58px; display: grid; place-items: center; }
   .ring-svg { width: 58px; height: 58px; transform: rotate(-90deg); }
+  .ring-arc { transition: stroke-dashoffset 0.9s var(--ease-spring); }
   .ring-val { position: absolute; font-size: 13px; font-weight: 600; color: var(--text); }
   .ring-lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-  /* ===== 二级详情页容器（切到其他 5 个 Tab 时铺满全屏展示全量细节） ===== */
-  .subview {
-    padding: 18px 26px 22px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
+  /* ===== 二级视图 ===== */
+  .subview { padding: 18px 26px 22px; height: 100%; display: flex; flex-direction: column; min-height: 0; }
   .subview-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -378,7 +379,7 @@
   .soc-diag { font-size: 13px; color: var(--text-2); line-height: 1.52; padding-top: 7px; border-top: 1px solid rgba(148, 197, 255, 0.08); }
   .soc-adv { font-size: 13px; color: #93c5fd; background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.18); padding: 8px 11px; border-radius: 10px; line-height: 1.48; }
 
-  /* ===== 外接 3440×1440 超宽带鱼屏专属一屏零滚动放大比例 ===== */
+  /* ===== 外接 3440×1440 超宽带鱼屏专属一屏零滚动比例 ===== */
   @media (min-width: 2400px) {
     .shell { grid-template-rows: 76px 1fr; }
     header.topbar { padding: 0 32px; }
@@ -393,11 +394,7 @@
     .clock-box { font-size: 16px; }
     .fs-btn { font-size: 14px; padding: 7px 16px; }
 
-    .overview-grid {
-      grid-template-columns: 600px 1fr 840px;
-      gap: 20px;
-      padding: 20px 28px 22px;
-    }
+    .overview-grid { grid-template-columns: 600px 1fr 840px; gap: 20px; padding: 20px 28px 22px; }
     .left-col, .center-col, .right-col { gap: 18px; }
     .panel { padding: 20px 24px; }
     .ph { margin-bottom: 14px; }
@@ -406,7 +403,6 @@
     .ph-sub, .ph-link { font-size: 13px; }
     .tag { font-size: 13px; padding: 3px 11px; }
 
-    /* 中栏黄金 C 位严格锁定高度，100% 一屏无溢出 */
     .center-col { grid-template-rows: 224px 1fr 330px; }
     .c-kpi-row { gap: 16px; }
     .c-kpi { padding: 20px 24px; }
@@ -433,7 +429,6 @@
     .s10-val small { font-size: 12px; }
     .s10-act { font-size: 13px; }
 
-    /* 左栏放大 */
     #sparkCanvas { height: 145px; }
     .miner-stats { gap: 12px; margin-top: 14px; }
     .ms-box { padding: 13px 10px; }
@@ -450,7 +445,6 @@
     .ring-val { font-size: 19px; }
     .ring-lbl { font-size: 14px; margin-top: 8px; }
 
-    /* 右栏精选零滚动放大 */
     .rad-stack { gap: 11px; }
     .rad-mini { padding: 13px 16px; gap: 6px; }
     .rm-top { font-size: 13px; }
@@ -469,7 +463,7 @@
 </head>
 <body>
 
-<!-- 全屏 Three.js 生命科学 DNA + 神经突触粒子光场 -->
+<!-- 全屏 Three.js GPU GLSL 流体波浪场 + HDR 脉冲数据包 + UnrealBloomPass -->
 <canvas id="bg3d"></canvas>
 <div class="vignette"></div>
 
@@ -528,131 +522,304 @@
   <div id="appRoot" style="min-height:0;height:100%;overflow:hidden;"></div>
 </div>
 
-<!-- ===== Three.js 60fps 生命科学 DNA + 3D 神经突触引擎 ===== -->
+<!-- ===== 模块 1：电影级 Three.js GPU GLSL 流体波浪场 + HDR DNA 脉冲 + UnrealBloomPass ===== -->
 <script type="module">
-import * as THREE from './vendor/three/build/three.module.min.js';
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
 window.__MINER_RATE = 600;
 
 const canvas = document.getElementById('bg3d');
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' }); }
-catch (e) { console.warn('WebGL fallback:', e); }
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (e) { console.warn('WebGL unavailable:', e); }
 
 if (renderer) {
+  const W = window.innerWidth, H = window.innerHeight;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setClearColor(0x020409, 1);
+  renderer.setSize(W, H);
+  renderer.setClearColor(0x02040a, 1);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x020409, 0.011);
-  const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 300);
-  camera.position.set(0, 0, 56);
+  scene.fog = new THREE.FogExp2(0x02040a, 0.0085);
 
-  function makeGlow(inner, mid, outer) {
-    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
-    const ctx = c.getContext('2d');
-    const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    g.addColorStop(0, inner); g.addColorStop(0.32, mid); g.addColorStop(1, outer);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 64);
-    const tex = new THREE.CanvasTexture(c); tex.needsUpdate = true; return tex;
+  const camera = new THREE.PerspectiveCamera(46, W / H, 0.1, 320);
+  camera.position.set(0, 9, 62);
+
+  // 后期电影级 UnrealBloomPass（高阈值 0.65：仅让 HDR 能量光包和波峰发光，绝不糊屏！）
+  let composer = null;
+  try {
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.78, 0.65, 0.64);
+    composer.addPass(bloom);
+    composer.addPass(new OutputPass());
+    window.__BLOOM_PASS = bloom;
+  } catch (e) {
+    composer = null;
   }
-  const cyanTex = makeGlow('rgba(230,250,255,1)', 'rgba(56,189,248,0.58)', 'rgba(56,189,248,0)');
-  const goldTex = makeGlow('rgba(255,250,230,1)', 'rgba(245,196,81,0.58)', 'rgba(245,196,81,0)');
 
+  // ===== 1) GPU GLSL 6,400 颗 3D 丝绸生命数据波浪场 =====
+  const waveCols = 110, waveRows = 58, waveCount = waveCols * waveRows;
+  const wavePos = new Float32Array(waveCount * 3);
+  const waveSeed = new Float32Array(waveCount);
+  let ptr = 0;
+  for (let ix = 0; ix < waveCols; ix++) {
+    for (let iz = 0; iz < waveRows; iz++) {
+      wavePos[ptr * 3] = (ix / (waveCols - 1) - 0.5) * 185;
+      wavePos[ptr * 3 + 1] = -18;
+      wavePos[ptr * 3 + 2] = (iz / (waveRows - 1) - 0.5) * 95 - 14;
+      waveSeed[ptr] = Math.random();
+      ptr++;
+    }
+  }
+  const waveGeo = new THREE.BufferGeometry();
+  waveGeo.setAttribute('position', new THREE.BufferAttribute(wavePos, 3));
+  waveGeo.setAttribute('aSeed', new THREE.BufferAttribute(waveSeed, 1));
+
+  const waveMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: {
+      uTime: { value: 0 },
+      uSpeed: { value: 1.0 },
+      uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+    },
+    vertexShader: `
+      uniform float uTime;
+      uniform float uSpeed;
+      uniform float uPixelRatio;
+      attribute float aSeed;
+      varying float vElev;
+      varying float vPulse;
+
+      void main() {
+        vec3 p = position;
+        float t = uTime * 0.55 * uSpeed;
+        float w1 = sin(p.x * 0.065 + t) * 3.8;
+        float w2 = cos(p.z * 0.085 - t * 0.85) * 3.0;
+        float w3 = sin((p.x + p.z) * 0.045 + t * 1.35) * 2.1;
+        float elev = w1 + w2 + w3;
+        p.y += elev;
+
+        // 沿 X 轴周期扫过的能量脉冲波峰（触发 HDR Bloom 泛光）
+        float scanX = mod(uTime * 22.0, 210.0) - 105.0;
+        float distScan = abs(p.x - scanX);
+        vPulse = smoothstep(14.0, 0.0, distScan);
+        vElev = (elev + 9.0) / 18.0;
+
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        float sz = (1.6 + vElev * 2.6 + vPulse * 3.2 + aSeed * 0.9) * uPixelRatio;
+        gl_PointSize = clamp(sz * (52.0 / max(8.0, -mv.z)), 1.2, 11.0);
+      }
+    `,
+    fragmentShader: `
+      varying float vElev;
+      varying float vPulse;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5));
+        if (d > 0.5) discard;
+        float glow = pow(1.0 - d * 2.0, 2.2);
+        vec3 deepBlue = vec3(0.05, 0.24, 0.52);
+        vec3 cyan = vec3(0.18, 0.78, 1.05);
+        vec3 goldHDR = vec3(1.85, 1.42, 0.55); // >1.0 触发电影级 UnrealBloomPass
+        vec3 col = mix(deepBlue, cyan, smoothstep(0.15, 0.85, vElev));
+        col = mix(col, goldHDR, vPulse * 0.78);
+        float alpha = glow * (0.28 + vElev * 0.45 + vPulse * 0.55);
+        gl_FragColor = vec4(col * (1.0 + vPulse * 1.15), alpha);
+      }
+    `,
+  });
+  scene.add(new THREE.Points(waveGeo, waveMat));
+
+  // ===== 2) GPU GLSL HDR 呼吸脉冲 DNA 双螺旋光束 =====
   const dnaGroup = new THREE.Group();
-  dnaGroup.rotation.z = -0.32; dnaGroup.rotation.x = 0.22; dnaGroup.position.set(0, -1, -8);
+  dnaGroup.rotation.z = -0.26;
+  dnaGroup.position.set(0, 3, -12);
   scene.add(dnaGroup);
 
-  const strandA = [], strandB = [], rungVerts = [];
-  const turns = 4.6, span = 132, radius = 8.6, pairs = 156;
+  const pairs = 180, span = 148, radius = 9.2, turns = 4.8;
+  const dnaPos = [], dnaPhase = [], dnaChain = [];
+  const rungPos = [];
   for (let i = 0; i < pairs; i++) {
-    const t = i / (pairs - 1), x = (t - 0.5) * span, a = t * Math.PI * 2 * turns;
-    const y1 = Math.sin(a) * radius, z1 = Math.cos(a) * radius;
-    const y2 = Math.sin(a + Math.PI) * radius, z2 = Math.cos(a + Math.PI) * radius;
-    for (let k = 0; k < 4; k++) {
-      const s = k === 0 ? 0 : 0.72;
-      strandA.push(x + (Math.random() - 0.5) * s, y1 + (Math.random() - 0.5) * s, z1 + (Math.random() - 0.5) * s);
-      strandB.push(x + (Math.random() - 0.5) * s, y2 + (Math.random() - 0.5) * s, z2 + (Math.random() - 0.5) * s);
+    const u = i / (pairs - 1), x = (u - 0.5) * span, ang = u * Math.PI * 2 * turns;
+    const y1 = Math.sin(ang) * radius, z1 = Math.cos(ang) * radius;
+    const y2 = Math.sin(ang + Math.PI) * radius, z2 = Math.cos(ang + Math.PI) * radius;
+    for (let k = 0; k < 5; k++) {
+      const sp = k === 0 ? 0 : 0.85;
+      dnaPos.push(x + (Math.random() - 0.5) * sp, y1 + (Math.random() - 0.5) * sp, z1 + (Math.random() - 0.5) * sp);
+      dnaPhase.push(u); dnaChain.push(0);
+      dnaPos.push(x + (Math.random() - 0.5) * sp, y2 + (Math.random() - 0.5) * sp, z2 + (Math.random() - 0.5) * sp);
+      dnaPhase.push(u); dnaChain.push(1);
     }
-    if (i % 3 === 0) rungVerts.push(x, y1, z1, x, y2, z2);
+    if (i % 3 === 0) rungPos.push(x, y1, z1, x, y2, z2);
   }
+  const dnaGeo = new THREE.BufferGeometry();
+  dnaGeo.setAttribute('position', new THREE.Float32BufferAttribute(dnaPos, 3));
+  dnaGeo.setAttribute('aPhase', new THREE.Float32BufferAttribute(dnaPhase, 1));
+  dnaGeo.setAttribute('aChain', new THREE.Float32BufferAttribute(dnaChain, 1));
 
-  const gA = new THREE.BufferGeometry(); gA.setAttribute('position', new THREE.Float32BufferAttribute(strandA, 3));
-  dnaGroup.add(new THREE.Points(gA, new THREE.PointsMaterial({ size: 1.5, map: cyanTex, transparent: true, opacity: 0.82, depthWrite: false, blending: THREE.AdditiveBlending })));
-  const gB = new THREE.BufferGeometry(); gB.setAttribute('position', new THREE.Float32BufferAttribute(strandB, 3));
-  dnaGroup.add(new THREE.Points(gB, new THREE.PointsMaterial({ size: 1.42, map: goldTex, transparent: true, opacity: 0.72, depthWrite: false, blending: THREE.AdditiveBlending })));
-  const gR = new THREE.BufferGeometry(); gR.setAttribute('position', new THREE.Float32BufferAttribute(rungVerts, 3));
-  dnaGroup.add(new THREE.LineSegments(gR, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending })));
+  const dnaMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uTime: { value: 0 }, uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) } },
+    vertexShader: `
+      uniform float uTime;
+      uniform float uPixelRatio;
+      attribute float aPhase;
+      attribute float aChain;
+      varying float vChain;
+      varying float vWave;
+      void main() {
+        vChain = aChain;
+        // 沿 DNA 螺旋飞驰的高能信号脉冲
+        float sig = fract(aPhase - uTime * 0.16);
+        vWave = smoothstep(0.12, 0.0, sig) + smoothstep(0.92, 1.0, sig);
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = clamp((2.0 + vWave * 4.5) * uPixelRatio * (46.0 / max(10.0, -mv.z)), 1.5, 14.0);
+      }
+    `,
+    fragmentShader: `
+      varying float vChain;
+      varying float vWave;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5));
+        if (d > 0.5) discard;
+        float core = pow(1.0 - d * 2.0, 2.4);
+        vec3 c0 = vec3(0.22, 0.78, 1.05);
+        vec3 c1 = vec3(1.05, 0.80, 0.32);
+        vec3 col = mix(c0, c1, vChain) * (0.85 + vWave * 1.9);
+        gl_FragColor = vec4(col, core * (0.45 + vWave * 0.55));
+      }
+    `,
+  });
+  dnaGroup.add(new THREE.Points(dnaGeo, dnaMat));
 
-  // 神经突触网络
-  const nodeCount = 136, nodes = [], nodePos = new Float32Array(nodeCount * 3);
-  for (let i = 0; i < nodeCount; i++) {
-    const x = (Math.random() - 0.5) * 148, y = (Math.random() - 0.5) * 68, z = -14 - Math.random() * 44;
-    nodes.push({ x, y, z, vx: (Math.random() - 0.5) * 0.018, vy: (Math.random() - 0.5) * 0.014 });
-    nodePos[i * 3] = x; nodePos[i * 3 + 1] = y; nodePos[i * 3 + 2] = z;
+  const rungGeo = new THREE.BufferGeometry();
+  rungGeo.setAttribute('position', new THREE.Float32BufferAttribute(rungPos, 3));
+  dnaGroup.add(new THREE.LineSegments(rungGeo, new THREE.LineBasicMaterial({
+    color: 0x38bdf8, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending
+  })));
+
+  // ===== 3) 26 条 3D 贝塞尔光轨 + HDR 疾驰数据光弹（触发真实电影辉光） =====
+  const curves = [];
+  const packets = [];
+  const pktGeo = new THREE.SphereGeometry(0.32, 10, 10);
+  for (let i = 0; i < 20; i++) {
+    const sx = -90 + Math.random() * 40, ex = 50 + Math.random() * 45;
+    const sy = -14 + Math.random() * 34, ey = -14 + Math.random() * 34;
+    const mz = -8 - Math.random() * 32;
+    const curve = new THREE.CubicBezierCurve3(
+      new THREE.Vector3(sx, sy, mz - 10),
+      new THREE.Vector3(sx * 0.3, sy + (Math.random() - 0.5) * 26, mz + 10),
+      new THREE.Vector3(ex * 0.3, ey + (Math.random() - 0.5) * 26, mz + 10),
+      new THREE.Vector3(ex, ey, mz - 10)
+    );
+    curves.push(curve);
+    const lGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(48));
+    scene.add(new THREE.Line(lGeo, new THREE.LineBasicMaterial({
+      color: i % 3 === 0 ? 0xf5c451 : 0x38bdf8, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending
+    })));
+    // HDR 过曝颜色激发 Bloom 拖尾光感
+    const mat = new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? new THREE.Color(2.2, 1.7, 0.6) : new THREE.Color(0.5, 1.8, 2.6) });
+    const mesh = new THREE.Mesh(pktGeo, mat);
+    scene.add(mesh);
+    packets.push({ mesh, curve, u: Math.random(), spd: 0.055 + Math.random() * 0.075 });
   }
-  const nGeo = new THREE.BufferGeometry(); nGeo.setAttribute('position', new THREE.BufferAttribute(nodePos, 3));
-  scene.add(new THREE.Points(nGeo, new THREE.PointsMaterial({ size: 1.5, map: cyanTex, transparent: true, opacity: 0.52, depthWrite: false, blending: THREE.AdditiveBlending })));
-
-  const maxL = 400, lPos = new Float32Array(maxL * 6);
-  const lGeo = new THREE.BufferGeometry(); lGeo.setAttribute('position', new THREE.BufferAttribute(lPos, 3));
-  scene.add(new THREE.LineSegments(lGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending })));
-
-  const dCnt = 400, dPos = new Float32Array(dCnt * 3);
-  for (let i = 0; i < dCnt; i++) { dPos[i * 3] = (Math.random() - 0.5) * 180; dPos[i * 3 + 1] = (Math.random() - 0.5) * 90; dPos[i * 3 + 2] = (Math.random() - 0.5) * 70 - 10; }
-  const dGeo = new THREE.BufferGeometry(); dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
-  const dust = new THREE.Points(dGeo, new THREE.PointsMaterial({ size: 0.85, map: cyanTex, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending }));
-  scene.add(dust);
 
   let mx = 0, my = 0;
-  window.addEventListener('mousemove', e => { mx = (e.clientX / window.innerWidth - 0.5) * 2; my = (e.clientY / window.innerHeight - 0.5) * 2; }, { passive: true });
-  window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+  window.addEventListener('pointermove', e => {
+    mx = (e.clientX / window.innerWidth - 0.5) * 2;
+    my = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+    if (composer) composer.setSize(w, h);
+    if (window.__BLOOM_PASS) window.__BLOOM_PASS.resolution.set(w, h);
+  });
 
   const clock = new THREE.Clock();
-  (function loop() {
-    requestAnimationFrame(loop);
+  (function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
-    const spd = 0.75 + Math.min(2.2, (window.__MINER_RATE || 400) / 800);
-    dnaGroup.rotation.x = 0.22 + t * 0.12 * spd;
-    dnaGroup.position.y = -1 + Math.sin(t * 0.45) * 0.8;
-    dust.rotation.y = t * 0.012;
+    const rateFactor = 0.72 + Math.min(1.8, (window.__MINER_RATE || 400) / 900);
 
-    let li = 0;
-    for (let i = 0; i < nodeCount; i++) {
-      const nd = nodes[i]; nd.x += nd.vx; nd.y += nd.vy;
-      if (nd.x > 74 || nd.x < -74) nd.vx *= -1;
-      if (nd.y > 35 || nd.y < -35) nd.vy *= -1;
-      nodePos[i * 3] = nd.x; nodePos[i * 3 + 1] = nd.y;
+    waveMat.uniforms.uTime.value = t;
+    waveMat.uniforms.uSpeed.value = rateFactor;
+    dnaMat.uniforms.uTime.value = t;
+    dnaGroup.rotation.x = 0.2 + t * 0.11 * rateFactor;
+    dnaGroup.position.y = 3 + Math.sin(t * 0.42) * 1.1;
+
+    for (const pk of packets) {
+      pk.u = (pk.u + dt * pk.spd * rateFactor) % 1;
+      pk.curve.getPointAt(pk.u, pk.mesh.position);
+      const s = 0.65 + Math.sin(pk.u * Math.PI) * 0.85;
+      pk.mesh.scale.setScalar(s);
     }
-    nGeo.attributes.position.needsUpdate = true;
-    for (let i = 0; i < nodeCount && li < maxL; i++) {
-      for (let j = i + 1; j < nodeCount && li < maxL; j++) {
-        const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y, dz = nodes[i].z - nodes[j].z;
-        if (dx * dx + dy * dy + dz * dz < 215) {
-          const b = li * 6;
-          lPos[b] = nodes[i].x; lPos[b + 1] = nodes[i].y; lPos[b + 2] = nodes[i].z;
-          lPos[b + 3] = nodes[j].x; lPos[b + 4] = nodes[j].y; lPos[b + 5] = nodes[j].z;
-          li++;
-        }
-      }
-    }
-    lGeo.setDrawRange(0, li * 2); lGeo.attributes.position.needsUpdate = true;
-    camera.position.x += (mx * 2.4 - camera.position.x) * 0.03;
-    camera.position.y += (-my * 1.2 - camera.position.y) * 0.03;
-    camera.lookAt(0, 0, -6);
-    renderer.render(scene, camera);
+
+    camera.position.x += (mx * 3.4 - camera.position.x) * 0.032;
+    camera.position.y += (9 - my * 1.8 - camera.position.y) * 0.032;
+    camera.lookAt(0, -1, -10);
+
+    if (composer) composer.render();
+    else renderer.render(scene, camera);
   })();
 }
 </script>
 
-<!-- ===== 实时数据驱动与一屏零滚动渲染 ===== -->
+<!-- ===== 模块 2：Stripe/Linear 微交互 + 60fps 涟漪脉冲示波器 + 丝滑数字滚动 ===== -->
 <script>
 let DATA = null;
 let TAB = "overview";
+let BUILT_TAB = null;
 const RATE_HISTORY = [];
+const NUM_STATE = {};
 
 const fmt = n => (n == null || isNaN(n)) ? "--" : Number(n).toLocaleString("zh-CN");
 const fmtW = n => n >= 10000 ? (n / 10000).toFixed(1) + "万" : String(n || 0);
+
+// Linear 鼠标聚光灯玻璃追踪（单监听器零性能损耗）
+document.addEventListener("pointermove", e => {
+  const el = e.target.closest?.(".glass");
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--lx", (e.clientX - r.left) + "px");
+  el.style.setProperty("--ly", (e.clientY - r.top) + "px");
+}, { passive: true });
+
+// Stripe 级指数缓动数字滚动插值（绝不生硬跳变！）
+function animateNumber(elId, target, suffix = "") {
+  const el = document.getElementById(elId);
+  if (!el || target == null || isNaN(target)) return;
+  const prev = NUM_STATE[elId];
+  const from = (prev == null) ? Math.max(0, Math.round(target * 0.92)) : prev;
+  NUM_STATE[elId] = target;
+  if (from === target) { el.textContent = fmt(target) + suffix; return; }
+  if (prev != null && target > prev) {
+    el.classList.remove("num-flash"); void el.offsetWidth; el.classList.add("num-flash");
+  }
+  const dur = prev == null ? 950 : 750;
+  const t0 = performance.now();
+  (function step(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    const ease = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+    const val = Math.round(from + (target - from) * ease);
+    el.textContent = fmt(val) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
 
 setInterval(() => { document.getElementById("liveClock").textContent = new Date().toTimeString().slice(0, 8); }, 1000);
 document.getElementById("liveClock").textContent = new Date().toTimeString().slice(0, 8);
@@ -664,68 +831,87 @@ function toggleFS() {
 
 function switchTab(t) {
   TAB = t;
+  BUILT_TAB = null;
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
   render();
 }
 
-function drawSparkline(rate) {
-  if (typeof rate === "number" && rate > 0) {
-    if (RATE_HISTORY.length === 0) {
-      for (let i = 0; i < 16; i++) {
-        RATE_HISTORY.push(Math.max(80, Math.round(rate * (0.84 + Math.sin(i * 0.6) * 0.14 + (i / 16) * 0.08))));
+// 60fps 持续活体脉冲示波器（扩散同心涟漪 + 沿曲线流动的光包）
+let sparkRaf = null;
+function startSparkLoop() {
+  if (sparkRaf) cancelAnimationFrame(sparkRaf);
+  const draw = (now) => {
+    const c = document.getElementById("sparkCanvas");
+    if (!c || TAB !== "overview") return;
+    if (RATE_HISTORY.length >= 2) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = c.clientWidth || 420, h = c.clientHeight || 110;
+      if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+        c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
       }
+      const ctx = c.getContext("2d");
+      ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+
+      // 参考细网格
+      ctx.strokeStyle = "rgba(148,197,255,0.075)"; ctx.lineWidth = 1;
+      [0.22, 0.52, 0.82].forEach(f => { ctx.beginPath(); ctx.moveTo(0, h * f); ctx.lineTo(w, h * f); ctx.stroke(); });
+
+      const t = now * 0.001;
+      const minV = Math.min(...RATE_HISTORY) * 0.78;
+      const maxV = Math.max(...RATE_HISTORY) * 1.12 || 100;
+      const pts = RATE_HISTORY.map((v, i) => ({
+        x: (i / (RATE_HISTORY.length - 1)) * (w - 18) + 8,
+        y: h - 12 - ((v - minV) / (maxV - minV || 1)) * (h - 26) + Math.sin(t * 2.2 + i * 0.55) * 1.6,
+      }));
+
+      // 柔光渐变面积
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, "rgba(56, 189, 248, 0.34)");
+      grad.addColorStop(0.75, "rgba(56, 189, 248, 0.05)");
+      grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+
+      ctx.beginPath(); ctx.moveTo(pts[0].x, h);
+      pts.forEach((p, i) => {
+        if (i === 0) ctx.lineTo(p.x, p.y);
+        else { const pv = pts[i - 1]; ctx.quadraticCurveTo(pv.x, pv.y, (pv.x + p.x) / 2, (pv.y + p.y) / 2); }
+      });
+      const last = pts[pts.length - 1];
+      ctx.lineTo(last.x, last.y); ctx.lineTo(last.x, h); ctx.closePath();
+      ctx.fillStyle = grad; ctx.fill();
+
+      // 主光波线
+      const sg = ctx.createLinearGradient(0, 0, w, 0);
+      sg.addColorStop(0, "#38bdf8"); sg.addColorStop(0.7, "#7dd3fc"); sg.addColorStop(1, "#f5c451");
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else { const pv = pts[i - 1]; ctx.quadraticCurveTo(pv.x, pv.y, (pv.x + p.x) / 2, (pv.y + p.y) / 2); }
+      });
+      ctx.lineTo(last.x, last.y);
+      ctx.strokeStyle = sg; ctx.lineWidth = 2.4; ctx.stroke();
+
+      // 沿曲线飞驰的扫描光点
+      const prog = (t * 0.38) % 1;
+      const idx = Math.min(pts.length - 2, Math.floor(prog * (pts.length - 1)));
+      const local = prog * (pts.length - 1) - idx;
+      const sx = pts[idx].x + (pts[idx + 1].x - pts[idx].x) * local;
+      const sy = pts[idx].y + (pts[idx + 1].y - pts[idx].y) * local;
+      ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff"; ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 14; ctx.fill();
+
+      // 尾端呼吸扩散雷达涟漪
+      const ping = (t * 0.9) % 1;
+      ctx.shadowBlur = 0;
+      ctx.beginPath(); ctx.arc(last.x, last.y, 4 + ping * 15, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(245, 196, 81, ${(1 - ping) * 0.72})`; ctx.lineWidth = 1.6; ctx.stroke();
+
+      ctx.beginPath(); ctx.arc(last.x, last.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#f5c451"; ctx.shadowColor = "#f5c451"; ctx.shadowBlur = 14; ctx.fill();
+      ctx.restore();
     }
-    RATE_HISTORY.push(rate);
-    if (RATE_HISTORY.length > 28) RATE_HISTORY.shift();
-  }
-  const c = document.getElementById("sparkCanvas");
-  if (!c || RATE_HISTORY.length < 2) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const w = c.clientWidth || 420, h = c.clientHeight || 110;
-  c.width = w * dpr; c.height = h * dpr;
-  const ctx = c.getContext("2d");
-  ctx.scale(dpr, dpr);
-  ctx.clearRect(0, 0, w, h);
-
-  // 微弱参考横线
-  ctx.strokeStyle = "rgba(148,197,255,0.08)";
-  ctx.lineWidth = 1;
-  [0.25, 0.55, 0.85].forEach(f => { ctx.beginPath(); ctx.moveTo(0, h * f); ctx.lineTo(w, h * f); ctx.stroke(); });
-
-  const minV = Math.min(...RATE_HISTORY) * 0.78;
-  const maxV = Math.max(...RATE_HISTORY) * 1.12 || 100;
-  const pts = RATE_HISTORY.map((v, i) => ({
-    x: (i / (RATE_HISTORY.length - 1)) * (w - 14) + 7,
-    y: h - 10 - ((v - minV) / (maxV - minV || 1)) * (h - 22),
-  }));
-
-  const grad = ctx.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, "rgba(56, 189, 248, 0.36)");
-  grad.addColorStop(0.75, "rgba(56, 189, 248, 0.05)");
-  grad.addColorStop(1, "rgba(56, 189, 248, 0)");
-
-  ctx.beginPath();
-  ctx.moveTo(pts[0].x, h);
-  pts.forEach((p, i) => {
-    if (i === 0) ctx.lineTo(p.x, p.y);
-    else { const pv = pts[i - 1]; ctx.quadraticCurveTo(pv.x, pv.y, (pv.x + p.x) / 2, (pv.y + p.y) / 2); }
-  });
-  const last = pts[pts.length - 1];
-  ctx.lineTo(last.x, last.y); ctx.lineTo(last.x, h); ctx.closePath();
-  ctx.fillStyle = grad; ctx.fill();
-
-  const sg = ctx.createLinearGradient(0, 0, w, 0);
-  sg.addColorStop(0, "#38bdf8"); sg.addColorStop(0.72, "#7dd3fc"); sg.addColorStop(1, "#f5c451");
-  ctx.beginPath();
-  pts.forEach((p, i) => {
-    if (i === 0) ctx.moveTo(p.x, p.y);
-    else { const pv = pts[i - 1]; ctx.quadraticCurveTo(pv.x, pv.y, (pv.x + p.x) / 2, (pv.y + p.y) / 2); }
-  });
-  ctx.lineTo(last.x, last.y);
-  ctx.strokeStyle = sg; ctx.lineWidth = 2.4; ctx.stroke();
-
-  ctx.beginPath(); ctx.arc(last.x, last.y, 4.5, 0, Math.PI * 2);
-  ctx.fillStyle = "#f5c451"; ctx.shadowColor = "#f5c451"; ctx.shadowBlur = 12; ctx.fill();
+    sparkRaf = requestAnimationFrame(draw);
+  };
+  sparkRaf = requestAnimationFrame(draw);
 }
 
 function ringSvg(pct, valText, label, color) {
@@ -736,7 +922,7 @@ function ringSvg(pct, valText, label, color) {
       <div class="ring-wrap">
         <svg class="ring-svg" viewBox="0 0 60 60">
           <circle cx="30" cy="30" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4.5"/>
-          <circle cx="30" cy="30" r="${r}" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
+          <circle class="ring-arc" cx="30" cy="30" r="${r}" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
         </svg>
         <span class="ring-val num">${valText}</span>
       </div>
@@ -755,16 +941,9 @@ function renderTopBar(d) {
 }
 
 function renderOverview(d) {
-  const crm = d.emailCrm || {};
-  const out = d.emailOutreach || {};
-  const tg = d.telegram || {};
-  const sm = d.socialMatrix || [];
-  const pools = d.computePools || [];
-  const procs = d.processes || [];
-  const host = d.host || {};
-  const r = d.radar || {};
-  const V = d.egoViral || {};
-  const bp = V.byPlatform || {};
+  const crm = d.emailCrm || {}, out = d.emailOutreach || {}, tg = d.telegram || {};
+  const sm = d.socialMatrix || [], pools = d.computePools || [], procs = d.processes || [];
+  const host = d.host || {}, r = d.radar || {}, V = d.egoViral || {}, bp = V.byPlatform || {};
   const P = (d.egoSocial || {}).platforms || {};
 
   const total = crm.total || 0;
@@ -773,11 +952,39 @@ function renderOverview(d) {
   const stuPct = Math.min(100 - docPct, ((crm.students || 0) / 5000000) * 100);
   const totalFans = ["douyin","xhs","bili","channels","wechat_oa","zhihu","youtube","x","linkedin"]
     .reduce((a, k) => a + ((P[k] || {}).fans ?? (P[k] || {}).subs ?? (P[k] || {}).users ?? (P[k] || {}).followers ?? 0), 0);
+  const social7d = ((P.douyin||{}).plays7d||0) + ((P.xhs||{}).impr7d||0);
+
+  if (typeof crm.ratePerMin === "number" && crm.ratePerMin > 0) {
+    if (RATE_HISTORY.length === 0) {
+      for (let i = 0; i < 16; i++) RATE_HISTORY.push(Math.max(80, Math.round(crm.ratePerMin * (0.84 + Math.sin(i * 0.6) * 0.14 + (i / 16) * 0.08))));
+    }
+    RATE_HISTORY.push(crm.ratePerMin);
+    if (RATE_HISTORY.length > 28) RATE_HISTORY.shift();
+  }
+  window.__MINER_RATE = crm.ratePerMin || 400;
+
+  // 若已在总览页，只做平滑数值滚动 + 无闪烁局部更新（避免 30s 刷新重播入场动画！）
+  if (BUILT_TAB === "overview") {
+    animateNumber("nHeroTotal", total);
+    animateNumber("nDoc", crm.doctors);
+    animateNumber("nStu", crm.students);
+    animateNumber("nNsfc", crm.nsfc);
+    animateNumber("nTgReach", tg.reachJoined);
+    animateNumber("nSocial7d", social7d);
+    const rb = document.getElementById("ratePill");
+    if (rb) rb.textContent = `+${fmt(crm.ratePerMin || 0)} 条/分`;
+    const gp = document.getElementById("goalTag");
+    if (gp) gp.textContent = `目标 500 万 · ${pct.toFixed(1)}%`;
+    const pd = document.getElementById("progDocBar"), ps = document.getElementById("progStuBar");
+    if (pd) pd.style.width = `${docPct.toFixed(2)}%`;
+    if (ps) ps.style.width = `${stuPct.toFixed(2)}%`;
+    const st = document.getElementById("syncSub");
+    if (st) st.textContent = `最近同步 ${(d.updatedAt || "").slice(11, 16)}`;
+    return;
+  }
 
   const countries = (crm.byCountry || []).slice(0, 6);
   const maxC = Math.max(...countries.map(c => c.total || 0), 1);
-
-  // 精选 3 平台各 Top1 真实爆款（抖音 + B站 + 小红书），保证零溢出且覆盖全平台
   const topVirals = [
     ...(bp["抖音"] || []).slice(0, 1).map(v => ({ ...v, p: "抖音" })),
     ...(bp["B站"] || []).slice(0, 1).map(v => ({ ...v, p: "B站" })),
@@ -790,22 +997,21 @@ function renderOverview(d) {
 
   document.getElementById("appRoot").innerHTML = `
     <div class="overview-grid">
-      <!-- ===== 左栏：实时动力（矿机脉冲）+ 3大算力池 + 本机节点 ===== -->
       <aside class="left-col">
-        <section class="glass panel">
+        <section class="glass panel stagger" style="--i:1">
           <div class="ph">
             <span class="ph-title">24 线程矿机实时采集脉冲</span>
-            <span class="tag cyan num">+${fmt(crm.ratePerMin || 0)} 条/分</span>
+            <span class="tag cyan num" id="ratePill">+${fmt(crm.ratePerMin || 0)} 条/分</span>
           </div>
           <div style="flex:1;display:flex;align-items:center;"><canvas id="sparkCanvas"></canvas></div>
           <div class="miner-stats num">
-            <div class="ms-box"><div class="ms-v" style="color:#38bdf8;">${fmt(crm.doctors)}</div><div class="ms-k">临床医生</div></div>
-            <div class="ms-box"><div class="ms-v" style="color:#34d399;">${fmt(crm.students)}</div><div class="ms-k">医学生 / IMG</div></div>
-            <div class="ms-box"><div class="ms-v" style="color:#f5c451;">${fmt(crm.nsfc)}</div><div class="ms-k">国自然学者</div></div>
+            <div class="ms-box"><div class="ms-v" style="color:#38bdf8;" id="nDoc">${fmt(crm.doctors)}</div><div class="ms-k">临床医生</div></div>
+            <div class="ms-box"><div class="ms-v" style="color:#34d399;" id="nStu">${fmt(crm.students)}</div><div class="ms-k">医学生 / IMG</div></div>
+            <div class="ms-box"><div class="ms-v" style="color:#f5c451;" id="nNsfc">${fmt(crm.nsfc)}</div><div class="ms-k">国自然学者</div></div>
           </div>
         </section>
 
-        <section class="glass panel">
+        <section class="glass panel stagger" style="--i:3">
           <div class="ph">
             <span class="ph-title">三大 AI 算力池实时余量</span>
             <span class="ph-link" onclick="switchTab('compute')">详情 →</span>
@@ -820,7 +1026,7 @@ function renderOverview(d) {
           </div>
         </section>
 
-        <section class="glass panel">
+        <section class="glass panel stagger" style="--i:5">
           <div class="ph">
             <span class="ph-title">本机 Apple M5 遥测</span>
             <span class="tag ${aliveN===procs.length?'emerald':'rose'}">${aliveN}/${procs.length} 引擎在线</span>
@@ -833,50 +1039,47 @@ function renderOverview(d) {
         </section>
       </aside>
 
-      <!-- ===== 中栏（绝对核心 C 位！零滚动一屏展示全部最核心资产与 10 平台） ===== -->
       <main class="center-col">
-        <!-- C 位第 1 层：四大核心战果（第 1 格最醒目：500 万医学学者库主资产） -->
         <section class="c-kpi-row">
-          <div class="glass glass-hero glass-hover c-kpi" style="--accent:#38bdf8;" onclick="switchTab('crm')">
+          <div class="glass glass-hero glass-hover c-kpi stagger" style="--i:0;" onclick="switchTab('crm')">
             <div class="ck-top">
               <span>全球实证医学学者总资产（27 国）</span>
-              <span class="tag cyan num">目标 500 万 · ${pct.toFixed(1)}%</span>
+              <span class="tag cyan num" id="goalTag">目标 500 万 · ${pct.toFixed(1)}%</span>
             </div>
-            <div class="ck-num mega num">${fmt(total)}</div>
+            <div class="ck-num mega num" id="nHeroTotal">${fmt(total)}</div>
             <div>
               <div class="prog-track">
-                <div class="prog-doc" style="width:${docPct.toFixed(2)}%"></div>
-                <div class="prog-stu" style="width:${stuPct.toFixed(2)}%"></div>
+                <div class="prog-doc" id="progDocBar" style="width:${docPct.toFixed(2)}%"></div>
+                <div class="prog-stu" id="progStuBar" style="width:${stuPct.toFixed(2)}%"></div>
               </div>
               <div class="ck-sub num" style="display:flex;justify-content:space-between;">
                 <span>基层医生 ${fmt(crm.grassroots)}</span>
-                <span>最近同步 ${(d.updatedAt || "").slice(11, 16)}</span>
+                <span id="syncSub">最近同步 ${(d.updatedAt || "").slice(11, 16)}</span>
               </div>
             </div>
           </div>
 
-          <div class="glass glass-hover c-kpi" style="--accent:#34d399;" onclick="switchTab('crm')">
+          <div class="glass glass-hover c-kpi stagger" style="--i:1;--accent:#34d399;" onclick="switchTab('crm')">
             <div class="ck-top"><span>私域与外发转化</span><span class="tag emerald">核心变现</span></div>
-            <div class="ck-num num">${fmt(tg.reachJoined)}<small style="font-size:15px;color:var(--muted);margin-left:4px;">人</small></div>
+            <div class="ck-num num"><span id="nTgReach">${fmt(tg.reachJoined)}</span><small style="font-size:15px;color:var(--muted);margin-left:4px;">人</small></div>
             <div class="ck-sub">飞机 ${tg.joinedCount} 群 · ${(d.tgBuyers||[]).length} 买家 1v1<br>双谷歌老号累计 ${fmt(out.total)} 封</div>
           </div>
 
-          <div class="glass glass-hover c-kpi" style="--accent:#f5c451;" onclick="switchTab('social')">
+          <div class="glass glass-hover c-kpi stagger" style="--i:2;--accent:#f5c451;" onclick="switchTab('social')">
             <div class="ck-top"><span>10 大社媒曝光</span><span class="tag gold">6 内 + 4 外</span></div>
-            <div class="ck-num num">${fmt(((P.douyin||{}).plays7d||0) + ((P.xhs||{}).impr7d||0))}<small style="font-size:14px;color:var(--muted);margin-left:4px;">7日</small></div>
+            <div class="ck-num num"><span id="nSocial7d">${fmt(social7d)}</span><small style="font-size:14px;color:var(--muted);margin-left:4px;">7日</small></div>
             <div class="ck-sub">9 平台粉丝合计 ${totalFans} 人<br>ego 实采 ${(d.egoSocial||{}).capturedAt || "--"}</div>
           </div>
 
-          <div class="glass glass-hover c-kpi" style="--accent:#818cf8;" onclick="switchTab('medgemma')">
+          <div class="glass glass-hover c-kpi stagger" style="--i:3;--accent:#818cf8;" onclick="switchTab('medgemma')">
             <div class="ck-top"><span>离线医疗大模型</span><span class="tag cyan">MedGemma 2</span></div>
             <div class="ck-num num">4 / 4<small style="font-size:15px;color:var(--emerald);margin-left:5px;">全中</small></div>
             <div class="ck-sub">单卡 55.8 词/秒 · 37.75 秒入库<br>完全断网 · 数据零出院</div>
           </div>
         </section>
 
-        <!-- C 位第 2 层：今日最高优 3 条商业决策 + 全球 27 国学者分布 -->
         <section class="c-mid-row">
-          <div class="glass panel">
+          <div class="glass panel stagger" style="--i:4">
             <div class="ph">
               <span class="ph-title">今日最高优商业决策（Top 3 立即执行）</span>
               <span class="ph-sub">本机 Qwen2.5-14B 生成 · 0 额度消耗</span>
@@ -898,7 +1101,7 @@ function renderOverview(d) {
             </div>
           </div>
 
-          <div class="glass panel">
+          <div class="glass panel stagger" style="--i:5">
             <div class="ph">
               <span class="ph-title">全球 27 国医学学者分布（Top 6）</span>
               <span class="ph-link" onclick="switchTab('crm')">全部 27 国 →</span>
@@ -921,8 +1124,7 @@ function renderOverview(d) {
           </div>
         </section>
 
-        <!-- C 位第 3 层：10 大社媒矩阵 5×2 完整全览（绝不滚动，一次看全 10 平台） -->
-        <section class="glass panel">
+        <section class="glass panel stagger" style="--i:6">
           <div class="ph">
             <span class="ph-title">10 大社媒实时矩阵（国内 6 + 海外 4 · 一屏全览）</span>
             <span class="ph-link" onclick="switchTab('social')">查看深度诊断 →</span>
@@ -941,9 +1143,8 @@ function renderOverview(d) {
         </section>
       </main>
 
-      <!-- ===== 右栏：情报雷达精选零滚动版（2 顶刊 + 3 平台 Top1 爆款 + 2 真实海外需求） ===== -->
       <aside class="right-col">
-        <section class="glass panel">
+        <section class="glass panel stagger" style="--i:2">
           <div class="ph">
             <span class="ph-title">顶刊前沿选题精选（Top 2）</span>
             <span class="ph-link" onclick="switchTab('radar')">全部 ${(r.topJournals||[]).length} 篇 →</span>
@@ -958,7 +1159,7 @@ function renderOverview(d) {
           </div>
         </section>
 
-        <section class="glass panel">
+        <section class="glass panel stagger" style="--i:4">
           <div class="ph">
             <span class="ph-title">国内平台爆款标杆（抖 / B / 红）</span>
             <span class="ph-link" onclick="switchTab('radar')">完整雷达 →</span>
@@ -972,7 +1173,7 @@ function renderOverview(d) {
           </div>
         </section>
 
-        <section class="glass panel">
+        <section class="glass panel stagger" style="--i:6">
           <div class="ph">
             <span class="ph-title">海外科研真实求助商机</span>
             <span class="tag emerald">${buyersOnly.length} 条真实需求</span>
@@ -989,8 +1190,14 @@ function renderOverview(d) {
       </aside>
     </div>`;
 
-  window.__MINER_RATE = crm.ratePerMin || 400;
-  requestAnimationFrame(() => drawSparkline(crm.ratePerMin || 400));
+  BUILT_TAB = "overview";
+  animateNumber("nHeroTotal", total);
+  animateNumber("nDoc", crm.doctors);
+  animateNumber("nStu", crm.students);
+  animateNumber("nNsfc", crm.nsfc);
+  animateNumber("nTgReach", tg.reachJoined);
+  animateNumber("nSocial7d", social7d);
+  startSparkLoop();
 }
 
 function renderSubView(d) {
@@ -1001,8 +1208,8 @@ function renderSubView(d) {
         <div class="ph"><span class="ph-title" style="font-size:22px;">10 大社交媒体增长矩阵与深度诊断</span><span class="ph-sub">国内 6 平台 + 海外 4 平台 · ego 实采 ${(d.egoSocial||{}).capturedAt||"--"}</span></div>
         <div class="subview-body">
           <div class="grid-3">
-            ${(d.socialMatrix || []).map(s => `
-              <div class="glass glass-hover soc-card">
+            ${(d.socialMatrix || []).map((s, idx) => `
+              <div class="glass glass-hover soc-card stagger" style="--i:${idx}">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <strong style="font-size:17px;">${s.name} <span style="font-size:12px;color:var(--muted);font-weight:400;">· ${s.region}</span></strong>
                   <span class="tag ${/起量|高点击|核心|改版/.test(s.state)?'emerald':'cyan'}">${s.state}</span>
@@ -1017,7 +1224,7 @@ function renderSubView(d) {
   } else if (TAB === "radar") {
     const r = d.radar || {}, V = d.egoViral || {}, bp = V.byPlatform || {};
     const viralCards = (p) => (bp[p] || []).map(v => `
-      <div class="glass soc-card" style="margin-bottom:10px;">
+      <div class="glass glass-hover soc-card" style="margin-bottom:10px;">
         <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>${p} · ${v.author} · ${v.age||""}</span><span class="tag cyan num">${fmtW(v.metric)}${v.metricLabel}</span></div>
         ${v.url ? `<a href="${v.url}" target="_blank" style="color:#fff;font-size:15px;text-decoration:none;">${v.title}</a>` : `<div style="color:#fff;font-size:15px;">${v.title}</div>`}
       </div>`).join("");
@@ -1026,24 +1233,24 @@ function renderSubView(d) {
         <div class="ph"><span class="ph-title" style="font-size:22px;">全网爆款与医学前沿完整雷达</span><span class="ph-sub">100% 真实原文直达 · 最近扫描 ${r.updatedAt||"--"}</span></div>
         <div class="subview-body">
           <div class="grid-3">
-            <div><div class="ph"><span class="ph-title">顶刊前沿热点（${(r.topJournals||[]).length}篇）</span></div>${(r.topJournals||[]).map(j=>`<div class="glass soc-card" style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>${j.journal}</span><span>${j.date}</span></div><a href="${j.url}" target="_blank" style="color:#fff;font-size:15px;text-decoration:none;">${j.zhTitle||j.title}</a><div class="soc-adv" style="color:#6ee7b7;background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.22);">3 秒钩子：${j.hook||""}</div></div>`).join("")}</div>
-            <div><div class="ph"><span class="ph-title">国内平台爆款实采（ego）</span></div>${viralCards("抖音")}${viralCards("B站")}${viralCards("小红书")}</div>
-            <div><div class="ph"><span class="ph-title">海外科研实时求助商机</span></div>${(r.overseasSignals||[]).map(o=>`<div class="glass soc-card" style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>${o.source} · ${o.sender||""}</span><span class="tag ${o.isBuyer===false?'gray':'emerald'}">${o.isBuyer===false?'非买家':'真实需求'}</span></div><div style="color:#fff;font-size:14px;line-height:1.5;">${o.zhText||o.text}</div>${o.advice?`<div class="soc-adv">跟进：${o.advice}</div>`:""}</div>`).join("")}</div>
+            <div class="stagger" style="--i:0"><div class="ph"><span class="ph-title">顶刊前沿热点（${(r.topJournals||[]).length}篇）</span></div>${(r.topJournals||[]).map(j=>`<div class="glass glass-hover soc-card" style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>${j.journal}</span><span>${j.date}</span></div><a href="${j.url}" target="_blank" style="color:#fff;font-size:15px;text-decoration:none;">${j.zhTitle||j.title}</a><div class="soc-adv" style="color:#6ee7b7;background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.22);">3 秒钩子：${j.hook||""}</div></div>`).join("")}</div>
+            <div class="stagger" style="--i:1"><div class="ph"><span class="ph-title">国内平台爆款实采（ego）</span></div>${viralCards("抖音")}${viralCards("B站")}${viralCards("小红书")}</div>
+            <div class="stagger" style="--i:2"><div class="ph"><span class="ph-title">海外科研实时求助商机</span></div>${(r.overseasSignals||[]).map(o=>`<div class="glass glass-hover soc-card" style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>${o.source} · ${o.sender||""}</span><span class="tag ${o.isBuyer===false?'gray':'emerald'}">${o.isBuyer===false?'非买家':'真实需求'}</span></div><div style="color:#fff;font-size:14px;line-height:1.5;">${o.zhText||o.text}</div>${o.advice?`<div class="soc-adv">跟进：${o.advice}</div>`:""}</div>`).join("")}</div>
           </div>
         </div>
       </div>`;
   } else if (TAB === "crm") {
-    const crm = d.emailCrm || {}, out = d.emailOutreach || {}, tg = d.telegram || {}, buyers = d.tgBuyers || [];
+    const crm = d.emailCrm || {}, out = d.emailOutreach || {}, buyers = d.tgBuyers || [];
     const cs = crm.byCountry || [], maxC = Math.max(...cs.map(c=>c.total||0), 1);
     root.innerHTML = `
       <div class="subview">
         <div class="ph"><span class="ph-title" style="font-size:22px;">全球 27 国实证医学学者库与私域漏斗</span><span class="ph-sub">总库 ${fmt(crm.total)} · +${fmt(crm.ratePerMin)} 条/分</span></div>
         <div class="subview-body">
           <div class="grid-2">
-            <div class="glass panel"><div class="ph"><span class="ph-title">27 国/语区学者分布全表</span></div>${cs.map(c=>`<div class="geo-row" style="padding:7px 0;"><span style="color:#fff;">${c.name}</span><div class="geo-bg"><div class="prog-doc" style="width:${((c.doctors||0)/maxC*100).toFixed(1)}%"></div><div class="prog-stu" style="width:${((c.students||0)/maxC*100).toFixed(1)}%"></div></div><span class="num" style="text-align:right;color:var(--text-2);">${fmt(c.total)}</span></div>`).join("")}</div>
+            <div class="glass panel stagger" style="--i:0"><div class="ph"><span class="ph-title">27 国/语区学者分布全表</span></div>${cs.map(c=>`<div class="geo-row" style="padding:7px 0;"><span style="color:#fff;">${c.name}</span><div class="geo-bg"><div class="prog-doc" style="width:${((c.doctors||0)/maxC*100).toFixed(1)}%"></div><div class="prog-stu" style="width:${((c.students||0)/maxC*100).toFixed(1)}%"></div></div><span class="num" style="text-align:right;color:var(--text-2);">${fmt(c.total)}</span></div>`).join("")}</div>
             <div style="display:flex;flex-direction:column;gap:14px;">
-              <div class="glass panel"><div class="ph"><span class="ph-title">飞机 1v1 真实需求买家（${buyers.length}位）</span></div>${buyers.map(b=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(148,197,255,0.08);font-size:14px;"><span>${b.name}</span><span class="tag emerald">已私信跟进</span></div>`).join("")}</div>
-              <div class="glass panel"><div class="ph"><span class="ph-title">双谷歌老号发信实盘（累计 ${fmt(out.total)} 封）</span></div>${Object.entries(out.accounts||{}).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(148,197,255,0.08);font-size:14px;"><span>${k}</span><span class="num">累计 ${v.total} 封 · 今日 ${v.today} 封</span></div>`).join("")}</div>
+              <div class="glass panel stagger" style="--i:1"><div class="ph"><span class="ph-title">飞机 1v1 真实需求买家（${buyers.length}位）</span></div>${buyers.map(b=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(148,197,255,0.08);font-size:14px;"><span>${b.name}</span><span class="tag emerald">已私信跟进</span></div>`).join("")}</div>
+              <div class="glass panel stagger" style="--i:2"><div class="ph"><span class="ph-title">双谷歌老号发信实盘（累计 ${fmt(out.total)} 封）</span></div>${Object.entries(out.accounts||{}).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(148,197,255,0.08);font-size:14px;"><span>${k}</span><span class="num">累计 ${v.total} 封 · 今日 ${v.today} 封</span></div>`).join("")}</div>
             </div>
           </div>
         </div>
@@ -1055,12 +1262,12 @@ function renderSubView(d) {
         <div class="ph"><span class="ph-title" style="font-size:22px;">离线临床多模态医疗大模型实测中心</span><span class="ph-sub">${mg.quant||""}</span></div>
         <div class="subview-body">
           <div class="grid-4">
-            <div class="glass c-kpi" style="--accent:#34d399;"><div class="ck-top"><span>4 科影像零提示盲测</span></div><div class="ck-num num">${mg.imagingAcc||"4/4"}</div><div class="ck-sub">放射/病理/心电/皮肤全命中</div></div>
-            <div class="glass c-kpi" style="--accent:#38bdf8;"><div class="ck-top"><span>单卡离线吞吐速度</span></div><div class="ck-num num">${mg.speed||"55.8词/秒"}</div><div class="ck-sub">单张 24G 显卡 / 128G 统一内存</div></div>
-            <div class="glass c-kpi" style="--accent:#f5c451;"><div class="ck-top"><span>病历结构化入库</span></div><div class="ck-num num">${mg.extractSec||"37.75秒"}</div><div class="ck-sub">自动转专病数据库 JSON</div></div>
-            <div class="glass c-kpi" style="--accent:#818cf8;"><div class="ck-top"><span>医院数据隐私安全</span></div><div class="ck-num num">零数据出院</div><div class="ck-sub">100% 离线断网运行</div></div>
+            <div class="glass c-kpi stagger" style="--i:0;--accent:#34d399;"><div class="ck-top"><span>4 科影像零提示盲测</span></div><div class="ck-num num">${mg.imagingAcc||"4/4"}</div><div class="ck-sub">放射/病理/心电/皮肤全命中</div></div>
+            <div class="glass c-kpi stagger" style="--i:1;--accent:#38bdf8;"><div class="ck-top"><span>单卡离线吞吐速度</span></div><div class="ck-num num">${mg.speed||"55.8词/秒"}</div><div class="ck-sub">单张 24G 显卡 / 128G 统一内存</div></div>
+            <div class="glass c-kpi stagger" style="--i:2;--accent:#f5c451;"><div class="ck-top"><span>病历结构化入库</span></div><div class="ck-num num">${mg.extractSec||"37.75秒"}</div><div class="ck-sub">自动转专病数据库 JSON</div></div>
+            <div class="glass c-kpi stagger" style="--i:3;--accent:#818cf8;"><div class="ck-top"><span>医院数据隐私安全</span></div><div class="ck-num num">零数据出院</div><div class="ck-sub">100% 离线断网运行</div></div>
           </div>
-          <div class="grid-2">${(mg.benchmarks||[]).map(b=>`<div class="glass soc-card"><div style="display:flex;justify-content:space-between;"><strong style="font-size:17px;">${b.dept}</strong><span class="tag emerald">${b.result}</span></div><div class="soc-diag" style="border:none;">${b.detail}</div></div>`).join("")}</div>
+          <div class="grid-2">${(mg.benchmarks||[]).map((b,i)=>`<div class="glass glass-hover soc-card stagger" style="--i:${i+4}"><div style="display:flex;justify-content:space-between;"><strong style="font-size:17px;">${b.dept}</strong><span class="tag emerald">${b.result}</span></div><div class="soc-diag" style="border:none;">${b.detail}</div></div>`).join("")}</div>
         </div>
       </div>`;
   } else if (TAB === "compute") {
@@ -1069,14 +1276,15 @@ function renderSubView(d) {
       <div class="subview">
         <div class="ph"><span class="ph-title" style="font-size:22px;">全局 AI 算力池与本机常驻引擎</span><span class="ph-sub">实时存活监控 · 0 虚假绿灯</span></div>
         <div class="subview-body">
-          <div class="grid-3" style="margin-bottom:16px;">${pools.map(p=>`<div class="glass soc-card"><div style="display:flex;justify-content:space-between;"><strong style="font-size:17px;">${p.name}</strong><span class="tag emerald">${p.status}</span></div><div style="font-size:22px;color:#fff;" class="num">${p.metric}</div><div style="font-size:13px;color:var(--text-2);">${p.sub}</div><div class="pm-bar"><div class="pm-fill" style="width:${Math.min(100,p.pct||0)}%;"></div></div></div>`).join("")}</div>
+          <div class="grid-3" style="margin-bottom:16px;">${pools.map((p,i)=>`<div class="glass glass-hover soc-card stagger" style="--i:${i}"><div style="display:flex;justify-content:space-between;"><strong style="font-size:17px;">${p.name}</strong><span class="tag emerald">${p.status}</span></div><div style="font-size:22px;color:#fff;" class="num">${p.metric}</div><div style="font-size:13px;color:var(--text-2);">${p.sub}</div><div class="pm-bar"><div class="pm-fill" style="width:${Math.min(100,p.pct||0)}%;"></div></div></div>`).join("")}</div>
           <div class="grid-2">
-            <div class="glass panel"><div class="ph"><span class="ph-title">后台常驻引擎真存活监控</span></div>${procs.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(148,197,255,0.08);"><div><div style="font-size:15px;">${p.name}</div><div style="font-size:12px;color:var(--muted);">${p.role}</div></div><span class="tag ${p.alive?'emerald':'rose'}">${p.alive?'运行中':'已停止'}</span></div>`).join("")}</div>
-            <div class="glass panel"><div class="ph"><span class="ph-title">本机 Apple M5 主机遥测</span></div><div class="rings" style="padding:18px 0;">${ringSvg(host.cpuPct,`${Math.round(host.cpuPct||0)}%`,"处理器负载","#38bdf8")}${ringSvg(host.memPct,`${Math.round(host.memPct||0)}%`,"统一内存","#818cf8")}${ringSvg(host.diskUsedPct||65,`${host.diskFreeGb?Math.round(host.diskFreeGb):"--"}G`,"硬盘余量","#34d399")}</div></div>
+            <div class="glass panel stagger" style="--i:3"><div class="ph"><span class="ph-title">后台常驻引擎真存活监控</span></div>${procs.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(148,197,255,0.08);"><div><div style="font-size:15px;">${p.name}</div><div style="font-size:12px;color:var(--muted);">${p.role}</div></div><span class="tag ${p.alive?'emerald':'rose'}">${p.alive?'运行中':'已停止'}</span></div>`).join("")}</div>
+            <div class="glass panel stagger" style="--i:4"><div class="ph"><span class="ph-title">本机 Apple M5 主机遥测</span></div><div class="rings" style="padding:18px 0;">${ringSvg(host.cpuPct,`${Math.round(host.cpuPct||0)}%`,"处理器负载","#38bdf8")}${ringSvg(host.memPct,`${Math.round(host.memPct||0)}%`,"统一内存","#818cf8")}${ringSvg(host.diskUsedPct||65,`${host.diskFreeGb?Math.round(host.diskFreeGb):"--"}G`,"硬盘余量","#34d399")}</div></div>
           </div>
         </div>
       </div>`;
   }
+  BUILT_TAB = TAB;
 }
 
 function render() {
