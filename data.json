@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 00:22:44",
+  "updatedAt": "2026-12-14 00:33:49",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701686,
@@ -205,9 +205,9 @@
     "validMedical": 5270284,
     "fresh2025Plus": 2522329,
     "nonMedExcluded": 944277,
-    "rawCombined": 8429598,
+    "rawCombined": 8434202,
     "winRows": 0,
-    "dedupPct": 25.9
+    "dedupPct": 26.0
   },
   "emailOutreach": {
     "total": 259,
@@ -569,9 +569,9 @@
       "account": "med.kaixinstudy.cn",
       "state": "在线",
       "k1": "460",
-      "l1": "PV · 实抓229",
+      "l1": "PV · 实抓251",
       "k2": "8语(含阿语RTL) · 5大AI/搜索引擎来访 · 10免费工具 · auto:187 tools:60 sandbox:54 hospital:33",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 460 PV / 138 访客、外部搜索与AI爬虫实抓 229 次（5 引擎活跃）。",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 460 PV / 138 访客、外部搜索与AI爬虫实抓 251 次（5 引擎活跃）。",
       "advice": "持续追踪 GSC 收录曲线与 ChatGPT/Claude/Perplexity GEO 抓取频次，并同步推进高权重医学工具目录挂榜。"
     },
     {
@@ -631,11 +631,11 @@
   },
   "seoGeo": {
     "summary": {
-      "totalBotHits": 229,
-      "searchBotHits": 156,
+      "totalBotHits": 251,
+      "searchBotHits": 178,
       "aiBotHits": 73,
       "otherBotHits": 22,
-      "externalHumanHits": 3304,
+      "externalHumanHits": 3650,
       "activeEngines": 5,
       "totalEngines": 6,
       "sitemapUrls": 45,
@@ -650,11 +650,11 @@
         "id": "google",
         "name": "Googlebot",
         "role": "Google 搜索 / AI Overview",
-        "hits": 138,
-        "okHits": 135,
+        "hits": 159,
+        "okHits": 156,
         "active": true,
-        "lastSeen": "12-13 23:58",
-        "lastPath": "/assets/tools-pro.js"
+        "lastSeen": "12-14 00:33",
+        "lastPath": "/assets/favicon.png"
       },
       {
         "id": "claude",
@@ -681,11 +681,11 @@
         "id": "bing",
         "name": "Bingbot",
         "role": "Bing / ChatGPT 索引底座",
-        "hits": 10,
+        "hits": 11,
         "okHits": 10,
         "active": true,
-        "lastSeen": "12-13 19:45",
-        "lastPath": "/posts/psm-4-reviewer-traps-2026"
+        "lastSeen": "12-14 00:31",
+        "lastPath": "/tongxue2026indexnowkey.txt"
       },
       {
         "id": "apple",
@@ -711,8 +711,8 @@
     "geoAssets": [
       {
         "path": "/robots.txt",
-        "botHits": 14,
-        "totalHits": 30
+        "botHits": 15,
+        "totalHits": 31
       },
       {
         "path": "/sitemap.xml",
@@ -738,81 +738,85 @@
       {
         "date": "2026-12-13",
         "hits": 205
+      },
+      {
+        "date": "2026-12-14",
+        "hits": 22
       }
     ],
     "recentCrawls": [
       {
-        "time": "12-13 23:58",
+        "time": "12-14 00:33",
         "engineId": "google",
         "engine": "Googlebot",
-        "path": "/assets/tools-pro.js",
+        "path": "/assets/favicon.png",
         "status": 200
       },
       {
-        "time": "12-13 23:58",
-        "engineId": "google",
-        "engine": "Googlebot",
-        "path": "/tools/forest-plot",
-        "status": 200
-      },
-      {
-        "time": "12-13 23:39",
-        "engineId": "claude",
-        "engine": "ClaudeBot",
-        "path": "/sitemap.xml",
-        "status": 200
-      },
-      {
-        "time": "12-13 23:39",
-        "engineId": "claude",
-        "engine": "ClaudeBot",
-        "path": "/robots.txt",
-        "status": 200
-      },
-      {
-        "time": "12-13 23:26",
+        "time": "12-14 00:33",
         "engineId": "google",
         "engine": "Googlebot",
         "path": "/tools",
         "status": 200
       },
       {
-        "time": "12-13 23:17",
+        "time": "12-14 00:33",
         "engineId": "google",
         "engine": "Googlebot",
-        "path": "/assets/tools-pro.js",
+        "path": "/tools/robvis",
         "status": 200
       },
       {
-        "time": "12-13 23:17",
+        "time": "12-14 00:33",
         "engineId": "google",
         "engine": "Googlebot",
-        "path": "/tools/pubmed-mesh",
+        "path": "/",
         "status": 200
       },
       {
-        "time": "12-13 23:05",
+        "time": "12-14 00:33",
         "engineId": "google",
         "engine": "Googlebot",
-        "path": "/tools/forest-plot",
+        "path": "/",
         "status": 200
       },
       {
-        "time": "12-13 23:03",
+        "time": "12-14 00:33",
         "engineId": "google",
         "engine": "Googlebot",
-        "path": "/assets/advisor-widget.js",
+        "path": "/tools/robvis",
         "status": 200
       },
       {
-        "time": "12-13 23:03",
+        "time": "12-14 00:33",
         "engineId": "google",
         "engine": "Googlebot",
-        "path": "/assets/advisor-widget.js",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "time": "12-14 00:33",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "time": "12-14 00:33",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "time": "12-14 00:33",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/",
         "status": 200
       }
     ],
-    "updatedAt": "2026-12-14 00:22:38",
+    "updatedAt": "2026-12-14 00:33:42",
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
@@ -928,7 +932,7 @@
     }
   },
   "azureCloud": {
-    "updatedAt": "2026-12-14 00:21:55",
+    "updatedAt": "2026-12-14 00:32:57",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -950,14 +954,14 @@
     "servicesTotal": 12,
     "tgbotAlive": true,
     "minerAlive": true,
-    "cloudRows": 3727912,
+    "cloudRows": 3732516,
     "mergedNow": 0,
     "totalMerged": 1732,
     "leadsAdded": 0,
-    "disk": "22G  24%",
-    "memUsedMb": 862,
+    "disk": "22G  25%",
+    "memUsedMb": 921,
     "memTotalMb": 7880,
-    "load1": "0.47"
+    "load1": "0.51"
   },
   "leadHunter": {
     "updatedAt": "2026-12-13 23:50:53",
@@ -1230,8 +1234,8 @@
       "badge": "在线 · 12/12 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 862/7880MB (10.9%) · 系统负载 0.47 · 云端索引 +3,727,912",
-      "pct": 89.1,
+      "telemetry": "内存占用 921/7880MB (11.7%) · 系统负载 0.51 · 云端索引 +3,732,516",
+      "pct": 88.3,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
         "全球 8 语（含中东阿语 RTL）多语言学术门户、5 大免费科研工具与医院专病库专题页托管",
@@ -1263,7 +1267,7 @@
       "name": "③ 移动指挥与审校终端",
       "badge": "轻载在线 · 内存 24%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 23.5% · 磁盘余 569.3G",
+      "spec": "便携决策终端 · CPU 25.9% · 磁盘余 569.1G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
       "pct": 76.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
@@ -1333,7 +1337,7 @@
       "tab": "crm",
       "action": "去重净学者 624.3 万（双端持续扩容）",
       "metric": "624.3 万净库",
-      "sub": "原池 843.0 万去重 · 纯医学 `>=2024` 增量",
+      "sub": "原池 843.4 万去重 · 纯医学 `>=2024` 增量",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，向千万级医学学者库冲刺。",
       "anim": "scan"
     },
@@ -1403,7 +1407,7 @@
       "tab": "social",
       "action": "运行 8 语官网、10 大免费科研工具与 11 独立语义路由",
       "metric": "460 PV",
-      "sub": "10 工具 · AI/SEO实抓 229 次 · 45 URL",
+      "sub": "10 工具 · AI/SEO实抓 251 次 · 45 URL",
       "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、10 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
       "anim": "globe"
     },
@@ -3195,8 +3199,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T16:14:38.635611+00:00",
-    "checked_at_bjt": "2026-12-14 00:14:38",
+    "checked_at_utc": "2026-12-13T16:24:38.713404+00:00",
+    "checked_at_bjt": "2026-12-14 00:24:38",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3280,12 +3284,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 851,
+          "mem_used_mb": 850,
           "mem_total_mb": 7880,
           "disk_free_gb": 21.36,
-          "load_1m": 0.29
+          "load_1m": 0.33
         },
-        "cloud_db_rows": 3724641,
+        "cloud_db_rows": 3729231,
         "services_up": 10,
         "services_total": 10
       },
@@ -3293,8 +3297,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 35,
-        "last_seen_bjt": "2026-12-14 00:14:03",
+        "heartbeat_age_sec": 19,
+        "last_seen_bjt": "2026-12-14 00:24:19",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3316,9 +3320,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 10637,
+        "heartbeat_age_sec": 11237,
         "last_seen_bjt": "2026-12-13 21:17:21",
-        "note": "24h 主机失联 177 分钟"
+        "note": "24h 主机失联 187 分钟"
       }
     },
     "active_alerts": [
@@ -3326,8 +3330,8 @@
         "key": "windows_offline",
         "severity": "CRITICAL",
         "title": "Windows 24h 主机失联",
-        "detail": "已超过 177 分钟未收到心跳，请检查电源或网络",
-        "time_bjt": "12-14 00:14"
+        "detail": "已超过 187 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-14 00:24"
       }
     ],
     "recent_heals": []
@@ -3438,8 +3442,8 @@
         "cat": "active",
         "area": "学者索引",
         "owner": "TX-02 / TX-11",
-        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 843.0 万）",
-        "detail": "Mac 主库 4,701,686 + Azure 云端 3,727,912，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
+        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 843.4 万）",
+        "detail": "Mac 主库 4,701,686 + Azure 云端 3,732,516，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
         "metric": "净库 624.3 万"
       },
       {
@@ -3659,7 +3663,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线 · 12/12",
         "status": "online",
-        "spec": "云端 12/12 服务 · 内存 862/7880MB · 盘余 22G  24%",
+        "spec": "云端 12/12 服务 · 内存 921/7880MB · 盘余 22G  25%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -3677,7 +3681,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 24% · 内存 24% · 硬盘余 569 GiB",
+        "spec": "CPU 26% · 内存 24% · 硬盘余 569 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3744,7 +3748,7 @@
         "tier": "L3 公海主库",
         "name": "全球医学学者去重净库",
         "used": "净库 624.3 万",
-        "cap": "原双池 843.0 万 · 冲刺千万",
+        "cap": "原双池 843.4 万 · 冲刺千万",
         "pct": 62,
         "role": "27 国临床医生与医学生科研索引（去重后真实净容量 · 纯医学 >=2024 增量）"
       },
@@ -3819,10 +3823,10 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 00:22:44",
+    "updatedAt": "2026-12-14 00:33:49",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
-    "activeItems": 11,
+    "activeItems": 12,
     "waitBossCount": 0,
     "blockedCount": 0,
     "rejectedCount": 0,
@@ -3830,6 +3834,14 @@
     "activeLocks": [],
     "waitBossItems": [],
     "recentItems": [
+      {
+        "time": "12-14 00:28",
+        "seat": "CN-OPS",
+        "task_id": "JOB-014",
+        "summary": "标准化交付已完成自动 QA 归档",
+        "ledger": "-",
+        "status": "QA_PASS"
+      },
       {
         "time": "12-14 00:20",
         "seat": "GLOBAL-OPS",
@@ -3866,14 +3878,6 @@
         "time": "12-14 00:10",
         "seat": "TX-12",
         "task_id": "BIZ-004",
-        "summary": "标准化交付已完成自动 QA 归档",
-        "ledger": "-",
-        "status": "QA_PASS"
-      },
-      {
-        "time": "12-14 00:08",
-        "seat": "TX-RD",
-        "task_id": "RD-ASSETS-18",
         "summary": "标准化交付已完成自动 QA 归档",
         "ledger": "-",
         "status": "QA_PASS"
@@ -4301,9 +4305,9 @@
     {
       "name": "海外云节点",
       "status": "12/12正常",
-      "metric": "内存 862MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,727,912)",
-      "pct": 89.1
+      "metric": "内存 921MB / 7.8G",
+      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,732,516)",
+      "pct": 88.3
     },
     {
       "name": "本地 GPU 节点",
@@ -4331,7 +4335,7 @@
   "processes": [
     {
       "name": "全球学术文献索引引擎",
-      "role": "云地协同医学文献索引（云端增量 +3,727,912）",
+      "role": "云地协同医学文献索引（云端增量 +3,732,516）",
       "alive": true
     },
     {
@@ -4356,10 +4360,10 @@
     }
   ],
   "host": {
-    "cpuPct": 23.5,
+    "cpuPct": 25.9,
     "memPct": 24.0,
-    "diskFreeGb": 569.3,
-    "diskUsedPct": 38.5
+    "diskFreeGb": 569.1,
+    "diskUsedPct": 38.6
   },
   "jobs": [
     {
