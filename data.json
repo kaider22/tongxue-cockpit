@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 20:03:51",
+  "updatedAt": "2026-12-13 20:14:30",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701195,
@@ -605,11 +605,11 @@
       "sandbox": 42
     },
     "stats_updated_at": "2026-12-13 19:54:12",
-    "utc": "2026-12-13T11:58:51Z",
-    "fetchedAt": "2026-12-13 19:58:51"
+    "utc": "2026-12-13T12:07:30Z",
+    "fetchedAt": "2026-12-13 20:07:31"
   },
   "azureCloud": {
-    "updatedAt": "2026-12-13 20:02:40",
+    "updatedAt": "2026-12-13 20:13:03",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -628,14 +628,14 @@
     "servicesTotal": 9,
     "tgbotAlive": true,
     "minerAlive": true,
-    "cloudRows": 3525547,
+    "cloudRows": 3542148,
     "mergedNow": 0,
     "totalMerged": 1241,
     "leadsAdded": 0,
     "disk": "22G  24%",
-    "memUsedMb": 861,
+    "memUsedMb": 857,
     "memTotalMb": 7880,
-    "load1": "0.76"
+    "load1": "0.26"
   },
   "leadHunter": {
     "updatedAt": "2026-12-13 19:30:48",
@@ -908,7 +908,7 @@
       "badge": "在线 · 9/9 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 861/7880MB (10.9%) · 系统负载 0.76 · 云端索引 +3,525,547",
+      "telemetry": "内存占用 857/7880MB (10.9%) · 系统负载 0.26 · 云端索引 +3,542,148",
       "pct": 89.1,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
@@ -925,7 +925,7 @@
       "badge": "暂离线 · 上次 15:29",
       "status": "warn",
       "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
-      "telemetry": "24h 主机失联 274 分钟 · 已清出 +79.9G 并装妥推理框架，待复网改 SYSTEM 代理",
+      "telemetry": "24h 主机失联 284 分钟 · 已清出 +79.9G 并装妥推理框架，待复网改 SYSTEM 代理",
       "pct": 62,
       "role": "本地隐私推理 · 819 万主库容灾 · 硬件视频渲染",
       "tasks": [
@@ -941,7 +941,7 @@
       "name": "③ 移动指挥与审校终端",
       "badge": "轻载在线 · 内存 68%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 25.1% · 磁盘余 579.4G",
+      "spec": "便携决策终端 · CPU 49.0% · 磁盘余 579.2G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
       "pct": 32.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
@@ -1010,8 +1010,8 @@
       "online": true,
       "tab": "crm",
       "action": "双库并行收录 27 国学者 (+70/分)",
-      "metric": "822.7 万",
-      "sub": "本地 470.1 万 + 云端 352.6 万",
+      "metric": "824.3 万",
+      "sub": "本地 470.1 万 + 云端 354.2 万",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，向千万级医学学者库冲刺。",
       "anim": "scan"
     },
@@ -1121,8 +1121,8 @@
       "node": "独立专席 · 置顶",
       "online": true,
       "tab": "plan",
-      "action": "已交付 0 耗点切帧引擎 + 小红书解限 + M5 语音选型，正攻 LRN-003",
-      "metric": "3/4 交付",
+      "action": "首战 LRN-001~004 四战全捷（0 耗点切帧/小红书解限/10 工具提案/剪映排雷）",
+      "metric": "4/4 通关",
       "sub": "14 号技术雷达库 · 0 抢 ego 零风控",
       "duty": "专攻反重力提效、AI 视频/3D/剪辑工业化、海内外 10 平台防限流与独立站免费工具提案。",
       "anim": "read"
@@ -1136,7 +1136,7 @@
       "online": true,
       "tab": "crm",
       "action": "全盘漏斗归因 + 自动调度 5 条 0-Token 永动矿机群",
-      "metric": "823 万池",
+      "metric": "824 万池",
       "sub": "15 号派矿台账 · ChiCTR/合库迁移/周报归因",
       "duty": "以全渠道转化数据反推派矿权重，熔断高退信批次，开拓三甲医院新矿脉并统筹双库合并。",
       "anim": "hub"
@@ -2832,8 +2832,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T12:03:28.768693+00:00",
-    "checked_at_bjt": "2026-12-13 20:03:28",
+    "checked_at_utc": "2026-12-13T12:13:28.832020+00:00",
+    "checked_at_bjt": "2026-12-13 20:13:28",
     "overall_health": "ALERT",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -2903,12 +2903,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 847,
+          "mem_used_mb": 842,
           "mem_total_mb": 7880,
-          "disk_free_gb": 21.5,
-          "load_1m": 0.74
+          "disk_free_gb": 21.49,
+          "load_1m": 0.4
         },
-        "cloud_db_rows": 3527765,
+        "cloud_db_rows": 3543262,
         "services_up": 8,
         "services_total": 8
       },
@@ -2916,8 +2916,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 315,
-        "last_seen_bjt": "2026-12-13 19:58:13",
+        "heartbeat_age_sec": 290,
+        "last_seen_bjt": "2026-12-13 20:08:38",
         "workers": {
           "com.tongxue.miner10m": {
             "owner": "TX-02 学者小仝(本地)",
@@ -2944,9 +2944,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 16447,
+        "heartbeat_age_sec": 17047,
         "last_seen_bjt": "2026-12-13 15:29:21",
-        "note": "24h 主机失联 274 分钟"
+        "note": "24h 主机失联 284 分钟"
       }
     },
     "active_alerts": [
@@ -2954,8 +2954,8 @@
         "key": "windows_offline",
         "severity": "CRITICAL",
         "title": "Windows 24h 主机失联",
-        "detail": "已超过 274 分钟未收到心跳，请检查电源或网络",
-        "time_bjt": "12-13 20:03"
+        "detail": "已超过 284 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-13 20:13"
       }
     ],
     "recent_heals": []
@@ -3067,8 +3067,8 @@
         "area": "学者索引",
         "owner": "TX-02 / TX-11",
         "title": "云地双端 27 国医学学者库 24h 并行扩容（双库合计已破 819 万）",
-        "detail": "本地主库 4,701,195 + 云端分片 3,525,547，由 TX-11 数据总管筹备合库去重迁入 Windows",
-        "metric": "双库 822.7 万"
+        "detail": "本地主库 4,701,195 + 云端分片 3,542,148，由 TX-11 数据总管筹备合库去重迁入 Windows",
+        "metric": "双库 824.3 万"
       },
       {
         "id": "P-07",
@@ -3280,7 +3280,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线 · 9/9",
         "status": "online",
-        "spec": "云端 9/9 服务 · 内存 861/7880MB · 盘余 22G  24%",
+        "spec": "云端 9/9 服务 · 内存 857/7880MB · 盘余 22G  24%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -3298,7 +3298,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 25% · 内存 68% · 硬盘余 579 GiB",
+        "spec": "CPU 49% · 内存 68% · 硬盘余 579 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3364,8 +3364,8 @@
       {
         "tier": "L3 公海主库",
         "name": "全球医学学者索引双库",
-        "used": "合计 822.7 万",
-        "cap": "本地 470.1 万 + 云端 352.6 万 · 冲刺千万",
+        "used": "合计 824.3 万",
+        "cap": "本地 470.1 万 + 云端 354.2 万 · 冲刺千万",
         "pct": 82,
         "role": "27 国临床医生与医学生科研索引（待 Windows 复网合库去重）"
       },
@@ -3878,8 +3878,8 @@
     {
       "name": "海外云节点",
       "status": "9/9正常",
-      "metric": "内存 861MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,525,547)",
+      "metric": "内存 857MB / 7.8G",
+      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,542,148)",
       "pct": 89.1
     },
     {
@@ -3908,7 +3908,7 @@
   "processes": [
     {
       "name": "全球学术文献索引引擎",
-      "role": "云地协同医学文献索引（云端增量 +3,525,547）",
+      "role": "云地协同医学文献索引（云端增量 +3,542,148）",
       "alive": true
     },
     {
@@ -3933,10 +3933,10 @@
     }
   ],
   "host": {
-    "cpuPct": 25.1,
+    "cpuPct": 49.0,
     "memPct": 68.0,
-    "diskFreeGb": 579.4,
-    "diskUsedPct": 37.4
+    "diskFreeGb": 579.2,
+    "diskUsedPct": 37.5
   },
   "jobs": [
     {
