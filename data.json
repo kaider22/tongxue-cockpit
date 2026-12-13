@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 00:08:36",
+  "updatedAt": "2026-12-14 00:10:12",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701686,
@@ -9,7 +9,7 @@
     "nsfc": 238640,
     "sent": 0,
     "ratePerMin": 22,
-    "etaHours": null,
+    "etaHours": 4013.9,
     "byCountry": [
       {
         "key": "cn",
@@ -626,8 +626,8 @@
       "tool:citation": 7
     },
     "stats_updated_at": "2026-12-14 00:00:14",
-    "utc": "2026-12-13T16:08:36Z",
-    "fetchedAt": "2026-12-14 00:08:36"
+    "utc": "2026-12-13T16:10:12Z",
+    "fetchedAt": "2026-12-14 00:10:12"
   },
   "azureCloud": {
     "updatedAt": "2026-12-13 23:48:13",
@@ -963,11 +963,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 25%",
+      "badge": "轻载在线 · 内存 24%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 24.2% · 磁盘余 569.4G",
+      "spec": "便携决策终端 · CPU 18.0% · 磁盘余 569.4G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 75.0,
+      "pct": 76.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -2897,8 +2897,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T15:59:38.520252+00:00",
-    "checked_at_bjt": "2026-12-13 23:59:38",
+    "checked_at_utc": "2026-12-13T16:04:38.559717+00:00",
+    "checked_at_bjt": "2026-12-14 00:04:38",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -2982,12 +2982,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 834,
+          "mem_used_mb": 839,
           "mem_total_mb": 7880,
           "disk_free_gb": 21.37,
-          "load_1m": 0.53
+          "load_1m": 0.4
         },
-        "cloud_db_rows": 3716250,
+        "cloud_db_rows": 3718628,
         "services_up": 10,
         "services_total": 10
       },
@@ -2995,8 +2995,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 61,
-        "last_seen_bjt": "2026-12-13 23:58:37",
+        "heartbeat_age_sec": 48,
+        "last_seen_bjt": "2026-12-14 00:03:50",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3010,7 +3010,7 @@
           }
         },
         "local_db_rows": 4701686,
-        "email_sent_today": 95,
+        "email_sent_today": 0,
         "gmail_direct_ok": false,
         "recent_heals": []
       },
@@ -3018,9 +3018,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 9737,
+        "heartbeat_age_sec": 10037,
         "last_seen_bjt": "2026-12-13 21:17:21",
-        "note": "24h 主机失联 162 分钟"
+        "note": "24h 主机失联 167 分钟"
       }
     },
     "active_alerts": [
@@ -3028,8 +3028,8 @@
         "key": "windows_offline",
         "severity": "CRITICAL",
         "title": "Windows 24h 主机失联",
-        "detail": "已超过 162 分钟未收到心跳，请检查电源或网络",
-        "time_bjt": "12-13 23:59"
+        "detail": "已超过 167 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-14 00:04"
       }
     ],
     "recent_heals": []
@@ -3379,7 +3379,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 24% · 内存 25% · 硬盘余 569 GiB",
+        "spec": "CPU 18% · 内存 24% · 硬盘余 569 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3521,10 +3521,10 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 00:08:36",
+    "updatedAt": "2026-12-14 00:10:12",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
-    "activeItems": 6,
+    "activeItems": 7,
     "waitBossCount": 0,
     "blockedCount": 0,
     "rejectedCount": 0,
@@ -3532,6 +3532,14 @@
     "activeLocks": [],
     "waitBossItems": [],
     "recentItems": [
+      {
+        "time": "12-14 00:10",
+        "seat": "TX-12",
+        "task_id": "BIZ-004",
+        "summary": "标准化交付已完成自动 QA 归档",
+        "ledger": "-",
+        "status": "QA_PASS"
+      },
       {
         "time": "12-14 00:08",
         "seat": "TX-RD",
@@ -3568,14 +3576,6 @@
         "time": "12-14 00:08",
         "seat": "GLOBAL-OPS",
         "task_id": "CAMP-03-WEB",
-        "summary": "标准化交付已完成自动 QA 归档",
-        "ledger": "-",
-        "status": "QA_PASS"
-      },
-      {
-        "time": "12-14 00:08",
-        "seat": "ASSET",
-        "task_id": "MED-4K-V2",
         "summary": "标准化交付已完成自动 QA 归档",
         "ledger": "-",
         "status": "QA_PASS"
@@ -4064,8 +4064,8 @@
     }
   ],
   "host": {
-    "cpuPct": 24.2,
-    "memPct": 25.0,
+    "cpuPct": 18.0,
+    "memPct": 24.0,
     "diskFreeGb": 569.4,
     "diskUsedPct": 38.5
   },
