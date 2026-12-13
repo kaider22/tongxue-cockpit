@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 20:14:30",
+  "updatedAt": "2026-12-13 20:26:02",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701195,
@@ -558,10 +558,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "在线",
-      "k1": "351",
+      "k1": "377",
       "l1": "PV · 4帖",
-      "k2": "8语(含阿语RTL) · 帖阅读 22 · 线索 0 · auto:168 tools:43 sandbox:42 hospital:27",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 351 PV / 123 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
+      "k2": "8语(含阿语RTL) · 帖阅读 22 · 线索 0 · auto:168 tools:46 sandbox:42 hospital:27",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 377 PV / 123 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
       "advice": "把 https://med.kaixinstudy.cn/?lang=ar 放进中东群话术、?lang=en 放进 YouTube/X 简介、?lang=zh 放进知乎/B站置顶，形成全网独立站双向导流闭环。"
     },
     {
@@ -586,7 +586,7 @@
     "web_leads_total": 0,
     "posts_total": 4,
     "latest_post": "Air-Gapped On-Premise Clinical AI Evaluation: 4 Real Specialties & Database Structuring Pitfalls",
-    "page_views": 351,
+    "page_views": 377,
     "unique_visitors": 123,
     "post_reads": 22,
     "lang_hits": {
@@ -601,15 +601,26 @@
       "de": 3,
       "ja": 4,
       "pt": 3,
-      "tools": 43,
-      "sandbox": 42
+      "tools": 46,
+      "sandbox": 42,
+      "tool:prisma-2020": 1,
+      "tool:sample-size": 1,
+      "tool:pubmed-mesh": 1,
+      "tool:care-timeline": 1,
+      "tool:robvis": 5,
+      "tool:journal-finder": 1,
+      "tool:clinicaltrials": 2,
+      "tool:checklists": 2,
+      "tool:forest-plot": 2,
+      "tool:diagnostic-2x2": 1,
+      "tool:citation": 6
     },
-    "stats_updated_at": "2026-12-13 19:54:12",
-    "utc": "2026-12-13T12:07:30Z",
-    "fetchedAt": "2026-12-13 20:07:31"
+    "stats_updated_at": "2026-12-13 20:21:52",
+    "utc": "2026-12-13T12:23:45Z",
+    "fetchedAt": "2026-12-13 20:23:45"
   },
   "azureCloud": {
-    "updatedAt": "2026-12-13 20:13:03",
+    "updatedAt": "2026-12-13 20:24:31",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -628,14 +639,14 @@
     "servicesTotal": 9,
     "tgbotAlive": true,
     "minerAlive": true,
-    "cloudRows": 3542148,
+    "cloudRows": 3559725,
     "mergedNow": 0,
     "totalMerged": 1241,
     "leadsAdded": 0,
     "disk": "22G  24%",
-    "memUsedMb": 857,
+    "memUsedMb": 868,
     "memTotalMb": 7880,
-    "load1": "0.26"
+    "load1": "0.29"
   },
   "leadHunter": {
     "updatedAt": "2026-12-13 19:30:48",
@@ -908,8 +919,8 @@
       "badge": "在线 · 9/9 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 857/7880MB (10.9%) · 系统负载 0.26 · 云端索引 +3,542,148",
-      "pct": 89.1,
+      "telemetry": "内存占用 868/7880MB (11.0%) · 系统负载 0.29 · 云端索引 +3,559,725",
+      "pct": 89.0,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
         "全球 8 语（含中东阿语 RTL）多语言学术门户、5 大免费科研工具与医院专病库专题页托管",
@@ -925,7 +936,7 @@
       "badge": "暂离线 · 上次 15:29",
       "status": "warn",
       "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
-      "telemetry": "24h 主机失联 284 分钟 · 已清出 +79.9G 并装妥推理框架，待复网改 SYSTEM 代理",
+      "telemetry": "24h 主机失联 294 分钟 · 已清出 +79.9G 并装妥推理框架，待复网改 SYSTEM 代理",
       "pct": 62,
       "role": "本地隐私推理 · 819 万主库容灾 · 硬件视频渲染",
       "tasks": [
@@ -939,11 +950,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 68%",
+      "badge": "轻载在线 · 内存 72%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 49.0% · 磁盘余 579.2G",
+      "spec": "便携决策终端 · CPU 35.9% · 磁盘余 577.6G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 32.0,
+      "pct": 28.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1010,8 +1021,8 @@
       "online": true,
       "tab": "crm",
       "action": "双库并行收录 27 国学者 (+70/分)",
-      "metric": "824.3 万",
-      "sub": "本地 470.1 万 + 云端 354.2 万",
+      "metric": "826.1 万",
+      "sub": "本地 470.1 万 + 云端 356.0 万",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，向千万级医学学者库冲刺。",
       "anim": "scan"
     },
@@ -1079,10 +1090,10 @@
       "node": "海外云 24×7",
       "online": true,
       "tab": "social",
-      "action": "运行 8 语学术官网、5 免费工具与阿语 RTL",
-      "metric": "351 PV",
-      "sub": "4 频道 · 5 科研工具 · 4 专栏",
-      "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、5 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
+      "action": "运行 8 语官网、10 大免费科研工具与 11 独立语义路由",
+      "metric": "377 PV",
+      "sub": "4 频道 · 10 科研工具 · 45 URL 全收录",
+      "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、10 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
       "anim": "globe"
     },
     {
@@ -1135,9 +1146,9 @@
       "node": "独立专席 · 置顶",
       "online": true,
       "tab": "crm",
-      "action": "全盘漏斗归因 + 自动调度 5 条 0-Token 永动矿机群",
-      "metric": "824 万池",
-      "sub": "15 号派矿台账 · ChiCTR/合库迁移/周报归因",
+      "action": "首战 DATA-001~003 全通关（去重 579 万/三甲 21 PI/合库沙盒 PASS）",
+      "metric": "3/3 通关",
+      "sub": "15 号派矿台账 · 0-Token 巡检 + SHA256 合库就绪",
       "duty": "以全渠道转化数据反推派矿权重，熔断高退信批次，开拓三甲医院新矿脉并统筹双库合并。",
       "anim": "hub"
     }
@@ -2407,7 +2418,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-13 19:47:13",
+    "updatedAt": "2026-12-13 20:17:30",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -2832,8 +2843,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T12:13:28.832020+00:00",
-    "checked_at_bjt": "2026-12-13 20:13:28",
+    "checked_at_utc": "2026-12-13T12:23:28.894971+00:00",
+    "checked_at_bjt": "2026-12-13 20:23:28",
     "overall_health": "ALERT",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -2903,12 +2914,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 842,
+          "mem_used_mb": 850,
           "mem_total_mb": 7880,
-          "disk_free_gb": 21.49,
-          "load_1m": 0.4
+          "disk_free_gb": 21.48,
+          "load_1m": 0.32
         },
-        "cloud_db_rows": 3543262,
+        "cloud_db_rows": 3558463,
         "services_up": 8,
         "services_total": 8
       },
@@ -2916,8 +2927,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 290,
-        "last_seen_bjt": "2026-12-13 20:08:38",
+        "heartbeat_age_sec": 266,
+        "last_seen_bjt": "2026-12-13 20:19:02",
         "workers": {
           "com.tongxue.miner10m": {
             "owner": "TX-02 学者小仝(本地)",
@@ -2944,9 +2955,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 17047,
+        "heartbeat_age_sec": 17647,
         "last_seen_bjt": "2026-12-13 15:29:21",
-        "note": "24h 主机失联 284 分钟"
+        "note": "24h 主机失联 294 分钟"
       }
     },
     "active_alerts": [
@@ -2954,8 +2965,8 @@
         "key": "windows_offline",
         "severity": "CRITICAL",
         "title": "Windows 24h 主机失联",
-        "detail": "已超过 284 分钟未收到心跳，请检查电源或网络",
-        "time_bjt": "12-13 20:13"
+        "detail": "已超过 294 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-13 20:23"
       }
     ],
     "recent_heals": []
@@ -3034,11 +3045,11 @@
         "id": "P-01",
         "date": "12-13 已完成",
         "cat": "completed",
-        "area": "官网 SEO/GEO",
+        "area": "官网 10 工具",
         "owner": "TX-07 多语门户官",
-        "title": "8 语官网真 SSR + 5 大免费工具 + SEO/GEO 零泄密加固与 GSC/Bing 34 URL 全站收录",
-        "detail": "完成 8 语真 SSR、hreflang/JSON-LD/llms-full、阿语 RTL PRISMA 修复与 0 底层模型泄露正则复扫；GSC 4/4 请求编入索引 + IndexNow 34 URL HTTP 200",
-        "metric": "4 频道 · 34 URL"
+        "title": "8 语官网真 SSR + 10 大免费科研工具旗舰台 + 11 独立语义子路由与 45 URL 全站推送",
+        "detail": "一次性上线 robvis 偏倚风险图、ClinicalTrials v2 查重雷达、CONSORT/TRIPOD+AI 核对表、2×2+森林图、DOI 秒转引文，桌面+390px 零报错 QA PASS，Bing/IndexNow 45 URL HTTP 200",
+        "metric": "10 工具 · 45 URL"
       },
       {
         "id": "P-02",
@@ -3067,8 +3078,8 @@
         "area": "学者索引",
         "owner": "TX-02 / TX-11",
         "title": "云地双端 27 国医学学者库 24h 并行扩容（双库合计已破 819 万）",
-        "detail": "本地主库 4,701,195 + 云端分片 3,542,148，由 TX-11 数据总管筹备合库去重迁入 Windows",
-        "metric": "双库 824.3 万"
+        "detail": "本地主库 4,701,195 + 云端分片 3,559,725，由 TX-11 数据总管筹备合库去重迁入 Windows",
+        "metric": "双库 826.1 万"
       },
       {
         "id": "P-07",
@@ -3280,7 +3291,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线 · 9/9",
         "status": "online",
-        "spec": "云端 9/9 服务 · 内存 857/7880MB · 盘余 22G  24%",
+        "spec": "云端 9/9 服务 · 内存 868/7880MB · 盘余 22G  24%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -3298,7 +3309,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 49% · 内存 68% · 硬盘余 579 GiB",
+        "spec": "CPU 36% · 内存 72% · 硬盘余 578 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3364,9 +3375,9 @@
       {
         "tier": "L3 公海主库",
         "name": "全球医学学者索引双库",
-        "used": "合计 824.3 万",
-        "cap": "本地 470.1 万 + 云端 354.2 万 · 冲刺千万",
-        "pct": 82,
+        "used": "合计 826.1 万",
+        "cap": "本地 470.1 万 + 云端 356.0 万 · 冲刺千万",
+        "pct": 83,
         "role": "27 国临床医生与医学生科研索引（待 Windows 复网合库去重）"
       },
       {
@@ -3386,10 +3397,10 @@
         "detail": "8 语 SEO/GEO + 三合一旗舰入口 + 全局科研顾问"
       },
       {
-        "name": "5 大免费科研工具频道",
+        "name": "10 大免费科研工具旗舰台",
         "url": "https://med.kaixinstudy.cn/tools",
         "status": "HTTP 200",
-        "detail": "PRISMA 2020 / 样本量 / PubMed MeSH / CARE 时间线 / 选刊"
+        "detail": "PRISMA / robvis / 森林图 / ClinicalTrials / CONSORT / DOI 引文等 10 工具 + 11 语义路由"
       },
       {
         "name": "临床 AI 脱敏沙箱申请页",
@@ -3878,9 +3889,9 @@
     {
       "name": "海外云节点",
       "status": "9/9正常",
-      "metric": "内存 857MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,542,148)",
-      "pct": 89.1
+      "metric": "内存 868MB / 7.8G",
+      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,559,725)",
+      "pct": 89.0
     },
     {
       "name": "本地 GPU 节点",
@@ -3908,7 +3919,7 @@
   "processes": [
     {
       "name": "全球学术文献索引引擎",
-      "role": "云地协同医学文献索引（云端增量 +3,542,148）",
+      "role": "云地协同医学文献索引（云端增量 +3,559,725）",
       "alive": true
     },
     {
@@ -3933,10 +3944,10 @@
     }
   ],
   "host": {
-    "cpuPct": 49.0,
-    "memPct": 68.0,
-    "diskFreeGb": 579.2,
-    "diskUsedPct": 37.5
+    "cpuPct": 35.9,
+    "memPct": 72.0,
+    "diskFreeGb": 577.6,
+    "diskUsedPct": 37.6
   },
   "jobs": [
     {
