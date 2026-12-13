@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 18:26:06",
+  "updatedAt": "2026-12-13 18:38:46",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701195,
@@ -500,9 +500,9 @@
       "state": "已满",
       "k1": "0",
       "l1": "关注者",
-      "k2": "4回答/1文章(今日2/2已满) · 更新12-13 14:55",
-      "diagnosis": "今日新发 2 篇合规带图高热回答后，总阅读破零升至 7（今日新增 +6 阅读，累计 4 回答 + 1 文章，Lv1 创作分 111）；已沉淀 08 官方规范与同行拆解手册。",
-      "advice": "【明天 12-13】发 270 万观国自然大题（question/625825869）带图长答 + 1 条「想法」冲 Lv2，复盘今日 2 篇 24h 数据。【后天 12-14】围绕「临床研究/医学科研」发专病库/统计避坑带图答 + 1 想法。"
+      "k2": "5回答/1文章(今日2/2已满) · 更新12-13 14:55",
+      "diagnosis": "今日 18:37 已成功上线第 3 篇王牌带图长答（270 万观国自然超级大题 `question/625825869`，imgs=1，0外链0违禁词），总回答升至 5 篇；昨日 2 篇已破零阅读。",
+      "advice": "【今日 12-13】稍后隔 1 小时发 1 条冲 Lv2 想法即可收工。【明日 12-14】围绕「临床研究/医学科研」发专病库/统计避坑带图答 + 1 想法。"
     },
     {
       "id": "youtube",
@@ -558,10 +558,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "在线",
-      "k1": "226",
+      "k1": "258",
       "l1": "PV · 4帖",
-      "k2": "8语(含阿语RTL) · 帖阅读 15 · 线索 0 · auto:115 sandbox:24 tools:21 hospital:17",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 226 PV / 71 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
+      "k2": "8语(含阿语RTL) · 帖阅读 15 · 线索 0 · auto:144 sandbox:25 tools:22 hospital:18",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 258 PV / 91 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
       "advice": "把 https://med.kaixinstudy.cn/?lang=ar 放进中东群话术、?lang=en 放进 YouTube/X 简介、?lang=zh 放进知乎/B站置顶，形成全网独立站双向导流闭环。"
     },
     {
@@ -586,30 +586,30 @@
     "web_leads_total": 0,
     "posts_total": 4,
     "latest_post": "MedGemma 2 (26B) Offline Clinical Test: 4 Real Cases & What Actually Broke",
-    "page_views": 226,
-    "unique_visitors": 71,
+    "page_views": 258,
+    "unique_visitors": 91,
     "post_reads": 15,
     "lang_hits": {
       "zh": 11,
       "ar": 6,
-      "auto": 115,
+      "auto": 144,
       "post": 14,
-      "hospital": 17,
+      "hospital": 18,
       "fr": 3,
       "es": 3,
       "en": 3,
       "de": 3,
       "ja": 3,
       "pt": 3,
-      "tools": 21,
-      "sandbox": 24
+      "tools": 22,
+      "sandbox": 25
     },
-    "stats_updated_at": "2026-12-13 11:58:51",
-    "utc": "2026-12-13T04:09:36Z",
-    "fetchedAt": "2026-12-13 12:09:36"
+    "stats_updated_at": "2026-12-13 18:32:52",
+    "utc": "2026-12-13T10:37:18Z",
+    "fetchedAt": "2026-12-13 18:37:18"
   },
   "azureCloud": {
-    "updatedAt": "2026-12-13 18:25:46",
+    "updatedAt": "2026-12-13 18:36:56",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -626,14 +626,14 @@
     "servicesTotal": 7,
     "tgbotAlive": true,
     "minerAlive": true,
-    "cloudRows": 3395124,
+    "cloudRows": 3408669,
     "mergedNow": 0,
     "totalMerged": 1241,
     "leadsAdded": 0,
     "disk": "22G  23%",
-    "memUsedMb": 861,
+    "memUsedMb": 843,
     "memTotalMb": 7880,
-    "load1": "0.39"
+    "load1": "0.67"
   },
   "leadHunter": {
     "updatedAt": "2026-12-13 17:30:23",
@@ -906,8 +906,8 @@
       "badge": "在线 · 7/7 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 861/7880MB (10.9%) · 系统负载 0.39 · 云端索引 +3,395,124",
-      "pct": 89.1,
+      "telemetry": "内存占用 843/7880MB (10.7%) · 系统负载 0.67 · 云端索引 +3,408,669",
+      "pct": 89.3,
       "role": "全球门户托管与国际学术监测中心",
       "tasks": [
         "全球 8 语（含中东阿语 RTL）多语言学术门户与医院专病库解决方案页托管",
@@ -937,11 +937,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 31%",
+      "badge": "轻载在线 · 内存 78%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 25.5% · 磁盘余 589.8G",
+      "spec": "便携决策终端 · CPU 37.4% · 磁盘余 585.7G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 69.0,
+      "pct": 22.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "四大业务线统一调度指挥与实时全景数据大屏巡检",
@@ -999,7 +999,7 @@
       "tab": "crm",
       "action": "高速索引 27 国文献 (+70/分)",
       "metric": "470.1 万",
-      "sub": "云端增量 +3,395,124 · 国自然 238,607",
+      "sub": "云端增量 +3,408,669 · 国自然 238,607",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，构建精准医学网络。",
       "anim": "scan"
     },
@@ -1068,7 +1068,7 @@
       "online": true,
       "tab": "social",
       "action": "运行 8 语学术官网与中东阿语 RTL",
-      "metric": "226 PV",
+      "metric": "258 PV",
       "sub": "8 国语言 · 4 篇同步专栏",
       "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、免费科研工具、SEO/GEO 与专栏发布。",
       "anim": "globe"
@@ -2236,12 +2236,18 @@
         "advice": "【明天 12-13】抽 10 秒微信扫码群发首篇《骨科/肿瘤/肝胆60题实测》。【后天 12-14】休整 1 天，12-15 群发第 2 篇《国自然标书断网挑刺》。"
       },
       "zhihu": {
-        "answers": 4,
+        "answers": 5,
         "articles": 1,
         "fans": 0,
         "votes": 0,
         "level": "Lv1 (创作分111)",
         "publishedUrls": [
+          {
+            "title": "国自然基金申报主要看代表性文章还是标书内容？（270万观超级大题）",
+            "url": "https://www.zhihu.com/question/625825869/answer/2115515575808140769",
+            "imgs": 1,
+            "date": "2026-12-13 18:37"
+          },
           {
             "title": "AI医生在三甲医院辅助诊疗…AI未来会取代人类医生吗？",
             "url": "https://www.zhihu.com/question/12085658931/answer/2115095669664912883",
@@ -2355,8 +2361,8 @@
             "fit": "流量过小，勿单押，须挂SCI/医学科研大话题"
           }
         ],
-        "diagnosis": "今日新发 2 篇合规带图高热回答后，总阅读破零升至 7（今日新增 +6 阅读，累计 4 回答 + 1 文章，Lv1 创作分 111）；已沉淀 08 官方规范与同行拆解手册。",
-        "advice": "【明天 12-13】发 270 万观国自然大题（question/625825869）带图长答 + 1 条「想法」冲 Lv2，复盘今日 2 篇 24h 数据。【后天 12-14】围绕「临床研究/医学科研」发专病库/统计避坑带图答 + 1 想法。"
+        "diagnosis": "今日 18:37 已成功上线第 3 篇王牌带图长答（270 万观国自然超级大题 `question/625825869`，imgs=1，0外链0违禁词），总回答升至 5 篇；昨日 2 篇已破零阅读。",
+        "advice": "【今日 12-13】稍后隔 1 小时发 1 条冲 Lv2 想法即可收工。【明日 12-14】围绕「临床研究/医学科研」发专病库/统计避坑带图答 + 1 想法。"
       }
     }
   },
@@ -2786,8 +2792,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T10:23:26.248216+00:00",
-    "checked_at_bjt": "2026-12-13 18:23:26",
+    "checked_at_utc": "2026-12-13T10:33:26.308706+00:00",
+    "checked_at_bjt": "2026-12-13 18:33:26",
     "overall_health": "ALERT",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -2857,12 +2863,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 828,
+          "mem_used_mb": 842,
           "mem_total_mb": 7880,
-          "disk_free_gb": 21.6,
-          "load_1m": 0.52
+          "disk_free_gb": 21.58,
+          "load_1m": 0.59
         },
-        "cloud_db_rows": 3392686,
+        "cloud_db_rows": 3404306,
         "services_up": 8,
         "services_total": 8
       },
@@ -2870,8 +2876,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 562,
-        "last_seen_bjt": "2026-12-13 18:14:04",
+        "heartbeat_age_sec": 238,
+        "last_seen_bjt": "2026-12-13 18:29:28",
         "workers": {
           "com.tongxue.miner10m": {
             "owner": "TX-02 学者小仝(本地)",
@@ -2898,9 +2904,9 @@
         "name": "Windows 24h 算力主机 (RTX 5060 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 10445,
+        "heartbeat_age_sec": 11045,
         "last_seen_bjt": "2026-12-13 15:29:21",
-        "note": "24h 主机失联 174 分钟"
+        "note": "24h 主机失联 184 分钟"
       }
     },
     "active_alerts": [
@@ -2908,8 +2914,8 @@
         "key": "windows_offline",
         "severity": "CRITICAL",
         "title": "Windows 24h 主机失联",
-        "detail": "已超过 174 分钟未收到心跳，请检查电源或网络",
-        "time_bjt": "12-13 18:23"
+        "detail": "已超过 184 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-13 18:33"
       }
     ],
     "recent_heals": []
@@ -2920,7 +2926,7 @@
       "active": 2,
       "planned": 4,
       "deadlines": 4,
-      "jobsTotal": 12,
+      "jobsTotal": 13,
       "jobsDone": 10
     },
     "items": [
@@ -2952,7 +2958,7 @@
         "owner": "TX-09 算力小仝",
         "title": "全量生产资料 11 号总账落地 + Mac 硬盘瘦身释放 266+ GB",
         "detail": "清除 Docker 僵尸盘与旧工具残留，保留 GPT/豆包/WorkBuddy，旧项目逐包校验归档至 30TB Google Drive",
-        "metric": "盘余 590 GiB+"
+        "metric": "盘余 586 GiB+"
       },
       {
         "id": "P-04",
@@ -3002,7 +3008,7 @@
         "owner": "TX-02 学者小仝",
         "title": "云地双端医学学者索引 24h 持续增长",
         "detail": "本地主库 + 云端分片冲刺 500 万目标（明日合库迁 Windows）",
-        "metric": "4,701,195 + 3,395,124"
+        "metric": "4,701,195 + 3,408,669"
       },
       {
         "id": "P-09",
@@ -3189,6 +3195,13 @@
         "title": "《肉丸与面条 Ep01 · 抢最后一只大烤虾》（皮克斯 3D 激进《猫和老鼠》无厘头喜剧正片，0 对白全球通杀）",
         "status": "已完成归档-系列暂放",
         "stage": 3
+      },
+      {
+        "id": "JOB-013",
+        "platform": "抖音 & 微信视频号常驻 IP「急诊老仝」第 3 集（v3-A 超级皮肤首秀）",
+        "title": "《查完AI冲急诊》（60 秒 6 重反转情景喜剧小品，独立二审 87/100 PASS 终稿）",
+        "status": "已签发-素材部制作中",
+        "stage": 2
       }
     ]
   },
@@ -3210,7 +3223,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线",
         "status": "online",
-        "spec": "云端 7/7 服务 · 内存 861/7880MB · 盘余 22G  23%",
+        "spec": "云端 7/7 服务 · 内存 843/7880MB · 盘余 22G  23%",
         "role": "永不关机数据中台 + 零算力总监工 + 8 语官网 + 海外采集",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -3228,7 +3241,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 26% · 内存 31% · 硬盘余 590 GiB",
+        "spec": "CPU 37% · 内存 78% · 硬盘余 586 GiB",
         "role": "总控台 + 浏览器单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3294,7 +3307,7 @@
       {
         "tier": "L3 公海主库",
         "name": "全球医学学者索引库",
-        "used": "4,701,195 + 云端 3,395,124",
+        "used": "4,701,195 + 云端 3,408,669",
         "cap": "明日迁 Windows 破 500 万",
         "pct": 51,
         "role": "10 国语种临床医生与医学生科研索引"
@@ -3802,9 +3815,9 @@
     {
       "name": "海外云节点",
       "status": "7/7正常",
-      "metric": "内存 861MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/助手/文献索引(+3,395,124)",
-      "pct": 89.1
+      "metric": "内存 843MB / 7.8G",
+      "sub": "24×7 托管门户/专病页/助手/文献索引(+3,408,669)",
+      "pct": 89.3
     },
     {
       "name": "本地 GPU 节点",
@@ -3832,7 +3845,7 @@
   "processes": [
     {
       "name": "全球学术文献索引引擎",
-      "role": "云地协同医学文献索引（云端增量 +3,395,124）",
+      "role": "云地协同医学文献索引（云端增量 +3,408,669）",
       "alive": true
     },
     {
@@ -3857,10 +3870,10 @@
     }
   ],
   "host": {
-    "cpuPct": 25.5,
-    "memPct": 31.0,
-    "diskFreeGb": 589.8,
-    "diskUsedPct": 36.3
+    "cpuPct": 37.4,
+    "memPct": 78.0,
+    "diskFreeGb": 585.7,
+    "diskUsedPct": 36.8
   },
   "jobs": [
     {
@@ -3946,6 +3959,13 @@
       "title": "《肉丸与面条 Ep01 · 抢最后一只大烤虾》（皮克斯 3D 激进《猫和老鼠》无厘头喜剧正片，0 对白全球通杀）",
       "status": "已完成归档-系列暂放",
       "stage": 3
+    },
+    {
+      "id": "JOB-013",
+      "platform": "抖音 & 微信视频号常驻 IP「急诊老仝」第 3 集（v3-A 超级皮肤首秀）",
+      "title": "《查完AI冲急诊》（60 秒 6 重反转情景喜剧小品，独立二审 87/100 PASS 终稿）",
+      "status": "已签发-素材部制作中",
+      "stage": 2
     }
   ]
 }
