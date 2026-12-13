@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 21:55:16",
+  "updatedAt": "2026-12-13 21:57:15",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701197,
@@ -565,10 +565,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "在线",
-      "k1": "426",
+      "k1": "427",
       "l1": "PV · 4帖",
-      "k2": "8语(含阿语RTL) · 帖阅读 22 · 线索 0 · auto:179 tools:58 sandbox:54 hospital:32",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 426 PV / 129 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
+      "k2": "8语(含阿语RTL) · 帖阅读 22 · 线索 0 · auto:180 tools:58 sandbox:54 hospital:32",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 427 PV / 130 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
       "advice": "把 https://med.kaixinstudy.cn/?lang=ar 放进中东群话术、?lang=en 放进 YouTube/X 简介、?lang=zh 放进知乎/B站置顶，形成全网独立站双向导流闭环。"
     },
     {
@@ -593,13 +593,13 @@
     "web_leads_total": 0,
     "posts_total": 4,
     "latest_post": "Air-Gapped On-Premise Clinical AI Evaluation: 4 Real Specialties & Database Structuring Pitfalls",
-    "page_views": 426,
-    "unique_visitors": 129,
+    "page_views": 427,
+    "unique_visitors": 130,
     "post_reads": 22,
     "lang_hits": {
       "zh": 20,
       "ar": 12,
-      "auto": 179,
+      "auto": 180,
       "post": 21,
       "hospital": 32,
       "fr": 5,
@@ -622,9 +622,9 @@
       "tool:diagnostic-2x2": 1,
       "tool:citation": 6
     },
-    "stats_updated_at": "2026-12-13 21:48:02",
-    "utc": "2026-12-13T13:48:53Z",
-    "fetchedAt": "2026-12-13 21:48:53"
+    "stats_updated_at": "2026-12-13 21:53:15",
+    "utc": "2026-12-13T13:57:15Z",
+    "fetchedAt": "2026-12-13 21:57:15"
   },
   "azureCloud": {
     "updatedAt": "2026-12-13 21:54:37",
@@ -641,10 +641,11 @@
       "trendRadar": true,
       "chictrMiner": false,
       "mailAgent": true,
+      "wsBridge": true,
       "watchdog": true
     },
-    "servicesAlive": 9,
-    "servicesTotal": 10,
+    "servicesAlive": 10,
+    "servicesTotal": 11,
     "tgbotAlive": true,
     "minerAlive": true,
     "cloudRows": 3651309,
@@ -924,7 +925,7 @@
     {
       "id": "azure",
       "name": "① 海外云端服务节点（24×7）",
-      "badge": "在线 · 9/10 服务",
+      "badge": "在线 · 10/11 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
       "telemetry": "内存占用 867/7880MB (11.0%) · 系统负载 0.54 · 云端索引 +3,651,309",
@@ -960,7 +961,7 @@
       "name": "③ 移动指挥与审校终端",
       "badge": "轻载在线 · 内存 49%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 23.0% · 磁盘余 575.3G",
+      "spec": "便携决策终端 · CPU 80.8% · 磁盘余 575.1G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
       "pct": 51.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
@@ -1099,7 +1100,7 @@
       "online": true,
       "tab": "social",
       "action": "运行 8 语官网、10 大免费科研工具与 11 独立语义路由",
-      "metric": "426 PV",
+      "metric": "427 PV",
       "sub": "4 频道 · 10 科研工具 · 45 URL 全收录",
       "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、10 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
       "anim": "globe"
@@ -1126,9 +1127,9 @@
       "node": "Windows 暂离线",
       "online": false,
       "tab": "compute",
-      "action": "今日 15:29 后暂离线 · 已瘦身 +79.9G 待复网",
+      "action": "上次在线 21:17 · 本地隐私AI 已落盘，通网 443 自动回归",
       "metric": "暂离线",
-      "sub": "8G 独显 · 31.8G 内存 · 三盘余 385.8G",
+      "sub": "8G 独显 · 31.8G 内存 · 三盘余 378G · 零梯子 443",
       "duty": "承接 24h 本地隐私推理、819 万主库合库容灾、硬件视频渲染与院内专病库离线演示。",
       "anim": "render"
     },
@@ -2878,8 +2879,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T13:51:04.496636+00:00",
-    "checked_at_bjt": "2026-12-13 21:51:04",
+    "checked_at_utc": "2026-12-13T13:56:42.660167+00:00",
+    "checked_at_bjt": "2026-12-13 21:56:42",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -2941,9 +2942,9 @@
         "active": true,
         "heal_count": 0
       },
-      "tongxue-chictr-miner.service": {
+      "tongxue-chictr-miner.timer": {
         "owner": "TX-03 三甲PI矿机",
-        "desc": "ChiCTR + CT.gov 国内三甲刚立项 PI 自动采集",
+        "desc": "每4h定时采集 ChiCTR + CT.gov 国内三甲刚立项 PI (0MB休眠)",
         "status": "ONLINE_WORKING",
         "active": true,
         "heal_count": 0
@@ -2956,12 +2957,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 804,
+          "mem_used_mb": 840,
           "mem_total_mb": 7880,
-          "disk_free_gb": 18.55,
-          "load_1m": 0.63
+          "disk_free_gb": 18.07,
+          "load_1m": 0.37
         },
-        "cloud_db_rows": 3649373,
+        "cloud_db_rows": 3652485,
         "services_up": 9,
         "services_total": 9
       },
@@ -2969,8 +2970,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 115,
-        "last_seen_bjt": "2026-12-13 21:49:09",
+        "heartbeat_age_sec": 140,
+        "last_seen_bjt": "2026-12-13 21:54:22",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -2992,9 +2993,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 2023,
+        "heartbeat_age_sec": 2361,
         "last_seen_bjt": "2026-12-13 21:17:21",
-        "note": "24h 主机失联 33 分钟"
+        "note": "24h 主机失联 39 分钟"
       }
     },
     "active_alerts": [
@@ -3002,8 +3003,8 @@
         "key": "windows_offline",
         "severity": "CRITICAL",
         "title": "Windows 24h 主机失联",
-        "detail": "已超过 33 分钟未收到心跳，请检查电源或网络",
-        "time_bjt": "12-13 21:51"
+        "detail": "已超过 39 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-13 21:56"
       }
     ],
     "recent_heals": []
@@ -3333,9 +3334,9 @@
       {
         "id": "NODE-01",
         "name": "日本海外云中枢",
-        "badge": "24×7 在线 · 9/10",
+        "badge": "24×7 在线 · 10/11",
         "status": "online",
-        "spec": "云端 9/10 服务 · 内存 867/7880MB · 盘余 19G  36%",
+        "spec": "云端 10/11 服务 · 内存 867/7880MB · 盘余 19G  36%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -3353,7 +3354,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 23% · 内存 49% · 硬盘余 575 GiB",
+        "spec": "CPU 81% · 内存 49% · 硬盘余 575 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3497,6 +3498,18 @@
   "aiAdvice": [
     {
       "level": "立即执行",
+      "area": "全量邮箱清洗 & 官网 10 工具",
+      "title": "TX-11 正执行 579 万净库深度清洗 + 三甲 PI 新文献索引引擎上云；官网 10 工具已全绿上线",
+      "detail": "双库深度去重剔除 44 万非医学刊并修正罗马尼亚错标、发信锁死 2025–2026 真医学作者压低退信；官网 10 工具 + 45 URL 已上线（427 PV）。"
+    },
+    {
+      "level": "今日转化",
+      "area": "内容放量 · JOB-014 / 4K / 战役#03",
+      "title": "JOB-014 v3 精修 + 医学 4K v2.0 本地 0 费渲染 + 战役 #03 配套包全完工",
+      "detail": "海外战役 #03 全部非 Flow 资产与 JOB-015 空镜已就绪；4K 血管内瘘 B 轨已完成 3/5；小红书 14 天解限转型启动。"
+    },
+    {
+      "level": "立即执行",
       "area": "视频号",
       "title": "优化视频号完播率",
       "detail": "今日视频号总播放1122，完播率低，优化视频开头吸引，提高完播率，促进用户留存。"
@@ -3506,24 +3519,6 @@
       "area": "抖音",
       "title": "突破二阶播放门槛",
       "detail": "抖音播放量达7日播6492，但卡在2000播放门槛，优化视频内容与标题，提升互动率，突破二阶。"
-    },
-    {
-      "level": "今日转化",
-      "area": "B站",
-      "title": "增加B站视频互动",
-      "detail": "B站总播放193，互动率需提升，优化视频评论区互动，增加弹幕与评论，提高视频热度。"
-    },
-    {
-      "level": "明日排期",
-      "area": "公众号",
-      "title": "发布深度长文",
-      "detail": "公众号草稿箱有12篇深度文章，明日发布《骨科/肿瘤/肝胆60题实测》，稳定输出高质量内容。"
-    },
-    {
-      "level": "漏斗修复",
-      "area": "YouTube",
-      "title": "打通短视频与长视频导流",
-      "detail": "YouTube短视频播放量39，长视频为0，优化短视频结尾引导，增加长视频播放量，打通导流漏斗。"
     }
   ],
   "radar": {
@@ -3932,7 +3927,7 @@
     },
     {
       "name": "海外云节点",
-      "status": "9/10正常",
+      "status": "10/11正常",
       "metric": "内存 867MB / 7.8G",
       "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,651,309)",
       "pct": 89.0
@@ -3942,7 +3937,7 @@
       "status": "弹性待命",
       "metric": "独立 GPU · 32G 内存",
       "sub": "加密专线就绪 · 按需承接本地隐私推理与渲染",
-      "pct": 62
+      "pct": 68
     },
     {
       "name": "视觉与云算力",
@@ -3968,7 +3963,7 @@
     },
     {
       "name": "海外云端核心服务集群",
-      "role": "门户/专病页/助手/索引/洞察/顶刊/双邮箱数字人/总监工 (9/10)",
+      "role": "门户/专病页/助手/索引/洞察/顶刊/双邮箱数字人/总监工 (10/11)",
       "alive": true
     },
     {
@@ -3988,9 +3983,9 @@
     }
   ],
   "host": {
-    "cpuPct": 23.0,
+    "cpuPct": 80.8,
     "memPct": 49.0,
-    "diskFreeGb": 575.3,
+    "diskFreeGb": 575.1,
     "diskUsedPct": 37.9
   },
   "jobs": [
