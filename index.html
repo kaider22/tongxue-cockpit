@@ -255,6 +255,77 @@
   .ph-link { font-size: 11px; color: var(--cyan); cursor: pointer; opacity: 0.88; }
   .ph-link:hover { opacity: 1; text-decoration: underline; }
 
+  /* ===== CEO 极简高留白总览架构（Apple/Linear 级 · 零文字堆砌 · 四色分级 · 悬停展开） ===== */
+  .ceo-canvas {
+    max-width: 1460px; margin: 0 auto; height: 100%;
+    padding: 20px 30px 24px;
+    display: grid; grid-template-rows: auto 148px 1fr; gap: 20px; min-height: 0;
+  }
+  .ceo-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 0 4px;
+  }
+  .ceo-strip-l { display: flex; align-items: center; gap: 12px; }
+  .ceo-heading { font-size: 16px; font-weight: 700; color: var(--text-strong); letter-spacing: 0.02em; }
+  .ceo-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; min-height: 0; }
+  .ceo-kpi {
+    padding: 20px 24px; border-radius: 16px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+  }
+  .ceo-kpi:hover { transform: translateY(-3px); }
+  .ceo-kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ceo-kpi-lbl { font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+  .ceo-kpi-num { font-size: clamp(32px, 2.5vw, 44px); font-weight: 300; letter-spacing: -0.03em; color: var(--text-strong); line-height: 1.05; white-space: nowrap; }
+  .ceo-kpi-num small { font-size: 14px; color: var(--muted); font-weight: 500; margin-left: 5px; }
+
+  .ceo-main { display: grid; grid-template-columns: 1.12fr 1fr; gap: 20px; min-height: 0; }
+  .ceo-box {
+    padding: 20px 22px; border-radius: 16px;
+    display: flex; flex-direction: column; min-height: 0; gap: 14px;
+  }
+  .ceo-box-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+  .ceo-box-title { font-size: 15px; font-weight: 700; color: var(--text-strong); display: flex; align-items: center; gap: 8px; }
+  .ceo-box-title::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: var(--cyan); }
+
+  .ceo-focus-list { display: grid; grid-template-rows: repeat(4, 1fr); gap: 12px; flex: 1; min-height: 0; }
+  .ceo-theme-card {
+    padding: 0 20px; border-radius: 13px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    border: 1px solid var(--border-sub); background: var(--subcard);
+    transition: transform 0.2s var(--ease-spring), border-color 0.2s ease;
+    min-width: 0;
+  }
+  .ceo-theme-card:hover { transform: translateX(4px); }
+  .ceo-theme-main { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+  .ceo-theme-tag { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; flex-shrink: 0; padding: 3px 9px; border-radius: 999px; background: rgba(148,163,184,0.12); }
+  .ceo-theme-title { font-size: 15.5px; font-weight: 600; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .ceo-right-col { display: grid; grid-template-rows: 1.28fr 0.72fr; gap: 20px; min-height: 0; }
+  .ceo-ch-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 12px; flex: 1; min-height: 0; }
+  .ceo-ch-tile {
+    padding: 14px 16px; border-radius: 13px;
+    border: 1px solid var(--border-sub); background: var(--subcard);
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform 0.2s var(--ease-spring);
+    min-width: 0;
+  }
+  .ceo-ch-tile:hover { transform: translateY(-3px); }
+  .ceo-ch-hd { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .ceo-ch-name { font-size: 13.5px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .ceo-ch-val { font-size: 26px; font-weight: 400; color: var(--text-strong); letter-spacing: -0.02em; line-height: 1.05; }
+  .ceo-ch-val small { font-size: 11.5px; color: var(--muted); margin-left: 4px; font-weight: 500; }
+
+  .ceo-intel-list { display: grid; grid-template-rows: repeat(3, 1fr); gap: 9px; flex: 1; min-height: 0; }
+  .ceo-intel-row {
+    padding: 0 15px; border-radius: 11px;
+    border: 1px solid var(--border-sub); background: var(--subcard);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-width: 0; transition: transform 0.18s var(--ease-spring);
+  }
+  .ceo-intel-row:hover { transform: translateX(3px); }
+  .ceo-intel-txt { font-size: 13.5px; font-weight: 500; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+
   /* ===== 一屏零滚动三栏网格 ===== */
   .overview-grid { display: grid; grid-template-columns: 330px 1fr 370px; gap: 14px; padding: 14px 18px 16px; height: 100%; min-height: 0; overflow: hidden; }
   .left-col { display: grid; grid-template-rows: 1.08fr 1.05fr 0.82fr; gap: 12px; min-height: 0; }
@@ -348,6 +419,7 @@
   }
   .sev-urgent {
     --bar: #f43f5e;
+    opacity: 1 !important;
     border-left: 4px solid #f43f5e !important;
     animation: urgentFlash 1.35s ease-in-out infinite !important;
   }
@@ -1655,266 +1727,234 @@ function renderOverview(d) {
 
   if (BUILT_TAB === "overview") {
     animateNumber("nHeroTotal", combinedTotal);
-    animateNumber("nDoc", crm.doctors);
-    animateNumber("nStu", crm.students);
-    animateNumber("nNsfc", crm.nsfc);
-    animateNumber("nTgReach", tg.reachJoined);
-    animateNumber("nSocial7d", social7d);
-    const rb = document.getElementById("ratePill"); if (rb) rb.textContent = `+${fmt(crm.ratePerMin || 0)}/分`;
-    const gp = document.getElementById("goalTag"); if (gp) gp.textContent = `${pct.toFixed(1)}% / 千万`;
-    const pd = document.getElementById("progDocBar"), ps = document.getElementById("progStuBar");
-    if (pd) pd.style.width = `${docPct.toFixed(2)}%`;
-    if (ps) ps.style.width = `${stuPct.toFixed(2)}%`;
-    const st = document.getElementById("syncSub"); if (st) st.textContent = `${(d.updatedAt || "").slice(11, 16)}`;
+    const st = document.getElementById("syncSub"); if (st) st.textContent = `实时 ${(d.updatedAt || "").slice(11, 16)}`;
     return;
   }
 
-  const countries = (crm.byCountry || []).slice(0, 6);
-  const maxC = Math.max(...countries.map(c => c.total || 0), 1);
-  const topVirals = [
-    ...(bp["抖音"] || []).slice(0, 1).map(v => ({ ...v, p: "抖音" })),
-    ...(bp["B站"] || []).slice(0, 1).map(v => ({ ...v, p: "B站" })),
-    ...(bp["小红书"] || []).slice(0, 1).map(v => ({ ...v, p: "小红书" })),
+  const hl = d.hubLive || {};
+  const wbItems = hl.waitBossItems || [];
+  const recItems = hl.recentItems || [];
+  const wd = d.watchdog || {};
+  const wdAlerts = wd.active_alerts || [];
+  const winPool = pools.find(p => /GPU|Windows|本地/.test(p.name || "")) || pools[2] || {};
+  const winIsOff = /离线|异常|故障/.test(winPool.status || "");
+  const xhsChan = sm.find(s => s.name === "小红书") || {};
+  const xhsAlert = /限流|异常|停/.test(`${xhsChan.state || ""}${xhsChan.diagnosis || ""}`);
+  const urgentCount = wbItems.length + (winIsOff ? 1 : 0) + (xhsAlert ? 1 : 0);
+
+  // 1. 焦点主题卡（最多 4 条，按紧急度自动排序：红闪锁 > 琥珀金 > 翡翠绿）
+  const focusCards = [];
+  wbItems.slice(0, 2).forEach(w => {
+    focusCards.push({
+      sev: "urgent", hSev: "rose", badge: "🔒 待拍板", cat: `${w.seat} · ${w.task_id}`,
+      title: String(w.summary || w.task_id).slice(0, 24),
+      body: `${w.summary}\n\n【拍板选项】${w.options || "批准 / 修改"}`,
+      meta: `投递时间：${w.time || "--"} · 点击进计划页`,
+      tab: "plan",
+    });
+  });
+  if (winIsOff) {
+    focusCards.push({
+      sev: "urgent", hSev: "rose", badge: "🔒 离线告警", cat: "24h GPU 节点",
+      title: "Windows 算力主机暂离线，通网 443 自动回归",
+      body: `${winPool.metric || ""}\n${winPool.sub || "零梯子 443 隧道与本地模型已落盘，通电联网即自动回归并迁入 624 万净库。"}`,
+      meta: "节点遥测 · 点击进云地架构",
+      tab: "compute",
+    });
+  }
+  if (xhsAlert) {
+    focusCards.push({
+      sev: "urgent", hSev: "rose", badge: "🔒 渠道告警", cat: "小红书解限",
+      title: "小红书账号解限修复期，严控纯干货合规发布",
+      body: `【实时诊断】${xhsChan.diagnosis || "--"}\n\n【行动建议】${xhsChan.advice || "--"}`,
+      meta: `7日曝光 ${xhsChan.k1 || "--"} · 点击看渠道详情`,
+      tab: "social",
+    });
+  }
+  // Fill remaining slots up to 4 with top active / completed deliveries
+  const topNonUrg = (d.aiAdvice || []).filter(a => !/暂离线/.test(a.title || ""));
+  topNonUrg.forEach(a => {
+    if (focusCards.length < 4) {
+      const isW = /转化|攻坚|重点|立即/.test(a.level || "");
+      focusCards.push({
+        sev: isW ? "warn" : "info", hSev: isW ? "gold" : "cyan",
+        badge: isW ? "高优推进" : "核心监控", cat: a.area || "核心目标",
+        title: String(a.title || "").slice(0, 26),
+        body: a.detail || a.title || "",
+        meta: `优先级：${a.level || "高优"} · 点击进计划页`,
+        tab: "plan",
+      });
+    }
+  });
+  recItems.forEach(r => {
+    if (focusCards.length < 4 && r.status === "QA_PASS") {
+      focusCards.push({
+        sev: "ok", hSev: "emerald", badge: "最新交付", cat: `${r.seat} · ${r.task_id}`,
+        title: String(r.summary || r.task_id).slice(0, 26),
+        body: r.summary || "",
+        meta: `QA 通过 · ${r.time || "--"} · 点击进计划页`,
+        tab: "plan",
+      });
+    }
+  });
+
+  // 2. 右上：精挑 6 大核心业务通道磁贴（砍掉杂乱的 12 小格，悬停看完整诊断，点击看全 12 通道）
+  const pickNames = ["医院专病", "多语官网", "抖音", "小红书", "Telegram", "YouTube"];
+  const coreChannels = pickNames.map(n => sm.find(s => s.name === n)).filter(Boolean);
+
+  // 3. 右下：3 条单行极简情报入口（悬停即预览，点击进洞察）
+  const topJ = (r.topJournals || [])[0] || {};
+  const topV = ((bp["B站"] || bp["抖音"] || [])[0]) || {};
+  const topO = ((r.overseasSignals || []).filter(o => o.isBuyer !== false)[0]) || {};
+  const intelRows = [
+    {
+      sev: "info", hSev: "cyan", lbl: "顶刊情报",
+      title: topJ.zhTitle || topJ.title || "最新顶刊已同步",
+      body: `${topJ.journal || "顶刊"} · ${topJ.date || ""}\n${topJ.hook || topJ.title || ""}`,
+      meta: `共 ${(r.topJournals || []).length} 篇顶刊 · 点击进入洞察页`,
+    },
+    {
+      sev: "warn", hSev: "gold", lbl: "科普标杆",
+      title: topV.title || "爆款样本库已更新",
+      body: `${topV.author || "标杆UP"} · 表现 ${fmtW(topV.metric || 0)}${topV.metricLabel || ""}\n用于对标高完播选题与视觉结构。`,
+      meta: "点击查看全部对标样本",
+    },
+    {
+      sev: "ok", hSev: "emerald", lbl: "国际商机",
+      title: topO.zhText || topO.text || topO.title || "海外科研求助实时捕捉中",
+      body: `【来源】${topO.source || "海外社群"}\n【跟进建议】${topO.advice || topO.detail || "点击查看高意向学者线索"}`,
+      meta: `累计统一商机 ${(d.leadHunter || {}).totalArchived || 0} 项 · 点击进洞察`,
+    },
   ];
-  const buyersOnly = (r.overseasSignals || []).filter(o => o.isBuyer !== false).slice(0, 2);
-  const topJournals = (r.topJournals || []).slice(0, 2);
-  const topAdvice = (d.aiAdvice || []).slice(0, 3);
+
+  const seoHits = ((d.seoGeo || {}).summary || {}).totalBotHits || 0;
+  const az = d.azureCloud || {};
   const aliveN = procs.filter(p => p.alive).length;
 
   document.getElementById("appRoot").innerHTML = `
-    <div class="overview-grid">
-      <aside class="left-col">
-        <section class="glass panel stagger" style="--i:1">
-          <div class="ph">
-            <span class="ph-title">文献索引</span>
-            <span class="tag cyan num" id="ratePill">+${fmt(crm.ratePerMin || 0)}/分</span>
-          </div>
-          <div style="flex:1;display:flex;align-items:center;"><canvas id="sparkCanvas"></canvas></div>
-          <div class="miner-stats num">
-            <div class="ms-box"><div class="ms-v" style="color:var(--cyan);" id="nDoc">${fmt(crm.doctors)}</div><div class="ms-k">医生</div></div>
-            <div class="ms-box"><div class="ms-v" style="color:var(--emerald);" id="nStu">${fmt(crm.students)}</div><div class="ms-k">医学生</div></div>
-            <div class="ms-box"><div class="ms-v" style="color:var(--gold);" id="nNsfc">${fmt(crm.nsfc)}</div><div class="ms-k">国自然</div></div>
-          </div>
-        </section>
+    <div class="ceo-canvas">
+      <div class="ceo-strip">
+        <div class="ceo-strip-l">
+          <span class="ceo-heading">14 天创收北极星 · 极简总览</span>
+          <span class="tag emerald num" id="syncSub">实时 ${(d.updatedAt || "").slice(11, 16)}</span>
+        </div>
+        <div class="color-legend" style="font-size:12px;gap:14px;">
+          <span class="cl-i"><span class="cl-d" style="background:#f43f5e;box-shadow:0 0 6px #f43f5e;"></span>十分紧急（红闪锁）</span>
+          <span class="cl-i"><span class="cl-d" style="background:#f59e0b;"></span>高优关注</span>
+          <span class="cl-i"><span class="cl-d" style="background:#38bdf8;"></span>情报监控</span>
+          <span class="cl-i"><span class="cl-d" style="background:#10b981;"></span>健康正常</span>
+          <span class="hover-hint" style="margin-left:4px;">· 鼠标悬停任意卡片看详情</span>
+        </div>
+      </div>
 
-        <section class="glass panel stagger" style="--i:3">
-          <div class="ph">
-            <span class="ph-title">算力状态</span>
-            <span class="ph-link" onclick="switchTab('compute')">架构 →</span>
+      <section class="ceo-kpi-grid">
+        <div class="glass ceo-kpi sev-info stagger" style="--i:0;" onclick="switchTab('crm')"
+             ${hvAttr("全球医学学者净库（27 国去重）", "公海数据资产", "cyan", `去重净库：${fmt(combinedTotal)}（原始双池 ${fmt(rawCombined)}）\n其中纯医学有效：${fmt(crm.validMedical || 0)}\n2025+ 黄金可发池：${fmt(crm.fresh2025Plus || 0)}\n医生 ${fmt(crm.doctors)} · 医学生 ${fmt(crm.students)} · 国自然 ${fmt(crm.nsfc)}`, `千万目标进度 ${pct.toFixed(1)}% · 点击看 27 国明细`)}>
+          <div class="ceo-kpi-top">
+            <span class="ceo-kpi-lbl">全球净学者库</span>
+            <span class="tag cyan num">${pct.toFixed(1)}%</span>
           </div>
-          <div class="pool-stack">
-            ${pools.slice(0, 3).map((p, idx) => {
-              const isOff = /离线|异常|故障|报警/.test(p.status || "");
-              const isWarn = /待命/.test(p.status || "");
-              const sevCls = isOff ? "sev-urgent" : isWarn ? "sev-warn" : (idx === 1 ? "sev-ok" : "sev-info");
-              const tagCls = isOff ? "rose" : isWarn ? "gold" : (idx === 1 ? "emerald" : "cyan");
-              return `
-              <div class="pool-mini ${sevCls}" onclick="switchTab('compute')"
-                   ${hvAttr(p.name, p.status, isOff ? "rose" : isWarn ? "gold" : "emerald", `${p.metric}\n${p.sub || ""}`, "点击进入云地算力架构")}>
-                <div class="pm-hd">
-                  <span style="font-weight:600;">${escH(p.name)}</span>
-                  ${isOff ? `<span class="urgent-badge"><span class="urgent-dot"></span>🔒 ${escH(p.status)}</span>` : `<span class="tag ${tagCls}">${escH(p.status)}</span>`}
+          <div class="ceo-kpi-num num" id="nHeroTotal">${fmt(combinedTotal)}</div>
+        </div>
+
+        <div class="glass ceo-kpi sev-ok stagger" style="--i:1;" onclick="switchTab('medgemma')"
+             ${hvAttr("全渠道统一商机池（PostgreSQL 16）", "B2B + 科研线索", "emerald", `统一归口总商机：${fmt((d.leadHunter||{}).totalArchived || 0)} 项\n国内三甲医院：${(d.leadHunter||{}).chinaHospitals || 0} 项\n中东/海外机构：${(d.leadHunter||{}).middleEastHospitals || 0} 项\n已同步飞书云端 CRM 与日本云唯一中台（${(d.unifiedDataHub||{}).dbSizeMb || 8.1} MB）。`, "点击查看专病库方案与商机")}>
+          <div class="ceo-kpi-top">
+            <span class="ceo-kpi-lbl">统一商机池</span>
+            <span class="tag emerald">PG 中台</span>
+          </div>
+          <div class="ceo-kpi-num num">${fmt((d.leadHunter||{}).totalArchived || 0)}<small>项</small></div>
+        </div>
+
+        <div class="glass ceo-kpi sev-info stagger" style="--i:2;" onclick="switchTab('social')"
+             ${hvAttr("全球 8 语官网与海外触达", "增长漏斗", "cyan", `官网累计访问：${fmt((d.webPortal||{}).page_views || 0)} PV\n外部 SEO/GEO 爬虫实抓：${fmt(seoHits)} 次（Google / Claude / OpenAI / Bing）\nTelegram 社群覆盖：${fmt(tg.reachJoined || 0)} 人（${tg.joinedCount || 9} 群）\n学术邮件累计外发：${fmt(out.total || 0)} 封`, "点击查看 12 通道与 SEO/GEO")}>
+          <div class="ceo-kpi-top">
+            <span class="ceo-kpi-lbl">官网与海外触达</span>
+            <span class="tag cyan">SEO ${fmt(seoHits)}</span>
+          </div>
+          <div class="ceo-kpi-num num">${fmt((d.webPortal||{}).page_views || 0)}<small>PV</small></div>
+        </div>
+
+        <div class="glass ceo-kpi ${urgentCount > 0 ? 'sev-urgent' : 'sev-ok'} stagger" style="--i:3;" onclick="switchTab('compute')"
+             ${hvAttr(urgentCount > 0 ? `当前存在 ${urgentCount} 项紧急关注` : "全节点与协作总线全部健康", "系统与拍板状态", urgentCount > 0 ? "rose" : "emerald", `日本云中枢：${az.servicesAlive||12}/${az.servicesTotal||12} 服务在线（内存 ${az.memUsedMb||900}MB / 7.8G）\nWindows GPU 节点：${winPool.status || "待命"}\nMac 指挥端：${aliveN}/${procs.length} 在线 · CPU ${Math.round(host.cpuPct||0)}% · 盘余 ${Math.round(host.diskFreeGb||569)}G\n待老板拍板：${wbItems.length} 项`, "点击进入云地算力架构")}>
+          <div class="ceo-kpi-top">
+            <span class="ceo-kpi-lbl">系统与告警</span>
+            ${urgentCount > 0
+              ? `<span class="urgent-badge"><span class="urgent-dot"></span>🔒 ${urgentCount} 紧急</span>`
+              : `<span class="tag emerald">全部健康</span>`}
+          </div>
+          <div class="ceo-kpi-num num">${urgentCount > 0 ? urgentCount : `${az.servicesAlive||12}/${az.servicesTotal||12}`}<small>${urgentCount > 0 ? "项需关注" : "云服务"}</small></div>
+        </div>
+      </section>
+
+      <section class="ceo-main">
+        <div class="glass ceo-box stagger" style="--i:4;">
+          <div class="ceo-box-hd">
+            <span class="ceo-box-title">焦点事项 · 按紧急度置顶</span>
+            <span class="ph-link" onclick="switchTab('plan')">全部计划与交卷 →</span>
+          </div>
+          <div class="ceo-focus-list">
+            ${focusCards.slice(0, 4).map(c => `
+              <div class="ceo-theme-card sev-${c.sev}" onclick="switchTab('${c.tab}')"
+                   ${hvAttr(c.title, c.cat, c.hSev, c.body, c.meta)}>
+                <div class="ceo-theme-main">
+                  <span class="ceo-theme-tag">${escH(c.cat)}</span>
+                  <span class="ceo-theme-title">${escH(c.title)}</span>
                 </div>
-                <div class="pm-val num">${escH(p.metric)}</div>
-                <div class="pm-bar"><div class="pm-fill" style="width:${Math.min(100, p.pct || 0)}%;background:${isOff?'linear-gradient(90deg,#e11d48,#fb7185)':idx===1?'linear-gradient(90deg,#059669,#34d399)':idx===2?'linear-gradient(90deg,#d97706,#f5c451)':'linear-gradient(90deg,#2563eb,#38bdf8)'};"></div></div>
-              </div>`;
-            }).join("")}
+                ${c.sev === "urgent"
+                  ? `<span class="urgent-badge"><span class="urgent-dot"></span>${escH(c.badge)}</span>`
+                  : `<span class="tag ${c.hSev}" style="flex-shrink:0;">${escH(c.badge)}</span>`}
+              </div>`).join("")}
           </div>
-        </section>
+        </div>
 
-        <section class="glass panel stagger" style="--i:5">
-          <div class="ph">
-            <span class="ph-title">本机状态</span>
-            <span class="tag ${aliveN===procs.length?'emerald':'rose'}">${aliveN}/${procs.length} 在线</span>
-          </div>
-          <div class="rings">
-            ${ringSvg(host.cpuPct, `${Math.round(host.cpuPct || 0)}%`, "CPU", "var(--cyan)")}
-            ${ringSvg(host.memPct, `${Math.round(host.memPct || 0)}%`, "内存", host.memPct > 92 ? "var(--gold)" : "var(--indigo)")}
-            ${ringSvg(host.diskUsedPct || 65, `${host.diskFreeGb ? Math.round(host.diskFreeGb) : "--"}G`, "硬盘余", "var(--emerald)")}
-          </div>
-        </section>
-      </aside>
-
-      <main class="center-col">
-        <section class="c-kpi-row">
-          <div class="glass glass-hero glass-hover c-kpi stagger" style="--i:0;" onclick="switchTab('crm')">
-            <div class="ck-top">
-              <span>全球净学者库（27 国去重）</span>
-              <span class="tag cyan num" id="goalTag">${pct.toFixed(1)}% / 千万</span>
+        <div class="ceo-right-col">
+          <div class="glass ceo-box stagger" style="--i:5;">
+            <div class="ceo-box-hd">
+              <span class="ceo-box-title">核心业务脉搏（Top 6）</span>
+              <span class="ph-link" onclick="switchTab('social')">全 12 通道 →</span>
             </div>
-            <div class="ck-num mega num" id="nHeroTotal">${fmt(combinedTotal)}</div>
-            <div>
-              <div class="prog-track">
-                <div class="prog-doc" id="progDocBar" style="width:${docPct.toFixed(2)}%"></div>
-                <div class="prog-stu" id="progStuBar" style="width:${stuPct.toFixed(2)}%"></div>
-              </div>
-              <div class="ck-sub num" style="display:flex;justify-content:space-between;align-items:center;">
-                <span>去重净库 ${fmtW(combinedTotal)}（原双池 ${fmtW(rawCombined)}）· <a href="javascript:void(0)" onclick="event.stopPropagation();switchTab('feishu')" style="color:var(--cyan);text-decoration:none;">飞书 ${(d.feishuCloud&&d.feishuCloud.workspace)?d.feishuCloud.workspace.totalFiles:58} 份 →</a></span>
-                <span id="syncSub">${(d.updatedAt || "").slice(11, 16)}</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="glass glass-hover c-kpi stagger" style="--i:1;--accent:var(--emerald);" onclick="switchTab('crm')">
-            <div class="ck-top"><span>国际社群</span><span class="tag emerald">精准</span></div>
-            <div class="ck-num num"><span id="nTgReach">${fmt(tg.reachJoined)}</span><small style="font-size:15px;color:var(--muted);margin-left:4px;">人</small></div>
-            <div class="ck-sub">${tg.joinedCount} 群 · ${(d.tgBuyers||[]).length} 深度对接<br>学术邮件 ${fmt(out.total)} 封</div>
-          </div>
-
-          <div class="glass glass-hover c-kpi stagger" style="--i:2;--accent:var(--gold);" onclick="switchTab('social')">
-            <div class="ck-top"><span>全域渠道</span><span class="tag gold">12 通道</span></div>
-            <div class="ck-num num"><span id="nSocial7d">${fmt(social7d)}</span><small style="font-size:14px;color:var(--muted);margin-left:4px;">7日</small></div>
-            <div class="ck-sub">官网 ${fmt((d.webPortal||{}).page_views||0)} PV · <a href="javascript:void(0)" onclick="event.stopPropagation();openSeoGeo()" style="color:var(--cyan-text);text-decoration:none;font-weight:600;white-space:nowrap;">SEO/GEO ${fmt(((d.seoGeo||{}).summary||{}).totalBotHits||0)}次 →</a><br>多端粉丝 ${totalFans} 人 · ${((d.seoGeo||{}).summary||{}).activeEngines||0} 引擎活跃</div>
-          </div>
-
-          <div class="glass glass-hover c-kpi stagger" style="--i:3;--accent:var(--indigo);" onclick="switchTab('medgemma')">
-            <div class="ck-top"><span>医院专病库</span><span class="tag cyan">零出院</span></div>
-            <div class="ck-num num">${fmt((d.leadHunter||{}).totalArchived || 0)}<small style="font-size:15px;color:var(--emerald);margin-left:5px;">项</small></div>
-            <div class="ck-sub">三甲 ${(d.leadHunter||{}).chinaHospitals || 0} · 中东 ${(d.leadHunter||{}).middleEastHospitals || 0}<br>4/4 盲测 · 37.75s 入库</div>
-          </div>
-        </section>
-
-        <section class="c-mid-row">
-          <div class="glass panel stagger" style="--i:4">
-            <div class="ph">
-              <span class="ph-title">今日重点 <span class="hover-hint">· 悬停看详情</span></span>
-              <span class="color-legend">
-                <span class="cl-i"><span class="cl-d" style="background:#f43f5e;"></span>急</span>
-                <span class="cl-i"><span class="cl-d" style="background:#f59e0b;"></span>优</span>
-                <span class="cl-i"><span class="cl-d" style="background:#38bdf8;"></span>情</span>
-                <span class="cl-i"><span class="cl-d" style="background:#10b981;"></span>稳</span>
-              </span>
-            </div>
-            <div class="adv-stack">
-              ${topAdvice.map(a => {
-                const isUrg = /拍板|立即|紧急|红警|离线|故障/.test(`${a.level}${a.title}`);
-                const isWarn = !isUrg && /转化|待办|高优|重点/.test(`${a.level}${a.area}`);
-                const sevCls = isUrg ? "sev-urgent" : isWarn ? "sev-warn" : "sev-info";
-                const hSev = isUrg ? "rose" : isWarn ? "gold" : "cyan";
+            <div class="ceo-ch-grid">
+              ${coreChannels.map(s => {
+                const isAl = /限流|异常|停/.test(`${s.state || ""}${s.diagnosis || ""}`);
+                const isWm = !isAl && (/起量|起步|收官/.test(s.state || "") || String(s.k1) === "0");
+                const sevC = isAl ? "sev-urgent" : isWm ? "sev-warn" : "sev-ok";
+                const dotC = isAl ? "#f43f5e" : isWm ? "#f59e0b" : "#10b981";
+                const hSev = isAl ? "rose" : isWm ? "gold" : "emerald";
                 return `
-                  <div class="adv-item ${sevCls}" onclick="switchTab('plan')"
-                       ${hvAttr(a.title, a.area || a.level, hSev, a.detail || "", `优先级：${a.level} · 点击进计划页`)}>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                      <span class="adv-t" style="font-size:14.5px;color:var(--text-strong);">${escH(a.title)}</span>
-                      ${isUrg
-                        ? `<span class="urgent-badge"><span class="urgent-dot"></span>🔒 ${escH(a.level)}</span>`
-                        : `<span class="tag ${hSev}">${escH(a.level)}</span>`}
+                  <div class="ceo-ch-tile ${sevC}" onclick="switchTab('social')"
+                       ${hvAttr(`${s.name} · ${s.k1} ${s.l1}`, `${s.region || "通道"} · ${s.state}`, hSev, `【诊断】${s.diagnosis || "--"}\n\n【动作】${s.advice || "--"}`, s.k2 || "点击看全部通道")}>
+                    <div class="ceo-ch-hd">
+                      <span class="ceo-ch-name"><span class="s10-dot" style="background:${dotC};box-shadow:0 0 6px ${dotC};"></span>${escH(s.name)}</span>
+                      ${isAl ? `<span style="font-size:11px;color:#fda4af;font-weight:700;">🔒 警</span>` : `<span style="font-size:11px;color:${dotC};font-weight:600;">${escH(s.state)}</span>`}
                     </div>
-                    <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between;">
-                      <span>${escH(a.area || "核心事项")}</span>
-                      <span>悬停查看详情 ▸</span>
-                    </div>
+                    <div class="ceo-ch-val num">${escH(s.k1)}<small>${escH(s.l1)}</small></div>
                   </div>`;
               }).join("")}
             </div>
           </div>
 
-          <div class="glass panel stagger" style="--i:5">
-            <div class="ph">
-              <span class="ph-title">27 国分布（Top 6）</span>
-              <span class="ph-link" onclick="switchTab('crm')">全部 →</span>
+          <div class="glass ceo-box stagger" style="--i:6;">
+            <div class="ceo-box-hd">
+              <span class="ceo-box-title">实时情报速览</span>
+              <span class="ph-link" onclick="switchTab('radar')">进入雷达 →</span>
             </div>
-            <div class="geo-list">
-              ${countries.map(c => `
-                <div class="geo-row">
-                  <span style="color:var(--text);font-weight:500;">${c.name}</span>
-                  <div class="geo-bg">
-                    <div class="prog-doc" style="width:${((c.doctors||0)/maxC*100).toFixed(1)}%"></div>
-                    <div class="prog-stu" style="width:${((c.students||0)/maxC*100).toFixed(1)}%"></div>
-                  </div>
-                  <span class="num" style="text-align:right;color:var(--text-2);">${fmt(c.total)}</span>
+            <div class="ceo-intel-list">
+              ${intelRows.map(ir => `
+                <div class="ceo-intel-row sev-${ir.sev}" onclick="switchTab('radar')"
+                     ${hvAttr(ir.title, ir.lbl, ir.hSev, ir.body, ir.meta)}>
+                  <span class="tag ${ir.hSev}" style="flex-shrink:0;">${escH(ir.lbl)}</span>
+                  <span class="ceo-intel-txt">${escH(ir.title)}</span>
+                  <span style="font-size:11px;color:var(--muted);flex-shrink:0;">▸</span>
                 </div>`).join("")}
             </div>
-            <div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border-sub);display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
-              <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-right:5px;"></span>医生 ${fmt(crm.doctors)}</span>
-              <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--emerald);margin-right:5px;"></span>医学生 ${fmt(crm.students)}</span>
-            </div>
           </div>
-        </section>
-
-        <section class="glass panel stagger" style="--i:6">
-          <div class="ph">
-            <span class="ph-title">12 通道实时概览 <span class="hover-hint">· 悬停看诊断建议</span></span>
-            <span class="ph-link" onclick="switchTab('social')">详情 →</span>
-          </div>
-          <div class="soc-10-grid">
-            ${sm.slice(0, 12).map(s => {
-              const isAlert = /限流|异常|告警|停/.test(`${s.state}${s.diagnosis}`);
-              const isWarm = !isAlert && (/起步|起量|收官/.test(s.state || "") || String(s.k1) === "0");
-              const isCore = !isAlert && !isWarm && /核心|在线|已满/.test(s.state || "");
-              const sevCls = isAlert ? "sev-urgent" : isWarm ? "sev-warn" : isCore ? "sev-ok" : "sev-info";
-              const dotCol = isAlert ? "#f43f5e" : isWarm ? "#f59e0b" : isCore ? "#10b981" : "#38bdf8";
-              const hSev = isAlert ? "rose" : isWarm ? "gold" : isCore ? "emerald" : "cyan";
-              return `
-              <div class="s10 ${sevCls}" onclick="switchTab('social')"
-                   ${hvAttr(`${s.name} · ${s.k1} ${s.l1}`, `${s.region || "渠道"} · ${s.state}`, hSev, `【实时诊断】${s.diagnosis || "--"}\n\n【下一步动作】${s.advice || "--"}`, s.k2 || "点击看渠道详情")}>
-                <div class="s10-hd">
-                  <span class="s10-name"><span class="s10-dot" style="background:${dotCol};box-shadow:0 0 6px ${dotCol};"></span>${escH(s.name)}</span>
-                  <span class="s10-st" style="color:${dotCol};font-weight:600;">${isAlert ? "🔒 " : ""}${escH(s.state)}</span>
-                </div>
-                <div class="s10-val num" style="margin-top:4px;">${escH(s.k1)}<small>${escH(s.l1)}</small></div>
-              </div>`;
-            }).join("")}
-          </div>
-        </section>
-      </main>
-
-      <aside class="right-col">
-        <section class="glass panel stagger" style="--i:2">
-          <div class="ph">
-            <span class="ph-title">顶刊精选 <span class="hover-hint">· 悬停看解读</span></span>
-            <span class="ph-link" onclick="switchTab('radar')">${(r.topJournals||[]).length} 篇 →</span>
-          </div>
-          <div class="rad-stack">
-            ${topJournals.map(j => `
-              <div class="rad-mini sev-info"
-                   ${hvAttr(j.zhTitle || j.title, `${j.journal || "顶刊"} · 学术情报`, "cyan", `${j.hook || j.track || "前沿临床研究"}${j.title && j.zhTitle ? "\n\n原文：" + j.title : ""}`, `发布日期：${j.date || (j.published || "").slice(0, 10) || "近期"}`)}>
-                <div class="rm-top"><span class="tag cyan" style="padding:1px 6px;font-size:10px;">${escH(j.journal)}</span><span>${escH(j.date || (j.published || "").slice(0, 10))}</span></div>
-                <a class="rm-title" href="${j.url}" target="_blank">${escH(j.zhTitle || j.title)}</a>
-              </div>`).join("")}
-          </div>
-        </section>
-
-        <section class="glass panel stagger" style="--i:4">
-          <div class="ph">
-            <span class="ph-title">科普标杆 <span class="hover-hint">· 悬停看拆解</span></span>
-            <span class="ph-link" onclick="switchTab('radar')">更多 →</span>
-          </div>
-          <div class="rad-stack">
-            ${topVirals.map(v => `
-              <div class="rad-mini sev-warn"
-                   ${hvAttr(v.title, `${v.p} 爆款标杆 · ${v.author}`, "gold", `核心表现：${fmtW(v.metric)}${v.metricLabel}\n作者：${v.author}\n定位：对标爆款选题与完播钩子，点击标题直达原片。`, "对标学习样本")}>
-                <div class="rm-top"><span class="tag gold" style="padding:1px 6px;font-size:10px;">${escH(v.p)}</span><span class="num" style="color:var(--gold);font-weight:600;">${fmtW(v.metric)}${escH(v.metricLabel)}</span></div>
-                ${v.url ? `<a class="rm-title" href="${v.url}" target="_blank">${escH(v.title)}</a>` : `<div class="rm-title">${escH(v.title)}</div>`}
-              </div>`).join("")}
-          </div>
-        </section>
-
-        <section class="glass panel stagger" style="--i:6">
-          <div class="ph">
-            <span class="ph-title">专科与商机动态 <span class="hover-hint">· 悬停看跟进</span></span>
-            <span class="tag emerald" style="cursor:pointer;" onclick="switchTab('radar')">${(d.leadHunter||{}).totalArchived||0} 项 →</span>
-          </div>
-          <div class="rad-stack">
-            ${buyersOnly.map(o => `
-              <div class="rad-mini sev-ok"
-                   ${hvAttr(o.zhText || o.text || o.title || "", `${o.source || "国际商机"} · 高意向`, "emerald", `【切入建议】${o.advice || o.detail || "高意向科研/临床协作需求，点击直达原帖或进雷达页跟进。"}`, "商机雷达实时捕捉")}>
-                <div class="rm-top"><span class="tag emerald" style="padding:1px 6px;font-size:10px;">${escH(o.source)}</span><span style="color:var(--emerald);font-weight:600;">商机</span></div>
-                ${o.url ? `<a class="rm-title" href="${o.url}" target="_blank">${escH(o.zhText || o.text || o.title || "")}</a>` : `<div class="rm-title">${escH(o.zhText || o.text || o.title || "")}</div>`}
-              </div>`).join("")}
-          </div>
-        </section>
-      </aside>
+        </div>
+      </section>
     </div>`;
 
   BUILT_TAB = "overview";
   animateNumber("nHeroTotal", combinedTotal);
-  animateNumber("nDoc", crm.doctors);
-  animateNumber("nStu", crm.students);
-  animateNumber("nNsfc", crm.nsfc);
-  animateNumber("nTgReach", tg.reachJoined);
-  animateNumber("nSocial7d", social7d);
-  startSparkLoop();
 }
 
 let OFFICE_MODE = "work"; // work | sprint | coffee
