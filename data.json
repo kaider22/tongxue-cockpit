@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 17:56:22",
+  "updatedAt": "2026-12-13 18:06:29",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701195,
@@ -937,11 +937,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 25%",
+      "badge": "轻载在线 · 内存 26%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 14.4% · 磁盘余 590.1G",
+      "spec": "便携决策终端 · CPU 20.2% · 磁盘余 590.1G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 75.0,
+      "pct": 74.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "四大业务线统一调度指挥与实时全景数据大屏巡检",
@@ -985,7 +985,7 @@
       "tab": "feishu",
       "action": "协调全员任务与飞书容灾同步",
       "metric": "5/5 在岗",
-      "sub": "飞书 58 份知识资产 · 30TB 热备",
+      "sub": "飞书 59 份知识资产 · 30TB 热备",
       "duty": "统筹 8 位数字员工排班、飞书多维表格实时同步与 30TB 云端防丢备份。",
       "anim": "hub"
     },
@@ -2361,7 +2361,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-13 17:34:03",
+    "updatedAt": "2026-12-13 18:04:59",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -2606,7 +2606,7 @@
       "suppression": []
     },
     "workspace": {
-      "totalFiles": 58,
+      "totalFiles": 59,
       "pillars": [
         {
           "title": "医学科研 AI 知识库与技能 SOP",
@@ -2721,7 +2721,7 @@
         {
           "title": "海外拓客与历史多行业作战资产",
           "tag": "历史复盘资产",
-          "count": 12,
+          "count": 13,
           "items": [
             {
               "name": "海外过滤器销售作战中心 / Overseas Filter Sales OS",
@@ -3259,7 +3259,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 14% · 内存 25% · 硬盘余 590 GiB",
+        "spec": "CPU 20% · 内存 26% · 硬盘余 590 GiB",
         "role": "总控台 + 浏览器单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3888,8 +3888,8 @@
     }
   ],
   "host": {
-    "cpuPct": 14.4,
-    "memPct": 25.0,
+    "cpuPct": 20.2,
+    "memPct": 26.0,
     "diskFreeGb": 590.1,
     "diskUsedPct": 36.3
   },
