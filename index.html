@@ -1255,9 +1255,10 @@ function togglePetConsole(forceState) {
 function petQuickAction(act) {
   if (!DATA) return;
   const crm = DATA.emailCrm || {}, az = DATA.azureCloud || {}, lh = DATA.leadHunter || {}, wp = DATA.webPortal || {};
-  const comb = (crm.total || 0) + (az.cloudRows || 0);
+  const rawComb = (crm.total || 0) + (az.cloudRows || 0);
+  const comb = crm.netUnique || rawComb;
   if (act === "brief") {
-    pushPetLog("📊", `全局实况：双库学者 ${fmt(comb)}（本地 ${fmt(crm.total)} + 云端 ${fmt(az.cloudRows||0)}）、云端 ${az.servicesAlive||9}/${az.servicesTotal||9}、课题 ${lh.totalArchived||0} 项、官网 ${wp.page_views||0} PV`);
+    pushPetLog("📊", `全局实况：去重净学者 ${fmt(comb)}（双池原采 ${fmt(rawComb)}）、云端 ${az.servicesAlive||9}/${az.servicesTotal||9}、课题 ${lh.totalArchived||0} 项、官网 ${wp.page_views||0} PV`);
   } else if (act === "office") {
     switchTab("office");
     pushPetLog("🏢", "已切换至 3D 实景数字办公室（11 位数字员工）");
@@ -1278,14 +1279,15 @@ function petQuickAction(act) {
 function syncPetTelemetry(d) {
   const crm = d.emailCrm || {}, wp = d.webPortal || {}, az = d.azureCloud || {}, lh = d.leadHunter || {};
   const winNode = (d.infraNodes || []).find(n => n.id === "windows") || {};
-  const comb = (crm.total || 0) + (az.cloudRows || 0);
+  const rawComb = (crm.total || 0) + (az.cloudRows || 0);
+  const comb = crm.netUnique || rawComb;
   if (PET_LOGS.length === 0) {
-    pushPetLog("✓", `文献双库合计 ${fmt(comb)}（本地 ${fmt(crm.total)} + 云端 ${fmt(az.cloudRows||0)}）`, false);
+    pushPetLog("✓", `去重净学者库 ${fmt(comb)}（原双池 ${fmt(rawComb)}：本地 ${fmt(crm.total)} + 云端 ${fmt(az.cloudRows||0)}）`, false);
     pushPetLog("✓", `1+5 六席 11 员在岗：TX-10 学习官 & TX-11 数据总管已入编置顶`, false);
     pushPetLog("✓", `海外云端 ${az.servicesAlive||9}/${az.servicesTotal||9} 核心服务在线（含双邮箱 24h 数字人），官网 ${wp.page_views||0} PV`, false);
     pushPetLog(winNode.status === "online" ? "✓" : "⚠️", `本地 GPU 节点：${winNode.badge || "待命"}（${winNode.telemetry || "监听中"}）`, false);
     const say = document.getElementById("petSay");
-    if (say) say.textContent = `双库 ${fmtW(comb)} · 云端 ${az.servicesAlive||9}/${az.servicesTotal||9} · 11 员值守`;
+    if (say) say.textContent = `净学者 ${fmtW(comb)} · 云端 ${az.servicesAlive||9}/${az.servicesTotal||9} · 11 员值守`;
   } else {
     if (PET_LAST_TOTAL != null && crm.total > PET_LAST_TOTAL) {
       pushPetLog("⚡", `文献小仝新增索引 +${fmt(crm.total - PET_LAST_TOTAL)} 位学者（总库 ${fmt(crm.total)}）`, true);
@@ -1505,7 +1507,8 @@ function renderOverview(d) {
 
   const total = crm.total || 0;
   const cloudRows = (d.azureCloud || {}).cloudRows || 0;
-  const combinedTotal = total + cloudRows;
+  const rawCombined = total + cloudRows;
+  const combinedTotal = crm.netUnique || rawCombined;
   const pct = Math.min(100, (combinedTotal / 10000000) * 100);
   const docPct = Math.min(100, ((crm.doctors || 0) / 10000000) * 100);
   const stuPct = Math.min(100 - docPct, ((crm.students || 0) / 10000000) * 100);
@@ -1598,7 +1601,7 @@ function renderOverview(d) {
         <section class="c-kpi-row">
           <div class="glass glass-hero glass-hover c-kpi stagger" style="--i:0;" onclick="switchTab('crm')">
             <div class="ck-top">
-              <span>全球学者库（27 国 · 双库）</span>
+              <span>全球净医学学者库（去重 · 27 国）</span>
               <span class="tag cyan num" id="goalTag">${pct.toFixed(1)}% / 千万</span>
             </div>
             <div class="ck-num mega num" id="nHeroTotal">${fmt(combinedTotal)}</div>
@@ -1608,7 +1611,7 @@ function renderOverview(d) {
                 <div class="prog-stu" id="progStuBar" style="width:${stuPct.toFixed(2)}%"></div>
               </div>
               <div class="ck-sub num" style="display:flex;justify-content:space-between;align-items:center;">
-                <span>本地 ${fmtW(total)} + 云端 ${fmtW(cloudRows)} · <a href="javascript:void(0)" onclick="event.stopPropagation();switchTab('feishu')" style="color:var(--cyan);text-decoration:none;">飞书 ${(d.feishuCloud&&d.feishuCloud.workspace)?d.feishuCloud.workspace.totalFiles:58} 份 →</a></span>
+                <span>去重净库 ${fmtW(combinedTotal)}（原双池 ${fmtW(rawCombined)}）· <a href="javascript:void(0)" onclick="event.stopPropagation();switchTab('feishu')" style="color:var(--cyan);text-decoration:none;">飞书 ${(d.feishuCloud&&d.feishuCloud.workspace)?d.feishuCloud.workspace.totalFiles:58} 份 →</a></span>
                 <span id="syncSub">${(d.updatedAt || "").slice(11, 16)}</span>
               </div>
             </div>
@@ -2151,10 +2154,10 @@ function renderSubView(d) {
         </div>
         <div class="subview-body">
           <div class="grid-4" style="margin-bottom:14px;">
-            <div class="glass c-kpi stagger" style="--i:0;--accent:var(--cyan);"><div class="ck-top"><span>本地学者主库</span><span class="tag cyan">+${fmt(crm.ratePerMin)}/分</span></div><div class="ck-num num">${fmt(crm.total)}</div><div class="ck-sub">医生 ${fmt(crm.doctors)} · 医学生 ${fmt(crm.students)}</div></div>
-            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--indigo);"><div class="ck-top"><span>云端增量索引</span><span class="tag emerald">24×7 同步</span></div><div class="ck-num num">${fmt(az.cloudRows||0)}</div><div class="ck-sub">海外云节点持续并行收录</div></div>
+            <div class="glass c-kpi stagger" style="--i:0;--accent:var(--cyan);"><div class="ck-top"><span>去重净学者总库</span><span class="tag cyan">Mac ${fmtW(crm.total)}</span></div><div class="ck-num num">${fmt(crm.netUnique||crm.total)}</div><div class="ck-sub">医生 ${fmt(crm.doctors)} · 医学生 ${fmt(crm.students)}</div></div>
+            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--indigo);"><div class="ck-top"><span>云端独占增量索引</span><span class="tag emerald">>=2024 纯医学</span></div><div class="ck-num num">${fmt(az.cloudRows||0)}</div><div class="ck-sub">双池去重已剔除重复扫盘</div></div>
             <div class="glass c-kpi stagger" style="--i:2;--accent:var(--gold);"><div class="ck-top"><span>国自然学者库</span><span class="tag gold">高客单重点</span></div><div class="ck-num num">${fmt(crm.nsfc)}</div><div class="ck-sub">基层医生 ${fmt(crm.grassroots)}</div></div>
-            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--emerald);"><div class="ck-top"><span>官方学术通讯</span><span class="tag emerald">${buyers.length} 深度对接</span></div><div class="ck-num num">${fmt(out.total)}</div><div class="ck-sub">已过滤免打扰 ${out.suppressed||0} 条</div></div>
+            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--emerald);"><div class="ck-top"><span>官方学术通讯</span><span class="tag emerald">今日 ${out.today||0} · ${buyers.length} 深跟进</span></div><div class="ck-num num">${fmt(out.total)}</div><div class="ck-sub">已送达 ${out.delivered||out.total} · 退信 ${out.hard_bounces||0} · 屏蔽 ${out.suppressed||0}</div></div>
           </div>
 
           <div class="grid-2">
@@ -2317,7 +2320,8 @@ function renderSubView(d) {
     const azSvcLabels = [
       ["web", "8 语学术门户"], ["nginx", "HTTPS 安全网关"], ["tgbot", "国际学术助手"],
       ["miner", "文献索引引擎"], ["radar", "科研需求监测"], ["leadHunter", "临床课题洞察"],
-      ["trendRadar", "五大顶刊雷达"], ["mailAgent", "24h 邮件数字人"], ["watchdog", "零算力心跳监工"],
+      ["trendRadar", "五大顶刊雷达"], ["mailAgent", "24h 邮件数字人"], ["wsBridge", "443 隧道网桥"],
+      ["watchdog", "零算力心跳监工"],
     ];
     const nodeCard = (n, i) => !n ? "" : `
       <div class="glass glass-hover soc-card stagger" style="--i:${i};padding:14px 16px;">
@@ -2361,7 +2365,7 @@ function renderSubView(d) {
 
           <div class="grid-3">
             <div class="glass panel stagger" style="--i:7">
-              <div class="ph"><span class="ph-title">海外云 9 大核心服务</span><span class="tag emerald">${az.servicesAlive||9}/${az.servicesTotal||9}</span></div>
+              <div class="ph"><span class="ph-title">海外云 ${az.servicesTotal||10} 大核心服务</span><span class="tag emerald">${az.servicesAlive||10}/${az.servicesTotal||10}</span></div>
               ${azSvcLabels.map(([k, lbl]) => {
                 const ok = (az.services || {})[k] !== false;
                 return `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border-sub);font-size:12.5px;"><span>${lbl}</span><span class="tag ${ok?'emerald':'rose'}">${ok?'正常':'离线'}</span></div>`;

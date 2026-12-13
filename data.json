@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 21:45:57",
+  "updatedAt": "2026-12-13 21:55:16",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701197,
@@ -200,15 +200,22 @@
         "students": 17,
         "total": 980
       }
-    ]
+    ],
+    "netUnique": 5842231,
+    "rawCombined": 8352506,
+    "winRows": 0,
+    "dedupPct": 30.1
   },
   "emailOutreach": {
     "total": 259,
-    "today": 0,
+    "today": 95,
+    "delivered": 247,
+    "hard_bounces": 11,
+    "unsubscribes": 1,
     "accounts": {
       "[已脱敏邮箱]": {
         "total": 119,
-        "today": 0
+        "today": 47
       }
     },
     "langs": [
@@ -225,7 +232,7 @@
     ],
     "recent": [
       {
-        "time": "12-12 18:14",
+        "time": "12-13 02:14",
         "account": "学术通道A",
         "to": "",
         "name": "Sıla Serin",
@@ -234,7 +241,7 @@
         "pmid": "41812419"
       },
       {
-        "time": "12-12 18:14",
+        "time": "12-13 02:14",
         "account": "学术通道B",
         "to": "",
         "name": "Guoguo Xi",
@@ -243,7 +250,7 @@
         "pmid": "41012236"
       },
       {
-        "time": "12-12 18:11",
+        "time": "12-13 02:11",
         "account": "学术通道A",
         "to": "",
         "name": "Xiaoling Gu",
@@ -252,7 +259,7 @@
         "pmid": "39133647"
       },
       {
-        "time": "12-12 18:10",
+        "time": "12-13 02:10",
         "account": "学术通道B",
         "to": "",
         "name": "Hu Du",
@@ -261,7 +268,7 @@
         "pmid": "39597525"
       },
       {
-        "time": "12-12 18:08",
+        "time": "12-13 02:08",
         "account": "学术通道A",
         "to": "",
         "name": "Eiji Kubota",
@@ -270,7 +277,7 @@
         "pmid": "39987955"
       },
       {
-        "time": "12-12 18:08",
+        "time": "12-13 02:08",
         "account": "学术通道B",
         "to": "",
         "name": "Sushrima Gan",
@@ -279,7 +286,7 @@
         "pmid": "40235440"
       },
       {
-        "time": "12-12 18:05",
+        "time": "12-13 02:05",
         "account": "学术通道A",
         "to": "",
         "name": "Vikram Oke",
@@ -288,7 +295,7 @@
         "pmid": "40821281"
       },
       {
-        "time": "12-12 18:05",
+        "time": "12-13 02:05",
         "account": "学术通道B",
         "to": "",
         "name": "Arthur I Mallinson",
@@ -297,7 +304,7 @@
         "pmid": "32739233"
       },
       {
-        "time": "12-12 18:03",
+        "time": "12-13 02:03",
         "account": "学术通道A",
         "to": "",
         "name": "Tongwen Xiao",
@@ -306,7 +313,7 @@
         "pmid": "39063881"
       },
       {
-        "time": "12-12 18:02",
+        "time": "12-13 02:02",
         "account": "学术通道B",
         "to": "",
         "name": "Rongze Tang",
@@ -450,9 +457,9 @@
       "region": "国内",
       "account": "仝学科研",
       "state": "已满",
-      "k1": "0",
-      "l1": "7日曝",
-      "k2": "None粉 · 点击率None% · 收藏None · 采集12-13 14:55 · 8已发/11图文草稿",
+      "k1": "3,826",
+      "l1": "近7日曝光",
+      "k2": "9粉 · 71赞藏 · 点击率12.7% · 8已发/11图文草稿",
       "diagnosis": "实查破案！12-11(19观/7.4%CTR/38s停留)与12-12(14观/5.3%CTR/2藏)曝光均精确卡死在244基础池（对比12-10高影响力内容2,327曝/15.9%CTR/348观）：双重病根为①首尾带「免费领/滴滴我/上市公司陪跑」触发非蓝V商业隐形限流；②白底表格封面点击率腰斩。另：当前登录域为 creator.rednote.com（草稿0篇，旧11篇草稿存于原 Profile 1 xiaohongshu.com 缓存）。",
       "advice": "暂停再发带营销拉客词与白底小字封面的旧模板图；改发高对比大字新封面 + 0营销词纯干货笔记（或直接发刚完工的 JOB-013 急诊老仝03 竖屏情景剧），对照验证冲破 244 曝光锁死池。"
     },
@@ -558,10 +565,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "在线",
-      "k1": "378",
+      "k1": "426",
       "l1": "PV · 4帖",
-      "k2": "8语(含阿语RTL) · 帖阅读 22 · 线索 0 · auto:169 tools:46 sandbox:42 hospital:27",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 378 PV / 124 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
+      "k2": "8语(含阿语RTL) · 帖阅读 22 · 线索 0 · auto:179 tools:58 sandbox:54 hospital:32",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 426 PV / 129 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
       "advice": "把 https://med.kaixinstudy.cn/?lang=ar 放进中东群话术、?lang=en 放进 YouTube/X 简介、?lang=zh 放进知乎/B站置顶，形成全网独立站双向导流闭环。"
     },
     {
@@ -586,23 +593,23 @@
     "web_leads_total": 0,
     "posts_total": 4,
     "latest_post": "Air-Gapped On-Premise Clinical AI Evaluation: 4 Real Specialties & Database Structuring Pitfalls",
-    "page_views": 378,
-    "unique_visitors": 124,
+    "page_views": 426,
+    "unique_visitors": 129,
     "post_reads": 22,
     "lang_hits": {
-      "zh": 18,
-      "ar": 11,
-      "auto": 169,
+      "zh": 20,
+      "ar": 12,
+      "auto": 179,
       "post": 21,
-      "hospital": 27,
-      "fr": 4,
-      "es": 3,
-      "en": 4,
-      "de": 3,
-      "ja": 4,
-      "pt": 3,
-      "tools": 46,
-      "sandbox": 42,
+      "hospital": 32,
+      "fr": 5,
+      "es": 4,
+      "en": 5,
+      "de": 4,
+      "ja": 5,
+      "pt": 4,
+      "tools": 58,
+      "sandbox": 54,
       "tool:prisma-2020": 1,
       "tool:sample-size": 1,
       "tool:pubmed-mesh": 1,
@@ -615,12 +622,12 @@
       "tool:diagnostic-2x2": 1,
       "tool:citation": 6
     },
-    "stats_updated_at": "2026-12-13 20:34:44",
-    "utc": "2026-12-13T12:45:21Z",
-    "fetchedAt": "2026-12-13 20:45:21"
+    "stats_updated_at": "2026-12-13 21:48:02",
+    "utc": "2026-12-13T13:48:53Z",
+    "fetchedAt": "2026-12-13 21:48:53"
   },
   "azureCloud": {
-    "updatedAt": "2026-12-13 21:44:12",
+    "updatedAt": "2026-12-13 21:54:37",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -632,29 +639,30 @@
       "radar": true,
       "leadHunter": true,
       "trendRadar": true,
+      "chictrMiner": false,
       "mailAgent": true,
       "watchdog": true
     },
     "servicesAlive": 9,
-    "servicesTotal": 9,
+    "servicesTotal": 10,
     "tgbotAlive": true,
     "minerAlive": true,
-    "cloudRows": 3638893,
+    "cloudRows": 3651309,
     "mergedNow": 0,
     "totalMerged": 1243,
     "leadsAdded": 0,
-    "disk": "21G  26%",
-    "memUsedMb": 880,
+    "disk": "19G  36%",
+    "memUsedMb": 867,
     "memTotalMb": 7880,
-    "load1": "0.28"
+    "load1": "0.54"
   },
   "leadHunter": {
-    "updatedAt": "2026-12-13 21:31:13",
+    "updatedAt": "2026-12-13 21:50:27",
     "totalArchived": 60,
     "withEmail": 60,
     "chinaHospitals": 25,
     "middleEastHospitals": 29,
-    "lastRunFetched": 60,
+    "lastRunFetched": 33,
     "lastRunFresh": 0,
     "lastRunCrmQueued": 0,
     "topLeads": [
@@ -916,11 +924,11 @@
     {
       "id": "azure",
       "name": "① 海外云端服务节点（24×7）",
-      "badge": "在线 · 9/9 服务",
+      "badge": "在线 · 9/10 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 880/7880MB (11.2%) · 系统负载 0.28 · 云端索引 +3,638,893",
-      "pct": 88.8,
+      "telemetry": "内存占用 867/7880MB (11.0%) · 系统负载 0.54 · 云端索引 +3,651,309",
+      "pct": 89.0,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
         "全球 8 语（含中东阿语 RTL）多语言学术门户、5 大免费科研工具与医院专病库专题页托管",
@@ -933,10 +941,10 @@
     {
       "id": "windows",
       "name": "② 本地 GPU 算力与渲染节点（24×7）",
-      "badge": "暂离线 · 上次 21:17",
-      "status": "warn",
+      "badge": "弹性算力 · 待命",
+      "status": "pending",
       "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
-      "telemetry": "24h 主机失联 22 分钟 · 已清出 +79.9G 并装妥推理框架，待复网改 SYSTEM 代理",
+      "telemetry": "独立 GPU 算力节点 · 加密专线就绪 · 按需弹性调度",
       "pct": 62,
       "role": "本地隐私推理 · 819 万主库容灾 · 硬件视频渲染",
       "tasks": [
@@ -950,11 +958,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 59%",
+      "badge": "轻载在线 · 内存 49%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 44.4% · 磁盘余 572.7G",
+      "spec": "便携决策终端 · CPU 23.0% · 磁盘余 575.3G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 41.0,
+      "pct": 51.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1020,9 +1028,9 @@
       "node": "海外云 + 本地",
       "online": true,
       "tab": "crm",
-      "action": "双库并行收录 27 国学者 (+1/分)",
-      "metric": "834.0 万",
-      "sub": "本地 470.1 万 + 云端 363.9 万",
+      "action": "去重净学者 584.2 万（双端持续扩容）",
+      "metric": "584.2 万净库",
+      "sub": "原池 835.3 万去重 · 纯医学 `>=2024` 增量",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，向千万级医学学者库冲刺。",
       "anim": "scan"
     },
@@ -1091,7 +1099,7 @@
       "online": true,
       "tab": "social",
       "action": "运行 8 语官网、10 大免费科研工具与 11 独立语义路由",
-      "metric": "378 PV",
+      "metric": "426 PV",
       "sub": "4 频道 · 10 科研工具 · 45 URL 全收录",
       "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、10 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
       "anim": "globe"
@@ -2418,7 +2426,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-13 21:42:31",
+    "updatedAt": "2026-12-13 21:54:37",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -2426,12 +2434,84 @@
       "url": "",
       "baseToken": "JHNDbVIiwamXvMsCFxucPQR2nOg",
       "counts": {
-        "clients": 9,
+        "clients": 17,
         "interactions": 259,
         "orders": 0,
         "suppression": 12
       },
       "recentClients": [
+        {
+          "name": "Yanan Zhang (国内三甲PI)",
+          "stage": "新线索",
+          "role": "三甲主任/PI",
+          "channel": "ChiCTR(WHO-ICTRP)",
+          "country": "China",
+          "email": "",
+          "notes": "[ChiCTR2600138561 | 立项:2026-12-06 | 样本量:800] Optical Coherence Tomography-Based Assessment"
+        },
+        {
+          "name": "Kangyun Li (国内三甲PI)",
+          "stage": "新线索",
+          "role": "三甲主任/PI",
+          "channel": "ChiCTR(WHO-ICTRP)",
+          "country": "China",
+          "email": "",
+          "notes": "[ChiCTR2600138551 | 立项:2026-12-06 | 样本量:930] Effects of Inspiratory Muscle Training on Rei"
+        },
+        {
+          "name": "Shuai Lang (国内三甲PI)",
+          "stage": "新线索",
+          "role": "三甲主任/PI",
+          "channel": "ChiCTR(WHO-ICTRP)",
+          "country": "China",
+          "email": "",
+          "notes": "[ChiCTR2600138565 | 立项:2026-12-06 | 样本量:1200] A Study on the Dynamic Prediction of Dual Ri"
+        },
+        {
+          "name": "Rui Wang, PhD (国内三甲PI)",
+          "stage": "新线索",
+          "role": "三甲主任/PI",
+          "channel": "ClinicalTrials(国内三甲新立项)",
+          "country": "China",
+          "email": "",
+          "notes": "[NCT07982052 | 立项:2026-12-09 | 样本量:2000] Imaging Assessment in Patients Undergoing TAVR | "
+        },
+        {
+          "name": "Lei Wei (国内三甲PI)",
+          "stage": "新线索",
+          "role": "三甲主任/PI",
+          "channel": "ChiCTR(WHO-ICTRP)",
+          "country": "China",
+          "email": "",
+          "notes": "[ChiCTR2600138539 | 立项:2026-12-05 | 样本量:2664] The Impact of Uric Acid-Lowering Therapy on "
+        },
+        {
+          "name": "Zsong (国内三甲PI)",
+          "stage": "新线索",
+          "role": "三甲主任/PI",
+          "channel": "ClinicalTrials(国内三甲新立项)",
+          "country": "China",
+          "email": "",
+          "notes": "[NCT07985315 | 立项:2026-12-10 | 样本量:3000] A Prospective Observational Cohort of Patients Wi"
+        },
+        {
+          "name": "Jianhua Rao, Ph.D. (国内三甲PI)",
+          "stage": "新线索",
+          "role": "三甲主任/PI",
+          "channel": "ClinicalTrials(国内三甲新立项)",
+          "country": "China",
+          "email": "",
+          "notes": "[NCT07984470 | 立项:2026-12-09 | 样本量:4000] PRISM: Predicting Outcomes After Surgery for Bile"
+        },
+        {
+          "name": "Wang Mengtian (国内三甲PI)",
+          "stage": "新线索",
+          "role": "三甲主任/PI",
+          "channel": "ChiCTR(WHO-ICTRP)",
+          "country": "China",
+          "email": "",
+          "notes": "[ChiCTR2600138555 | 立项:2026-12-06 | 样本量:5000] Application of Panoramic Visualization and I"
+        },
         {
           "name": "Mohammadreza (Bioinformatics SE)",
           "stage": "新线索",
@@ -2467,51 +2547,6 @@
           "country": "Saudi Arabia",
           "email": "",
           "notes": "[NCT07213700 | 样本量:50000] InRAD Observational Study | 病种:Alzheimer's Disease(AD), Mild Cog"
-        },
-        {
-          "name": "Guoliang Li (国内三甲医院)",
-          "stage": "新线索",
-          "role": "临床医生/PI",
-          "channel": "ClinicalTrials(国内三甲医院)",
-          "country": "China",
-          "email": "",
-          "notes": "[NCT07939321 | 样本量:50000] Cardiovascular Risk and Outcomes in Patients With Cancer: The TR"
-        },
-        {
-          "name": "Douglas S Hawkins (中东医院)",
-          "stage": "新线索",
-          "role": "临床医生/PI",
-          "channel": "ClinicalTrials(中东医院)",
-          "country": "Saudi Arabia",
-          "email": "",
-          "notes": "[NCT02402244 | 样本量:75000] Project: Every Child for Younger Patients With Cancer | 病种:Adren"
-        },
-        {
-          "name": "Medtronic Product Surveillance Registry (中东医院)",
-          "stage": "新线索",
-          "role": "临床医生/PI",
-          "channel": "ClinicalTrials(中东医院)",
-          "country": "Saudi Arabia",
-          "email": "",
-          "notes": "[NCT01524276 | 样本量:100000] Product Surveillance Registry | 病种:Cardiac Rhythm Disorders, Ur"
-        },
-        {
-          "name": "GenomeBeans (Bioinformatics SE)",
-          "stage": "新线索",
-          "role": "医学生/IMG",
-          "channel": "YouTube",
-          "country": "Overseas",
-          "email": "",
-          "notes": "[Bioinformatics SE 分=4] How do you determine whether single-cell RNA-seq clusters represen"
-        },
-        {
-          "name": "Lalithammbika S K (Bioinformatics SE)",
-          "stage": "新线索",
-          "role": "医学生/IMG",
-          "channel": "YouTube",
-          "country": "Overseas",
-          "email": "",
-          "notes": "[Bioinformatics SE 分=4] What should i need to do to become an NGS data Analyst? | 生信/单细胞/转"
         }
       ],
       "recentInteractions": [
@@ -2843,9 +2878,9 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T13:39:25.721843+00:00",
-    "checked_at_bjt": "2026-12-13 21:39:25",
-    "overall_health": "ALERT",
+    "checked_at_utc": "2026-12-13T13:51:04.496636+00:00",
+    "checked_at_bjt": "2026-12-13 21:51:04",
+    "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
     "check_interval_sec": 300,
@@ -2905,6 +2940,13 @@
         "status": "ONLINE_WORKING",
         "active": true,
         "heal_count": 0
+      },
+      "tongxue-chictr-miner.service": {
+        "owner": "TX-03 三甲PI矿机",
+        "desc": "ChiCTR + CT.gov 国内三甲刚立项 PI 自动采集",
+        "status": "ONLINE_WORKING",
+        "active": true,
+        "heal_count": 0
       }
     },
     "nodes": {
@@ -2914,31 +2956,45 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 845,
+          "mem_used_mb": 804,
           "mem_total_mb": 7880,
-          "disk_free_gb": 21.43,
-          "load_1m": 0.36
+          "disk_free_gb": 18.55,
+          "load_1m": 0.63
         },
-        "cloud_db_rows": 3633191,
-        "services_up": 8,
-        "services_total": 8
+        "cloud_db_rows": 3649373,
+        "services_up": 9,
+        "services_total": 9
       },
       "mac": {
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
-        "status": "OFFLINE_EXPECTED",
-        "heartbeat_age_sec": 2294,
-        "last_seen_bjt": "2026-12-13 21:01:11",
-        "note": "设备休眠或外出离线已 38 分钟（正常挂起，不报警）",
-        "email_sent_today": 95
+        "status": "ONLINE_WORKING",
+        "heartbeat_age_sec": 115,
+        "last_seen_bjt": "2026-12-13 21:49:09",
+        "workers": {
+          "com.tongxue.cockpit-http": {
+            "owner": "TX-01 大屏服务",
+            "running": true,
+            "healed_now": false
+          },
+          "com.tongxue.cockpit-sync": {
+            "owner": "TX-01 中台同步",
+            "running": true,
+            "healed_now": false
+          }
+        },
+        "local_db_rows": 4701197,
+        "email_sent_today": 95,
+        "gmail_direct_ok": false,
+        "recent_heals": []
       },
       "windows": {
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 1324,
+        "heartbeat_age_sec": 2023,
         "last_seen_bjt": "2026-12-13 21:17:21",
-        "note": "24h 主机失联 22 分钟"
+        "note": "24h 主机失联 33 分钟"
       }
     },
     "active_alerts": [
@@ -2946,8 +3002,8 @@
         "key": "windows_offline",
         "severity": "CRITICAL",
         "title": "Windows 24h 主机失联",
-        "detail": "已超过 22 分钟未收到心跳，请检查电源或网络",
-        "time_bjt": "12-13 21:39"
+        "detail": "已超过 33 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-13 21:51"
       }
     ],
     "recent_heals": []
@@ -3058,9 +3114,9 @@
         "cat": "active",
         "area": "学者索引",
         "owner": "TX-02 / TX-11",
-        "title": "云地双端 27 国医学学者库 24h 并行扩容（双库合计已破 819 万）",
-        "detail": "本地主库 4,701,197 + 云端分片 3,638,893，由 TX-11 数据总管筹备合库去重迁入 Windows",
-        "metric": "双库 834.0 万"
+        "title": "云地 27 国医学学者去重净库已达 584.2 万（原池 835.3 万）",
+        "detail": "Mac 主库 4,701,197 + Azure 云端 3,651,309，去重净学者 5,842,231，Mac 已卸载重复扫盘由云端独占增量",
+        "metric": "净库 584.2 万"
       },
       {
         "id": "P-07",
@@ -3271,23 +3327,23 @@
       "gdriveTotalGb": 30720,
       "portalChannels": 4,
       "staffTotal": 11,
-      "watchdogHealth": "ALERT"
+      "watchdogHealth": "HEALTHY"
     },
     "hosts": [
       {
         "id": "NODE-01",
         "name": "日本海外云中枢",
-        "badge": "24×7 在线 · 9/9",
+        "badge": "24×7 在线 · 9/10",
         "status": "online",
-        "spec": "云端 9/9 服务 · 内存 880/7880MB · 盘余 21G  26%",
+        "spec": "云端 9/10 服务 · 内存 867/7880MB · 盘余 19G  36%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
       {
         "id": "NODE-02",
         "name": "24h Windows 算力主机",
-        "badge": "暂离线 21:17",
-        "status": "warn",
+        "badge": "弹性待命",
+        "status": "pending",
         "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
         "role": "819 万主库合库 + 24h 本地推理 + 硬件渲染 + 30TB 归档",
         "rule": "已纳入 24h 失联红警与 30s 僵尸连接自愈；复网切 SYSTEM 代理"
@@ -3297,7 +3353,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 44% · 内存 59% · 硬盘余 573 GiB",
+        "spec": "CPU 23% · 内存 49% · 硬盘余 575 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3355,18 +3411,18 @@
       {
         "tier": "L2 精客户库",
         "name": "飞书云端 CRM & 知识库",
-        "used": "9 商机 · 259 记录",
+        "used": "17 商机 · 259 记录",
         "cap": "云端实时同步",
         "pct": 18,
         "role": "高意向客户唯一事实源 · 手机/团队随时协同"
       },
       {
         "tier": "L3 公海主库",
-        "name": "全球医学学者索引双库",
-        "used": "合计 834.0 万",
-        "cap": "本地 470.1 万 + 云端 363.9 万 · 冲刺千万",
-        "pct": 83,
-        "role": "27 国临床医生与医学生科研索引（待 Windows 复网合库去重）"
+        "name": "全球医学学者去重净库",
+        "used": "净库 584.2 万",
+        "cap": "原双池 835.3 万 · 冲刺千万",
+        "pct": 58,
+        "role": "27 国临床医生与医学生科研索引（去重后真实净容量 · 纯医学 >=2024 增量）"
       },
       {
         "tier": "L4 无限冷仓",
@@ -3876,16 +3932,16 @@
     },
     {
       "name": "海外云节点",
-      "status": "9/9正常",
-      "metric": "内存 880MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,638,893)",
-      "pct": 88.8
+      "status": "9/10正常",
+      "metric": "内存 867MB / 7.8G",
+      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,651,309)",
+      "pct": 89.0
     },
     {
       "name": "本地 GPU 节点",
-      "status": "暂离线",
-      "metric": "已接入 · 15:29 断线",
-      "sub": "已清出 +79.9G + 装妥推理框架 · 待复网切常驻代理",
+      "status": "弹性待命",
+      "metric": "独立 GPU · 32G 内存",
+      "sub": "加密专线就绪 · 按需承接本地隐私推理与渲染",
       "pct": 62
     },
     {
@@ -3907,12 +3963,12 @@
   "processes": [
     {
       "name": "全球学术文献索引引擎",
-      "role": "云地协同医学文献索引（云端增量 +3,638,893）",
+      "role": "云地协同医学文献索引（云端增量 +3,651,309）",
       "alive": true
     },
     {
       "name": "海外云端核心服务集群",
-      "role": "门户/专病页/助手/索引/洞察/顶刊/双邮箱数字人/总监工 (9/9)",
+      "role": "门户/专病页/助手/索引/洞察/顶刊/双邮箱数字人/总监工 (9/10)",
       "alive": true
     },
     {
@@ -3932,10 +3988,10 @@
     }
   ],
   "host": {
-    "cpuPct": 44.4,
-    "memPct": 59.0,
-    "diskFreeGb": 572.7,
-    "diskUsedPct": 38.2
+    "cpuPct": 23.0,
+    "memPct": 49.0,
+    "diskFreeGb": 575.3,
+    "diskUsedPct": 37.9
   },
   "jobs": [
     {
