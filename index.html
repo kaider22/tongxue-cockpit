@@ -889,7 +889,7 @@
       <strong style="color:var(--cyan);font-size:11px;">✦ 小仝实时反馈</strong>
       <span style="font-size:10px;color:var(--muted);">可拖移 · 点我展开</span>
     </div>
-    <div id="petSay">11 位数字员工实时在岗，随时汇报动态</div>
+    <div id="petSay">12 位数字员工实时在岗，全量数据大屏直驱</div>
   </div>
   <div class="pet-3d-wrap" id="petAvatar" title="按住拖动到任意位置 · 单击展开实时动态">
     <span class="pet-live-dot"></span>
@@ -2412,6 +2412,62 @@ function renderSubView(d) {
           </div>
         </div>
         <div class="subview-body">
+          ${(() => {
+            const hl = d.hubLive || {};
+            const wb = hl.waitBossItems || [];
+            const rec = hl.recentItems || [];
+            const lks = hl.activeLocks || [];
+            const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+            return `
+          <div class="glass panel stagger" style="--i:0;margin-bottom:14px;border-color:${wb.length ? 'rgba(244,63,94,0.38)' : 'var(--border-sub)'};">
+            <div class="ph" style="margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="ph-title">v2.1 原子协同总线 · 例外管理与实时交卷</span>
+                <span class="tag emerald">CEO 常规打扰 0 条/日</span>
+                <span class="tag ${wb.length ? 'rose' : 'cyan'}">待老板拍板 ${wb.length}</span>
+                <span class="tag gold">熔断拦截 ${hl.rejectedCount || 0} (${hl.reworkInterceptPct || 0}%)</span>
+                <span class="tag cyan">活跃资源锁 ${lks.length}</span>
+              </div>
+              <span class="ph-sub">单源直驱 · ${hl.updatedAt ? esc(hl.updatedAt.slice(5,16)) : '实时'}</span>
+            </div>
+            <div class="grid-2" style="grid-template-columns:1fr 1.35fr;align-items:start;">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="font-size:12px;font-weight:600;color:var(--text-strong);">待老板拍板池（WAIT_BOSS · 未放行不抢跑）</div>
+                ${wb.length ? wb.map(x => `
+                  <div style="padding:10px 12px;border-radius:9px;background:rgba(244,63,94,0.07);border:1px solid rgba(244,63,94,0.28);display:flex;flex-direction:column;gap:4px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                      <strong style="font-size:13px;color:var(--text-strong);">${esc(x.task_id)} · ${esc(x.seat)}</strong>
+                      <span class="tag rose">WAIT_BOSS</span>
+                    </div>
+                    <div style="font-size:12.5px;color:var(--text);line-height:1.45;">${esc(x.summary)}</div>
+                    <div style="font-size:11px;color:var(--muted);">拍板选项：${esc(x.options || '批准 / 修改')} · ${esc(x.time || '')}</div>
+                  </div>`).join("") : `
+                  <div style="padding:14px 12px;border-radius:9px;background:var(--subcard);border:1px solid var(--border-sub);font-size:12.5px;color:var(--emerald);">
+                    ✓ 当前无阻塞拍板项 — 全员按 STO 单线程自治协议静默推进，数据实时同步本屏。
+                  </div>`}
+                ${lks.length ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">活跃写锁：${lks.map(l => `<code>${esc(l.resource)}</code>(${esc(l.holder)})`).join(" · ")}</div>` : ""}
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div style="font-size:12px;font-weight:600;color:var(--text-strong);">全员原子交卷流水（hub.py 零杂音自动汇总 · 共 ${hl.activeItems || rec.length} 条）</div>
+                ${rec.length ? rec.slice(0, 6).map(r => {
+                  const stCls = r.status === 'WAIT_BOSS' ? 'rose' : r.status === 'BLOCKED' ? 'gold' : 'emerald';
+                  return `
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;background:var(--subcard);border:1px solid var(--border-sub);font-size:12px;">
+                      <div style="min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                        <span class="tag cyan" style="margin-right:6px;">${esc(r.seat)}</span>
+                        <strong style="color:var(--text-strong);margin-right:6px;">${esc(r.task_id)}</strong>
+                        <span style="color:var(--text-2);">${esc(r.summary)}</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                        <span style="font-size:11px;color:var(--muted);" class="num">${esc(r.time || '')}</span>
+                        <span class="tag ${stCls}">${esc(r.status)}</span>
+                      </div>
+                    </div>`;
+                }).join("") : `<div style="padding:12px;border-radius:8px;background:var(--subcard);font-size:12px;color:var(--muted);">等待各专席通过 hub.py done 投递最新交付...</div>`}
+              </div>
+            </div>
+          </div>`;
+          })()}
           <div class="grid-4" style="margin-bottom:14px;">
             <div class="glass c-kpi stagger" style="--i:0;--accent:var(--emerald);"><div class="ck-top"><span>本轮已完成里程碑</span><span class="tag emerald">100% 自检</span></div><div class="ck-num num">${sum.completed||0}<small style="font-size:13px;color:var(--muted);margin-left:4px;">项</small></div><div class="ck-sub">全部通过发布前全量 QA</div></div>
             <div class="glass c-kpi stagger" style="--i:1;--accent:var(--cyan);"><div class="ck-top"><span>后台持续运转中</span><span class="tag cyan">24h 自动</span></div><div class="ck-num num">${sum.active||0}<small style="font-size:13px;color:var(--muted);margin-left:4px;">条</small></div><div class="ck-sub">819 万双库 · 云邮件 · 首战 6 件套</div></div>
@@ -2485,7 +2541,7 @@ function renderSubView(d) {
             <div class="glass c-kpi stagger" style="--i:0;--accent:var(--cyan);"><div class="ck-top"><span>计算主机节点</span><span class="tag ${sum.nodesOnline>=3?'emerald':'gold'}">云地互监</span></div><div class="ck-num num">${sum.nodesOnline||2} / ${sum.nodesTotal||3}</div><div class="ck-sub">另 1 隔离节点物理保护</div></div>
             <div class="glass c-kpi stagger" style="--i:1;--accent:var(--emerald);"><div class="ck-top"><span>视觉创作月度弹药</span><span class="tag emerald">串行调度</span></div><div class="ck-num num">${fmt(sum.flowCreditsAvail||33229)}<small style="font-size:13px;color:var(--muted);margin-left:4px;">点</small></div><div class="ck-sub">月池 ~${fmt(sum.flowMonthlyPool||51000)} 点 · 无损配乐无限</div></div>
             <div class="glass c-kpi stagger" style="--i:2;--accent:var(--indigo);"><div class="ck-top"><span>云端 30TB 冷备仓</span><span class="tag cyan">余 99.7%</span></div><div class="ck-num num">${sum.gdriveUsedGb||89.5}<small style="font-size:13px;color:var(--muted);margin-left:4px;">GB</small></div><div class="ck-sub">含 AES-256 密文备份 · 总 30 TB</div></div>
-            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--gold);"><div class="ck-top"><span>官网频道与数字员工</span><span class="tag gold">1+5 六席</span></div><div class="ck-num num">${sum.portalChannels||4} 频道 · ${sum.staffTotal||11} 员</div><div class="ck-sub">8 语官网 + 5 工具 + 11 位数字员工</div></div>
+            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--gold);"><div class="ck-top"><span>官网频道与数字员工</span><span class="tag gold">1+6+1 全席</span></div><div class="ck-num num">${sum.portalChannels||4} 频道 · ${sum.staffTotal||12} 员</div><div class="ck-sub">8 语官网 + 10 工具 + ${sum.staffTotal||12} 位数字员工</div></div>
           </div>
 
           <div class="ph" style="margin-bottom:8px;"><span class="ph-title" style="font-size:15px;">一、计算终端与云服务器集群（3 活跃 + 1 物理隔离）</span></div>
