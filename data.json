@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 00:11:37",
+  "updatedAt": "2026-12-14 00:19:16",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701686,
@@ -569,10 +569,10 @@
       "account": "med.kaixinstudy.cn",
       "state": "在线",
       "k1": "460",
-      "l1": "PV · 4帖",
-      "k2": "8语(含阿语RTL) · 帖阅读 26 · 线索 0 · auto:187 tools:60 sandbox:54 hospital:33",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 460 PV / 138 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
-      "advice": "把 https://med.kaixinstudy.cn/?lang=ar 放进中东群话术、?lang=en 放进 YouTube/X 简介、?lang=zh 放进知乎/B站置顶，形成全网独立站双向导流闭环。"
+      "l1": "PV · 实抓229",
+      "k2": "8语(含阿语RTL) · 5大AI/搜索引擎来访 · 10免费工具 · auto:187 tools:60 sandbox:54 hospital:33",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 460 PV / 138 访客、外部搜索与AI爬虫实抓 229 次（5 引擎活跃）。",
+      "advice": "持续追踪 GSC 收录曲线与 ChatGPT/Claude/Perplexity GEO 抓取频次，并同步推进高权重医学工具目录挂榜。"
     },
     {
       "id": "hospital_b2b",
@@ -626,8 +626,306 @@
       "tool:citation": 7
     },
     "stats_updated_at": "2026-12-14 00:00:14",
-    "utc": "2026-12-13T16:10:12Z",
-    "fetchedAt": "2026-12-14 00:10:12"
+    "utc": "2026-12-13T16:18:45Z",
+    "fetchedAt": "2026-12-14 00:18:45"
+  },
+  "seoGeo": {
+    "summary": {
+      "totalBotHits": 229,
+      "searchBotHits": 156,
+      "aiBotHits": 73,
+      "otherBotHits": 22,
+      "externalHumanHits": 3303,
+      "activeEngines": 5,
+      "totalEngines": 6,
+      "sitemapUrls": 45,
+      "llmsReady": true,
+      "llmsFullReady": true,
+      "gscStatus": "已验权 · 45页已交 · 5核页已申索引",
+      "indexNowStatus": "Bing/ChatGPT 45 URL HTTP 200",
+      "recheckDate": "2026-12-15"
+    },
+    "engines": [
+      {
+        "id": "google",
+        "name": "Googlebot",
+        "role": "Google 搜索 / AI Overview",
+        "hits": 138,
+        "okHits": 135,
+        "active": true,
+        "lastSeen": "12-13 23:58",
+        "lastPath": "/assets/tools-pro.js"
+      },
+      {
+        "id": "claude",
+        "name": "ClaudeBot",
+        "role": "Anthropic Claude",
+        "hits": 57,
+        "okHits": 57,
+        "active": true,
+        "lastSeen": "12-13 23:39",
+        "lastPath": "/sitemap.xml"
+      },
+      {
+        "id": "openai",
+        "name": "OpenAI / GPT",
+        "role": "ChatGPT / OAI-SearchBot",
+        "hits": 16,
+        "okHits": 16,
+        "active": true,
+        "lastSeen": "12-13 16:57",
+        "lastPath": "/assets/i18n.js",
+        "detail": "GPTBot 14 · ChatGPT-User 1 · OAI-Search 1"
+      },
+      {
+        "id": "bing",
+        "name": "Bingbot",
+        "role": "Bing / ChatGPT 索引底座",
+        "hits": 10,
+        "okHits": 10,
+        "active": true,
+        "lastSeen": "12-13 19:45",
+        "lastPath": "/posts/psm-4-reviewer-traps-2026"
+      },
+      {
+        "id": "apple",
+        "name": "Applebot",
+        "role": "Apple Siri / Spotlight",
+        "hits": 8,
+        "okHits": 8,
+        "active": true,
+        "lastSeen": "12-13 18:51",
+        "lastPath": "/assets/advisor-widget.js"
+      },
+      {
+        "id": "perplexity",
+        "name": "PerplexityBot",
+        "role": "Perplexity AI",
+        "hits": 0,
+        "okHits": 0,
+        "active": false,
+        "lastSeen": "--",
+        "lastPath": "--"
+      }
+    ],
+    "geoAssets": [
+      {
+        "path": "/robots.txt",
+        "botHits": 14,
+        "totalHits": 30
+      },
+      {
+        "path": "/sitemap.xml",
+        "botHits": 5,
+        "totalHits": 8
+      },
+      {
+        "path": "/llms.txt",
+        "botHits": 0,
+        "totalHits": 3
+      },
+      {
+        "path": "/llms-full.txt",
+        "botHits": 0,
+        "totalHits": 0
+      }
+    ],
+    "dailyTrend": [
+      {
+        "date": "2026-12-12",
+        "hits": 24
+      },
+      {
+        "date": "2026-12-13",
+        "hits": 205
+      }
+    ],
+    "recentCrawls": [
+      {
+        "time": "12-13 23:58",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/assets/tools-pro.js",
+        "status": 200
+      },
+      {
+        "time": "12-13 23:58",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/tools/forest-plot",
+        "status": 200
+      },
+      {
+        "time": "12-13 23:39",
+        "engineId": "claude",
+        "engine": "ClaudeBot",
+        "path": "/sitemap.xml",
+        "status": 200
+      },
+      {
+        "time": "12-13 23:39",
+        "engineId": "claude",
+        "engine": "ClaudeBot",
+        "path": "/robots.txt",
+        "status": 200
+      },
+      {
+        "time": "12-13 23:26",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/tools",
+        "status": 200
+      },
+      {
+        "time": "12-13 23:17",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/assets/tools-pro.js",
+        "status": 200
+      },
+      {
+        "time": "12-13 23:17",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/tools/pubmed-mesh",
+        "status": 200
+      },
+      {
+        "time": "12-13 23:05",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/tools/forest-plot",
+        "status": 200
+      },
+      {
+        "time": "12-13 23:03",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/assets/advisor-widget.js",
+        "status": 200
+      },
+      {
+        "time": "12-13 23:03",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/assets/advisor-widget.js",
+        "status": 200
+      }
+    ],
+    "updatedAt": "2026-12-14 00:16:54",
+    "domain": "https://med.kaixinstudy.cn",
+    "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
+    "portalFunnel": {
+      "pageViews": 460,
+      "uniqueVisitors": 138,
+      "postReads": 26,
+      "postsTotal": 4,
+      "webLeads": 0,
+      "topRoutes": [
+        {
+          "key": "tools",
+          "name": "10合1工具总台",
+          "route": "/tools",
+          "hits": 60
+        },
+        {
+          "key": "sandbox",
+          "name": "AI 脱敏科研沙箱",
+          "route": "/ai-sandbox",
+          "hits": 54
+        },
+        {
+          "key": "hospital",
+          "name": "医院专病库方案",
+          "route": "/hospital-solution",
+          "hits": 33
+        },
+        {
+          "key": "tool:forest-plot",
+          "name": "Meta 森林图 SVG",
+          "route": "/tools/forest-plot",
+          "hits": 8
+        },
+        {
+          "key": "tool:citation",
+          "name": "DOI 引用 & CRediT",
+          "route": "/tools/citation",
+          "hits": 7
+        },
+        {
+          "key": "tool:robvis",
+          "name": "robvis 偏倚风险双图",
+          "route": "/tools/robvis",
+          "hits": 6
+        },
+        {
+          "key": "tool:clinicaltrials",
+          "name": "ClinicalTrials v2 雷达",
+          "route": "/tools/clinicaltrials",
+          "hits": 5
+        },
+        {
+          "key": "tool:pubmed-mesh",
+          "name": "PubMed MeSH 检索式",
+          "route": "/tools/pubmed-mesh",
+          "hits": 3
+        },
+        {
+          "key": "tool:checklists",
+          "name": "CONSORT/TRIPOD+AI 核对表",
+          "route": "/tools/checklists",
+          "hits": 3
+        },
+        {
+          "key": "tool:prisma-2020",
+          "name": "PRISMA 2020 流程图",
+          "route": "/tools/prisma-2020",
+          "hits": 2
+        }
+      ],
+      "langMix": [
+        {
+          "code": "zh",
+          "label": "中文",
+          "hits": 20
+        },
+        {
+          "code": "ar",
+          "label": "阿语RTL",
+          "hits": 12
+        },
+        {
+          "code": "en",
+          "label": "EN",
+          "hits": 5
+        },
+        {
+          "code": "ja",
+          "label": "日语",
+          "hits": 5
+        },
+        {
+          "code": "fr",
+          "label": "法语",
+          "hits": 5
+        },
+        {
+          "code": "es",
+          "label": "西语",
+          "hits": 4
+        },
+        {
+          "code": "de",
+          "label": "德语",
+          "hits": 4
+        },
+        {
+          "code": "pt",
+          "label": "葡语",
+          "hits": 4
+        }
+      ]
+    }
   },
   "azureCloud": {
     "updatedAt": "2026-12-14 00:10:49",
@@ -965,7 +1263,7 @@
       "name": "③ 移动指挥与审校终端",
       "badge": "轻载在线 · 内存 22%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 24.1% · 磁盘余 569.4G",
+      "spec": "便携决策终端 · CPU 23.9% · 磁盘余 569.4G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
       "pct": 78.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
@@ -1105,7 +1403,7 @@
       "tab": "social",
       "action": "运行 8 语官网、10 大免费科研工具与 11 独立语义路由",
       "metric": "460 PV",
-      "sub": "4 频道 · 10 科研工具 · 45 URL 全收录",
+      "sub": "10 工具 · AI/SEO实抓 229 次 · 45 URL",
       "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、10 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
       "anim": "globe"
     },
@@ -2897,8 +3195,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T16:04:38.559717+00:00",
-    "checked_at_bjt": "2026-12-14 00:04:38",
+    "checked_at_utc": "2026-12-13T16:09:38.597640+00:00",
+    "checked_at_bjt": "2026-12-14 00:09:38",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -2982,12 +3280,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 839,
+          "mem_used_mb": 848,
           "mem_total_mb": 7880,
-          "disk_free_gb": 21.37,
-          "load_1m": 0.4
+          "disk_free_gb": 21.36,
+          "load_1m": 0.33
         },
-        "cloud_db_rows": 3718628,
+        "cloud_db_rows": 3721697,
         "services_up": 10,
         "services_total": 10
       },
@@ -2995,8 +3293,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 48,
-        "last_seen_bjt": "2026-12-14 00:03:50",
+        "heartbeat_age_sec": 42,
+        "last_seen_bjt": "2026-12-14 00:08:56",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3018,9 +3316,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 10037,
+        "heartbeat_age_sec": 10337,
         "last_seen_bjt": "2026-12-13 21:17:21",
-        "note": "24h 主机失联 167 分钟"
+        "note": "24h 主机失联 172 分钟"
       }
     },
     "active_alerts": [
@@ -3028,8 +3326,8 @@
         "key": "windows_offline",
         "severity": "CRITICAL",
         "title": "Windows 24h 主机失联",
-        "detail": "已超过 167 分钟未收到心跳，请检查电源或网络",
-        "time_bjt": "12-14 00:04"
+        "detail": "已超过 172 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-14 00:09"
       }
     ],
     "recent_heals": []
@@ -3330,8 +3628,8 @@
       {
         "id": "JOB-014",
         "platform": "抖音 & 微信视频号「急诊老仝」第 4 集（v3 彻底重制电影版 · 吃槟榔）",
-        "title": "《嚼槟榔嘴发紧，黏膜正经历什么？》（39.55s 彻底重制：100% 精准中文零错音本机 M5 `Qwen3-TTS` 老仝原子级克隆原声 + 5 镜全部 `1.000x` 原速零重影 + 无闭嘴假唱实景电影首尾镜 + 毫秒级精准字幕）",
-        "status": "已完成-v3电影重制双QA通过-待老板审片并交运营存草稿",
+        "title": "《嚼槟榔嘴发紧，黏膜正经历什么？》（38.75s 彻底重制：真实湖南切半干槟榔首帧 + 同诊室真老仝 `OFFICIAL_v3A` 锚定 + 本机 M5 克隆 0 错音原声 + 5 镜 `1.000x` 原速零重影 + 三指自测评论/点赞/转发/关注四重钩子）",
+        "status": "老板已审过-已交国内运营存抖音&视频号双草稿",
         "stage": 3
       },
       {
@@ -3521,10 +3819,10 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 00:11:37",
+    "updatedAt": "2026-12-14 00:19:16",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
-    "activeItems": 8,
+    "activeItems": 10,
     "waitBossCount": 0,
     "blockedCount": 0,
     "rejectedCount": 0,
@@ -3532,6 +3830,22 @@
     "activeLocks": [],
     "waitBossItems": [],
     "recentItems": [
+      {
+        "time": "12-14 00:18",
+        "seat": "ASSET",
+        "task_id": "JOB-014-v3-HANDOFF",
+        "summary": "标准化交付已完成自动 QA 归档",
+        "ledger": "-",
+        "status": "QA_PASS"
+      },
+      {
+        "time": "12-14 00:17",
+        "seat": "ASSET",
+        "task_id": "JOB-014-v3",
+        "summary": "标准化交付已完成自动 QA 归档",
+        "ledger": "-",
+        "status": "QA_PASS"
+      },
       {
         "time": "12-14 00:11",
         "seat": "GLOBAL-OPS",
@@ -3560,22 +3874,6 @@
         "time": "12-14 00:08",
         "seat": "TX-12",
         "task_id": "BIZ-001~003",
-        "summary": "标准化交付已完成自动 QA 归档",
-        "ledger": "-",
-        "status": "QA_PASS"
-      },
-      {
-        "time": "12-14 00:08",
-        "seat": "TX-11",
-        "task_id": "DATA-CLEAN-01",
-        "summary": "标准化交付已完成自动 QA 归档",
-        "ledger": "-",
-        "status": "QA_PASS"
-      },
-      {
-        "time": "12-14 00:08",
-        "seat": "TX-10",
-        "task_id": "LRN-005~006",
         "summary": "标准化交付已完成自动 QA 归档",
         "ledger": "-",
         "status": "QA_PASS"
@@ -4058,7 +4356,7 @@
     }
   ],
   "host": {
-    "cpuPct": 24.1,
+    "cpuPct": 23.9,
     "memPct": 22.0,
     "diskFreeGb": 569.4,
     "diskUsedPct": 38.5
@@ -4158,8 +4456,8 @@
     {
       "id": "JOB-014",
       "platform": "抖音 & 微信视频号「急诊老仝」第 4 集（v3 彻底重制电影版 · 吃槟榔）",
-      "title": "《嚼槟榔嘴发紧，黏膜正经历什么？》（39.55s 彻底重制：100% 精准中文零错音本机 M5 `Qwen3-TTS` 老仝原子级克隆原声 + 5 镜全部 `1.000x` 原速零重影 + 无闭嘴假唱实景电影首尾镜 + 毫秒级精准字幕）",
-      "status": "已完成-v3电影重制双QA通过-待老板审片并交运营存草稿",
+      "title": "《嚼槟榔嘴发紧，黏膜正经历什么？》（38.75s 彻底重制：真实湖南切半干槟榔首帧 + 同诊室真老仝 `OFFICIAL_v3A` 锚定 + 本机 M5 克隆 0 错音原声 + 5 镜 `1.000x` 原速零重影 + 三指自测评论/点赞/转发/关注四重钩子）",
+      "status": "老板已审过-已交国内运营存抖音&视频号双草稿",
       "stage": 3
     },
     {
