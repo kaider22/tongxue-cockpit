@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 21:59:23",
+  "updatedAt": "2026-12-13 22:04:53",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701197,
@@ -959,11 +959,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 53%",
+      "badge": "轻载在线 · 内存 52%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 15.5% · 磁盘余 576.4G",
+      "spec": "便携决策终端 · CPU 17.6% · 磁盘余 576.2G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 47.0,
+      "pct": 48.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -2427,7 +2427,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-13 21:54:37",
+    "updatedAt": "2026-12-13 22:00:27",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -3354,7 +3354,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 16% · 内存 53% · 硬盘余 576 GiB",
+        "spec": "CPU 18% · 内存 52% · 硬盘余 576 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3983,9 +3983,9 @@
     }
   ],
   "host": {
-    "cpuPct": 15.5,
-    "memPct": 53.0,
-    "diskFreeGb": 576.4,
+    "cpuPct": 17.6,
+    "memPct": 52.0,
+    "diskFreeGb": 576.2,
     "diskUsedPct": 37.8
   },
   "jobs": [
