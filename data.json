@@ -1,148 +1,148 @@
 {
-  "updatedAt": "2026-12-13 15:21:13",
+  "updatedAt": "2026-12-13 15:24:52",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
-    "total": 4697793,
-    "doctors": 4012749,
-    "students": 685044,
-    "grassroots": 458574,
-    "nsfc": 238442,
+    "total": 4698842,
+    "doctors": 4013535,
+    "students": 685307,
+    "grassroots": 458665,
+    "nsfc": 238498,
     "sent": 0,
-    "ratePerMin": 84,
-    "etaHours": 1052.0,
+    "ratePerMin": 290,
+    "etaHours": null,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 932012,
-        "students": 214949,
-        "total": 1146961
+        "doctors": 932151,
+        "students": 215013,
+        "total": 1147164
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 669484,
-        "students": 125632,
-        "total": 795116
+        "doctors": 669612,
+        "students": 125688,
+        "total": 795300
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 414030,
-        "students": 76212,
-        "total": 490242
+        "doctors": 414079,
+        "students": 76218,
+        "total": 490297
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 259508,
-        "students": 15572,
-        "total": 275080
+        "doctors": 259520,
+        "students": 15574,
+        "total": 275094
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 211018,
-        "students": 13623,
-        "total": 224641
+        "doctors": 211042,
+        "students": 13630,
+        "total": 224672
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 207842,
+        "doctors": 207859,
         "students": 9177,
-        "total": 217019
+        "total": 217036
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 188982,
-        "students": 14875,
-        "total": 203857
+        "doctors": 189009,
+        "students": 14876,
+        "total": 203885
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 107334,
-        "students": 53798,
-        "total": 161132
+        "doctors": 107362,
+        "students": 53817,
+        "total": 161179
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 152139,
+        "doctors": 152142,
         "students": 8109,
-        "total": 160248
+        "total": 160251
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 134009,
-        "students": 21303,
-        "total": 155312
+        "doctors": 134026,
+        "students": 21307,
+        "total": 155333
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 131593,
-        "students": 13518,
-        "total": 145111
+        "doctors": 131597,
+        "students": 13522,
+        "total": 145119
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 107767,
-        "students": 28047,
-        "total": 135814
+        "doctors": 107776,
+        "students": 28052,
+        "total": 135828
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 82775,
+        "doctors": 82786,
         "students": 7561,
-        "total": 90336
+        "total": 90347
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 67987,
-        "students": 17291,
-        "total": 85278
+        "doctors": 67993,
+        "students": 17293,
+        "total": 85286
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 73066,
+        "doctors": 73078,
         "students": 9272,
-        "total": 82338
+        "total": 82350
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 65043,
-        "students": 12542,
-        "total": 77585
+        "doctors": 65045,
+        "students": 12544,
+        "total": 77589
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 46066,
-        "students": 9564,
-        "total": 55630
+        "doctors": 46071,
+        "students": 9565,
+        "total": 55636
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 44394,
-        "students": 6637,
-        "total": 51031
+        "doctors": 44396,
+        "students": 6638,
+        "total": 51034
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 37458,
-        "students": 7502,
-        "total": 44960
+        "doctors": 37464,
+        "students": 7506,
+        "total": 44970
       },
       {
         "key": "th",
@@ -154,16 +154,16 @@
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 16964,
+        "doctors": 16967,
         "students": 4907,
-        "total": 21871
+        "total": 21874
       },
       {
         "key": "sg",
         "name": "新加坡",
-        "doctors": 14885,
+        "doctors": 14886,
         "students": 2725,
-        "total": 17610
+        "total": 17611
       },
       {
         "key": "my",
@@ -175,16 +175,16 @@
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 5208,
-        "students": 3770,
-        "total": 8978
+        "doctors": 5212,
+        "students": 3771,
+        "total": 8983
       },
       {
         "key": "vn",
         "name": "越南",
-        "doctors": 6717,
+        "doctors": 6718,
         "students": 1231,
-        "total": 7948
+        "total": 7949
       },
       {
         "key": "ph",
@@ -922,8 +922,8 @@
       "name": "② 本地 GPU 算力与渲染节点（24×7）",
       "badge": "24×7 在线 · 43°C",
       "status": "online",
-      "spec": "独立 GPU (8G 显存) · 31.8G 内存 · D盘余 175.0G · 加密穿透",
-      "telemetry": "显存 1647/8151MB · 内存 39.0% · 本地模型 在线(0模型) · 心跳正常",
+      "spec": "独立 GPU (8G 显存) · 31.8G 内存 · D盘余 174.1G · 加密穿透",
+      "telemetry": "显存 1650/8151MB · 内存 39.0% · 本地模型 在线(0模型) · 心跳正常",
       "pct": 61,
       "role": "本地隐私推理 · 视频渲染 · 数据容灾中枢",
       "tasks": [
@@ -937,11 +937,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 58%",
+      "badge": "轻载在线 · 内存 52%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 43.3% · 磁盘余 564.8G",
+      "spec": "便携决策终端 · CPU 40.2% · 磁盘余 564.7G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 42.0,
+      "pct": 48.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "四大业务线统一调度指挥与实时全景数据大屏巡检",
@@ -997,9 +997,9 @@
       "node": "海外云 + 本地",
       "online": true,
       "tab": "crm",
-      "action": "高速索引 27 国文献 (+84/分)",
-      "metric": "469.8 万",
-      "sub": "云端增量 +2,997,826 · 国自然 238,442",
+      "action": "高速索引 27 国文献 (+290/分)",
+      "metric": "469.9 万",
+      "sub": "云端增量 +2,997,826 · 国自然 238,498",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，构建精准医学网络。",
       "anim": "scan"
     },
@@ -1097,7 +1097,7 @@
       "tab": "compute",
       "action": "24h 独显在线 (43°C) · 本地模型就绪",
       "metric": "43°C 在岗",
-      "sub": "8G 独显 · 31.8G 内存 · D盘余 175.0G",
+      "sub": "8G 独显 · 31.8G 内存 · D盘余 174.1G",
       "duty": "承接 24h 本地隐私推理、700 万主库容灾、硬件视频渲染与院内专病库离线演示。",
       "anim": "render"
     }
@@ -2786,8 +2786,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T07:16:19.282877+00:00",
-    "checked_at_bjt": "2026-12-13 15:16:19",
+    "checked_at_utc": "2026-12-13T07:21:20.432267+00:00",
+    "checked_at_bjt": "2026-12-13 15:21:20",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -2850,12 +2850,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 829,
+          "mem_used_mb": 808,
           "mem_total_mb": 7880,
-          "disk_free_gb": 21.86,
-          "load_1m": 0.48
+          "disk_free_gb": 21.85,
+          "load_1m": 0.58
         },
-        "cloud_db_rows": 2998225,
+        "cloud_db_rows": 3007286,
         "services_up": 7,
         "services_total": 7
       },
@@ -2863,8 +2863,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 295,
-        "last_seen_bjt": "2026-12-13 15:11:24",
+        "heartbeat_age_sec": 286,
+        "last_seen_bjt": "2026-12-13 15:16:34",
         "workers": {
           "com.tongxue.miner10m": {
             "owner": "TX-02 学者小仝(本地)",
@@ -2882,7 +2882,7 @@
             "healed_now": false
           }
         },
-        "local_db_rows": 4695873,
+        "local_db_rows": 4696573,
         "email_sent_today": 95,
         "gmail_direct_ok": true,
         "recent_heals": []
@@ -2892,10 +2892,10 @@
         "expected_24x7": true,
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
-        "last_seen_bjt": "2026-12-13 15:19:18",
+        "last_seen_bjt": "2026-12-13 15:24:19",
         "gpu": {
           "name": "NVIDIA GeForce RTX 5060",
-          "vram_used_mb": 1647,
+          "vram_used_mb": 1650,
           "vram_total_mb": 8151,
           "util_pct": 0,
           "temp_c": 43
@@ -2911,7 +2911,7 @@
             "total_gb": 299.3
           },
           "D:": {
-            "free_gb": 175.0,
+            "free_gb": 174.1,
             "total_gb": 315.8
           },
           "E:": {
@@ -3033,7 +3033,7 @@
         "owner": "TX-02 学者小仝",
         "title": "云地双端医学学者索引 24h 持续增长",
         "detail": "本地主库 + 云端分片冲刺 500 万目标（明日合库迁 Windows）",
-        "metric": "4,697,793 + 2,997,826"
+        "metric": "4,698,842 + 2,997,826"
       },
       {
         "id": "P-09",
@@ -3101,9 +3101,9 @@
         "cat": "deadline",
         "area": "弹药清零",
         "owner": "TX-07 素材小仝",
-        "title": "账号 #1 (PRO) 剩余 51 点 Flow 额度重置",
-        "detail": "明后天顺手拍 2 镜 8s 空镜/试拍镜用尽，零过期浪费",
-        "metric": "2 天后重置"
+        "title": "账号 #1 (PRO) 明晚重置满血 1,000 点（当前余 3 点）",
+        "detail": "POC-01 已精准消纳 48 点零浪费，明晚 16:56 重置回满血；同步 LinkedIn 解冻复工",
+        "metric": "明晚重置"
       },
       {
         "id": "D-02",
@@ -3227,7 +3227,7 @@
     "summary": {
       "nodesOnline": 3,
       "nodesTotal": 3,
-      "flowCreditsAvail": 33632,
+      "flowCreditsAvail": 33635,
       "flowMonthlyPool": 51000,
       "gdriveUsedGb": 89.5,
       "gdriveTotalGb": 30720,
@@ -3250,7 +3250,7 @@
         "name": "24h Windows 算力主机",
         "badge": "24×7 在线",
         "status": "online",
-        "spec": "独立 GPU (8G 显存 · 43°C) · 31.8G 内存 · D盘余 175.0G · 加密穿透",
+        "spec": "独立 GPU (8G 显存 · 43°C) · 31.8G 内存 · D盘余 174.1G · 加密穿透",
         "role": "700 万主库 + 24h 本地模型 + 硬件渲染 + 30TB 归档",
         "rule": "已纳入 24h 失联红警与 30s 僵尸连接自愈"
       },
@@ -3259,7 +3259,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 43% · 内存 58% · 硬盘余 565 GiB",
+        "spec": "CPU 40% · 内存 52% · 硬盘余 565 GiB",
         "role": "总控台 + 浏览器单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3275,13 +3275,13 @@
     ],
     "flowPool": [
       {
-        "order": "#1 优先清零",
+        "order": "#1 明晚重置",
         "label": "视觉账号 A · PRO",
         "account": "[已脱敏邮箱]",
-        "avail": 51,
+        "avail": 3,
         "monthly": 1000,
         "reset": "12月14日 16:56",
-        "perks": "学术外发默认号 · YouTube 频道 · 月度 API 赠金待领",
+        "perks": "POC-01 已精准消纳 48 点 · 明晚满血重置 · 学术外发默认号",
         "tone": "rose"
       },
       {
@@ -3325,7 +3325,7 @@
       {
         "tier": "L3 公海主库",
         "name": "全球医学学者索引库",
-        "used": "4,697,793 + 云端 2,997,826",
+        "used": "4,698,842 + 云端 2,997,826",
         "cap": "明日迁 Windows 破 500 万",
         "pct": 51,
         "role": "10 国语种临床医生与医学生科研索引"
@@ -3841,7 +3841,7 @@
       "name": "本地 GPU 节点",
       "status": "24×7在线",
       "metric": "8G 独显 · 43°C · 31.8G",
-      "sub": "已穿透互联 · D盘余 175.0G · 本地模型在线",
+      "sub": "已穿透互联 · D盘余 174.1G · 本地模型在线",
       "pct": 61
     },
     {
@@ -3888,9 +3888,9 @@
     }
   ],
   "host": {
-    "cpuPct": 43.3,
-    "memPct": 58.0,
-    "diskFreeGb": 564.8,
+    "cpuPct": 40.2,
+    "memPct": 52.0,
+    "diskFreeGb": 564.7,
     "diskUsedPct": 39.0
   },
   "jobs": [
