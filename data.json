@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 00:10:12",
+  "updatedAt": "2026-12-14 00:11:37",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701686,
@@ -205,9 +205,9 @@
     "validMedical": 5270284,
     "fresh2025Plus": 2522329,
     "nonMedExcluded": 944277,
-    "rawCombined": 8411878,
+    "rawCombined": 8423891,
     "winRows": 0,
-    "dedupPct": 25.8
+    "dedupPct": 25.9
   },
   "emailOutreach": {
     "total": 259,
@@ -630,7 +630,7 @@
     "fetchedAt": "2026-12-14 00:10:12"
   },
   "azureCloud": {
-    "updatedAt": "2026-12-13 23:48:13",
+    "updatedAt": "2026-12-14 00:10:49",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -652,22 +652,22 @@
     "servicesTotal": 12,
     "tgbotAlive": true,
     "minerAlive": true,
-    "cloudRows": 3710192,
+    "cloudRows": 3722205,
     "mergedNow": 0,
     "totalMerged": 1732,
     "leadsAdded": 0,
     "disk": "22G  24%",
-    "memUsedMb": 842,
+    "memUsedMb": 846,
     "memTotalMb": 7880,
-    "load1": "0.41"
+    "load1": "0.30"
   },
   "leadHunter": {
-    "updatedAt": "2026-12-13 21:50:27",
+    "updatedAt": "2026-12-13 23:50:53",
     "totalArchived": 60,
     "withEmail": 60,
     "chinaHospitals": 25,
     "middleEastHospitals": 29,
-    "lastRunFetched": 33,
+    "lastRunFetched": 36,
     "lastRunFresh": 0,
     "lastRunCrmQueued": 0,
     "topLeads": [
@@ -932,7 +932,7 @@
       "badge": "在线 · 12/12 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 842/7880MB (10.7%) · 系统负载 0.41 · 云端索引 +3,710,192",
+      "telemetry": "内存占用 846/7880MB (10.7%) · 系统负载 0.30 · 云端索引 +3,722,205",
       "pct": 89.3,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
@@ -963,11 +963,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 24%",
+      "badge": "轻载在线 · 内存 22%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 18.0% · 磁盘余 569.4G",
+      "spec": "便携决策终端 · CPU 24.1% · 磁盘余 569.4G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 76.0,
+      "pct": 78.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1035,7 +1035,7 @@
       "tab": "crm",
       "action": "去重净学者 624.3 万（双端持续扩容）",
       "metric": "624.3 万净库",
-      "sub": "原池 841.2 万去重 · 纯医学 `>=2024` 增量",
+      "sub": "原池 842.4 万去重 · 纯医学 `>=2024` 增量",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，向千万级医学学者库冲刺。",
       "anim": "scan"
     },
@@ -3140,8 +3140,8 @@
         "cat": "active",
         "area": "学者索引",
         "owner": "TX-02 / TX-11",
-        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 841.2 万）",
-        "detail": "Mac 主库 4,701,686 + Azure 云端 3,710,192，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
+        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 842.4 万）",
+        "detail": "Mac 主库 4,701,686 + Azure 云端 3,722,205，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
         "metric": "净库 624.3 万"
       },
       {
@@ -3361,7 +3361,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线 · 12/12",
         "status": "online",
-        "spec": "云端 12/12 服务 · 内存 842/7880MB · 盘余 22G  24%",
+        "spec": "云端 12/12 服务 · 内存 846/7880MB · 盘余 22G  24%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -3379,7 +3379,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 18% · 内存 24% · 硬盘余 569 GiB",
+        "spec": "CPU 24% · 内存 22% · 硬盘余 569 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3446,7 +3446,7 @@
         "tier": "L3 公海主库",
         "name": "全球医学学者去重净库",
         "used": "净库 624.3 万",
-        "cap": "原双池 841.2 万 · 冲刺千万",
+        "cap": "原双池 842.4 万 · 冲刺千万",
         "pct": 62,
         "role": "27 国临床医生与医学生科研索引（去重后真实净容量 · 纯医学 >=2024 增量）"
       },
@@ -3521,10 +3521,10 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 00:10:12",
+    "updatedAt": "2026-12-14 00:11:37",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
-    "activeItems": 7,
+    "activeItems": 8,
     "waitBossCount": 0,
     "blockedCount": 0,
     "rejectedCount": 0,
@@ -3532,6 +3532,14 @@
     "activeLocks": [],
     "waitBossItems": [],
     "recentItems": [
+      {
+        "time": "12-14 00:11",
+        "seat": "GLOBAL-OPS",
+        "task_id": "CAMPAIGN-03",
+        "summary": "标准化交付已完成自动 QA 归档",
+        "ledger": "-",
+        "status": "QA_PASS"
+      },
       {
         "time": "12-14 00:10",
         "seat": "TX-12",
@@ -3571,14 +3579,6 @@
         "summary": "标准化交付已完成自动 QA 归档",
         "ledger": "-",
         "status": "QA_PASS"
-      },
-      {
-        "time": "12-14 00:08",
-        "seat": "GLOBAL-OPS",
-        "task_id": "CAMP-03-WEB",
-        "summary": "标准化交付已完成自动 QA 归档",
-        "ledger": "-",
-        "status": "QA_PASS"
       }
     ]
   },
@@ -3594,12 +3594,6 @@
       "area": "内容放量矩阵",
       "title": "JOB-014 v3 + 4K 血管内瘘 + 战役 #03",
       "detail": "海外战役 #03 配套包与 JOB-015 空镜已就绪；4K 手术本地 0 费渲染已完 3/5；小红书解限转型启动。"
-    },
-    {
-      "level": "立即执行",
-      "area": "视频号",
-      "title": "优化视频号完播率",
-      "detail": "今日视频号总播放1122，完播率低，优化视频开头吸引，提高完播率，促进用户留存。"
     }
   ],
   "radar": {
@@ -4009,8 +4003,8 @@
     {
       "name": "海外云节点",
       "status": "12/12正常",
-      "metric": "内存 842MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,710,192)",
+      "metric": "内存 846MB / 7.8G",
+      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,722,205)",
       "pct": 89.3
     },
     {
@@ -4039,7 +4033,7 @@
   "processes": [
     {
       "name": "全球学术文献索引引擎",
-      "role": "云地协同医学文献索引（云端增量 +3,710,192）",
+      "role": "云地协同医学文献索引（云端增量 +3,722,205）",
       "alive": true
     },
     {
@@ -4064,8 +4058,8 @@
     }
   ],
   "host": {
-    "cpuPct": 18.0,
-    "memPct": 24.0,
+    "cpuPct": 24.1,
+    "memPct": 22.0,
     "diskFreeGb": 569.4,
     "diskUsedPct": 38.5
   },
