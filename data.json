@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 00:58:02",
+  "updatedAt": "2026-12-14 01:05:42",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701686,
@@ -9,7 +9,7 @@
     "nsfc": 238640,
     "sent": 0,
     "ratePerMin": 22,
-    "etaHours": 4013.9,
+    "etaHours": null,
     "byCountry": [
       {
         "key": "cn",
@@ -568,10 +568,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "在线",
-      "k1": "569",
+      "k1": "572",
       "l1": "PV · 实抓280",
-      "k2": "8语(含阿语RTL) · 5大AI/搜索引擎来访 · 10免费工具 · auto:201 tools:72 sandbox:56 hospital:34",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 569 PV / 159 访客、外部搜索与AI爬虫实抓 280 次（5 引擎活跃）。",
+      "k2": "8语(含阿语RTL) · 5大AI/搜索引擎来访 · 10免费工具 · auto:201 tools:73 sandbox:56 hospital:34",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 572 PV / 159 访客、外部搜索与AI爬虫实抓 280 次（5 引擎活跃）。",
       "advice": "持续追踪 GSC 收录曲线与 ChatGPT/Claude/Perplexity GEO 抓取频次，并同步推进高权重医学工具目录挂榜。"
     },
     {
@@ -596,7 +596,7 @@
     "web_leads_total": 0,
     "posts_total": 4,
     "latest_post": "Air-Gapped On-Premise Clinical AI Evaluation: 4 Real Specialties & Database Structuring Pitfalls",
-    "page_views": 569,
+    "page_views": 572,
     "unique_visitors": 159,
     "post_reads": 26,
     "lang_hits": {
@@ -611,23 +611,23 @@
       "de": 4,
       "ja": 5,
       "pt": 4,
-      "tools": 72,
+      "tools": 73,
       "sandbox": 56,
       "tool:prisma-2020": 14,
       "tool:sample-size": 11,
-      "tool:pubmed-mesh": 12,
+      "tool:pubmed-mesh": 13,
       "tool:care-timeline": 3,
       "tool:robvis": 17,
-      "tool:journal-finder": 3,
+      "tool:journal-finder": 4,
       "tool:clinicaltrials": 13,
       "tool:checklists": 11,
       "tool:forest-plot": 19,
       "tool:diagnostic-2x2": 11,
       "tool:citation": 8
     },
-    "stats_updated_at": "2026-12-14 00:49:28",
-    "utc": "2026-12-13T16:58:01Z",
-    "fetchedAt": "2026-12-14 00:58:01"
+    "stats_updated_at": "2026-12-14 01:05:04",
+    "utc": "2026-12-13T17:05:42Z",
+    "fetchedAt": "2026-12-14 01:05:42"
   },
   "seoGeo": {
     "summary": {
@@ -820,7 +820,7 @@
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
-      "pageViews": 569,
+      "pageViews": 572,
       "uniqueVisitors": 159,
       "postReads": 26,
       "postsTotal": 4,
@@ -830,7 +830,7 @@
           "key": "tools",
           "name": "10合1工具总台",
           "route": "/tools",
-          "hits": 72
+          "hits": 73
         },
         {
           "key": "sandbox",
@@ -872,7 +872,7 @@
           "key": "tool:pubmed-mesh",
           "name": "PubMed MeSH 检索式",
           "route": "/tools/pubmed-mesh",
-          "hits": 12
+          "hits": 13
         },
         {
           "key": "tool:checklists",
@@ -1272,11 +1272,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 24%",
+      "badge": "轻载在线 · 内存 25%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 21.5% · 磁盘余 569.1G",
+      "spec": "便携决策终端 · CPU 27.4% · 磁盘余 569.0G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 76.0,
+      "pct": 75.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1413,7 +1413,7 @@
       "online": true,
       "tab": "social",
       "action": "运行 8 语官网、10 大免费科研工具与 11 独立语义路由",
-      "metric": "569 PV",
+      "metric": "572 PV",
       "sub": "10 工具 · AI/SEO实抓 280 次 · 45 URL",
       "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、10 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
       "anim": "globe"
@@ -3206,8 +3206,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T16:45:02.386333+00:00",
-    "checked_at_bjt": "2026-12-14 00:45:02",
+    "checked_at_utc": "2026-12-13T17:05:02.580154+00:00",
+    "checked_at_bjt": "2026-12-14 01:05:02",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3312,12 +3312,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 895,
+          "mem_used_mb": 894,
           "mem_total_mb": 7880,
-          "disk_free_gb": 21.1,
-          "load_1m": 0.45
+          "disk_free_gb": 21.08,
+          "load_1m": 0.4
         },
-        "cloud_db_rows": 3737481,
+        "cloud_db_rows": 3767379,
         "services_up": 13,
         "services_total": 13
       },
@@ -3325,8 +3325,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 16,
-        "last_seen_bjt": "2026-12-14 00:44:46",
+        "heartbeat_age_sec": 278,
+        "last_seen_bjt": "2026-12-14 01:00:24",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3348,9 +3348,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 12461,
+        "heartbeat_age_sec": 13661,
         "last_seen_bjt": "2026-12-13 21:17:21",
-        "note": "24h 主机失联 207 分钟"
+        "note": "24h 主机失联 227 分钟"
       }
     },
     "active_alerts": [
@@ -3358,8 +3358,8 @@
         "key": "windows_offline",
         "severity": "CRITICAL",
         "title": "Windows 24h 主机失联",
-        "detail": "已超过 207 分钟未收到心跳，请检查电源或网络",
-        "time_bjt": "12-14 00:45"
+        "detail": "已超过 227 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-14 01:05"
       }
     ],
     "recent_heals": []
@@ -3709,7 +3709,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 22% · 内存 24% · 硬盘余 569 GiB",
+        "spec": "CPU 27% · 内存 25% · 硬盘余 569 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3851,10 +3851,10 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 00:58:02",
+    "updatedAt": "2026-12-14 01:05:42",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
-    "activeItems": 15,
+    "activeItems": 16,
     "waitBossCount": 0,
     "blockedCount": 0,
     "rejectedCount": 0,
@@ -3862,6 +3862,14 @@
     "activeLocks": [],
     "waitBossItems": [],
     "recentItems": [
+      {
+        "time": "12-14 00:58",
+        "seat": "TX-12",
+        "task_id": "BIZ-006",
+        "summary": "标准化交付已完成自动 QA 归档",
+        "ledger": "-",
+        "status": "QA_PASS"
+      },
       {
         "time": "12-14 00:53",
         "seat": "ASSET",
@@ -3898,14 +3906,6 @@
         "time": "12-14 00:20",
         "seat": "GLOBAL-OPS",
         "task_id": "SEO-GEO-COCKPIT",
-        "summary": "标准化交付已完成自动 QA 归档",
-        "ledger": "-",
-        "status": "QA_PASS"
-      },
-      {
-        "time": "12-14 00:18",
-        "seat": "ASSET",
-        "task_id": "JOB-014-v3-HANDOFF",
         "summary": "标准化交付已完成自动 QA 归档",
         "ledger": "-",
         "status": "QA_PASS"
@@ -4239,13 +4239,25 @@
       "level": "立即执行",
       "area": "邮箱清洗 & 10 工具",
       "title": "624.3 万净库深度清洗 + 双雷达上线",
-      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（569 PV）。"
+      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（572 PV）。"
     },
     {
       "level": "今日转化",
       "area": "内容放量矩阵",
       "title": "JOB-014 v3 + 4K 血管内瘘 + 战役 #03",
       "detail": "海外战役 #03 配套包与 JOB-015 空镜已就绪；4K 手术本地 0 费渲染已完 3/5；小红书解限转型启动。"
+    },
+    {
+      "level": "立即执行",
+      "area": "视频号",
+      "title": "优化视频号完播率",
+      "detail": "今日视频号总播放1122，完播率低，优化视频开头吸引，提高完播率，促进用户留存。"
+    },
+    {
+      "level": "今日转化",
+      "area": "抖音",
+      "title": "突破二阶播放门槛",
+      "detail": "抖音播放量达7日播6492，但卡在2000播放门槛，优化视频内容与标题，提升互动率，突破二阶。"
     }
   ],
   "radar": {
@@ -4710,9 +4722,9 @@
     }
   ],
   "host": {
-    "cpuPct": 21.5,
-    "memPct": 24.0,
-    "diskFreeGb": 569.1,
+    "cpuPct": 27.4,
+    "memPct": 25.0,
+    "diskFreeGb": 569.0,
     "diskUsedPct": 38.6
   },
   "jobs": [
