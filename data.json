@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 00:08:10",
+  "updatedAt": "2026-12-14 00:08:36",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701686,
@@ -9,7 +9,7 @@
     "nsfc": 238640,
     "sent": 0,
     "ratePerMin": 22,
-    "etaHours": 4013.9,
+    "etaHours": null,
     "byCountry": [
       {
         "key": "cn",
@@ -626,8 +626,8 @@
       "tool:citation": 7
     },
     "stats_updated_at": "2026-12-14 00:00:14",
-    "utc": "2026-12-13T16:08:09Z",
-    "fetchedAt": "2026-12-14 00:08:09"
+    "utc": "2026-12-13T16:08:36Z",
+    "fetchedAt": "2026-12-14 00:08:36"
   },
   "azureCloud": {
     "updatedAt": "2026-12-13 23:48:13",
@@ -965,7 +965,7 @@
       "name": "③ 移动指挥与审校终端",
       "badge": "轻载在线 · 内存 25%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 36.8% · 磁盘余 569.4G",
+      "spec": "便携决策终端 · CPU 24.2% · 磁盘余 569.4G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
       "pct": 75.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
@@ -3379,7 +3379,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 37% · 内存 25% · 硬盘余 569 GiB",
+        "spec": "CPU 24% · 内存 25% · 硬盘余 569 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3521,17 +3521,66 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 00:08:10",
+    "updatedAt": "2026-12-14 00:08:36",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
-    "activeItems": 0,
+    "activeItems": 6,
     "waitBossCount": 0,
     "blockedCount": 0,
-    "rejectedCount": 1,
-    "reworkInterceptPct": 100.0,
+    "rejectedCount": 0,
+    "reworkInterceptPct": 0.0,
     "activeLocks": [],
     "waitBossItems": [],
-    "recentItems": []
+    "recentItems": [
+      {
+        "time": "12-14 00:08",
+        "seat": "TX-RD",
+        "task_id": "RD-ASSETS-18",
+        "summary": "标准化交付已完成自动 QA 归档",
+        "ledger": "-",
+        "status": "QA_PASS"
+      },
+      {
+        "time": "12-14 00:08",
+        "seat": "TX-12",
+        "task_id": "BIZ-001~003",
+        "summary": "标准化交付已完成自动 QA 归档",
+        "ledger": "-",
+        "status": "QA_PASS"
+      },
+      {
+        "time": "12-14 00:08",
+        "seat": "TX-11",
+        "task_id": "DATA-CLEAN-01",
+        "summary": "标准化交付已完成自动 QA 归档",
+        "ledger": "-",
+        "status": "QA_PASS"
+      },
+      {
+        "time": "12-14 00:08",
+        "seat": "TX-10",
+        "task_id": "LRN-005~006",
+        "summary": "标准化交付已完成自动 QA 归档",
+        "ledger": "-",
+        "status": "QA_PASS"
+      },
+      {
+        "time": "12-14 00:08",
+        "seat": "GLOBAL-OPS",
+        "task_id": "CAMP-03-WEB",
+        "summary": "标准化交付已完成自动 QA 归档",
+        "ledger": "-",
+        "status": "QA_PASS"
+      },
+      {
+        "time": "12-14 00:08",
+        "seat": "ASSET",
+        "task_id": "MED-4K-V2",
+        "summary": "标准化交付已完成自动 QA 归档",
+        "ledger": "-",
+        "status": "QA_PASS"
+      }
+    ]
   },
   "aiAdvice": [
     {
@@ -3551,12 +3600,6 @@
       "area": "视频号",
       "title": "优化视频号完播率",
       "detail": "今日视频号总播放1122，完播率低，优化视频开头吸引，提高完播率，促进用户留存。"
-    },
-    {
-      "level": "今日转化",
-      "area": "抖音",
-      "title": "突破二阶播放门槛",
-      "detail": "抖音播放量达7日播6492，但卡在2000播放门槛，优化视频内容与标题，提升互动率，突破二阶。"
     }
   ],
   "radar": {
@@ -4021,7 +4064,7 @@
     }
   ],
   "host": {
-    "cpuPct": 36.8,
+    "cpuPct": 24.2,
     "memPct": 25.0,
     "diskFreeGb": 569.4,
     "diskUsedPct": 38.5
