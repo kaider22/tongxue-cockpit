@@ -1780,11 +1780,20 @@ function updateOfficeActors(d) {
     let x = sp.x, y = sp.y, stateCls = "state-work", bubbleTxt = (byId[id] || {}).action || "";
     const zzz = el.querySelector(".actor-zzz");
     if (id === "gpu") {
-      if (OFFICE_MODE === "sprint") {
-        x = sp.sprint.x; y = sp.sprint.y; stateCls = "state-sprint"; bubbleTxt = "就位机房 · 备战明日接入！";
+      const gpuStaff = byId["gpu"];
+      if (gpuStaff && gpuStaff.online) {
+        if (OFFICE_MODE === "coffee") {
+          x = sp.x; y = sp.y; stateCls = "state-chill"; bubbleTxt = "算力充沛小憩中 · 后台 24h 推理中 ☕";
+        } else {
+          x = sp.sprint.x; y = sp.sprint.y; stateCls = OFFICE_MODE === "sprint" ? "state-sprint" : "state-work";
+          bubbleTxt = gpuStaff.action || "24h GPU 推理与容灾在线运转";
+        }
+        if (zzz) zzz.style.display = "none";
+      } else if (OFFICE_MODE === "sprint") {
+        x = sp.sprint.x; y = sp.sprint.y; stateCls = "state-sprint"; bubbleTxt = "就位机房 · 备战接入！";
         if (zzz) zzz.style.display = "none";
       } else {
-        stateCls = "state-chill"; bubbleTxt = "沙发蓄力待命 · 明日 GPU 上岗 ☕";
+        stateCls = "state-chill"; bubbleTxt = "沙发蓄力待命 · 等待 GPU 接入 ☕";
         if (zzz) zzz.style.display = "block";
       }
     } else if (OFFICE_MODE === "coffee" && ["indexer", "cohort", "journal", "studio", "chief"].includes(id)) {
@@ -1822,17 +1831,19 @@ function startOfficePatrol() {
 
 function renderOffice(d) {
   const staff = d.digitalStaff || [];
-  const gpuExtra = {
-    id: "gpu", name: "本地 GPU 算力官", code: "TX-09", zone: "咖啡沙发休息区",
-    node: "明日上线 · 8G 独显", online: false, tab: "compute",
-    action: "沙发蓄力待命 · 明日上线本地渲染与隐私推理",
-    metric: "明日上岗", sub: "32G 内存 · 8G 独显 · 加密专线直连",
-    duty: "明日开机接入后承接本地隐私推理、飞书容灾、60fps 视频渲染与院内实景演示。"
+  const hasGpu = staff.some(s => s.id === "gpu");
+  const gpuFallback = {
+    id: "gpu", name: "本地 GPU 算力官", code: "TX-09", zone: "GPU 算力机房",
+    node: "24×7 独立 GPU", online: false, tab: "compute",
+    action: "沙发蓄力待命 · 等待 GPU 节点上线",
+    metric: "待命", sub: "32G 内存 · 8G 独显 · 加密专线直连",
+    duty: "承接 24h 本地隐私推理、飞书容灾、60fps 视频渲染与院内实景演示。"
   };
-  const allStaff = [...staff, gpuExtra];
+  const allStaff = hasGpu ? staff : [...staff, gpuFallback];
   const byId = Object.fromEntries(allStaff.map(s => [s.id, s]));
-  const sel = byId[SELECTED_STAFF] || staff[0] || {};
-  const onlineN = staff.filter(s => s.online).length;
+  const sel = byId[SELECTED_STAFF] || allStaff[0] || {};
+  const onlineN = allStaff.filter(s => s.online).length;
+  const offlineN = allStaff.length - onlineN;
 
   document.getElementById("appRoot").innerHTML = `
     <div class="office-shell">
@@ -1840,7 +1851,7 @@ function renderOffice(d) {
         <div class="office-toolbar">
           <div style="display:flex;align-items:center;gap:10px;">
             <span class="ph-title" style="font-size:15px;">仝学科研 · 3D 实景数字办公室</span>
-            <span class="tag emerald">${onlineN} 在岗 · 1 待命</span>
+            <span class="tag emerald">${onlineN}/${allStaff.length} 在岗${offlineN > 0 ? ` · ${offlineN} 待命` : " · 全员在线"}</span>
           </div>
           <div class="mode-pills">
             <button class="mode-btn ${OFFICE_MODE==='work'?'active':''}" data-mode="work" onclick="setOfficeMode('work')">💼 正常办公</button>
