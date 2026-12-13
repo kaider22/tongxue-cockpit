@@ -313,9 +313,126 @@
   }
   .rad-mini:hover { border-color: var(--border-bright); background: var(--subcard-hover); transform: translateX(-2px); }
   .rm-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--muted); gap: 6px; }
-  .rm-title { font-size: 12px; font-weight: 500; color: var(--text); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .rm-title { font-size: 13px; font-weight: 600; color: var(--text-strong); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 1.35; }
   a.rm-title:hover { color: var(--cyan); text-decoration: underline; }
   .rm-hook { font-size: 11px; color: var(--hook-green); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ===== 全局四色语义分级 + 十分紧急红色闪锁 + 悬停详情浮层 ===== */
+  @keyframes urgentFlash {
+    0%, 100% {
+      border-color: rgba(244, 63, 94, 0.92);
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.45), 0 0 18px rgba(244, 63, 94, 0.34), inset 0 0 14px rgba(244, 63, 94, 0.10);
+      background: rgba(244, 63, 94, 0.16);
+    }
+    50% {
+      border-color: rgba(244, 63, 94, 0.32);
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.10), 0 0 4px rgba(244, 63, 94, 0.08);
+      background: rgba(244, 63, 94, 0.06);
+    }
+  }
+  @keyframes urgentFlashLight {
+    0%, 100% {
+      border-color: rgba(225, 29, 72, 0.92);
+      box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.28), 0 4px 16px rgba(225, 29, 72, 0.22);
+      background: rgba(254, 226, 226, 0.85);
+    }
+    50% {
+      border-color: rgba(225, 29, 72, 0.28);
+      box-shadow: 0 1px 4px rgba(225, 29, 72, 0.08);
+      background: rgba(255, 241, 242, 0.65);
+    }
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.78); }
+  }
+  .sev-urgent {
+    --bar: #f43f5e;
+    border-left: 4px solid #f43f5e !important;
+    animation: urgentFlash 1.35s ease-in-out infinite !important;
+  }
+  html[data-theme="light"] .sev-urgent {
+    animation: urgentFlashLight 1.35s ease-in-out infinite !important;
+  }
+  .sev-warn {
+    --bar: #f59e0b;
+    background: rgba(245, 158, 11, 0.09) !important;
+    border-color: rgba(245, 158, 11, 0.34) !important;
+    border-left: 4px solid #f59e0b !important;
+  }
+  html[data-theme="light"] .sev-warn {
+    background: rgba(254, 243, 199, 0.62) !important;
+    border-color: rgba(217, 119, 6, 0.35) !important;
+  }
+  .sev-info {
+    --bar: #38bdf8;
+    background: rgba(56, 189, 248, 0.08) !important;
+    border-color: rgba(56, 189, 248, 0.26) !important;
+    border-left: 4px solid #38bdf8 !important;
+  }
+  html[data-theme="light"] .sev-info {
+    background: rgba(224, 242, 254, 0.58) !important;
+    border-color: rgba(2, 132, 199, 0.28) !important;
+  }
+  .sev-ok {
+    --bar: #10b981;
+    background: rgba(16, 185, 129, 0.08) !important;
+    border-color: rgba(16, 185, 129, 0.26) !important;
+    border-left: 4px solid #10b981 !important;
+  }
+  html[data-theme="light"] .sev-ok {
+    background: rgba(209, 250, 229, 0.56) !important;
+    border-color: rgba(5, 150, 105, 0.28) !important;
+  }
+  .adv-item::before { display: none; }
+  .urgent-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(244, 63, 94, 0.22); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.65);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  html[data-theme="light"] .urgent-badge {
+    background: #fee2e2; color: #be123c; border-color: #f43f5e;
+  }
+  .urgent-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #f43f5e;
+    box-shadow: 0 0 8px #f43f5e; animation: dotPulse 1s ease-in-out infinite;
+  }
+  .color-legend {
+    display: inline-flex; align-items: center; gap: 9px; font-size: 11px; color: var(--muted); white-space: nowrap;
+  }
+  .cl-i { display: inline-flex; align-items: center; gap: 4px; }
+  .cl-d { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .hover-hint { font-size: 10.5px; color: var(--muted); opacity: 0.85; }
+  [data-htitle] { cursor: pointer; }
+
+  .tx-hover-card {
+    position: fixed; z-index: 9999; pointer-events: none;
+    width: 360px; max-width: calc(100vw - 28px);
+    padding: 13px 15px; border-radius: 13px;
+    background: rgba(11, 18, 32, 0.96);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-top: 3px solid var(--cyan);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    opacity: 0; transform: translateY(6px) scale(0.98);
+    transition: opacity 0.14s ease, transform 0.14s ease;
+  }
+  html[data-theme="light"] .tx-hover-card {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: rgba(15, 23, 42, 0.14);
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18);
+  }
+  .tx-hover-card.show { opacity: 1; transform: translateY(0) scale(1); }
+  .tx-hover-card.sev-rose { border-top-color: #f43f5e; }
+  .tx-hover-card.sev-gold { border-top-color: #f59e0b; }
+  .tx-hover-card.sev-cyan { border-top-color: #38bdf8; }
+  .tx-hover-card.sev-emerald { border-top-color: #10b981; }
+  .thc-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .thc-title { font-size: 13.5px; font-weight: 700; color: var(--text-strong); line-height: 1.38; }
+  .thc-body { font-size: 12.5px; color: var(--text-2); line-height: 1.58; white-space: pre-wrap; word-break: break-word; }
+  .thc-meta { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border-sub); font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
 
   #sparkCanvas { width: 100%; height: 68px; display: block; }
   .miner-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
@@ -860,6 +977,17 @@
   </header>
 
   <div id="appRoot" style="min-height:0;height:100%;overflow:hidden;"></div>
+</div>
+
+<!-- ===== 全局智能悬停详情浮层（鼠标放主题卡上即时展示详情 · 永不被裁切） ===== -->
+<div id="txHoverCard" class="tx-hover-card" aria-hidden="true">
+  <div class="thc-hd">
+    <span id="thcCat" class="tag cyan">详情</span>
+    <span id="thcBadge" style="font-size:11px;color:var(--muted);">悬停查看</span>
+  </div>
+  <div id="thcTitle" class="thc-title"></div>
+  <div id="thcBody" class="thc-body"></div>
+  <div id="thcMeta" class="thc-meta"></div>
 </div>
 
 <!-- ===== 全屏自由拖拽 3D「小仝」AI 实时反馈浮窗（任意页面常驻 · 拖动不挡屏 · 点击展开实时动态流） ===== -->
@@ -1575,12 +1703,22 @@ function renderOverview(d) {
             <span class="ph-link" onclick="switchTab('compute')">架构 →</span>
           </div>
           <div class="pool-stack">
-            ${pools.slice(0, 3).map((p, idx) => `
-              <div class="pool-mini" style="cursor:pointer;" onclick="switchTab('compute')">
-                <div class="pm-hd"><span>${p.name}</span><span class="tag ${idx===2?'gold':'emerald'}">${p.status}</span></div>
-                <div class="pm-val num">${p.metric}</div>
-                <div class="pm-bar"><div class="pm-fill" style="width:${Math.min(100, p.pct || 0)}%;background:${idx===1?'linear-gradient(90deg,#059669,#34d399)':idx===2?'linear-gradient(90deg,#d97706,#f5c451)':'linear-gradient(90deg,#2563eb,#38bdf8)'};"></div></div>
-              </div>`).join("")}
+            ${pools.slice(0, 3).map((p, idx) => {
+              const isOff = /离线|异常|故障|报警/.test(p.status || "");
+              const isWarn = /待命/.test(p.status || "");
+              const sevCls = isOff ? "sev-urgent" : isWarn ? "sev-warn" : (idx === 1 ? "sev-ok" : "sev-info");
+              const tagCls = isOff ? "rose" : isWarn ? "gold" : (idx === 1 ? "emerald" : "cyan");
+              return `
+              <div class="pool-mini ${sevCls}" onclick="switchTab('compute')"
+                   ${hvAttr(p.name, p.status, isOff ? "rose" : isWarn ? "gold" : "emerald", `${p.metric}\n${p.sub || ""}`, "点击进入云地算力架构")}>
+                <div class="pm-hd">
+                  <span style="font-weight:600;">${escH(p.name)}</span>
+                  ${isOff ? `<span class="urgent-badge"><span class="urgent-dot"></span>🔒 ${escH(p.status)}</span>` : `<span class="tag ${tagCls}">${escH(p.status)}</span>`}
+                </div>
+                <div class="pm-val num">${escH(p.metric)}</div>
+                <div class="pm-bar"><div class="pm-fill" style="width:${Math.min(100, p.pct || 0)}%;background:${isOff?'linear-gradient(90deg,#e11d48,#fb7185)':idx===1?'linear-gradient(90deg,#059669,#34d399)':idx===2?'linear-gradient(90deg,#d97706,#f5c451)':'linear-gradient(90deg,#2563eb,#38bdf8)'};"></div></div>
+              </div>`;
+            }).join("")}
           </div>
         </section>
 
@@ -1639,21 +1777,33 @@ function renderOverview(d) {
         <section class="c-mid-row">
           <div class="glass panel stagger" style="--i:4">
             <div class="ph">
-              <span class="ph-title">今日重点</span>
-              <span class="ph-sub">Top 3</span>
+              <span class="ph-title">今日重点 <span class="hover-hint">· 悬停看详情</span></span>
+              <span class="color-legend">
+                <span class="cl-i"><span class="cl-d" style="background:#f43f5e;"></span>急</span>
+                <span class="cl-i"><span class="cl-d" style="background:#f59e0b;"></span>优</span>
+                <span class="cl-i"><span class="cl-d" style="background:#38bdf8;"></span>情</span>
+                <span class="cl-i"><span class="cl-d" style="background:#10b981;"></span>稳</span>
+              </span>
             </div>
             <div class="adv-stack">
               ${topAdvice.map(a => {
-                const isHot = a.level === "立即执行", isMid = a.level === "今日转化";
-                const bar = isHot ? "var(--rose)" : isMid ? "var(--emerald)" : "var(--cyan)";
-                const cls = isHot ? "rose" : isMid ? "emerald" : "cyan";
+                const isUrg = /拍板|立即|紧急|红警|离线|故障/.test(`${a.level}${a.title}`);
+                const isWarn = !isUrg && /转化|待办|高优|重点/.test(`${a.level}${a.area}`);
+                const sevCls = isUrg ? "sev-urgent" : isWarn ? "sev-warn" : "sev-info";
+                const hSev = isUrg ? "rose" : isWarn ? "gold" : "cyan";
                 return `
-                  <div class="adv-item" style="--bar:${bar};">
+                  <div class="adv-item ${sevCls}" onclick="switchTab('plan')"
+                       ${hvAttr(a.title, a.area || a.level, hSev, a.detail || "", `优先级：${a.level} · 点击进计划页`)}>
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                      <span class="adv-t">${a.title}</span>
-                      <span class="tag ${cls}">${a.level}</span>
+                      <span class="adv-t" style="font-size:14.5px;color:var(--text-strong);">${escH(a.title)}</span>
+                      ${isUrg
+                        ? `<span class="urgent-badge"><span class="urgent-dot"></span>🔒 ${escH(a.level)}</span>`
+                        : `<span class="tag ${hSev}">${escH(a.level)}</span>`}
                     </div>
-                    <div class="adv-d">${a.detail}</div>
+                    <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between;">
+                      <span>${escH(a.area || "核心事项")}</span>
+                      <span>悬停查看详情 ▸</span>
+                    </div>
                   </div>`;
               }).join("")}
             </div>
@@ -1684,19 +1834,27 @@ function renderOverview(d) {
 
         <section class="glass panel stagger" style="--i:6">
           <div class="ph">
-            <span class="ph-title">12 通道实时概览</span>
+            <span class="ph-title">12 通道实时概览 <span class="hover-hint">· 悬停看诊断建议</span></span>
             <span class="ph-link" onclick="switchTab('social')">详情 →</span>
           </div>
           <div class="soc-10-grid">
-            ${sm.slice(0, 12).map(s => `
-              <div class="s10" onclick="switchTab('social')" title="${s.diagnosis}">
+            ${sm.slice(0, 12).map(s => {
+              const isAlert = /限流|异常|告警|停/.test(`${s.state}${s.diagnosis}`);
+              const isWarm = !isAlert && (/起步|起量|收官/.test(s.state || "") || String(s.k1) === "0");
+              const isCore = !isAlert && !isWarm && /核心|在线|已满/.test(s.state || "");
+              const sevCls = isAlert ? "sev-urgent" : isWarm ? "sev-warn" : isCore ? "sev-ok" : "sev-info";
+              const dotCol = isAlert ? "#f43f5e" : isWarm ? "#f59e0b" : isCore ? "#10b981" : "#38bdf8";
+              const hSev = isAlert ? "rose" : isWarm ? "gold" : isCore ? "emerald" : "cyan";
+              return `
+              <div class="s10 ${sevCls}" onclick="switchTab('social')"
+                   ${hvAttr(`${s.name} · ${s.k1} ${s.l1}`, `${s.region || "渠道"} · ${s.state}`, hSev, `【实时诊断】${s.diagnosis || "--"}\n\n【下一步动作】${s.advice || "--"}`, s.k2 || "点击看渠道详情")}>
                 <div class="s10-hd">
-                  <span class="s10-name"><span class="s10-dot"></span>${s.name}</span>
-                  <span class="s10-st">${s.state}</span>
+                  <span class="s10-name"><span class="s10-dot" style="background:${dotCol};box-shadow:0 0 6px ${dotCol};"></span>${escH(s.name)}</span>
+                  <span class="s10-st" style="color:${dotCol};font-weight:600;">${isAlert ? "🔒 " : ""}${escH(s.state)}</span>
                 </div>
-                <div class="s10-val num">${s.k1}<small>${s.l1}</small></div>
-                <div class="s10-act">${s.advice}</div>
-              </div>`).join("")}
+                <div class="s10-val num" style="margin-top:4px;">${escH(s.k1)}<small>${escH(s.l1)}</small></div>
+              </div>`;
+            }).join("")}
           </div>
         </section>
       </main>
@@ -1704,44 +1862,45 @@ function renderOverview(d) {
       <aside class="right-col">
         <section class="glass panel stagger" style="--i:2">
           <div class="ph">
-            <span class="ph-title">顶刊精选</span>
+            <span class="ph-title">顶刊精选 <span class="hover-hint">· 悬停看解读</span></span>
             <span class="ph-link" onclick="switchTab('radar')">${(r.topJournals||[]).length} 篇 →</span>
           </div>
           <div class="rad-stack">
             ${topJournals.map(j => `
-              <div class="rad-mini">
-                <div class="rm-top"><span>${j.journal}</span><span>${j.date || (j.published || "").slice(0, 10)}</span></div>
-                <a class="rm-title" href="${j.url}" target="_blank">${j.zhTitle || j.title}</a>
-                <div class="rm-hook">${j.hook || j.track || '前沿医学'}</div>
+              <div class="rad-mini sev-info"
+                   ${hvAttr(j.zhTitle || j.title, `${j.journal || "顶刊"} · 学术情报`, "cyan", `${j.hook || j.track || "前沿临床研究"}${j.title && j.zhTitle ? "\n\n原文：" + j.title : ""}`, `发布日期：${j.date || (j.published || "").slice(0, 10) || "近期"}`)}>
+                <div class="rm-top"><span class="tag cyan" style="padding:1px 6px;font-size:10px;">${escH(j.journal)}</span><span>${escH(j.date || (j.published || "").slice(0, 10))}</span></div>
+                <a class="rm-title" href="${j.url}" target="_blank">${escH(j.zhTitle || j.title)}</a>
               </div>`).join("")}
           </div>
         </section>
 
         <section class="glass panel stagger" style="--i:4">
           <div class="ph">
-            <span class="ph-title">科普标杆</span>
+            <span class="ph-title">科普标杆 <span class="hover-hint">· 悬停看拆解</span></span>
             <span class="ph-link" onclick="switchTab('radar')">更多 →</span>
           </div>
           <div class="rad-stack">
             ${topVirals.map(v => `
-              <div class="rad-mini">
-                <div class="rm-top"><span>${v.p} · ${v.author}</span><span class="tag cyan num">${fmtW(v.metric)}${v.metricLabel}</span></div>
-                ${v.url ? `<a class="rm-title" href="${v.url}" target="_blank">${v.title}</a>` : `<div class="rm-title">${v.title}</div>`}
+              <div class="rad-mini sev-warn"
+                   ${hvAttr(v.title, `${v.p} 爆款标杆 · ${v.author}`, "gold", `核心表现：${fmtW(v.metric)}${v.metricLabel}\n作者：${v.author}\n定位：对标爆款选题与完播钩子，点击标题直达原片。`, "对标学习样本")}>
+                <div class="rm-top"><span class="tag gold" style="padding:1px 6px;font-size:10px;">${escH(v.p)}</span><span class="num" style="color:var(--gold);font-weight:600;">${fmtW(v.metric)}${escH(v.metricLabel)}</span></div>
+                ${v.url ? `<a class="rm-title" href="${v.url}" target="_blank">${escH(v.title)}</a>` : `<div class="rm-title">${escH(v.title)}</div>`}
               </div>`).join("")}
           </div>
         </section>
 
         <section class="glass panel stagger" style="--i:6">
           <div class="ph">
-            <span class="ph-title">专科与国际动态</span>
-            <span class="tag emerald" style="cursor:pointer;" onclick="switchTab('radar')">${(d.leadHunter||{}).totalArchived||0} 项课题 →</span>
+            <span class="ph-title">专科与商机动态 <span class="hover-hint">· 悬停看跟进</span></span>
+            <span class="tag emerald" style="cursor:pointer;" onclick="switchTab('radar')">${(d.leadHunter||{}).totalArchived||0} 项 →</span>
           </div>
           <div class="rad-stack">
             ${buyersOnly.map(o => `
-              <div class="rad-mini">
-                <div class="rm-top"><span>${o.source}</span><span class="tag emerald">动态</span></div>
-                ${o.url ? `<a class="rm-title" href="${o.url}" target="_blank">${o.zhText || o.text || o.title || ""}</a>` : `<div class="rm-title">${o.zhText || o.text || o.title || ""}</div>`}
-                <div class="rm-hook">${o.advice || (o.detail || "").slice(0, 36)}</div>
+              <div class="rad-mini sev-ok"
+                   ${hvAttr(o.zhText || o.text || o.title || "", `${o.source || "国际商机"} · 高意向`, "emerald", `【切入建议】${o.advice || o.detail || "高意向科研/临床协作需求，点击直达原帖或进雷达页跟进。"}`, "商机雷达实时捕捉")}>
+                <div class="rm-top"><span class="tag emerald" style="padding:1px 6px;font-size:10px;">${escH(o.source)}</span><span style="color:var(--emerald);font-weight:600;">商机</span></div>
+                ${o.url ? `<a class="rm-title" href="${o.url}" target="_blank">${escH(o.zhText || o.text || o.title || "")}</a>` : `<div class="rm-title">${escH(o.zhText || o.text || o.title || "")}</div>`}
               </div>`).join("")}
           </div>
         </section>
