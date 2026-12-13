@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 22:04:53",
+  "updatedAt": "2026-12-13 22:15:09",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701197,
@@ -959,11 +959,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 52%",
+      "badge": "轻载在线 · 内存 19%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 17.6% · 磁盘余 576.2G",
+      "spec": "便携决策终端 · CPU 23.0% · 磁盘余 576.6G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 48.0,
+      "pct": 81.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -2879,8 +2879,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T13:56:42.660167+00:00",
-    "checked_at_bjt": "2026-12-13 21:56:42",
+    "checked_at_utc": "2026-12-13T14:11:42.798451+00:00",
+    "checked_at_bjt": "2026-12-13 22:11:42",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -2957,12 +2957,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 840,
+          "mem_used_mb": 831,
           "mem_total_mb": 7880,
-          "disk_free_gb": 18.07,
-          "load_1m": 0.37
+          "disk_free_gb": 18.06,
+          "load_1m": 0.38
         },
-        "cloud_db_rows": 3652485,
+        "cloud_db_rows": 3661258,
         "services_up": 9,
         "services_total": 9
       },
@@ -2970,8 +2970,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 140,
-        "last_seen_bjt": "2026-12-13 21:54:22",
+        "heartbeat_age_sec": 724,
+        "last_seen_bjt": "2026-12-13 21:59:38",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -2993,9 +2993,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 2361,
+        "heartbeat_age_sec": 3261,
         "last_seen_bjt": "2026-12-13 21:17:21",
-        "note": "24h 主机失联 39 分钟"
+        "note": "24h 主机失联 54 分钟"
       }
     },
     "active_alerts": [
@@ -3003,8 +3003,8 @@
         "key": "windows_offline",
         "severity": "CRITICAL",
         "title": "Windows 24h 主机失联",
-        "detail": "已超过 39 分钟未收到心跳，请检查电源或网络",
-        "time_bjt": "12-13 21:56"
+        "detail": "已超过 54 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-13 22:11"
       }
     ],
     "recent_heals": []
@@ -3354,7 +3354,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 18% · 内存 52% · 硬盘余 576 GiB",
+        "spec": "CPU 23% · 内存 19% · 硬盘余 577 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3983,9 +3983,9 @@
     }
   ],
   "host": {
-    "cpuPct": 17.6,
-    "memPct": 52.0,
-    "diskFreeGb": 576.2,
+    "cpuPct": 23.0,
+    "memPct": 19.0,
+    "diskFreeGb": 576.6,
     "diskUsedPct": 37.8
   },
   "jobs": [
