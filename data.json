@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 18:48:18",
+  "updatedAt": "2026-12-13 18:58:23",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701195,
@@ -609,7 +609,7 @@
     "fetchedAt": "2026-12-13 18:39:02"
   },
   "azureCloud": {
-    "updatedAt": "2026-12-13 18:47:29",
+    "updatedAt": "2026-12-13 18:57:32",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -626,14 +626,14 @@
     "servicesTotal": 7,
     "tgbotAlive": true,
     "minerAlive": true,
-    "cloudRows": 3420169,
+    "cloudRows": 3431195,
     "mergedNow": 0,
     "totalMerged": 1241,
     "leadsAdded": 0,
     "disk": "22G  23%",
-    "memUsedMb": 859,
+    "memUsedMb": 830,
     "memTotalMb": 7880,
-    "load1": "0.29"
+    "load1": "0.17"
   },
   "leadHunter": {
     "updatedAt": "2026-12-13 17:30:23",
@@ -906,8 +906,8 @@
       "badge": "在线 · 7/7 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 859/7880MB (10.9%) · 系统负载 0.29 · 云端索引 +3,420,169",
-      "pct": 89.1,
+      "telemetry": "内存占用 830/7880MB (10.5%) · 系统负载 0.17 · 云端索引 +3,431,195",
+      "pct": 89.5,
       "role": "全球门户托管与国际学术监测中心",
       "tasks": [
         "全球 8 语（含中东阿语 RTL）多语言学术门户与医院专病库解决方案页托管",
@@ -937,11 +937,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 21%",
+      "badge": "轻载在线 · 内存 23%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 37.5% · 磁盘余 584.4G",
+      "spec": "便携决策终端 · CPU 19.0% · 磁盘余 584.4G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 79.0,
+      "pct": 77.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "四大业务线统一调度指挥与实时全景数据大屏巡检",
@@ -999,7 +999,7 @@
       "tab": "crm",
       "action": "高速索引 27 国文献 (+70/分)",
       "metric": "470.1 万",
-      "sub": "云端增量 +3,420,169 · 国自然 238,607",
+      "sub": "云端增量 +3,431,195 · 国自然 238,607",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，构建精准医学网络。",
       "anim": "scan"
     },
@@ -2792,8 +2792,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T10:43:26.377842+00:00",
-    "checked_at_bjt": "2026-12-13 18:43:26",
+    "checked_at_utc": "2026-12-13T10:48:26.409604+00:00",
+    "checked_at_bjt": "2026-12-13 18:48:26",
     "overall_health": "ALERT",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -2863,12 +2863,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 837,
+          "mem_used_mb": 848,
           "mem_total_mb": 7880,
-          "disk_free_gb": 21.58,
-          "load_1m": 0.17
+          "disk_free_gb": 21.57,
+          "load_1m": 0.69
         },
-        "cloud_db_rows": 3416239,
+        "cloud_db_rows": 3421525,
         "services_up": 8,
         "services_total": 8
       },
@@ -2876,8 +2876,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 207,
-        "last_seen_bjt": "2026-12-13 18:39:59",
+        "heartbeat_age_sec": 192,
+        "last_seen_bjt": "2026-12-13 18:45:14",
         "workers": {
           "com.tongxue.miner10m": {
             "owner": "TX-02 学者小仝(本地)",
@@ -2904,9 +2904,9 @@
         "name": "Windows 24h 算力主机 (RTX 5060 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 11645,
+        "heartbeat_age_sec": 11945,
         "last_seen_bjt": "2026-12-13 15:29:21",
-        "note": "24h 主机失联 194 分钟"
+        "note": "24h 主机失联 199 分钟"
       }
     },
     "active_alerts": [
@@ -2914,8 +2914,8 @@
         "key": "windows_offline",
         "severity": "CRITICAL",
         "title": "Windows 24h 主机失联",
-        "detail": "已超过 194 分钟未收到心跳，请检查电源或网络",
-        "time_bjt": "12-13 18:43"
+        "detail": "已超过 199 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-13 18:48"
       }
     ],
     "recent_heals": []
@@ -3008,7 +3008,7 @@
         "owner": "TX-02 学者小仝",
         "title": "云地双端医学学者索引 24h 持续增长",
         "detail": "本地主库 + 云端分片冲刺 500 万目标（明日合库迁 Windows）",
-        "metric": "4,701,195 + 3,420,169"
+        "metric": "4,701,195 + 3,431,195"
       },
       {
         "id": "P-09",
@@ -3223,7 +3223,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线",
         "status": "online",
-        "spec": "云端 7/7 服务 · 内存 859/7880MB · 盘余 22G  23%",
+        "spec": "云端 7/7 服务 · 内存 830/7880MB · 盘余 22G  23%",
         "role": "永不关机数据中台 + 零算力总监工 + 8 语官网 + 海外采集",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -3241,7 +3241,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 38% · 内存 21% · 硬盘余 584 GiB",
+        "spec": "CPU 19% · 内存 23% · 硬盘余 584 GiB",
         "role": "总控台 + 浏览器单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3307,7 +3307,7 @@
       {
         "tier": "L3 公海主库",
         "name": "全球医学学者索引库",
-        "used": "4,701,195 + 云端 3,420,169",
+        "used": "4,701,195 + 云端 3,431,195",
         "cap": "明日迁 Windows 破 500 万",
         "pct": 51,
         "role": "10 国语种临床医生与医学生科研索引"
@@ -3815,9 +3815,9 @@
     {
       "name": "海外云节点",
       "status": "7/7正常",
-      "metric": "内存 859MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/助手/文献索引(+3,420,169)",
-      "pct": 89.1
+      "metric": "内存 830MB / 7.8G",
+      "sub": "24×7 托管门户/专病页/助手/文献索引(+3,431,195)",
+      "pct": 89.5
     },
     {
       "name": "本地 GPU 节点",
@@ -3845,7 +3845,7 @@
   "processes": [
     {
       "name": "全球学术文献索引引擎",
-      "role": "云地协同医学文献索引（云端增量 +3,420,169）",
+      "role": "云地协同医学文献索引（云端增量 +3,431,195）",
       "alive": true
     },
     {
@@ -3870,8 +3870,8 @@
     }
   ],
   "host": {
-    "cpuPct": 37.5,
-    "memPct": 21.0,
+    "cpuPct": 19.0,
+    "memPct": 23.0,
     "diskFreeGb": 584.4,
     "diskUsedPct": 36.9
   },
