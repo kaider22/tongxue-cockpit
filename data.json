@@ -1,148 +1,148 @@
 {
-  "updatedAt": "2026-12-13 15:17:31",
+  "updatedAt": "2026-12-13 15:21:13",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
-    "total": 4697493,
-    "doctors": 4012544,
-    "students": 684949,
-    "grassroots": 458558,
-    "nsfc": 238400,
+    "total": 4697793,
+    "doctors": 4012749,
+    "students": 685044,
+    "grassroots": 458574,
+    "nsfc": 238442,
     "sent": 0,
-    "ratePerMin": 205,
-    "etaHours": 431.1,
+    "ratePerMin": 84,
+    "etaHours": 1052.0,
     "byCountry": [
       {
         "key": "cn",
         "name": "中国",
-        "doctors": 931922,
-        "students": 214884,
-        "total": 1146806
+        "doctors": 932012,
+        "students": 214949,
+        "total": 1146961
       },
       {
         "key": "us",
         "name": "美国",
-        "doctors": 669352,
-        "students": 125580,
-        "total": 794932
+        "doctors": 669484,
+        "students": 125632,
+        "total": 795116
       },
       {
         "key": "intl",
         "name": "国际/跨国",
-        "doctors": 413994,
-        "students": 76207,
-        "total": 490201
+        "doctors": 414030,
+        "students": 76212,
+        "total": 490242
       },
       {
         "key": "es",
         "name": "西语区",
-        "doctors": 259498,
+        "doctors": 259508,
         "students": 15572,
-        "total": 275070
+        "total": 275080
       },
       {
         "key": "de",
         "name": "德语区",
-        "doctors": 210981,
-        "students": 13622,
-        "total": 224603
+        "doctors": 211018,
+        "students": 13623,
+        "total": 224641
       },
       {
         "key": "fr",
         "name": "法语区",
-        "doctors": 207835,
+        "doctors": 207842,
         "students": 9177,
-        "total": 217012
+        "total": 217019
       },
       {
         "key": "uk",
         "name": "英国",
-        "doctors": 188972,
-        "students": 14869,
-        "total": 203841
+        "doctors": 188982,
+        "students": 14875,
+        "total": 203857
       },
       {
         "key": "jp",
         "name": "日本",
-        "doctors": 107332,
-        "students": 53796,
-        "total": 161128
+        "doctors": 107334,
+        "students": 53798,
+        "total": 161132
       },
       {
         "key": "it",
         "name": "意大利",
-        "doctors": 152133,
+        "doctors": 152139,
         "students": 8109,
-        "total": 160242
+        "total": 160248
       },
       {
         "key": "in",
         "name": "印度",
-        "doctors": 133986,
-        "students": 21300,
-        "total": 155286
+        "doctors": 134009,
+        "students": 21303,
+        "total": 155312
       },
       {
         "key": "pt",
         "name": "葡语区",
-        "doctors": 131544,
-        "students": 13517,
-        "total": 145061
+        "doctors": 131593,
+        "students": 13518,
+        "total": 145111
       },
       {
         "key": "me",
         "name": "中东阿拉伯",
-        "doctors": 107753,
-        "students": 28045,
-        "total": 135798
+        "doctors": 107767,
+        "students": 28047,
+        "total": 135814
       },
       {
         "key": "ca",
         "name": "加拿大",
-        "doctors": 82767,
-        "students": 7559,
-        "total": 90326
+        "doctors": 82775,
+        "students": 7561,
+        "total": 90336
       },
       {
         "key": "kr",
         "name": "韩国",
-        "doctors": 67966,
-        "students": 17258,
-        "total": 85224
+        "doctors": 67987,
+        "students": 17291,
+        "total": 85278
       },
       {
         "key": "au",
         "name": "澳洲/新西兰",
-        "doctors": 73058,
-        "students": 9270,
-        "total": 82328
+        "doctors": 73066,
+        "students": 9272,
+        "total": 82338
       },
       {
         "key": "tr",
         "name": "土耳其",
-        "doctors": 65040,
-        "students": 12541,
-        "total": 77581
+        "doctors": 65043,
+        "students": 12542,
+        "total": 77585
       },
       {
         "key": "ir",
         "name": "伊朗",
-        "doctors": 46064,
-        "students": 9562,
-        "total": 55626
+        "doctors": 46066,
+        "students": 9564,
+        "total": 55630
       },
       {
         "key": "ru",
         "name": "俄罗斯/独联体",
-        "doctors": 44388,
+        "doctors": 44394,
         "students": 6637,
-        "total": 51025
+        "total": 51031
       },
       {
         "key": "af",
         "name": "非洲",
-        "doctors": 37446,
+        "doctors": 37458,
         "students": 7502,
-        "total": 44948
+        "total": 44960
       },
       {
         "key": "th",
@@ -154,9 +154,9 @@
       {
         "key": "pk",
         "name": "巴基斯坦",
-        "doctors": 16961,
-        "students": 4906,
-        "total": 21867
+        "doctors": 16964,
+        "students": 4907,
+        "total": 21871
       },
       {
         "key": "sg",
@@ -168,16 +168,16 @@
       {
         "key": "my",
         "name": "马来西亚",
-        "doctors": 14551,
+        "doctors": 14552,
         "students": 2512,
-        "total": 17063
+        "total": 17064
       },
       {
         "key": "id",
         "name": "印尼",
-        "doctors": 5207,
-        "students": 3769,
-        "total": 8976
+        "doctors": 5208,
+        "students": 3770,
+        "total": 8978
       },
       {
         "key": "vn",
@@ -937,11 +937,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 59%",
+      "badge": "轻载在线 · 内存 58%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 43.4% · 磁盘余 564.8G",
+      "spec": "便携决策终端 · CPU 43.3% · 磁盘余 564.8G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 41.0,
+      "pct": 42.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "四大业务线统一调度指挥与实时全景数据大屏巡检",
@@ -997,9 +997,9 @@
       "node": "海外云 + 本地",
       "online": true,
       "tab": "crm",
-      "action": "高速索引 27 国文献 (+205/分)",
-      "metric": "469.7 万",
-      "sub": "云端增量 +2,997,826 · 国自然 238,400",
+      "action": "高速索引 27 国文献 (+84/分)",
+      "metric": "469.8 万",
+      "sub": "云端增量 +2,997,826 · 国自然 238,442",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，构建精准医学网络。",
       "anim": "scan"
     },
@@ -3033,7 +3033,7 @@
         "owner": "TX-02 学者小仝",
         "title": "云地双端医学学者索引 24h 持续增长",
         "detail": "本地主库 + 云端分片冲刺 500 万目标（明日合库迁 Windows）",
-        "metric": "4,697,493 + 2,997,826"
+        "metric": "4,697,793 + 2,997,826"
       },
       {
         "id": "P-09",
@@ -3259,7 +3259,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 43% · 内存 59% · 硬盘余 565 GiB",
+        "spec": "CPU 43% · 内存 58% · 硬盘余 565 GiB",
         "role": "总控台 + 浏览器单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3325,7 +3325,7 @@
       {
         "tier": "L3 公海主库",
         "name": "全球医学学者索引库",
-        "used": "4,697,493 + 云端 2,997,826",
+        "used": "4,697,793 + 云端 2,997,826",
         "cap": "明日迁 Windows 破 500 万",
         "pct": 51,
         "role": "10 国语种临床医生与医学生科研索引"
@@ -3888,8 +3888,8 @@
     }
   ],
   "host": {
-    "cpuPct": 43.4,
-    "memPct": 59.0,
+    "cpuPct": 43.3,
+    "memPct": 58.0,
     "diskFreeGb": 564.8,
     "diskUsedPct": 39.0
   },
