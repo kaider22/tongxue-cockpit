@@ -2689,29 +2689,32 @@ function renderSubView(d) {
               </div>
               <span class="ph-sub">单源直驱 · ${hl.updatedAt ? esc(hl.updatedAt.slice(5,16)) : '实时'}</span>
             </div>
-            <div class="grid-2" style="grid-template-columns:1fr 1.35fr;align-items:start;">
-              <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="grid-2" style="grid-template-columns:minmax(270px,0.9fr) minmax(0,1.65fr);align-items:start;">
+              <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
                 <div style="font-size:12px;font-weight:600;color:var(--text-strong);">待老板拍板池（WAIT_BOSS · 未放行不抢跑）</div>
                 ${wb.length ? wb.map(x => `
-                  <div style="padding:10px 12px;border-radius:9px;background:rgba(244,63,94,0.07);border:1px solid rgba(244,63,94,0.28);display:flex;flex-direction:column;gap:4px;">
+                  <div class="sev-urgent" style="padding:10px 12px;border-radius:9px;display:flex;flex-direction:column;gap:4px;"
+                       ${hvAttr(`${x.task_id} · ${x.seat}`, "十分紧急 · 待老板拍板", "rose", `${x.summary}\n\n【拍板选项】${x.options || '批准 / 修改'}`, `投递时间：${x.time || ''}`)}>
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                      <strong style="font-size:13px;color:var(--text-strong);">${esc(x.task_id)} · ${esc(x.seat)}</strong>
-                      <span class="tag rose">WAIT_BOSS</span>
+                      <strong style="font-size:13.5px;color:var(--text-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(x.task_id)} · ${esc(x.seat)}</strong>
+                      <span class="urgent-badge"><span class="urgent-dot"></span>🔒 待拍板</span>
                     </div>
-                    <div style="font-size:12.5px;color:var(--text);line-height:1.45;">${esc(x.summary)}</div>
-                    <div style="font-size:11px;color:var(--muted);">拍板选项：${esc(x.options || '批准 / 修改')} · ${esc(x.time || '')}</div>
+                    <div style="font-size:12px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(x.summary)}</div>
                   </div>`).join("") : `
-                  <div style="padding:14px 12px;border-radius:9px;background:var(--subcard);border:1px solid var(--border-sub);font-size:12.5px;color:var(--emerald);">
-                    ✓ 当前无阻塞拍板项 — 全员按 STO 单线程自治协议静默推进，数据实时同步本屏。
+                  <div class="sev-ok" style="padding:12px 14px;border-radius:9px;font-size:12.5px;color:var(--emerald);font-weight:500;">
+                    ✓ 当前 0 紧急阻塞 — 全员静默推进，悬停任意条目可查看详情。
                   </div>`}
                 ${lks.length ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">活跃写锁：${lks.map(l => `<code>${esc(l.resource)}</code>(${esc(l.holder)})`).join(" · ")}</div>` : ""}
               </div>
-              <div style="display:flex;flex-direction:column;gap:6px;">
-                <div style="font-size:12px;font-weight:600;color:var(--text-strong);">全员原子交卷流水（hub.py 零杂音自动汇总 · 共 ${hl.activeItems || rec.length} 条）</div>
+              <div style="display:flex;flex-direction:column;gap:6px;min-width:0;overflow:hidden;">
+                <div style="font-size:12px;font-weight:600;color:var(--text-strong);">全员原子交卷流水 <span class="hover-hint">· 悬停看完整交付 · 共 ${hl.activeItems || rec.length} 条</span></div>
                 ${rec.length ? rec.slice(0, 6).map(r => {
-                  const stCls = r.status === 'WAIT_BOSS' ? 'rose' : r.status === 'BLOCKED' ? 'gold' : 'emerald';
+                  const isW = r.status === 'WAIT_BOSS', isB = r.status === 'BLOCKED';
+                  const sevC = isW ? 'sev-urgent' : isB ? 'sev-warn' : 'sev-ok';
+                  const stCls = isW ? 'rose' : isB ? 'gold' : 'emerald';
                   return `
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;background:var(--subcard);border:1px solid var(--border-sub);font-size:12px;">
+                    <div class="${sevC}" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;font-size:12px;"
+                         ${hvAttr(`${r.task_id} (${r.seat})`, r.status, stCls, r.summary, `台账 ${r.ledger || '-'} · ${r.time || ''}`)}>
                       <div style="min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                         <span class="tag cyan" style="margin-right:6px;">${esc(r.seat)}</span>
                         <strong style="color:var(--text-strong);margin-right:6px;">${esc(r.task_id)}</strong>
@@ -2719,7 +2722,7 @@ function renderSubView(d) {
                       </div>
                       <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
                         <span style="font-size:11px;color:var(--muted);" class="num">${esc(r.time || '')}</span>
-                        <span class="tag ${stCls}">${esc(r.status)}</span>
+                        ${isW ? `<span class="urgent-badge"><span class="urgent-dot"></span>🔒 拍板</span>` : `<span class="tag ${stCls}">${esc(r.status)}</span>`}
                       </div>
                     </div>`;
                 }).join("") : `<div style="padding:12px;border-radius:8px;background:var(--subcard);font-size:12px;color:var(--muted);">等待各专席通过 hub.py done 投递最新交付...</div>`}
@@ -2736,41 +2739,38 @@ function renderSubView(d) {
 
           <div class="grid-2" style="grid-template-columns:1.35fr 0.95fr;align-items:start;">
             <div class="glass panel stagger" style="--i:1">
-              <div class="ph"><span class="ph-title">战略计划与交付追踪（${filtered.length} 项）</span><span class="tag cyan">实时同步中台</span></div>
-              <div style="display:flex;flex-direction:column;gap:9px;margin-top:6px;">
+              <div class="ph"><span class="ph-title">战略计划与交付追踪（${filtered.length} 项）<span class="hover-hint">· 悬停看完整详情</span></span><span class="tag cyan">按色分级</span></div>
+              <div style="display:flex;flex-direction:column;gap:7px;margin-top:6px;">
                 ${filtered.map(it => {
                   const m = catMeta[it.cat] || { lbl: it.cat, cls: "cyan" };
+                  const sevC = it.cat === "deadline" ? "sev-urgent" : it.cat === "planned" ? "sev-warn" : it.cat === "completed" ? "sev-ok" : "sev-info";
                   return `
-                    <div style="padding:11px 14px;border-radius:10px;background:var(--subcard);border:1px solid var(--border-sub);display:flex;flex-direction:column;gap:5px;">
-                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                          <span class="tag ${m.cls}">${m.lbl}</span>
-                          <span style="font-size:11.5px;color:var(--muted);" class="num">${it.date}</span>
-                          <strong style="font-size:14px;color:var(--text-strong);">${it.title}</strong>
-                        </div>
-                        <span class="tag" style="background:rgba(56,189,248,0.1);color:var(--cyan);">${it.metric||it.area}</span>
+                    <div class="${sevC}" style="padding:9px 12px;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:10px;"
+                         ${hvAttr(it.title, `${m.lbl} · ${it.area}`, m.cls, it.detail, `归口：${it.owner} · 时间：${it.date}`)}>
+                      <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+                        ${it.cat === "deadline" ? `<span class="urgent-badge"><span class="urgent-dot"></span>🔒 ${m.lbl}</span>` : `<span class="tag ${m.cls}">${m.lbl}</span>`}
+                        <strong style="font-size:13.5px;color:var(--text-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escH(it.title)}</strong>
                       </div>
-                      <div style="font-size:12.5px;color:var(--text-2);line-height:1.5;">${it.detail}</div>
-                      <div style="font-size:11px;color:var(--muted);">归口：${it.owner} · 模块：${it.area}</div>
+                      <span class="tag ${m.cls}" style="flex-shrink:0;">${escH(it.metric||it.date)}</span>
                     </div>`;
                 }).join("")}
               </div>
             </div>
 
             <div class="glass panel stagger" style="--i:2">
-              <div class="ph"><span class="ph-title">内容工单流水线（最新置顶）</span><span class="tag emerald">${jobs.length} 单</span></div>
-              <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+              <div class="ph"><span class="ph-title">内容工单流水线 <span class="hover-hint">· 悬停看成片说明</span></span><span class="tag emerald">${jobs.length} 单</span></div>
+              <div style="display:flex;flex-direction:column;gap:7px;margin-top:6px;">
                 ${[...jobs].reverse().map(j => {
                   const st = j.status || "";
                   const isStop = /叫停|放弃|作废|打回|冻结/.test(st);
                   const isOk = !isStop && /公开|完成|草稿/.test(st);
+                  const sevC = isStop ? "sev-warn" : isOk ? "sev-ok" : "sev-info";
+                  const hSev = isStop ? "rose" : isOk ? "emerald" : "gold";
                   return `
-                    <div style="padding:10px 12px;border-radius:9px;background:var(--subcard);border:1px solid var(--border-sub);">
-                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-                        <strong style="font-size:13px;color:var(--text-strong);">${j.id||""} · ${j.platform||j.channel||""}</strong>
-                        <span class="tag ${isStop?'rose':isOk?'emerald':'gold'}">${st||"推进中"}</span>
-                      </div>
-                      <div style="font-size:12px;color:var(--text-2);line-height:1.45;">${j.title||j.desc||""}</div>
+                    <div class="${sevC}" style="padding:8px 12px;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;"
+                         ${hvAttr(`${j.id||""} · ${j.platform||j.channel||""}`, st || "推进中", hSev, j.title||j.desc||"暂无详情", "内容工单流水")}>
+                      <strong style="font-size:13px;color:var(--text-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escH(j.id||"")} · ${escH(j.platform||j.channel||"")}</strong>
+                      <span class="tag ${hSev}" style="flex-shrink:0;max-width:165px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escH(st||"推进中")}</span>
                     </div>`;
                 }).join("")}
               </div>
@@ -2889,6 +2889,63 @@ function renderSubView(d) {
   }
   BUILT_TAB = TAB;
 }
+
+function escH(s) {
+  return String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+function hvAttr(title, cat, sev, body, meta) {
+  return `data-htitle="${escH(title)}" data-hcat="${escH(cat)}" data-hsev="${escH(sev || 'cyan')}" data-hbody="${escH(body)}" data-hmeta="${escH(meta || '')}"`;
+}
+
+// 全局智能悬停浮层控制器（零内存泄漏 · 自动防屏幕四边越界）
+(function initHoverCard() {
+  const card = document.getElementById("txHoverCard");
+  if (!card) return;
+  const elCat = document.getElementById("thcCat");
+  const elBadge = document.getElementById("thcBadge");
+  const elTitle = document.getElementById("thcTitle");
+  const elBody = document.getElementById("thcBody");
+  const elMeta = document.getElementById("thcMeta");
+  let activeEl = null;
+
+  function place(x, y) {
+    const pad = 16, cw = card.offsetWidth || 360, ch = card.offsetHeight || 160;
+    let left = x + 18, top = y + 16;
+    if (left + cw > window.innerWidth - pad) left = Math.max(pad, x - cw - 18);
+    if (top + ch > window.innerHeight - pad) top = Math.max(pad, y - ch - 16);
+    card.style.left = left + "px";
+    card.style.top = top + "px";
+  }
+
+  document.addEventListener("mousemove", e => {
+    const target = e.target && e.target.closest ? e.target.closest("[data-htitle]") : null;
+    if (!target) {
+      if (activeEl) {
+        activeEl = null;
+        card.classList.remove("show");
+      }
+      return;
+    }
+    if (target !== activeEl) {
+      activeEl = target;
+      const sev = target.dataset.hsev || "cyan";
+      card.className = "tx-hover-card show sev-" + sev;
+      elCat.className = "tag " + sev;
+      elCat.textContent = target.dataset.hcat || "详情";
+      elBadge.textContent = sev === "rose" ? "🔒 十分紧急" : sev === "gold" ? "高优关注" : sev === "emerald" ? "运行健康" : "实时情报";
+      elTitle.textContent = target.dataset.htitle || "";
+      elBody.textContent = target.dataset.hbody || "";
+      elMeta.textContent = target.dataset.hmeta || "";
+      elMeta.style.display = target.dataset.hmeta ? "flex" : "none";
+    }
+    place(e.clientX, e.clientY);
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", () => {
+    activeEl = null;
+    card.classList.remove("show");
+  });
+})();
 
 function render() {
   if (!DATA) return;
