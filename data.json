@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 00:19:16",
+  "updatedAt": "2026-12-14 00:22:44",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701686,
@@ -205,7 +205,7 @@
     "validMedical": 5270284,
     "fresh2025Plus": 2522329,
     "nonMedExcluded": 944277,
-    "rawCombined": 8423891,
+    "rawCombined": 8429598,
     "winRows": 0,
     "dedupPct": 25.9
   },
@@ -635,7 +635,7 @@
       "searchBotHits": 156,
       "aiBotHits": 73,
       "otherBotHits": 22,
-      "externalHumanHits": 3303,
+      "externalHumanHits": 3304,
       "activeEngines": 5,
       "totalEngines": 6,
       "sitemapUrls": 45,
@@ -812,7 +812,7 @@
         "status": 200
       }
     ],
-    "updatedAt": "2026-12-14 00:16:54",
+    "updatedAt": "2026-12-14 00:22:38",
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
@@ -928,7 +928,7 @@
     }
   },
   "azureCloud": {
-    "updatedAt": "2026-12-14 00:10:49",
+    "updatedAt": "2026-12-14 00:21:55",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -950,14 +950,14 @@
     "servicesTotal": 12,
     "tgbotAlive": true,
     "minerAlive": true,
-    "cloudRows": 3722205,
+    "cloudRows": 3727912,
     "mergedNow": 0,
     "totalMerged": 1732,
     "leadsAdded": 0,
     "disk": "22G  24%",
-    "memUsedMb": 846,
+    "memUsedMb": 862,
     "memTotalMb": 7880,
-    "load1": "0.30"
+    "load1": "0.47"
   },
   "leadHunter": {
     "updatedAt": "2026-12-13 23:50:53",
@@ -1230,8 +1230,8 @@
       "badge": "在线 · 12/12 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 846/7880MB (10.7%) · 系统负载 0.30 · 云端索引 +3,722,205",
-      "pct": 89.3,
+      "telemetry": "内存占用 862/7880MB (10.9%) · 系统负载 0.47 · 云端索引 +3,727,912",
+      "pct": 89.1,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
         "全球 8 语（含中东阿语 RTL）多语言学术门户、5 大免费科研工具与医院专病库专题页托管",
@@ -1261,11 +1261,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 22%",
+      "badge": "轻载在线 · 内存 24%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 23.9% · 磁盘余 569.4G",
+      "spec": "便携决策终端 · CPU 23.5% · 磁盘余 569.3G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 78.0,
+      "pct": 76.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1333,7 +1333,7 @@
       "tab": "crm",
       "action": "去重净学者 624.3 万（双端持续扩容）",
       "metric": "624.3 万净库",
-      "sub": "原池 842.4 万去重 · 纯医学 `>=2024` 增量",
+      "sub": "原池 843.0 万去重 · 纯医学 `>=2024` 增量",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，向千万级医学学者库冲刺。",
       "anim": "scan"
     },
@@ -2743,7 +2743,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-13 23:49:09",
+    "updatedAt": "2026-12-14 00:20:20",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -3195,8 +3195,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T16:09:38.597640+00:00",
-    "checked_at_bjt": "2026-12-14 00:09:38",
+    "checked_at_utc": "2026-12-13T16:14:38.635611+00:00",
+    "checked_at_bjt": "2026-12-14 00:14:38",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3280,12 +3280,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 848,
+          "mem_used_mb": 851,
           "mem_total_mb": 7880,
           "disk_free_gb": 21.36,
-          "load_1m": 0.33
+          "load_1m": 0.29
         },
-        "cloud_db_rows": 3721697,
+        "cloud_db_rows": 3724641,
         "services_up": 10,
         "services_total": 10
       },
@@ -3293,8 +3293,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 42,
-        "last_seen_bjt": "2026-12-14 00:08:56",
+        "heartbeat_age_sec": 35,
+        "last_seen_bjt": "2026-12-14 00:14:03",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3316,9 +3316,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 10337,
+        "heartbeat_age_sec": 10637,
         "last_seen_bjt": "2026-12-13 21:17:21",
-        "note": "24h 主机失联 172 分钟"
+        "note": "24h 主机失联 177 分钟"
       }
     },
     "active_alerts": [
@@ -3326,8 +3326,8 @@
         "key": "windows_offline",
         "severity": "CRITICAL",
         "title": "Windows 24h 主机失联",
-        "detail": "已超过 172 分钟未收到心跳，请检查电源或网络",
-        "time_bjt": "12-14 00:09"
+        "detail": "已超过 177 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-14 00:14"
       }
     ],
     "recent_heals": []
@@ -3438,8 +3438,8 @@
         "cat": "active",
         "area": "学者索引",
         "owner": "TX-02 / TX-11",
-        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 842.4 万）",
-        "detail": "Mac 主库 4,701,686 + Azure 云端 3,722,205，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
+        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 843.0 万）",
+        "detail": "Mac 主库 4,701,686 + Azure 云端 3,727,912，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
         "metric": "净库 624.3 万"
       },
       {
@@ -3659,7 +3659,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线 · 12/12",
         "status": "online",
-        "spec": "云端 12/12 服务 · 内存 846/7880MB · 盘余 22G  24%",
+        "spec": "云端 12/12 服务 · 内存 862/7880MB · 盘余 22G  24%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -3677,7 +3677,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 24% · 内存 22% · 硬盘余 569 GiB",
+        "spec": "CPU 24% · 内存 24% · 硬盘余 569 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3744,7 +3744,7 @@
         "tier": "L3 公海主库",
         "name": "全球医学学者去重净库",
         "used": "净库 624.3 万",
-        "cap": "原双池 842.4 万 · 冲刺千万",
+        "cap": "原双池 843.0 万 · 冲刺千万",
         "pct": 62,
         "role": "27 国临床医生与医学生科研索引（去重后真实净容量 · 纯医学 >=2024 增量）"
       },
@@ -3819,10 +3819,10 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 00:19:16",
+    "updatedAt": "2026-12-14 00:22:44",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
-    "activeItems": 10,
+    "activeItems": 11,
     "waitBossCount": 0,
     "blockedCount": 0,
     "rejectedCount": 0,
@@ -3830,6 +3830,14 @@
     "activeLocks": [],
     "waitBossItems": [],
     "recentItems": [
+      {
+        "time": "12-14 00:20",
+        "seat": "GLOBAL-OPS",
+        "task_id": "SEO-GEO-COCKPIT",
+        "summary": "标准化交付已完成自动 QA 归档",
+        "ledger": "-",
+        "status": "QA_PASS"
+      },
       {
         "time": "12-14 00:18",
         "seat": "ASSET",
@@ -3866,14 +3874,6 @@
         "time": "12-14 00:08",
         "seat": "TX-RD",
         "task_id": "RD-ASSETS-18",
-        "summary": "标准化交付已完成自动 QA 归档",
-        "ledger": "-",
-        "status": "QA_PASS"
-      },
-      {
-        "time": "12-14 00:08",
-        "seat": "TX-12",
-        "task_id": "BIZ-001~003",
         "summary": "标准化交付已完成自动 QA 归档",
         "ledger": "-",
         "status": "QA_PASS"
@@ -4301,9 +4301,9 @@
     {
       "name": "海外云节点",
       "status": "12/12正常",
-      "metric": "内存 846MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,722,205)",
-      "pct": 89.3
+      "metric": "内存 862MB / 7.8G",
+      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,727,912)",
+      "pct": 89.1
     },
     {
       "name": "本地 GPU 节点",
@@ -4331,7 +4331,7 @@
   "processes": [
     {
       "name": "全球学术文献索引引擎",
-      "role": "云地协同医学文献索引（云端增量 +3,722,205）",
+      "role": "云地协同医学文献索引（云端增量 +3,727,912）",
       "alive": true
     },
     {
@@ -4356,9 +4356,9 @@
     }
   ],
   "host": {
-    "cpuPct": 23.9,
-    "memPct": 22.0,
-    "diskFreeGb": 569.4,
+    "cpuPct": 23.5,
+    "memPct": 24.0,
+    "diskFreeGb": 569.3,
     "diskUsedPct": 38.5
   },
   "jobs": [
