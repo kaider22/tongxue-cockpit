@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 21:42:48",
+  "updatedAt": "2026-12-13 21:45:57",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701197,
@@ -620,7 +620,7 @@
     "fetchedAt": "2026-12-13 20:45:21"
   },
   "azureCloud": {
-    "updatedAt": "2026-12-13 20:45:59",
+    "updatedAt": "2026-12-13 21:44:12",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -639,22 +639,22 @@
     "servicesTotal": 9,
     "tgbotAlive": true,
     "minerAlive": true,
-    "cloudRows": 3582433,
-    "mergedNow": 2,
+    "cloudRows": 3638893,
+    "mergedNow": 0,
     "totalMerged": 1243,
     "leadsAdded": 0,
-    "disk": "22G  24%",
-    "memUsedMb": 870,
+    "disk": "21G  26%",
+    "memUsedMb": 880,
     "memTotalMb": 7880,
-    "load1": "0.32"
+    "load1": "0.28"
   },
   "leadHunter": {
-    "updatedAt": "2026-12-13 19:30:48",
+    "updatedAt": "2026-12-13 21:31:13",
     "totalArchived": 60,
     "withEmail": 60,
     "chinaHospitals": 25,
     "middleEastHospitals": 29,
-    "lastRunFetched": 57,
+    "lastRunFetched": 60,
     "lastRunFresh": 0,
     "lastRunCrmQueued": 0,
     "topLeads": [
@@ -919,8 +919,8 @@
       "badge": "在线 · 9/9 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 870/7880MB (11.0%) · 系统负载 0.32 · 云端索引 +3,582,433",
-      "pct": 89.0,
+      "telemetry": "内存占用 880/7880MB (11.2%) · 系统负载 0.28 · 云端索引 +3,638,893",
+      "pct": 88.8,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
         "全球 8 语（含中东阿语 RTL）多语言学术门户、5 大免费科研工具与医院专病库专题页托管",
@@ -933,11 +933,11 @@
     {
       "id": "windows",
       "name": "② 本地 GPU 算力与渲染节点（24×7）",
-      "badge": "24×7 在线 · 40°C",
-      "status": "online",
+      "badge": "暂离线 · 上次 21:17",
+      "status": "warn",
       "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
-      "telemetry": "显存 1600/8151MB · 内存 40.3% · 本地模型 在线(0模型) · 心跳正常",
-      "pct": 60,
+      "telemetry": "24h 主机失联 22 分钟 · 已清出 +79.9G 并装妥推理框架，待复网改 SYSTEM 代理",
+      "pct": 62,
       "role": "本地隐私推理 · 819 万主库容灾 · 硬件视频渲染",
       "tasks": [
         "已完成深度体检瘦身（+79.9G 可用）+ 禁休眠/禁自动重启 + 加密反向穿透接入",
@@ -945,16 +945,16 @@
         "复网后承接 819 万双库合并去重与 30TB 云盘每日全量容灾热备",
         "硬件加速 1080p/60fps 医学 3D 科普视频渲染 + 医院专病库离线实景演示环境"
       ],
-      "note": "已通过加密反向隧道与日本云端互联，外出移动办公亦可一键安全调用"
+      "note": "已接入加密专线；今日 15:29 后暂离线，复网后升级为 SYSTEM 无界面常驻代理防断连"
     },
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 18%",
+      "badge": "轻载在线 · 内存 59%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 20.1% · 磁盘余 583.2G",
+      "spec": "便携决策终端 · CPU 44.4% · 磁盘余 572.7G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 82.0,
+      "pct": 41.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1021,8 +1021,8 @@
       "online": true,
       "tab": "crm",
       "action": "双库并行收录 27 国学者 (+1/分)",
-      "metric": "828.4 万",
-      "sub": "本地 470.1 万 + 云端 358.2 万",
+      "metric": "834.0 万",
+      "sub": "本地 470.1 万 + 云端 363.9 万",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，向千万级医学学者库冲刺。",
       "anim": "scan"
     },
@@ -1115,11 +1115,11 @@
       "name": "本地 GPU 算力官",
       "code": "TX-09",
       "zone": "GPU 算力机房",
-      "node": "Windows 24×7",
-      "online": true,
+      "node": "Windows 暂离线",
+      "online": false,
       "tab": "compute",
-      "action": "24h 独显在线 (40°C) · 本地模型就绪",
-      "metric": "40°C 在岗",
+      "action": "今日 15:29 后暂离线 · 已瘦身 +79.9G 待复网",
+      "metric": "暂离线",
       "sub": "8G 独显 · 31.8G 内存 · 三盘余 385.8G",
       "duty": "承接 24h 本地隐私推理、819 万主库合库容灾、硬件视频渲染与院内专病库离线演示。",
       "anim": "render"
@@ -2843,9 +2843,9 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T12:59:19.361792+00:00",
-    "checked_at_bjt": "2026-12-13 20:59:19",
-    "overall_health": "HEALTHY",
+    "checked_at_utc": "2026-12-13T13:39:25.721843+00:00",
+    "checked_at_bjt": "2026-12-13 21:39:25",
+    "overall_health": "ALERT",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
     "check_interval_sec": 300,
@@ -2914,99 +2914,42 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 861,
+          "mem_used_mb": 845,
           "mem_total_mb": 7880,
-          "disk_free_gb": 21.46,
-          "load_1m": 0.4
+          "disk_free_gb": 21.43,
+          "load_1m": 0.36
         },
-        "cloud_db_rows": 3592098,
+        "cloud_db_rows": 3633191,
         "services_up": 8,
         "services_total": 8
       },
       "mac": {
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
-        "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 207,
-        "last_seen_bjt": "2026-12-13 20:55:52",
-        "workers": {
-          "com.tongxue.miner10m": {
-            "owner": "TX-02 学者小仝(本地)",
-            "running": true,
-            "healed_now": false
-          },
-          "com.tongxue.cockpit-http": {
-            "owner": "TX-01 大屏服务",
-            "running": true,
-            "healed_now": false
-          },
-          "com.tongxue.cockpit-sync": {
-            "owner": "TX-01 中台同步",
-            "running": true,
-            "healed_now": false
-          }
-        },
-        "local_db_rows": 4701197,
-        "email_sent_today": 95,
-        "gmail_direct_ok": false,
-        "recent_heals": []
+        "status": "OFFLINE_EXPECTED",
+        "heartbeat_age_sec": 2294,
+        "last_seen_bjt": "2026-12-13 21:01:11",
+        "note": "设备休眠或外出离线已 38 分钟（正常挂起，不报警）",
+        "email_sent_today": 95
       },
       "windows": {
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
-        "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 0,
-        "last_seen_bjt": "2026-12-13 21:02:19",
-        "gpu": {
-          "name": "NVIDIA GeForce 独立 GPU",
-          "vram_used_mb": 1600,
-          "vram_total_mb": 8151,
-          "util_pct": 0,
-          "temp_c": 40
-        },
-        "ram": {
-          "used_gb": 12.8,
-          "total_gb": 31.8,
-          "pct": 40.3
-        },
-        "disks": {
-          "C:": {
-            "free_gb": 91.3,
-            "total_gb": 299.3
-          },
-          "D:": {
-            "free_gb": 172.8,
-            "total_gb": 315.8
-          },
-          "E:": {
-            "free_gb": 113.5,
-            "total_gb": 315.8
-          }
-        },
-        "win_db_rows": 0,
-        "ollama": {
-          "running": true,
-          "models": [],
-          "count": 0
-        },
-        "workers": {
-          "ollama_gpu": {
-            "owner": "TX-09 算力小仝(GPU大模型)",
-            "running": true,
-            "models": 0
-          },
-          "sshd": {
-            "owner": "远程运维通道",
-            "running": true
-          },
-          "reverse_tunnel": {
-            "owner": "Azure 加密穿透",
-            "running": true
-          }
-        }
+        "status": "STALLED_ALERT",
+        "heartbeat_age_sec": 1324,
+        "last_seen_bjt": "2026-12-13 21:17:21",
+        "note": "24h 主机失联 22 分钟"
       }
     },
-    "active_alerts": [],
+    "active_alerts": [
+      {
+        "key": "windows_offline",
+        "severity": "CRITICAL",
+        "title": "Windows 24h 主机失联",
+        "detail": "已超过 22 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-13 21:39"
+      }
+    ],
     "recent_heals": []
   },
   "planDeliverables": {
@@ -3116,8 +3059,8 @@
         "area": "学者索引",
         "owner": "TX-02 / TX-11",
         "title": "云地双端 27 国医学学者库 24h 并行扩容（双库合计已破 819 万）",
-        "detail": "本地主库 4,701,197 + 云端分片 3,582,433，由 TX-11 数据总管筹备合库去重迁入 Windows",
-        "metric": "双库 828.4 万"
+        "detail": "本地主库 4,701,197 + 云端分片 3,638,893，由 TX-11 数据总管筹备合库去重迁入 Windows",
+        "metric": "双库 834.0 万"
       },
       {
         "id": "P-07",
@@ -3320,7 +3263,7 @@
   },
   "productionAssets": {
     "summary": {
-      "nodesOnline": 3,
+      "nodesOnline": 2,
       "nodesTotal": 3,
       "flowCreditsAvail": 33229,
       "flowMonthlyPool": 51000,
@@ -3328,7 +3271,7 @@
       "gdriveTotalGb": 30720,
       "portalChannels": 4,
       "staffTotal": 11,
-      "watchdogHealth": "HEALTHY"
+      "watchdogHealth": "ALERT"
     },
     "hosts": [
       {
@@ -3336,15 +3279,15 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线 · 9/9",
         "status": "online",
-        "spec": "云端 9/9 服务 · 内存 870/7880MB · 盘余 22G  24%",
+        "spec": "云端 9/9 服务 · 内存 880/7880MB · 盘余 21G  26%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
       {
         "id": "NODE-02",
         "name": "24h Windows 算力主机",
-        "badge": "24×7 在线",
-        "status": "online",
+        "badge": "暂离线 21:17",
+        "status": "warn",
         "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
         "role": "819 万主库合库 + 24h 本地推理 + 硬件渲染 + 30TB 归档",
         "rule": "已纳入 24h 失联红警与 30s 僵尸连接自愈；复网切 SYSTEM 代理"
@@ -3354,7 +3297,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 20% · 内存 18% · 硬盘余 583 GiB",
+        "spec": "CPU 44% · 内存 59% · 硬盘余 573 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3420,8 +3363,8 @@
       {
         "tier": "L3 公海主库",
         "name": "全球医学学者索引双库",
-        "used": "合计 828.4 万",
-        "cap": "本地 470.1 万 + 云端 358.2 万 · 冲刺千万",
+        "used": "合计 834.0 万",
+        "cap": "本地 470.1 万 + 云端 363.9 万 · 冲刺千万",
         "pct": 83,
         "role": "27 国临床医生与医学生科研索引（待 Windows 复网合库去重）"
       },
@@ -3528,7 +3471,7 @@
     }
   ],
   "radar": {
-    "updatedAt": "2026-12-13 20:37:57",
+    "updatedAt": "2026-12-13 21:38:03",
     "topJournals": [
       {
         "pmid": "41421837",
@@ -3934,16 +3877,16 @@
     {
       "name": "海外云节点",
       "status": "9/9正常",
-      "metric": "内存 870MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,582,433)",
-      "pct": 89.0
+      "metric": "内存 880MB / 7.8G",
+      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,638,893)",
+      "pct": 88.8
     },
     {
       "name": "本地 GPU 节点",
-      "status": "24×7在线",
-      "metric": "8G 独显 · 40°C · 31.8G",
-      "sub": "已穿透互联 · D盘余 172.8G · 本地模型在线",
-      "pct": 60
+      "status": "暂离线",
+      "metric": "已接入 · 15:29 断线",
+      "sub": "已清出 +79.9G + 装妥推理框架 · 待复网切常驻代理",
+      "pct": 62
     },
     {
       "name": "视觉与云算力",
@@ -3964,7 +3907,7 @@
   "processes": [
     {
       "name": "全球学术文献索引引擎",
-      "role": "云地协同医学文献索引（云端增量 +3,582,433）",
+      "role": "云地协同医学文献索引（云端增量 +3,638,893）",
       "alive": true
     },
     {
@@ -3989,10 +3932,10 @@
     }
   ],
   "host": {
-    "cpuPct": 20.1,
-    "memPct": 18.0,
-    "diskFreeGb": 583.2,
-    "diskUsedPct": 37.0
+    "cpuPct": 44.4,
+    "memPct": 59.0,
+    "diskFreeGb": 572.7,
+    "diskUsedPct": 38.2
   },
   "jobs": [
     {
