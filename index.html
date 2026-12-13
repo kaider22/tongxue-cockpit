@@ -265,8 +265,8 @@
   .c-kpi { padding: 14px 18px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
   .c-kpi:not(.glass-hero)::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent, var(--cyan)), transparent 88%); }
   .ck-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-2); }
-  .ck-num { font-size: 34px; font-weight: 300; letter-spacing: -0.03em; color: var(--text-strong); line-height: 1.06; }
-  .ck-num.mega { font-size: 48px; font-weight: 200; background: var(--mega-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .ck-num { font-size: clamp(22px, 1.85vw, 34px); font-weight: 300; letter-spacing: -0.03em; color: var(--text-strong); line-height: 1.08; white-space: nowrap; }
+  .ck-num.mega { font-size: clamp(28px, 2.55vw, 48px); font-weight: 200; background: var(--mega-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .ck-sub { font-size: 11px; color: var(--muted); line-height: 1.38; }
 
   .prog-track { height: 7px; border-radius: 999px; background: var(--track); display: flex; margin: 5px 0 4px; }
@@ -341,7 +341,7 @@
 
   /* ===== 二级视图 ===== */
   .subview { padding: 18px 26px 22px; height: 100%; display: flex; flex-direction: column; min-height: 0; }
-  .subview-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+  .subview-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 108px; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -444,20 +444,20 @@
 
   /* ===== 全屏自由拖拽 3D「小仝」AI 实时反馈浮窗（Antigravity / Codex 风格） ===== */
   .floating-pet {
-    position: fixed; right: 26px; bottom: 26px; z-index: 95;
-    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    position: fixed; right: 18px; bottom: 16px; z-index: 95;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
     user-select: none; touch-action: none;
   }
   .floating-pet.dragging { cursor: grabbing; }
   .floating-pet.dragging .pet-3d-img { animation: none; transform: scale(1.06); }
   .pet-3d-wrap {
-    position: relative; width: 88px; height: 92px; display: flex; align-items: center; justify-content: center;
+    position: relative; width: 76px; height: 80px; display: flex; align-items: center; justify-content: center;
     cursor: grab; transition: transform 0.25s var(--ease-spring);
   }
   .pet-3d-wrap:active { cursor: grabbing; }
   .pet-3d-wrap:hover { transform: translateY(-3px) scale(1.05); }
   .pet-3d-img {
-    width: 84px; height: 84px; object-fit: contain; position: relative; z-index: 2;
+    width: 72px; height: 72px; object-fit: contain; position: relative; z-index: 2;
     animation: gentleBreath 4.8s ease-in-out infinite;
     filter: drop-shadow(0 10px 20px rgba(56, 189, 248, 0.34));
     user-select: none; pointer-events: none;
@@ -649,7 +649,7 @@
   @keyframes zzzFloat { 0%,100% { transform: translate(0, 0); opacity: 0.4; } 50% { transform: translate(4px, -7px); opacity: 1; } }
 
   .office-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
-  .roster-list { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+  .roster-list { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 84px; }
   .roster-row {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 7px 10px; border-radius: 10px; background: var(--subcard); border: 1px solid var(--border-sub);
@@ -757,6 +757,22 @@
     .pet-avatar { width: 146px; height: 156px; }
     .pet-bubble { max-width: 100%; width: 100%; padding: 9px 12px; font-size: 13px; border-radius: 12px; }
     .pet-bubble-hd { font-size: 12px; }
+  }
+
+  @media (max-width: 1520px) {
+    header.topbar { padding: 0 14px; gap: 8px; }
+    .brand-sub { display: none; }
+    .nav-btn { font-size: 11.5px; padding: 5px 7px; gap: 3px; }
+    .nav-btn svg { width: 12px; height: 12px; }
+    .eng-dots { display: none; }
+    .ai-badge { display: none; }
+    .ctrl-btn { padding: 4px 9px; font-size: 11.5px; }
+    .overview-grid { grid-template-columns: 268px 1fr 296px; gap: 11px; padding: 11px 14px 13px; }
+    .c-kpi { padding: 12px 13px; }
+    .ck-top { font-size: 11px; }
+    .ck-sub { font-size: 10.5px; }
+    .s10 { padding: 7px 9px; }
+    .s10-val { font-size: 17px; }
   }
 
   @media (max-width: 1280px) {
@@ -868,12 +884,12 @@
       <button class="pc-chip" onclick="petQuickAction('still')">🔇 柔动/静谧</button>
     </div>
   </div>
-  <div class="pet-toast" id="petToast" onclick="togglePetConsole(true)">
+  <div class="pet-toast hidden" id="petToast" onclick="togglePetConsole(true)">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px;">
       <strong style="color:var(--cyan);font-size:11px;">✦ 小仝实时反馈</strong>
       <span style="font-size:10px;color:var(--muted);">可拖移 · 点我展开</span>
     </div>
-    <div id="petSay">8 位数字员工实时在岗，随时汇报动态</div>
+    <div id="petSay">11 位数字员工实时在岗，随时汇报动态</div>
   </div>
   <div class="pet-3d-wrap" id="petAvatar" title="按住拖动到任意位置 · 单击展开实时动态">
     <span class="pet-live-dot"></span>
@@ -1239,11 +1255,12 @@ function togglePetConsole(forceState) {
 function petQuickAction(act) {
   if (!DATA) return;
   const crm = DATA.emailCrm || {}, az = DATA.azureCloud || {}, lh = DATA.leadHunter || {}, wp = DATA.webPortal || {};
+  const comb = (crm.total || 0) + (az.cloudRows || 0);
   if (act === "brief") {
-    pushPetLog("📊", `全局实况：学者库 ${fmt(crm.total)}（+${fmt(crm.ratePerMin||0)}/分）、云端 ${az.servicesAlive||7}/${az.servicesTotal||7}、在研课题 ${lh.totalArchived||0} 项、官网 ${wp.page_views||0} PV`);
+    pushPetLog("📊", `全局实况：双库学者 ${fmt(comb)}（本地 ${fmt(crm.total)} + 云端 ${fmt(az.cloudRows||0)}）、云端 ${az.servicesAlive||9}/${az.servicesTotal||9}、课题 ${lh.totalArchived||0} 项、官网 ${wp.page_views||0} PV`);
   } else if (act === "office") {
     switchTab("office");
-    pushPetLog("🏢", "已切换至 3D 实景数字办公室");
+    pushPetLog("🏢", "已切换至 3D 实景数字办公室（11 位数字员工）");
   } else if (act === "coffee") {
     switchTab("office");
     setOfficeMode("coffee");
@@ -1260,13 +1277,15 @@ function petQuickAction(act) {
 
 function syncPetTelemetry(d) {
   const crm = d.emailCrm || {}, wp = d.webPortal || {}, az = d.azureCloud || {}, lh = d.leadHunter || {};
+  const winNode = (d.infraNodes || []).find(n => n.id === "windows") || {};
+  const comb = (crm.total || 0) + (az.cloudRows || 0);
   if (PET_LOGS.length === 0) {
-    pushPetLog("✓", `文献小仝同步中：主库 ${fmt(crm.total)} + 云端 ${fmt(az.cloudRows||0)}`, false);
-    pushPetLog("✓", `临床洞察官已收录 ${lh.totalArchived||0} 项课题（三甲 ${lh.chinaHospitals||0} · 中东 ${lh.middleEastHospitals||0}）`, false);
-    pushPetLog("✓", `海外云端 ${az.servicesAlive||7}/${az.servicesTotal||7} 核心服务健康，8 语官网 ${wp.page_views||0} PV`, false);
-    pushPetLog("⏳", "本地 GPU 节点（8G 独显/32G 内存）脚本就绪，待明日接入", false);
+    pushPetLog("✓", `文献双库合计 ${fmt(comb)}（本地 ${fmt(crm.total)} + 云端 ${fmt(az.cloudRows||0)}）`, false);
+    pushPetLog("✓", `1+5 六席 11 员在岗：TX-10 学习官 & TX-11 数据总管已入编置顶`, false);
+    pushPetLog("✓", `海外云端 ${az.servicesAlive||9}/${az.servicesTotal||9} 核心服务在线（含双邮箱 24h 数字人），官网 ${wp.page_views||0} PV`, false);
+    pushPetLog(winNode.status === "online" ? "✓" : "⚠️", `本地 GPU 节点：${winNode.badge || "待命"}（${winNode.telemetry || "监听中"}）`, false);
     const say = document.getElementById("petSay");
-    if (say) say.textContent = `学者库 ${fmtW(crm.total)} · 云端 ${az.servicesAlive||7}/${az.servicesTotal||7} 正常`;
+    if (say) say.textContent = `双库 ${fmtW(comb)} · 云端 ${az.servicesAlive||9}/${az.servicesTotal||9} · 11 员值守`;
   } else {
     if (PET_LAST_TOTAL != null && crm.total > PET_LAST_TOTAL) {
       pushPetLog("⚡", `文献小仝新增索引 +${fmt(crm.total - PET_LAST_TOTAL)} 位学者（总库 ${fmt(crm.total)}）`, true);
@@ -1485,7 +1504,9 @@ function renderOverview(d) {
   const P = (d.egoSocial || {}).platforms || {};
 
   const total = crm.total || 0;
-  const pct = Math.min(100, (total / 10000000) * 100);
+  const cloudRows = (d.azureCloud || {}).cloudRows || 0;
+  const combinedTotal = total + cloudRows;
+  const pct = Math.min(100, (combinedTotal / 10000000) * 100);
   const docPct = Math.min(100, ((crm.doctors || 0) / 10000000) * 100);
   const stuPct = Math.min(100 - docPct, ((crm.students || 0) / 10000000) * 100);
   const totalFans = ["douyin","xhs","bili","channels","wechat_oa","zhihu","youtube","x","linkedin"]
@@ -1502,7 +1523,7 @@ function renderOverview(d) {
   window.__MINER_RATE = crm.ratePerMin || 400;
 
   if (BUILT_TAB === "overview") {
-    animateNumber("nHeroTotal", total);
+    animateNumber("nHeroTotal", combinedTotal);
     animateNumber("nDoc", crm.doctors);
     animateNumber("nStu", crm.students);
     animateNumber("nNsfc", crm.nsfc);
@@ -1577,17 +1598,17 @@ function renderOverview(d) {
         <section class="c-kpi-row">
           <div class="glass glass-hero glass-hover c-kpi stagger" style="--i:0;" onclick="switchTab('crm')">
             <div class="ck-top">
-              <span>全球学者库（27 国）</span>
+              <span>全球学者库（27 国 · 双库）</span>
               <span class="tag cyan num" id="goalTag">${pct.toFixed(1)}% / 千万</span>
             </div>
-            <div class="ck-num mega num" id="nHeroTotal">${fmt(total)}</div>
+            <div class="ck-num mega num" id="nHeroTotal">${fmt(combinedTotal)}</div>
             <div>
               <div class="prog-track">
                 <div class="prog-doc" id="progDocBar" style="width:${docPct.toFixed(2)}%"></div>
                 <div class="prog-stu" id="progStuBar" style="width:${stuPct.toFixed(2)}%"></div>
               </div>
               <div class="ck-sub num" style="display:flex;justify-content:space-between;align-items:center;">
-                <span>基层 ${fmt(crm.grassroots)} · <a href="javascript:void(0)" onclick="event.stopPropagation();switchTab('feishu')" style="color:var(--cyan);text-decoration:none;">飞书 ${(d.feishuCloud&&d.feishuCloud.workspace)?d.feishuCloud.workspace.totalFiles:58} 份 →</a></span>
+                <span>本地 ${fmtW(total)} + 云端 ${fmtW(cloudRows)} · <a href="javascript:void(0)" onclick="event.stopPropagation();switchTab('feishu')" style="color:var(--cyan);text-decoration:none;">飞书 ${(d.feishuCloud&&d.feishuCloud.workspace)?d.feishuCloud.workspace.totalFiles:58} 份 →</a></span>
                 <span id="syncSub">${(d.updatedAt || "").slice(11, 16)}</span>
               </div>
             </div>
@@ -1725,7 +1746,7 @@ function renderOverview(d) {
     </div>`;
 
   BUILT_TAB = "overview";
-  animateNumber("nHeroTotal", total);
+  animateNumber("nHeroTotal", combinedTotal);
   animateNumber("nDoc", crm.doctors);
   animateNumber("nStu", crm.students);
   animateNumber("nNsfc", crm.nsfc);
@@ -1738,23 +1759,25 @@ let OFFICE_MODE = "work"; // work | sprint | coffee
 let PATROL_STEP = 0;
 let PATROL_TIMER = null;
 
-// 精准对齐 virtual-office-3d.jpg 16:9 房间家具坐标（百分比）
+// 精准对齐 virtual-office-3d.jpg 16:9 房间家具坐标（百分比 · 11 员全编制无重叠）
 const OFFICE_SPOTS = {
-  indexer:   { x: 30.8, y: 41.2, col: "#38bdf8", badge: "📚", short: "文献小仝", chill: { x: 25.0, y: 63.0 } },
-  cohort:    { x: 37.6, y: 36.0, col: "#34d399", badge: "🎯", short: "洞察小仝", chill: { x: 31.2, y: 70.5 } },
-  journal:   { x: 43.2, y: 31.2, col: "#f5c451", badge: "📖", short: "顶刊小仝", chill: { x: 27.6, y: 66.2 } },
-  specdb:    { x: 66.5, y: 37.2, col: "#60a5fa", badge: "🛡️", short: "专病小仝", chill: { x: 40.0, y: 72.8 } },
-  studio:    { x: 78.2, y: 45.2, col: "#c084fc", badge: "🎬", short: "视觉小仝", chill: { x: 35.8, y: 70.0 } },
-  portal:    { x: 64.5, y: 62.4, col: "#22d3ee", badge: "🌐", short: "门户小仝", chill: { x: 56.2, y: 58.2 } },
-  concierge: { x: 71.2, y: 66.8, col: "#4ade80", badge: "💬", short: "顾问小仝", chill: { x: 52.8, y: 62.5 } },
-  chief:     { x: 50.0, y: 55.2, col: "#818cf8", badge: "👑", short: "总控小仝", chill: { x: 22.8, y: 61.0 } },
-  gpu:       { x: 35.2, y: 70.8, col: "#fbbf24", badge: "⚡", short: "算力小仝", sprint: { x: 58.8, y: 35.2 } },
+  indexer:      { x: 29.8, y: 41.0, col: "#38bdf8", badge: "📚", short: "文献小仝", chill: { x: 24.5, y: 63.0 } },
+  cohort:       { x: 37.2, y: 35.6, col: "#34d399", badge: "🎯", short: "洞察小仝", chill: { x: 31.2, y: 70.5 } },
+  journal:      { x: 44.0, y: 30.6, col: "#f5c451", badge: "📖", short: "顶刊小仝", chill: { x: 27.6, y: 66.2 } },
+  learner:      { x: 52.8, y: 31.5, col: "#f472b6", badge: "🎓", short: "学习小仝", chill: { x: 44.2, y: 70.8 } },
+  specdb:       { x: 66.5, y: 37.2, col: "#60a5fa", badge: "🛡️", short: "专病小仝", chill: { x: 40.0, y: 72.8 } },
+  studio:       { x: 78.6, y: 45.2, col: "#c084fc", badge: "🎬", short: "视觉小仝", chill: { x: 35.8, y: 70.0 } },
+  datadirector: { x: 46.8, y: 46.2, col: "#fb923c", badge: "📊", short: "数据总管", chill: { x: 48.2, y: 66.8 } },
+  portal:       { x: 63.8, y: 61.8, col: "#22d3ee", badge: "🌐", short: "门户小仝", chill: { x: 56.2, y: 58.2 } },
+  concierge:    { x: 72.2, y: 67.2, col: "#4ade80", badge: "💬", short: "顾问小仝", chill: { x: 52.8, y: 62.5 } },
+  chief:        { x: 52.2, y: 56.8, col: "#818cf8", badge: "👑", short: "总控小仝", chill: { x: 22.8, y: 61.0 } },
+  gpu:          { x: 34.5, y: 71.2, col: "#fbbf24", badge: "⚡", short: "算力小仝", sprint: { x: 58.8, y: 35.2 } },
 };
 const PATROL_WAYPOINTS = [
-  { x: 50.0, y: 55.2, msg: "中央全息台统筹 8 员进度" },
-  { x: 36.2, y: 45.8, msg: "巡检文献与课题区运转良好" },
-  { x: 58.5, y: 44.8, msg: "核验专病安全舱零出院红线" },
-  { x: 61.5, y: 58.8, msg: "巡检国际接待台与多语门户" },
+  { x: 52.2, y: 56.8, msg: "中央全息台统筹 11 员进度" },
+  { x: 36.2, y: 45.8, msg: "巡检文献索引与数据总管派矿" },
+  { x: 56.5, y: 42.2, msg: "核验学习官 SOP 与专病安全舱" },
+  { x: 61.5, y: 58.8, msg: "巡检双邮箱 24h 值守与多语门户" },
   { x: 25.5, y: 64.2, msg: "顺路去咖啡吧给团队加杯美式 ☕" },
 ];
 
@@ -1772,7 +1795,7 @@ function updateOfficeActors(d) {
   document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === OFFICE_MODE));
   const staff = d.digitalStaff || [];
   const byId = Object.fromEntries(staff.map(s => [s.id, s]));
-  const ids = ["chief", "indexer", "cohort", "specdb", "journal", "studio", "portal", "concierge", "gpu"];
+  const ids = Object.keys(OFFICE_SPOTS);
   ids.forEach(id => {
     const el = document.getElementById("actor-" + id);
     if (!el) return;
@@ -1790,13 +1813,13 @@ function updateOfficeActors(d) {
         }
         if (zzz) zzz.style.display = "none";
       } else if (OFFICE_MODE === "sprint") {
-        x = sp.sprint.x; y = sp.sprint.y; stateCls = "state-sprint"; bubbleTxt = "就位机房 · 备战接入！";
+        x = sp.sprint.x; y = sp.sprint.y; stateCls = "state-sprint"; bubbleTxt = "就位机房 · 等待复网切常驻代理！";
         if (zzz) zzz.style.display = "none";
       } else {
-        stateCls = "state-chill"; bubbleTxt = "沙发蓄力待命 · 等待 GPU 接入 ☕";
+        stateCls = "state-chill"; bubbleTxt = (gpuStaff && gpuStaff.action) || "沙发蓄力待命 · 待复网回归";
         if (zzz) zzz.style.display = "block";
       }
-    } else if (OFFICE_MODE === "coffee" && ["indexer", "cohort", "journal", "studio", "chief"].includes(id)) {
+    } else if (OFFICE_MODE === "coffee" && ["indexer", "cohort", "journal", "learner", "datadirector", "studio", "chief"].includes(id)) {
       x = sp.chill.x; y = sp.chill.y; stateCls = "state-chill";
       bubbleTxt = id === "chief" ? "大家歇会儿，我请喝手冲 ☕" : "咖啡吧小憩中 · 后台自动守护 ☕";
       if (zzz) zzz.style.display = (id === "studio") ? "block" : "none";
@@ -2287,13 +2310,14 @@ function renderSubView(d) {
         </div>
       </div>`;
 
-  /* ===== TAB 8: 云地协同架构（升级：可视化三端拓扑流 + 算力仪表 + 7云端服务灯） ===== */
+  /* ===== TAB 8: 云地协同架构（升级：可视化三端拓扑流 + 算力仪表 + 9云端服务灯） ===== */
   } else if (TAB === "compute") {
     const pools = d.computePools || [], procs = d.processes || [], host = d.host || {};
     const nodes = d.infraNodes || [], az = d.azureCloud || {};
     const azSvcLabels = [
       ["web", "8 语学术门户"], ["nginx", "HTTPS 安全网关"], ["tgbot", "国际学术助手"],
-      ["miner", "文献索引引擎"], ["radar", "科研需求监测"], ["leadHunter", "临床课题洞察"], ["trendRadar", "五大顶刊雷达"],
+      ["miner", "文献索引引擎"], ["radar", "科研需求监测"], ["leadHunter", "临床课题洞察"],
+      ["trendRadar", "五大顶刊雷达"], ["mailAgent", "24h 邮件数字人"], ["watchdog", "零算力心跳监工"],
     ];
     const nodeCard = (n, i) => !n ? "" : `
       <div class="glass glass-hover soc-card stagger" style="--i:${i};padding:14px 16px;">
@@ -2312,9 +2336,9 @@ function renderSubView(d) {
         <div class="sub-hd">
           <div class="sub-hd-l">
             <span class="ph-title" style="font-size:20px;">云地协同计算架构</span>
-            ${ownerBadge("总控调度官 · 算力小仝", "TX-01 / TX-09")}
+            ${ownerBadge("总控调度官 · 算力官 · 数据总管", "TX-01 / TX-09 / TX-11")}
           </div>
-          <span class="tag emerald">海外云 ${az.servicesAlive||7}/${az.servicesTotal||7} · 指挥端轻载 ${Math.round(host.memPct||0)}%</span>
+          <span class="tag emerald">海外云 ${az.servicesAlive||9}/${az.servicesTotal||9} · 指挥端轻载 ${Math.round(host.memPct||0)}%</span>
         </div>
         <div class="subview-body">
           <div class="topo-row">
@@ -2328,7 +2352,7 @@ function renderSubView(d) {
           <div class="grid-4" style="margin-bottom:14px;">
             ${pools.map((p,i)=>`
               <div class="glass glass-hover soc-card stagger" style="--i:${i+3};padding:12px 14px;">
-                <div style="display:flex;justify-content:space-between;"><strong style="font-size:14px;">${p.name}</strong><span class="tag ${i===2?'gold':'emerald'}">${p.status}</span></div>
+                <div style="display:flex;justify-content:space-between;"><strong style="font-size:14px;">${p.name}</strong><span class="tag ${/离线|待命/.test(p.status)?'gold':'emerald'}">${p.status}</span></div>
                 <div style="font-size:18px;color:var(--text-strong);" class="num">${p.metric}</div>
                 <div style="font-size:11.5px;color:var(--muted);">${p.sub}</div>
                 <div class="pm-bar"><div class="pm-fill" style="width:${Math.min(100,p.pct||0)}%;"></div></div>
@@ -2337,10 +2361,10 @@ function renderSubView(d) {
 
           <div class="grid-3">
             <div class="glass panel stagger" style="--i:7">
-              <div class="ph"><span class="ph-title">海外云 7 大核心服务</span><span class="tag emerald">${az.servicesAlive||7}/${az.servicesTotal||7}</span></div>
+              <div class="ph"><span class="ph-title">海外云 9 大核心服务</span><span class="tag emerald">${az.servicesAlive||9}/${az.servicesTotal||9}</span></div>
               ${azSvcLabels.map(([k, lbl]) => {
                 const ok = (az.services || {})[k] !== false;
-                return `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border-sub);font-size:12.5px;"><span>${lbl}</span><span class="tag ${ok?'emerald':'rose'}">${ok?'正常':'离线'}</span></div>`;
+                return `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border-sub);font-size:12.5px;"><span>${lbl}</span><span class="tag ${ok?'emerald':'rose'}">${ok?'正常':'离线'}</span></div>`;
               }).join("")}
             </div>
             <div class="glass panel stagger" style="--i:8">
@@ -2385,8 +2409,8 @@ function renderSubView(d) {
         <div class="subview-body">
           <div class="grid-4" style="margin-bottom:14px;">
             <div class="glass c-kpi stagger" style="--i:0;--accent:var(--emerald);"><div class="ck-top"><span>本轮已完成里程碑</span><span class="tag emerald">100% 自检</span></div><div class="ck-num num">${sum.completed||0}<small style="font-size:13px;color:var(--muted);margin-left:4px;">项</small></div><div class="ck-sub">全部通过发布前全量 QA</div></div>
-            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--cyan);"><div class="ck-top"><span>后台持续运转中</span><span class="tag cyan">24h 自动</span></div><div class="ck-num num">${sum.active||0}<small style="font-size:13px;color:var(--muted);margin-left:4px;">条</small></div><div class="ck-sub">双号发信 · 30TB 归档 · 学者库</div></div>
-            <div class="glass c-kpi stagger" style="--i:2;--accent:var(--gold);"><div class="ck-top"><span>明日 / 本周核心计划</span><span class="tag gold">P0 优先</span></div><div class="ck-num num">${sum.planned||0}<small style="font-size:13px;color:var(--muted);margin-left:4px;">项</small></div><div class="ck-sub">Windows 接入 + 专职学习专员</div></div>
+            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--cyan);"><div class="ck-top"><span>后台持续运转中</span><span class="tag cyan">24h 自动</span></div><div class="ck-num num">${sum.active||0}<small style="font-size:13px;color:var(--muted);margin-left:4px;">条</small></div><div class="ck-sub">819 万双库 · 云邮件 · 首战 6 件套</div></div>
+            <div class="glass c-kpi stagger" style="--i:2;--accent:var(--gold);"><div class="ck-top"><span>明日 / 本周核心计划</span><span class="tag gold">P0 优先</span></div><div class="ck-num num">${sum.planned||0}<small style="font-size:13px;color:var(--muted);margin-left:4px;">项</small></div><div class="ck-sub">Windows 复网合库 + 小红书解限</div></div>
             <div class="glass c-kpi stagger" style="--i:3;--accent:var(--indigo);"><div class="ck-top"><span>内容生产工单闭环</span><span class="tag cyan">到期 ${sum.deadlines||0} 项</span></div><div class="ck-num num">${sum.jobsDone||0} / ${sum.jobsTotal||jobs.length}</div><div class="ck-sub">已入库/公开/草稿工单进度</div></div>
           </div>
 
@@ -2414,12 +2438,12 @@ function renderSubView(d) {
             </div>
 
             <div class="glass panel stagger" style="--i:2">
-              <div class="ph"><span class="ph-title">内容工单流水线（JOB 实时台账）</span><span class="tag emerald">${jobs.length} 单</span></div>
+              <div class="ph"><span class="ph-title">内容工单流水线（最新置顶）</span><span class="tag emerald">${jobs.length} 单</span></div>
               <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
-                ${jobs.map(j => {
+                ${[...jobs].reverse().map(j => {
                   const st = j.status || "";
-                  const isOk = st.includes("公开") || st.includes("完成") || st.includes("草稿");
-                  const isStop = st.includes("叫停") || st.includes("放弃");
+                  const isStop = /叫停|放弃|作废|打回|冻结/.test(st);
+                  const isOk = !isStop && /公开|完成|草稿/.test(st);
                   return `
                     <div style="padding:10px 12px;border-radius:9px;background:var(--subcard);border:1px solid var(--border-sub);">
                       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
@@ -2453,10 +2477,10 @@ function renderSubView(d) {
         </div>
         <div class="subview-body">
           <div class="grid-4" style="margin-bottom:14px;">
-            <div class="glass c-kpi stagger" style="--i:0;--accent:var(--cyan);"><div class="ck-top"><span>计算主机节点</span><span class="tag emerald">云地互监</span></div><div class="ck-num num">${sum.nodesOnline||2} / ${sum.nodesTotal||3}</div><div class="ck-sub">另 1 隔离节点物理保护</div></div>
-            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--emerald);"><div class="ck-top"><span>视觉创作月度弹药</span><span class="tag emerald">串行调度</span></div><div class="ck-num num">${fmt(sum.flowCreditsAvail||33827)}<small style="font-size:13px;color:var(--muted);margin-left:4px;">点</small></div><div class="ck-sub">月池 ~${fmt(sum.flowMonthlyPool||51000)} 点 · 无损配乐无限</div></div>
-            <div class="glass c-kpi stagger" style="--i:2;--accent:var(--indigo);"><div class="ck-top"><span>云端 30TB 冷备仓</span><span class="tag cyan">余 99.9%</span></div><div class="ck-num num">${sum.gdriveUsedGb||19.3}<small style="font-size:13px;color:var(--muted);margin-left:4px;">GB</small></div><div class="ck-sub">总额度 30,720 GB (30 TB)</div></div>
-            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--gold);"><div class="ck-top"><span>官网频道与数字员工</span><span class="tag gold">全绿在线</span></div><div class="ck-num num">${sum.portalChannels||4} 频道 · ${sum.staffTotal||9} 员</div><div class="ck-sub">8 语官网 + 5 大免费科研工具</div></div>
+            <div class="glass c-kpi stagger" style="--i:0;--accent:var(--cyan);"><div class="ck-top"><span>计算主机节点</span><span class="tag ${sum.nodesOnline>=3?'emerald':'gold'}">云地互监</span></div><div class="ck-num num">${sum.nodesOnline||2} / ${sum.nodesTotal||3}</div><div class="ck-sub">另 1 隔离节点物理保护</div></div>
+            <div class="glass c-kpi stagger" style="--i:1;--accent:var(--emerald);"><div class="ck-top"><span>视觉创作月度弹药</span><span class="tag emerald">串行调度</span></div><div class="ck-num num">${fmt(sum.flowCreditsAvail||33229)}<small style="font-size:13px;color:var(--muted);margin-left:4px;">点</small></div><div class="ck-sub">月池 ~${fmt(sum.flowMonthlyPool||51000)} 点 · 无损配乐无限</div></div>
+            <div class="glass c-kpi stagger" style="--i:2;--accent:var(--indigo);"><div class="ck-top"><span>云端 30TB 冷备仓</span><span class="tag cyan">余 99.7%</span></div><div class="ck-num num">${sum.gdriveUsedGb||89.5}<small style="font-size:13px;color:var(--muted);margin-left:4px;">GB</small></div><div class="ck-sub">含 AES-256 密文备份 · 总 30 TB</div></div>
+            <div class="glass c-kpi stagger" style="--i:3;--accent:var(--gold);"><div class="ck-top"><span>官网频道与数字员工</span><span class="tag gold">1+5 六席</span></div><div class="ck-num num">${sum.portalChannels||4} 频道 · ${sum.staffTotal||11} 员</div><div class="ck-sub">8 语官网 + 5 工具 + 11 位数字员工</div></div>
           </div>
 
           <div class="ph" style="margin-bottom:8px;"><span class="ph-title" style="font-size:15px;">一、计算终端与云服务器集群（3 活跃 + 1 物理隔离）</span></div>
@@ -2465,7 +2489,7 @@ function renderSubView(d) {
               <div class="glass glass-hover soc-card stagger" style="--i:${i+1};padding:13px 15px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                   <strong style="font-size:14.5px;color:var(--text-strong);">${h.name}</strong>
-                  <span class="tag ${h.status==='online'?'emerald':h.status==='pending'?'gold':'cyan'}">${h.badge}</span>
+                  <span class="tag ${h.status==='online'?'emerald':h.status==='warn'?'rose':h.status==='pending'?'gold':'cyan'}">${h.badge}</span>
                 </div>
                 <div style="font-size:11.5px;color:var(--cyan);" class="num">${h.spec}</div>
                 <div style="font-size:12px;color:var(--text-2);line-height:1.45;">${h.role}</div>
@@ -2515,14 +2539,16 @@ function renderSubView(d) {
 
           <div class="grid-2">
             <div class="glass panel stagger" style="--i:7">
-              <div class="ph"><span class="ph-title">四、域名、官网 4 频道与双端大屏入口</span><span class="tag emerald">全站 HTTPS</span></div>
+              <div class="ph"><span class="ph-title">四、域名、官网 4 频道与安全加密资产</span><span class="tag emerald">全站 HTTPS</span></div>
               ${doms.map(dm => `
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-sub);">
                   <div>
                     <div style="font-size:13px;font-weight:500;color:var(--text-strong);">${dm.name}</div>
                     <div style="font-size:11.5px;color:var(--muted);">${dm.detail}</div>
                   </div>
-                  <a href="${dm.url}" target="_blank" rel="noopener" class="tag emerald" style="text-decoration:none;white-space:nowrap;">${dm.status} ↗</a>
+                  ${dm.url && dm.url.startsWith("http")
+                    ? `<a href="${dm.url}" target="_blank" rel="noopener" class="tag emerald" style="text-decoration:none;white-space:nowrap;">${dm.status} ↗</a>`
+                    : `<span class="tag cyan" style="white-space:nowrap;">${dm.status}</span>`}
                 </div>`).join("")}
             </div>
 

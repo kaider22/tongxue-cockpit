@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 19:41:36",
+  "updatedAt": "2026-12-13 19:50:47",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701195,
@@ -558,10 +558,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "在线",
-      "k1": "305",
+      "k1": "349",
       "l1": "PV · 4帖",
-      "k2": "8语(含阿语RTL) · 帖阅读 19 · 线索 0 · auto:158 sandbox:37 tools:34 hospital:19",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 305 PV / 117 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
+      "k2": "8语(含阿语RTL) · 帖阅读 22 · 线索 0 · auto:166 tools:43 sandbox:42 hospital:27",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + sitemap），当前同步发帖 4 篇、累计 349 PV / 122 独立访客、直连 Telegram 1 秒告警与飞书 CRM。",
       "advice": "把 https://med.kaixinstudy.cn/?lang=ar 放进中东群话术、?lang=en 放进 YouTube/X 简介、?lang=zh 放进知乎/B站置顶，形成全网独立站双向导流闭环。"
     },
     {
@@ -585,28 +585,28 @@
     "bridge_loaded": true,
     "web_leads_total": 0,
     "posts_total": 4,
-    "latest_post": "MedGemma 2 (26B) Offline Clinical Test: 4 Real Cases & What Actually Broke",
-    "page_views": 305,
-    "unique_visitors": 117,
-    "post_reads": 19,
+    "latest_post": "Air-Gapped On-Premise Clinical AI Evaluation: 4 Real Specialties & Database Structuring Pitfalls",
+    "page_views": 349,
+    "unique_visitors": 122,
+    "post_reads": 22,
     "lang_hits": {
-      "zh": 13,
-      "ar": 8,
-      "auto": 158,
-      "post": 18,
-      "hospital": 19,
-      "fr": 3,
+      "zh": 18,
+      "ar": 11,
+      "auto": 166,
+      "post": 21,
+      "hospital": 27,
+      "fr": 4,
       "es": 3,
-      "en": 3,
+      "en": 4,
       "de": 3,
-      "ja": 3,
+      "ja": 4,
       "pt": 3,
-      "tools": 34,
-      "sandbox": 37
+      "tools": 43,
+      "sandbox": 42
     },
-    "stats_updated_at": "2026-12-13 19:33:25",
-    "utc": "2026-12-13T11:39:36Z",
-    "fetchedAt": "2026-12-13 19:39:36"
+    "stats_updated_at": "2026-12-13 19:48:41",
+    "utc": "2026-12-13T11:50:46Z",
+    "fetchedAt": "2026-12-13 19:50:46"
   },
   "azureCloud": {
     "updatedAt": "2026-12-13 19:40:47",
@@ -620,10 +620,12 @@
       "miner": true,
       "radar": true,
       "leadHunter": true,
-      "trendRadar": true
+      "trendRadar": true,
+      "mailAgent": true,
+      "watchdog": true
     },
-    "servicesAlive": 7,
-    "servicesTotal": 7,
+    "servicesAlive": 9,
+    "servicesTotal": 9,
     "tgbotAlive": true,
     "minerAlive": true,
     "cloudRows": 3490136,
@@ -903,75 +905,85 @@
     {
       "id": "azure",
       "name": "① 海外云端服务节点（24×7）",
-      "badge": "在线 · 7/7 服务",
+      "badge": "在线 · 9/9 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
       "telemetry": "内存占用 1118/7880MB (14.2%) · 系统负载 0.98 · 云端索引 +3,490,136",
       "pct": 85.8,
-      "role": "全球门户托管与国际学术监测中心",
+      "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
-        "全球 8 语（含中东阿语 RTL）多语言学术门户与医院专病库解决方案页托管",
-        "国际学术顾问助手 24×7 在线响应与高优先级咨询实时通知",
+        "全球 8 语（含中东阿语 RTL）多语言学术门户、5 大免费科研工具与医院专病库专题页托管",
+        "TX-05 2.0 双学术邮箱 24×7 云端值守（5 分钟直推高意向回信 + 自动过滤退信）",
         "全球五大顶刊前沿跟踪、在研临床课题洞察与医院行业动态监测（每日 08:30 简报）",
-        "全球医学文献增量索引同步与跨区域加密互联网关"
+        "零算力云地双向心跳总监工（0 AI Token）与全球医学文献增量索引同步"
       ],
-      "note": "7×24 小时高可用托管，保障海内外访问流畅与零间断服务"
+      "note": "7×24 小时高可用托管，保障海内外访问流畅与 9/9 核心服务零间断"
     },
     {
       "id": "windows",
       "name": "② 本地 GPU 算力与渲染节点（24×7）",
-      "badge": "连接待命",
-      "status": "pending",
-      "spec": "独立 GPU (8G 显存) · 31.8G 内存 · D盘余 162.8G · 加密穿透",
-      "telemetry": "等待加密穿透心跳",
-      "pct": 85,
-      "role": "本地隐私推理 · 视频渲染 · 数据容灾中枢",
+      "badge": "暂离线 · 上次 15:29",
+      "status": "warn",
+      "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
+      "telemetry": "24h 主机失联 254 分钟 · 已清出 +79.9G 并装妥推理框架，待复网改 SYSTEM 代理",
+      "pct": 62,
+      "role": "本地隐私推理 · 819 万主库容灾 · 硬件视频渲染",
       "tasks": [
+        "已完成深度体检瘦身（+79.9G 可用）+ 禁休眠/禁自动重启 + 加密反向穿透接入",
         "24×7 本地隐私 AI 推理：承接科研文献编译、临床需求归类与双语学术文稿起草",
-        "24×7 飞书科研协作库双向同步与 30TB 云盘全量容灾热备",
-        "主库医学文献索引与多源数据清洗合并，实现全天候离线数据处理",
+        "复网后承接 819 万双库合并去重与 30TB 云盘每日全量容灾热备",
         "硬件加速 1080p/60fps 医学 3D 科普视频渲染 + 医院专病库离线实景演示环境"
       ],
-      "note": "已通过加密反向隧道与日本云端互联，外出移动办公亦可一键安全调用"
+      "note": "已接入加密专线；今日 15:29 后暂离线，复网后升级为 SYSTEM 无界面常驻代理防断连"
     },
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 33%",
+      "badge": "轻载在线 · 内存 30%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 28.7% · 磁盘余 585.3G",
+      "spec": "便携决策终端 · CPU 20.4% · 磁盘余 583.4G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 67.0,
+      "pct": 70.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
-        "四大业务线统一调度指挥与实时全景数据大屏巡检",
-        "全平台医学科普内容终审把关、合规校对与定时发布确认",
-        "高意向医院科室合作、临床研究项目与国际学者 1v1 深度洽谈",
-        "影视级医学动画创意把关与年度重点科研课题质量复核"
+        "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
+        "全平台医学科普内容终审把关、合规校对与草稿箱人工放行确认",
+        "AES-256 加密凭证保险库主密钥本地安全隔离 + 每日 03:30 密文云备",
+        "高意向医院科室合作、临床研究项目与国际学者 1v1 深度洽谈"
       ],
-      "note": "重计算与全天候任务全部下沉至云端与算力节点，随时轻装移动办公"
+      "note": "已归档旧项目释放 +409 GiB 空间，重计算下沉至云端与 GPU 节点，随时轻装移动办公"
     }
   ],
   "studioDivision": [
     {
-      "role": "总控调度官",
-      "scope": "三端协同 · 大屏与飞书容灾 · 每日双语咨询巡检",
+      "role": "总控调度官 (主管)",
+      "scope": "三端协同 · 11 员排班 · 飞书容灾 · 安全保险库",
       "owner": "云端 + 算力 + 终端"
     },
     {
-      "role": "医学视觉官",
-      "scope": "临床实景短片 · 3D 医学动画 · 60fps 质检交付",
-      "owner": "创意审校 + GPU 渲染"
+      "role": "医学视觉官 (素材)",
+      "scope": "Flow 独占 · 3D 显微奇观 · 4K 双轨 · 60fps 双 QA",
+      "owner": "素材工厂专员"
     },
     {
-      "role": "国内内容运营",
-      "scope": "抖/微/红/B/公/知 6 平台科普矩阵与合规审发",
-      "owner": "前沿洞察 + 终端审发"
+      "role": "国内内容运营 (6台)",
+      "scope": "抖/微/红/B/公/知 6 平台科普矩阵与草稿审发",
+      "owner": "国内运营总监"
     },
     {
-      "role": "国际学术增长",
-      "scope": "YouTube/TG/X/LinkedIn + 8语门户专栏同步",
-      "owner": "海外云 24×7 + 顾问"
+      "role": "国际学术增长 (4台)",
+      "scope": "YouTube/TG/X/LinkedIn + 8语门户与 5 工具 SEO",
+      "owner": "海外增长与官网专员"
+    },
+    {
+      "role": "首席学习官 (TX-10)",
+      "scope": "反重力提效 × AI视频/剪辑 × 社媒爆款硬 SOP 转化",
+      "owner": "学习小仝 (独立专席)"
+    },
+    {
+      "role": "数据总管 (TX-11)",
+      "scope": "全盘漏斗归因 × 自动调度 5 条 0-Token 永动矿机群",
+      "owner": "数据总管 (独立专席)"
     }
   ],
   "digitalStaff": [
@@ -983,10 +995,10 @@
       "node": "三端协同",
       "online": true,
       "tab": "feishu",
-      "action": "协调全员任务与飞书容灾同步",
-      "metric": "5/5 在岗",
+      "action": "统筹 11 位数字员工、飞书容灾与保险库",
+      "metric": "5/5 引擎",
       "sub": "飞书 58 份知识资产 · 30TB 热备",
-      "duty": "统筹 8 位数字员工排班、飞书多维表格实时同步与 30TB 云端防丢备份。",
+      "duty": "统筹 1+5 六席架构与 11 位数字员工排班、飞书多维表同步、AES-256 保险库与 30TB 容灾。",
       "anim": "hub"
     },
     {
@@ -997,10 +1009,10 @@
       "node": "海外云 + 本地",
       "online": true,
       "tab": "crm",
-      "action": "高速索引 27 国文献 (+70/分)",
-      "metric": "470.1 万",
-      "sub": "云端增量 +3,490,136 · 国自然 238,607",
-      "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，构建精准医学网络。",
+      "action": "双库并行收录 27 国学者 (+70/分)",
+      "metric": "819.1 万",
+      "sub": "本地 470.1 万 + 云端 349.0 万",
+      "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，向千万级医学学者库冲刺。",
       "anim": "scan"
     },
     {
@@ -1028,7 +1040,7 @@
       "action": "院内脱敏病历 37.75s 结构化建表",
       "metric": "4/4 盲测",
       "sub": "37.75 秒建表 · 100% 数据零出院",
-      "duty": "面向临床科室主任交付软硬一体院内专病数据库，严守数据不出院合规红线。",
+      "duty": "面向临床科室主任交付软硬一体院内专病数据库，严守数据不出院与零技术底牌泄露红线。",
       "anim": "shield"
     },
     {
@@ -1039,10 +1051,10 @@
       "node": "海外云 24×7",
       "online": true,
       "tab": "radar",
-      "action": "精读五大顶刊与重点专科政策",
+      "action": "精读五大顶刊与医学术语护栏校验",
       "metric": "19 篇顶刊",
-      "sub": "每日 08:30 自动推送科研早报",
-      "duty": "实时跟踪 NEJM、Lancet、JAMA、Nature Medicine 等顶刊与临床重点专科动态。",
+      "sub": "每日 08:30 早报 · 医疗术语防幻觉护栏",
+      "duty": "实时跟踪 NEJM、Lancet、JAMA、Nature Medicine 等顶刊，经确定性术语防误译护栏输出选题。",
       "anim": "read"
     },
     {
@@ -1050,13 +1062,13 @@
       "name": "视觉制作官",
       "code": "TX-06",
       "zone": "3D 影视工坊",
-      "node": "创意 + GPU 渲染",
+      "node": "Flow 独占 + 4K",
       "online": true,
-      "tab": "social",
-      "action": "制作 60fps 医学 3D 科普与多端分发",
-      "metric": "12 渠道",
-      "sub": "6 国内 + 4 海外 + 2 官网门户",
-      "duty": "负责临床实景短片、3D 医学机制动画、60fps 高清合成与多平台质检分发。",
+      "tab": "plan",
+      "action": "JOB-014 36s 三明治终版 & 4K 双轨母图双完工",
+      "metric": "14 工单",
+      "sub": "0 废片双 QA PASS · 3 账号错峰串行",
+      "duty": "独占调度视觉弹药池，交付 60fps 医学 3D 显微奇观短片与国家地理级 4K 手术双轨科普。",
       "anim": "render"
     },
     {
@@ -1067,10 +1079,10 @@
       "node": "海外云 24×7",
       "online": true,
       "tab": "social",
-      "action": "运行 8 语学术官网与中东阿语 RTL",
-      "metric": "305 PV",
-      "sub": "8 国语言 · 4 篇同步专栏",
-      "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、免费科研工具、SEO/GEO 与专栏发布。",
+      "action": "运行 8 语学术官网、5 免费工具与阿语 RTL",
+      "metric": "349 PV",
+      "sub": "4 频道 · 5 科研工具 · 4 专栏",
+      "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、5 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
       "anim": "globe"
     },
     {
@@ -1081,10 +1093,10 @@
       "node": "海外云 24×7",
       "online": true,
       "tab": "crm",
-      "action": "24h 双语资料派发与学者 1v1 响应",
-      "metric": "55,487 覆盖",
-      "sub": "9 国际群 · 259 封学术通讯",
-      "duty": "全天候接待全球医生与医学生咨询，派发科研资料包并转接高意向合作需求。",
+      "action": "双 Gmail 24h 云端邮件数字人 + TG 全天候接待",
+      "metric": "259 封信",
+      "sub": "双邮箱 24h 值守 · 9 群 55,487 人",
+      "duty": "7×24 云端值守双官方学术邮箱（5 分钟秒推真实医生回信）与国际医学社群 1v1 响应。",
       "anim": "chat"
     },
     {
@@ -1092,14 +1104,42 @@
       "name": "本地 GPU 算力官",
       "code": "TX-09",
       "zone": "GPU 算力机房",
-      "node": "Windows 24×7",
+      "node": "Windows 暂离线",
       "online": false,
       "tab": "compute",
-      "action": "沙发蓄力待命 · 等待 GPU 接入",
-      "metric": "待命",
-      "sub": "8G 独显 · 31.8G 内存 · D盘余 162.8G",
-      "duty": "承接 24h 本地隐私推理、700 万主库容灾、硬件视频渲染与院内专病库离线演示。",
+      "action": "今日 15:29 后暂离线 · 已瘦身 +79.9G 待复网",
+      "metric": "暂离线",
+      "sub": "8G 独显 · 31.8G 内存 · 三盘余 385.8G",
+      "duty": "承接 24h 本地隐私推理、819 万主库合库容灾、硬件视频渲染与院内专病库离线演示。",
       "anim": "render"
+    },
+    {
+      "id": "learner",
+      "name": "首席学习官",
+      "code": "TX-10",
+      "zone": "研学与方法区",
+      "node": "独立专席 · 置顶",
+      "online": true,
+      "tab": "plan",
+      "action": "攻关 0 耗点定格切帧、小红书解限与高搜索科研工具",
+      "metric": "LRN 3 战",
+      "sub": "14 号技术雷达库 · 4 大赛道硬 SOP 转化",
+      "duty": "专攻反重力提效、AI 视频/3D/剪辑工业化、海内外 10 平台防限流与独立站免费工具提案。",
+      "anim": "read"
+    },
+    {
+      "id": "datadirector",
+      "name": "数据总管",
+      "code": "TX-11",
+      "zone": "数据中台调度区",
+      "node": "独立专席 · 置顶",
+      "online": true,
+      "tab": "crm",
+      "action": "全盘漏斗归因 + 自动调度 5 条 0-Token 永动矿机群",
+      "metric": "819 万池",
+      "sub": "15 号派矿台账 · ChiCTR/合库迁移/周报归因",
+      "duty": "以全渠道转化数据反推派矿权重，熔断高退信批次，开拓三甲医院新矿脉并统筹双库合并。",
+      "anim": "hub"
     }
   ],
   "egoViral": {
@@ -2367,7 +2407,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-13 19:16:30",
+    "updatedAt": "2026-12-13 19:47:13",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -2792,8 +2832,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-13T11:33:28.574459+00:00",
-    "checked_at_bjt": "2026-12-13 19:33:28",
+    "checked_at_utc": "2026-12-13T11:43:28.641960+00:00",
+    "checked_at_bjt": "2026-12-13 19:43:28",
     "overall_health": "ALERT",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -2863,12 +2903,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 849,
+          "mem_used_mb": 839,
           "mem_total_mb": 7880,
-          "disk_free_gb": 21.53,
-          "load_1m": 0.48
+          "disk_free_gb": 21.52,
+          "load_1m": 0.43
         },
-        "cloud_db_rows": 3480003,
+        "cloud_db_rows": 3496661,
         "services_up": 8,
         "services_total": 8
       },
@@ -2876,8 +2916,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 77,
-        "last_seen_bjt": "2026-12-13 19:32:11",
+        "heartbeat_age_sec": 54,
+        "last_seen_bjt": "2026-12-13 19:42:34",
         "workers": {
           "com.tongxue.miner10m": {
             "owner": "TX-02 学者小仝(本地)",
@@ -2901,12 +2941,12 @@
         "recent_heals": []
       },
       "windows": {
-        "name": "Windows 24h 算力主机 (RTX 5060 8G / 32G RAM)",
+        "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 14647,
+        "heartbeat_age_sec": 15247,
         "last_seen_bjt": "2026-12-13 15:29:21",
-        "note": "24h 主机失联 244 分钟"
+        "note": "24h 主机失联 254 分钟"
       }
     },
     "active_alerts": [
@@ -2914,168 +2954,178 @@
         "key": "windows_offline",
         "severity": "CRITICAL",
         "title": "Windows 24h 主机失联",
-        "detail": "已超过 244 分钟未收到心跳，请检查电源或网络",
-        "time_bjt": "12-13 19:33"
+        "detail": "已超过 254 分钟未收到心跳，请检查电源或网络",
+        "time_bjt": "12-13 19:43"
       }
     ],
     "recent_heals": []
   },
   "planDeliverables": {
     "summary": {
-      "completed": 8,
-      "active": 2,
-      "planned": 4,
+      "completed": 9,
+      "active": 3,
+      "planned": 3,
       "deadlines": 4,
       "jobsTotal": 14,
-      "jobsDone": 10
+      "jobsDone": 11
     },
     "items": [
       {
-        "id": "P-01",
-        "date": "12-13",
+        "id": "P-14",
+        "date": "12-13 已完成",
         "cat": "completed",
-        "area": "官网与工具",
-        "owner": "TX-04 官网小仝",
-        "title": "8 语官网上线 5 大免费科研工具 + 临床 AI 沙箱白名单页 + 全局科研顾问",
-        "detail": "PRISMA 2020 (SVG/300DPI PNG)、样本量计算器、PubMed MeSH、CARE 时间线、OpenAlex 选刊全过桌面+390px 手机零报错 QA",
-        "metric": "4 频道 + 5 工具全绿"
+        "area": "内容突破",
+        "owner": "TX-06 视觉制作官",
+        "title": "JOB-014《急诊老仝 04 · 嚼槟榔》36.2s 三明治终版 + 医学 4K v2.0 8 镜母图双线完工",
+        "detail": "吸取 JOB-013 终审打回教训立单镜试音门禁；JOB-014 5×8s 零废片（~120 点）100/100 双 QA PASS，4K 血管内瘘双轨母图 0 Flow 点完工呈验",
+        "metric": "双线 0 废片 PASS"
       },
       {
-        "id": "P-02",
-        "date": "12-13",
+        "id": "P-11",
+        "date": "12-13 已完成",
         "cat": "completed",
-        "area": "数据中台",
-        "owner": "TX-01 总控小仝",
-        "title": "零算力云地双向心跳总监工上线（0 AI Token）",
-        "detail": "Azure tongxue-watchdog + Mac com.tongxue.watchdog 每 5 分钟自动拉起自愈，异常推 Telegram + 飞书",
-        "metric": "0 Token / <0.1% CPU"
+        "area": "组织扩编",
+        "owner": "TX-10 / TX-11",
+        "title": "1+5 六席架构落地：正式开岗置顶「首席学习官」与「数据总管」",
+        "detail": "14 号技术雷达库（LRN-001/002/003）与 15 号自动派矿台账（DATA-001/002/003）同步落盘并镜像云中枢，数字团队扩编至 11 员",
+        "metric": "1+5 六席 / 11 员"
       },
       {
-        "id": "P-03",
-        "date": "12-13",
+        "id": "P-13",
+        "date": "12-13 已完成",
         "cat": "completed",
-        "area": "资产治理",
-        "owner": "TX-09 算力小仝",
-        "title": "全量生产资料 11 号总账落地 + Mac 硬盘瘦身释放 266+ GB",
-        "detail": "清除 Docker 僵尸盘与旧工具残留，保留 GPT/豆包/WorkBuddy，旧项目逐包校验归档至 30TB Google Drive",
-        "metric": "盘余 585 GiB+"
+        "area": "安全与云邮件",
+        "owner": "TX-01 / TX-08",
+        "title": "TX-05 2.0 双学术邮箱 24×7 上云 + AES-256 保险库 + 公网密钥清零 + 医疗防幻觉护栏",
+        "detail": "双 Gmail 验证上云 5 分钟巡检免梯子直推回信；建立 AES-256 本地密库与 30TB 密文热备；清零公网仓令牌；锁死降糖药等医学术语防误译",
+        "metric": "云端 9/9 服务"
       },
       {
-        "id": "P-04",
-        "date": "12-13",
+        "id": "P-10",
+        "date": "12-13 已完成",
         "cat": "completed",
-        "area": "安全合规",
-        "owner": "TX-01 总控小仝",
-        "title": "公网大屏 PII 零泄露脱敏防线 + 医院 B2B 方案去底牌化",
-        "detail": "sanitize_public_data.py 强制清零邮箱/IP/飞书直链，10 国外发邮件与官网全线不泄底层模型与硬件细节",
-        "metric": "0 处泄露"
-      },
-      {
-        "id": "P-05",
-        "date": "12-12",
-        "cat": "completed",
-        "area": "海外增长",
-        "owner": "TX-08 增长小仝",
-        "title": "海外战役 #01/#02 全线实盘上线 + TG Bot 云地单活根治",
-        "detail": "YouTube 8/8 公开破 0、X 双 5 帖 Thread 上线、TG 覆盖 5.5 万人，消除 409 Conflict 冲突",
-        "metric": "8 视频 + 5.5 万覆盖"
-      },
-      {
-        "id": "P-06",
-        "date": "12-12",
-        "cat": "completed",
-        "area": "国内矩阵",
-        "owner": "TX-08 增长小仝",
-        "title": "国内 6 平台日更满额 + 急诊老仝 02 跑出 1,714 播",
-        "detail": "抖音/视频号双平台破冰，小红书国自然收藏率 16.7%，B站长视频 03 BV1V1ywzxEED 正式上线",
-        "metric": "已发 30 + 草稿 27"
-      },
-      {
-        "id": "P-07",
-        "date": "进行中",
-        "cat": "active",
-        "area": "邮件获客",
-        "owner": "TX-05 获客小仝",
-        "title": "今日双号 120 封脱敏多语冷邮件后台错峰发送中",
-        "detail": "10 国学术语言 + MX 实时校验 + 自动回写飞书 CRM",
-        "metric": "累计 259 封"
-      },
-      {
-        "id": "P-08",
-        "date": "进行中",
-        "cat": "active",
-        "area": "学者索引",
-        "owner": "TX-02 学者小仝",
-        "title": "云地双端医学学者索引 24h 持续增长",
-        "detail": "本地主库 + 云端分片冲刺 500 万目标（明日合库迁 Windows）",
-        "metric": "4,701,195 + 3,490,136"
+        "area": "算力扩容",
+        "owner": "TX-09 算力官",
+        "title": "24h Windows GPU 主机加密接入、深度体检释放 +79.9 GB 并装妥推理框架",
+        "detail": "完成受限隧道安全加固、禁用休眠与 7 项冗余自启、静默部署本地推理服务并接入云端总监工心跳（当前暂离线待复网切常驻代理）",
+        "metric": "+79.9 GB / 已入网"
       },
       {
         "id": "P-09",
         "date": "12-13 已完成",
         "cat": "completed",
         "area": "冷备容灾",
-        "owner": "TX-09 算力小仝",
+        "owner": "TX-09 算力官",
         "title": "Mac 历史旧项目逐字节校验归档 30TB Google Drive + 磁盘瘦身",
-        "detail": "全量旧项目校验入库后安全清障，Mac 释放 +409.3 GiB（可用达 566.3 GiB），云盘已用 89.5 GB",
+        "detail": "全量旧项目校验入库后安全清障，Mac 释放 +409.3 GiB（可用达 565+ GiB），云盘冷备已用 89.5 GB",
         "metric": "+409.3 GiB"
       },
       {
         "id": "P-09B",
         "date": "12-13 已完成",
         "cat": "completed",
-        "area": "素材突破",
-        "owner": "TX-07 素材小仝",
-        "title": "JOB-012 动物无厘头 Ep01 故事板直出 43s 60fps 正片完工",
-        "detail": "3×15s 黑白 2×2 故事板直出 3/3 零废片（耗 ~144 点，降本 75%），0 对白全球通杀，隔离储备待审",
-        "metric": "0 废片 PASS"
+        "area": "素材验证",
+        "owner": "TX-06 视觉制作官",
+        "title": "JOB-012 动物无厘头 Ep01 故事板直出 43s 60fps 正片归档",
+        "detail": "3×15s 黑白 2×2 故事板直出 3/3 零废片（耗 ~144 点，降本 75%），已记录 3 条导演复盘暂放储备",
+        "metric": "0 废片归档"
       },
       {
-        "id": "P-10",
-        "date": "12-13 明日",
+        "id": "P-01",
+        "date": "12-13 已完成",
+        "cat": "completed",
+        "area": "官网 SEO/GEO",
+        "owner": "TX-07 多语门户官",
+        "title": "8 语官网真 SSR + 5 大免费工具 + SEO/GEO 零泄密加固与 GSC/Bing 34 URL 全站收录",
+        "detail": "完成 8 语真 SSR、hreflang/JSON-LD/llms-full、阿语 RTL PRISMA 修复与 0 底层模型泄露正则复扫；GSC 4/4 请求编入索引 + IndexNow 34 URL HTTP 200",
+        "metric": "4 频道 · 34 URL"
+      },
+      {
+        "id": "P-02",
+        "date": "12-13 已完成",
+        "cat": "completed",
+        "area": "数据中台",
+        "owner": "TX-01 总控调度官",
+        "title": "零算力云地双向心跳总监工 + 公网脱敏防线 + 私有代码总仓上线",
+        "detail": "Azure 与 Mac 每 5 分钟自动巡检自愈；公网大屏 0 邮箱 / 0 IP 泄露；全量源码同步私有 GitHub 仓并内置密钥扫描",
+        "metric": "0 Token / 0 泄露"
+      },
+      {
+        "id": "P-05",
+        "date": "12-12 已完成",
+        "cat": "completed",
+        "area": "海内外矩阵",
+        "owner": "TX-08 / TX-06",
+        "title": "海外战役 #01/#02 全线实盘上线 + 国内 6 平台破冰（急诊老仝 02 跑出 1,714 播）",
+        "detail": "YouTube 8/8 公开破 0、TG 覆盖 5.5 万人，B站长视频 03 BV1V1ywzxEED 上线，小红书国自然收藏率 16.7%",
+        "metric": "12 渠道全线运转"
+      },
+      {
+        "id": "P-08",
+        "date": "进行中",
+        "cat": "active",
+        "area": "学者索引",
+        "owner": "TX-02 / TX-11",
+        "title": "云地双端 27 国医学学者库 24h 并行扩容（双库合计已破 819 万）",
+        "detail": "本地主库 4,701,195 + 云端分片 3,490,136，由 TX-11 数据总管筹备合库去重迁入 Windows",
+        "metric": "双库 819.1 万"
+      },
+      {
+        "id": "P-07",
+        "date": "进行中",
+        "cat": "active",
+        "area": "国际通讯",
+        "owner": "TX-08 国际学术顾问",
+        "title": "双官方学术邮箱 24×7 云端巡检 + 10 国多语精准外发闭环",
+        "detail": "5 分钟免梯子云端监听真实学者回信、自动过滤退信并同步飞书 CRM",
+        "metric": "累计 259 封"
+      },
+      {
+        "id": "P-18",
+        "date": "进行中",
+        "cat": "active",
+        "area": "研学与派矿",
+        "owner": "TX-10 / TX-11",
+        "title": "双新专席首战 6 件套（LRN-001..003 & DATA-001..003）并行攻关中",
+        "detail": "拆解 0 耗点定格切帧动画、小红书解限复盘、新免费工具提案 + 全渠道转化基线周报与 ChiCTR 三甲新矿脉",
+        "metric": "6 项首战攻关"
+      },
+      {
+        "id": "P-15",
+        "date": "12-14 P0",
         "cat": "planned",
-        "area": "算力扩容",
-        "owner": "TX-09 算力小仝",
-        "title": "接入 24h Windows GPU 算力主机并合库破 700 万",
-        "detail": "运行接入脚本 → 迁本地免费大模型/主库/NVENC 渲染/30TB 热备至 Windows，唤醒 TX-09 在线",
+        "area": "算力收官",
+        "owner": "TX-09 / TX-11",
+        "title": "Windows 复网改无界面 SYSTEM 代理 + 本地模型压测 + 819 万双库合库迁移",
+        "detail": "彻底解决锁屏断连，完成本地模型压测并将 819 万双库去重迁入 D 盘，同步接管 24h 索引与 30TB 热备",
         "metric": "P0 最高优"
       },
       {
-        "id": "P-11",
-        "date": "12-13 明日",
+        "id": "P-16",
+        "date": "12-14 P0",
         "cat": "planned",
-        "area": "团队扩编",
-        "owner": "TX-03 热点小仝",
-        "title": "正式开岗「五位一体」专职学习专员",
-        "detail": "攻克视频号/小红书/抖音底层算法规则 + Antigravity×Flow×Flow Music×剪辑工业化出片 SOP",
-        "metric": "待拍板开岗"
+        "area": "国内解限",
+        "owner": "TX-10 / 国内运营",
+        "title": "小红书账号状态恢复 + JOB-014 终版存草稿箱 + 4K 血管内瘘全片推进",
+        "detail": "待老板审核 JOB-014 与 4K v2.0 8 镜总览板后分别入草稿箱及出片；修复小红书账号限流并换高 CTR 封面体系",
+        "metric": "双线放量"
       },
       {
         "id": "P-12",
-        "date": "12-13 明日",
+        "date": "本周重点",
         "cat": "planned",
-        "area": "社媒引流",
-        "owner": "TX-08 增长小仝",
-        "title": "海外战役 #03 (PRISMA/Meta) + 知乎 270 万观国自然强导流官网",
-        "detail": "以免费无水印工具与临床 AI 沙箱白名单为钩子，强力拉升 /tools 与 /ai-sandbox 留资",
-        "metric": "双线引流"
-      },
-      {
-        "id": "P-13",
-        "date": "12-13 明日",
-        "cat": "planned",
-        "area": "运维加固",
-        "owner": "TX-05 获客小仝",
-        "title": "轮换 GitHub Token + 抽离接入脚本私钥 + 迁移双 Gmail 回信监控上云",
-        "detail": "实现海外医生回信 1 分钟内免梯子直推老板 Telegram，严守 15 分钟黄金响应 SLA",
-        "metric": "安全 P0"
+        "area": "海内外增长",
+        "owner": "TX-07 / TX-08",
+        "title": "海外战役 #03 (PRISMA/Meta) + 官网 SEO/GEO 升级 + 三账号 API 赠金激活",
+        "detail": "以 5 大免费无水印工具与临床 AI 沙箱白名单强力拉升留资；由老板激活 AI Studio 月度赠金解锁官方 SDK 通道",
+        "metric": "增长 + 弹药"
       },
       {
         "id": "D-01",
         "date": "12-14 16:56",
         "cat": "deadline",
         "area": "弹药清零",
-        "owner": "TX-07 素材小仝",
+        "owner": "TX-06 视觉制作官",
         "title": "账号 #1 (PRO) 明晚重置满血 1,000 点（当前余 3 点）",
         "detail": "POC-01 已精准消纳 48 点零浪费，明晚 16:56 重置回满血；同步 LinkedIn 解冻复工",
         "metric": "明晚重置"
@@ -3085,7 +3135,7 @@
         "date": "01-05 17:22",
         "cat": "deadline",
         "area": "主力弹药",
-        "owner": "TX-07 素材小仝",
+        "owner": "TX-06 视觉制作官",
         "title": "账号 #2 (ULTRA 副号) 9,836 点 Flow 额度重置",
         "detail": "12/14 后作为上半月主力集中消耗（日均 ~410 点）",
         "metric": "早 7 天重置"
@@ -3095,7 +3145,7 @@
         "date": "01-09",
         "cat": "deadline",
         "area": "云端止损",
-        "owner": "TX-01 总控小仝",
+        "owner": "TX-01 总控调度官",
         "title": "云端主机试用第 28 天降配回 12 个月免费机型",
         "detail": "提前将 3 雷达改 Cron 定时防 OOM，0 扣费续享 12 个月免费云中枢",
         "metric": "防自动扣费"
@@ -3105,9 +3155,9 @@
         "date": "01-12 11:56",
         "cat": "deadline",
         "area": "主力弹药",
-        "owner": "TX-07 素材小仝",
-        "title": "账号 #3 (ULTRA 主号) 23,510 点 Flow 额度重置",
-        "detail": "下半月接力消化，余量批量囤通用医学 3D/医院 B-roll 资产库",
+        "owner": "TX-06 视觉制作官",
+        "title": "账号 #3 (ULTRA 主号) 23,390 点 Flow 额度重置",
+        "detail": "JOB-014 零废片实耗 ~120 点；下半月接力消化，余量囤通用医学 3D/医院 B-roll 资产库",
         "metric": "月池 ~5.1 万点"
       }
     ],
@@ -3201,14 +3251,14 @@
         "platform": "抖音 & 微信视频号常驻 IP「急诊老仝」第 3 集（v3-A 超级皮肤首秀）",
         "title": "《查完AI冲急诊》（6 重反转情景喜剧小品，独立二审 87/100 PASS 终稿）",
         "status": "老板终审打回-声音流畅度剧本表情均不合格-作废冻结",
-        "stage": 2
+        "stage": 0
       },
       {
         "id": "JOB-014",
         "platform": "抖音 & 微信视频号「急诊老仝」新三明治结构首测（吃槟榔版）",
-        "title": "《嚼槟榔嘴发紧，黏膜正经历什么？》（34s 三明治结构：8s 单情绪稳拍 + 20s 3D 口腔黏膜纤维化显微奇观纯SFX + 8s 收口）",
-        "status": "已签发-Stage1单镜8s试拍中-过审前严禁拍Stage2",
-        "stage": 2
+        "title": "《嚼槟榔嘴发紧，黏膜正经历什么？》（36.20s 三明治结构：7s 老仝自然单情绪开场 + 21.2s 三幕 3D 口腔黏膜纤维化显微奇观纯原生ASMR Foley + 8s 老仝举罐敬镜头收口）",
+        "status": "已完成-双QA通过-待老板审片并存草稿箱",
+        "stage": 3
       }
     ]
   },
@@ -3216,40 +3266,40 @@
     "summary": {
       "nodesOnline": 2,
       "nodesTotal": 3,
-      "flowCreditsAvail": 33349,
+      "flowCreditsAvail": 33229,
       "flowMonthlyPool": 51000,
       "gdriveUsedGb": 89.5,
       "gdriveTotalGb": 30720,
       "portalChannels": 4,
-      "staffTotal": 9,
+      "staffTotal": 11,
       "watchdogHealth": "ALERT"
     },
     "hosts": [
       {
         "id": "NODE-01",
         "name": "日本海外云中枢",
-        "badge": "24×7 在线",
+        "badge": "24×7 在线 · 9/9",
         "status": "online",
-        "spec": "云端 7/7 服务 · 内存 1118/7880MB · 盘余 22G  24%",
-        "role": "永不关机数据中台 + 零算力总监工 + 8 语官网 + 海外采集",
+        "spec": "云端 9/9 服务 · 内存 1118/7880MB · 盘余 22G  24%",
+        "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
       {
         "id": "NODE-02",
         "name": "24h Windows 算力主机",
-        "badge": "待接入",
-        "status": "pending",
-        "spec": "独立 GPU (8G 显存 · 44°C) · 31.8G 内存 · D盘余 162.8G · 加密穿透",
-        "role": "700 万主库 + 24h 本地模型 + 硬件渲染 + 30TB 归档",
-        "rule": "已纳入 24h 失联红警与 30s 僵尸连接自愈"
+        "badge": "暂离线 15:29",
+        "status": "warn",
+        "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
+        "role": "819 万主库合库 + 24h 本地推理 + 硬件渲染 + 30TB 归档",
+        "rule": "已纳入 24h 失联红警与 30s 僵尸连接自愈；复网切 SYSTEM 代理"
       },
       {
         "id": "NODE-03",
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 29% · 内存 33% · 硬盘余 585 GiB",
-        "role": "总控台 + 浏览器单域名登录态 + 终审把关",
+        "spec": "CPU 20% · 内存 30% · 硬盘余 583 GiB",
+        "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
       {
@@ -3270,7 +3320,7 @@
         "avail": 3,
         "monthly": 1000,
         "reset": "12月14日 16:56",
-        "perks": "POC-01 已精准消纳 48 点 · 明晚满血重置 · 学术外发默认号",
+        "perks": "POC-01 已精准消纳 48 点 · 明晚满血重置 · 双 Gmail 云守号 #1",
         "tone": "rose"
       },
       {
@@ -3287,10 +3337,10 @@
         "order": "#3 下半月主力",
         "label": "视觉账号 C · ULTRA",
         "account": "[已脱敏邮箱]",
-        "avail": 23510,
+        "avail": 23390,
         "monthly": 25000,
         "reset": "1月12日 11:56",
-        "perks": "Flow Music 无限无损 + 30TB 云盘 + 月度 API 赠金待领",
+        "perks": "JOB-014 零废片实耗 ~120 点 · 无限无损配乐 + 30TB 云盘 + 双 Gmail 云守号 #2",
         "tone": "emerald"
       }
     ],
@@ -3298,10 +3348,10 @@
       {
         "tier": "L1 热中台",
         "name": "海外云实时共享中台",
-        "used": "184 KB",
-        "cap": "23.3 GB 可用",
-        "pct": 1,
-        "role": "跨会话实时事实源（09 热点 / 10 总账 / 11 资产 / 节点心跳）"
+        "used": "240 KB",
+        "cap": "21.5 GB 可用",
+        "pct": 2,
+        "role": "1+5 六席跨会话事实源（00/09/10/11/14/15 总账 + 节点心跳）"
       },
       {
         "tier": "L2 精客户库",
@@ -3313,19 +3363,19 @@
       },
       {
         "tier": "L3 公海主库",
-        "name": "全球医学学者索引库",
-        "used": "4,701,195 + 云端 3,490,136",
-        "cap": "明日迁 Windows 破 500 万",
-        "pct": 51,
-        "role": "10 国语种临床医生与医学生科研索引"
+        "name": "全球医学学者索引双库",
+        "used": "合计 819.1 万",
+        "cap": "本地 470.1 万 + 云端 349.0 万 · 冲刺千万",
+        "pct": 82,
+        "role": "27 国临床医生与医学生科研索引（待 Windows 复网合库去重）"
       },
       {
         "tier": "L4 无限冷仓",
-        "name": "30 TB Google Drive 冷备库",
+        "name": "30 TB 云端冷备与密文保险仓",
         "used": "89.5 GB",
         "cap": "30,720 GB (30 TB)",
         "pct": 1,
-        "role": "每日 03:30 自动热备 + Mac 旧项目校验归档 + 30 分钟 DR 复活包"
+        "role": "每日 03:30 自动热备 + AES-256 保险库密文异地备份 + 30 分钟 DR 复活包"
       }
     ],
     "domains": [
@@ -3358,50 +3408,38 @@
         "url": "https://kaider22.github.io/tongxue-cockpit/",
         "status": "双端同步",
         "detail": "本地 100% 全量 · 公网 0 邮箱 / 0 IP 自动脱敏"
+      },
+      {
+        "name": "私有源码总库 & AES-256 凭证保险库",
+        "url": "#private-repo",
+        "status": "加密保护",
+        "detail": "全量代码推送前自动密钥扫描 · 凭证仅留本地加密库与云端密文备份"
       }
     ],
     "computeTiers": [
       {
         "tier": "T0 零算力层",
         "cost": "0 Token / <0.1% CPU",
-        "usage": "云地双向心跳总监工、进程自愈、学者采集、官网与大屏刷新"
+        "usage": "云地双向心跳总监工、双邮箱 24h 云守、5 条永动索引管道、官网与大屏刷新"
       },
       {
         "tier": "T1 本地免费模型",
         "cost": "0 费用 / 0 额度",
-        "usage": "批量汉化顶刊、拆 3 秒钩子、商机简报（明日迁 Windows 24h）"
+        "usage": "批量汉化顶刊（带医学术语防幻觉护栏）、拆 3 秒钩子、商机简报（复网迁 Windows 24h）"
       },
       {
         "tier": "T2 多模型指挥战队",
         "cost": "按需精用",
-        "usage": "战略决策、全栈研发、高审美 UI/脚本、五位一体学习专员"
+        "usage": "1+5 六席决策、全栈研发、高审美 UI/脚本、首席学习官与数据总管"
       },
       {
         "tier": "T3 弹性云端 GPU",
         "cost": "听令启停止损",
-        "usage": "按需开启重型临床实测，用完即关归零报账"
+        "usage": "按需开启重型临床实测与 4K 渲染，用完即关归零报账（当前运行实例 0）"
       }
     ]
   },
   "aiAdvice": [
-    {
-      "level": "今日转化",
-      "area": "12-12 睡前战报",
-      "title": "抖音《急诊老仝 02》飙至 1,714 播/4 转，视频号总播破千（1,122 播）",
-      "detail": "小红书新发国自然 12 观即获 2 收藏（16.7% 收藏率）；B站 BV1V1ywzxEED 知识区上线且旧题改名过审；知乎 2 篇带图回答破零（今日+6读）；公众号首篇未扫码留待明日发。"
-    },
-    {
-      "level": "立即执行",
-      "area": "12-13 明日排期",
-      "title": "公众号扫码发首篇 + 小红书《脑出血CT喊停》+ 知乎 270 万观国自然大题",
-      "detail": "公众号补扫发《骨科/肿瘤/肝胆60题实测》；小红书 20:00 发《脑出血CT喊停》；知乎发国自然大题(625825869)+1想法冲Lv2；视频号 21:00 自动发 CAR-T 并建合集；B站停发视频只等过LV0补专栏。"
-    },
-    {
-      "level": "明日排期",
-      "area": "12-14 后天排期",
-      "title": "小红书专病库 + 抖音/视频号双发新片 + B站 48h 深度复盘",
-      "detail": "小红书发《17秒抽JSON专病库》；抖音与视频号同步发素材部新片《天天防晒还是黑》或《急诊老仝 03》；知乎发临床研究/专病库长答+1想法；公众号休整1天（12-15发第2篇）；B站复盘BV1V1ywzxEED首48h定Ep04。"
-    },
     {
       "level": "立即执行",
       "area": "视频号",
@@ -3413,6 +3451,24 @@
       "area": "抖音",
       "title": "突破二阶播放门槛",
       "detail": "抖音播放量达7日播6492，但卡在2000播放门槛，优化视频内容与标题，提升互动率，突破二阶。"
+    },
+    {
+      "level": "今日转化",
+      "area": "B站",
+      "title": "增加B站视频互动",
+      "detail": "B站总播放193，互动率需提升，优化视频评论区互动，增加弹幕与评论，提高视频热度。"
+    },
+    {
+      "level": "明日排期",
+      "area": "公众号",
+      "title": "发布深度长文",
+      "detail": "公众号草稿箱有12篇深度文章，明日发布《骨科/肿瘤/肝胆60题实测》，稳定输出高质量内容。"
+    },
+    {
+      "level": "漏斗修复",
+      "area": "YouTube",
+      "title": "打通短视频与长视频导流",
+      "detail": "YouTube短视频播放量39，长视频为0，优化短视频结尾引导，增加长视频播放量，打通导流漏斗。"
     }
   ],
   "radar": {
@@ -3821,23 +3877,23 @@
     },
     {
       "name": "海外云节点",
-      "status": "7/7正常",
+      "status": "9/9正常",
       "metric": "内存 1118MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/助手/文献索引(+3,490,136)",
+      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+3,490,136)",
       "pct": 85.8
     },
     {
       "name": "本地 GPU 节点",
-      "status": "待命",
-      "metric": "8G 独显 · 32G 内存",
-      "sub": "已穿透互联 · D盘余 162.8G · 本地模型部署中",
-      "pct": 85
+      "status": "暂离线",
+      "metric": "已接入 · 15:29 断线",
+      "sub": "已清出 +79.9G + 装妥推理框架 · 待复网切常驻代理",
+      "pct": 62
     },
     {
       "name": "视觉与云算力",
-      "status": "待命",
-      "metric": "渲染配额充裕 · 零空耗",
-      "sub": "支撑 3D 医学机制动画与按需弹性云算力",
+      "status": "充裕",
+      "metric": "余 33,229 点 · 云 GPU 0 空耗",
+      "sub": "3 账号错峰串行 · 弹性云算力用完即停归零报账",
       "pct": 94
     }
   ],
@@ -3857,7 +3913,7 @@
     },
     {
       "name": "海外云端核心服务集群",
-      "role": "学术门户/医院方案页/学术助手/文献索引/临床洞察/顶刊雷达(7/7)",
+      "role": "门户/专病页/助手/索引/洞察/顶刊/双邮箱数字人/总监工 (9/9)",
       "alive": true
     },
     {
@@ -3877,10 +3933,10 @@
     }
   ],
   "host": {
-    "cpuPct": 28.7,
-    "memPct": 33.0,
-    "diskFreeGb": 585.3,
-    "diskUsedPct": 36.8
+    "cpuPct": 20.4,
+    "memPct": 30.0,
+    "diskFreeGb": 583.4,
+    "diskUsedPct": 37.0
   },
   "jobs": [
     {
@@ -3972,14 +4028,14 @@
       "platform": "抖音 & 微信视频号常驻 IP「急诊老仝」第 3 集（v3-A 超级皮肤首秀）",
       "title": "《查完AI冲急诊》（6 重反转情景喜剧小品，独立二审 87/100 PASS 终稿）",
       "status": "老板终审打回-声音流畅度剧本表情均不合格-作废冻结",
-      "stage": 2
+      "stage": 0
     },
     {
       "id": "JOB-014",
       "platform": "抖音 & 微信视频号「急诊老仝」新三明治结构首测（吃槟榔版）",
-      "title": "《嚼槟榔嘴发紧，黏膜正经历什么？》（34s 三明治结构：8s 单情绪稳拍 + 20s 3D 口腔黏膜纤维化显微奇观纯SFX + 8s 收口）",
-      "status": "已签发-Stage1单镜8s试拍中-过审前严禁拍Stage2",
-      "stage": 2
+      "title": "《嚼槟榔嘴发紧，黏膜正经历什么？》（36.20s 三明治结构：7s 老仝自然单情绪开场 + 21.2s 三幕 3D 口腔黏膜纤维化显微奇观纯原生ASMR Foley + 8s 老仝举罐敬镜头收口）",
+      "status": "已完成-双QA通过-待老板审片并存草稿箱",
+      "stage": 3
     }
   ]
 }
