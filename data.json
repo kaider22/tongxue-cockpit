@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 15:50:45",
+  "updatedAt": "2026-12-13 16:01:59",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701195,
@@ -939,7 +939,7 @@
       "name": "③ 移动指挥与审校终端",
       "badge": "轻载在线 · 内存 32%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 26.8% · 磁盘余 564.6G",
+      "spec": "便携决策终端 · CPU 23.6% · 磁盘余 565.6G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
       "pct": 68.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
@@ -2361,7 +2361,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-13 15:31:17",
+    "updatedAt": "2026-12-13 16:01:41",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -2983,7 +2983,7 @@
         "owner": "TX-09 算力小仝",
         "title": "全量生产资料 11 号总账落地 + Mac 硬盘瘦身释放 266+ GB",
         "detail": "清除 Docker 僵尸盘与旧工具残留，保留 GPT/豆包/WorkBuddy，旧项目逐包校验归档至 30TB Google Drive",
-        "metric": "盘余 565 GiB+"
+        "metric": "盘余 566 GiB+"
       },
       {
         "id": "P-04",
@@ -3259,7 +3259,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 27% · 内存 32% · 硬盘余 565 GiB",
+        "spec": "CPU 24% · 内存 32% · 硬盘余 566 GiB",
         "role": "总控台 + 浏览器单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3888,10 +3888,10 @@
     }
   ],
   "host": {
-    "cpuPct": 26.8,
+    "cpuPct": 23.6,
     "memPct": 32.0,
-    "diskFreeGb": 564.6,
-    "diskUsedPct": 39.0
+    "diskFreeGb": 565.6,
+    "diskUsedPct": 38.9
   },
   "jobs": [
     {
