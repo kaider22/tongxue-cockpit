@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 11:44:14",
+  "updatedAt": "2026-12-14 11:55:46",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701687,
@@ -1284,7 +1284,7 @@
       "name": "③ 移动指挥与审校终端",
       "badge": "轻载在线 · 内存 38%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 15.4% · 磁盘余 567.1G",
+      "spec": "便携决策终端 · CPU 14.1% · 磁盘余 567.0G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
       "pct": 62.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
@@ -3754,7 +3754,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 15% · 内存 38% · 硬盘余 567 GiB",
+        "spec": "CPU 14% · 内存 38% · 硬盘余 567 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3896,7 +3896,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 11:44:14",
+    "updatedAt": "2026-12-14 11:55:46",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 25,
@@ -5496,9 +5496,9 @@
     }
   ],
   "host": {
-    "cpuPct": 15.4,
+    "cpuPct": 14.1,
     "memPct": 38.0,
-    "diskFreeGb": 567.1,
+    "diskFreeGb": 567.0,
     "diskUsedPct": 38.8
   },
   "jobs": [
