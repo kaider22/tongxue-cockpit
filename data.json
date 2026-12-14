@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 09:49:58",
+  "updatedAt": "2026-12-14 10:00:57",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701686,
@@ -205,7 +205,7 @@
     "validMedical": 5270284,
     "fresh2025Plus": 2522329,
     "nonMedExcluded": 944277,
-    "rawCombined": 9027609,
+    "rawCombined": 9037429,
     "winRows": 0,
     "dedupPct": 30.9
   },
@@ -626,16 +626,16 @@
       "tool:citation": 10
     },
     "stats_updated_at": "2026-12-14 09:43:12",
-    "utc": "2026-12-14T01:49:58Z",
-    "fetchedAt": "2026-12-14 09:49:58"
+    "utc": "2026-12-14T02:00:57Z",
+    "fetchedAt": "2026-12-14 10:00:57"
   },
   "seoGeo": {
     "summary": {
       "totalBotHits": 311,
       "searchBotHits": 235,
       "aiBotHits": 76,
-      "otherBotHits": 36,
-      "externalHumanHits": 5210,
+      "otherBotHits": 53,
+      "externalHumanHits": 5215,
       "activeEngines": 5,
       "totalEngines": 6,
       "sitemapUrls": 45,
@@ -816,7 +816,7 @@
         "status": 404
       }
     ],
-    "updatedAt": "2026-12-14 09:49:48",
+    "updatedAt": "2026-12-14 10:00:21",
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
@@ -932,7 +932,7 @@
     }
   },
   "azureCloud": {
-    "updatedAt": "2026-12-14 09:48:56",
+    "updatedAt": "2026-12-14 09:59:32",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -954,17 +954,17 @@
     "servicesTotal": 12,
     "tgbotAlive": true,
     "minerAlive": true,
-    "cloudRows": 4325923,
+    "cloudRows": 4335743,
     "mergedNow": 0,
     "totalMerged": 1732,
     "leadsAdded": 0,
     "disk": "21G  27%",
-    "memUsedMb": 953,
+    "memUsedMb": 948,
     "memTotalMb": 7880,
-    "load1": "0.27"
+    "load1": "0.43"
   },
   "leadHunter": {
-    "updatedAt": "2026-12-14 07:51:30",
+    "updatedAt": "2026-12-14 09:51:36",
     "totalArchived": 193,
     "withEmail": 60,
     "chinaHospitals": 135,
@@ -1244,8 +1244,8 @@
       "badge": "在线 · 12/12 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 953/7880MB (12.1%) · 系统负载 0.27 · 云端索引 +4,325,923",
-      "pct": 87.9,
+      "telemetry": "内存占用 948/7880MB (12.0%) · 系统负载 0.43 · 云端索引 +4,335,743",
+      "pct": 88.0,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
         "全球 8 语（含中东阿语 RTL）多语言学术门户、5 大免费科研工具与医院专病库专题页托管",
@@ -1275,11 +1275,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 31%",
+      "badge": "轻载在线 · 内存 36%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 24.1% · 磁盘余 567.3G",
+      "spec": "便携决策终端 · CPU 23.6% · 磁盘余 567.2G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 69.0,
+      "pct": 64.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1347,7 +1347,7 @@
       "tab": "crm",
       "action": "去重净学者 624.3 万（双端持续扩容）",
       "metric": "624.3 万净库",
-      "sub": "原池 902.8 万去重 · 纯医学 `>=2024` 增量",
+      "sub": "原池 903.7 万去重 · 纯医学 `>=2024` 增量",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，向千万级医学学者库冲刺。",
       "anim": "scan"
     },
@@ -2772,7 +2772,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-14 09:18:51",
+    "updatedAt": "2026-12-14 09:51:06",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -2793,7 +2793,8 @@
           "channel": "官网免费工具软留资",
           "country": "Overseas",
           "email": "",
-          "notes": "[web_tool][prisma][PRISMA_2020_Flow_Diagram.svg] focus=Systematic Review / Meta-Analysis h"
+          "notes": "[web_tool][prisma][PRISMA_2020_Flow_Diagram.svg] focus=Systematic Review / Meta-Analysis h",
+          "url": ""
         },
         {
           "name": "四川大学华西医院 (招标线索)",
@@ -2802,7 +2803,8 @@
           "channel": "中国政府采购网",
           "country": "China",
           "email": "",
-          "notes": "[中央中标|2026-12-10|¥598.9万] 四川大学华西医院人群队列全基因组测序数据迁移服务采购项目公开招标中标公告 | 电话: / 1311188"
+          "notes": "[中央中标|2026-12-10|¥598.9万] 四川大学华西医院人群队列全基因组测序数据迁移服务采购项目公开招标中标公告 | 电话: / 1311188",
+          "url": ""
         },
         {
           "name": "中山大学中山眼科中心 (招标线索)",
@@ -2811,7 +2813,8 @@
           "channel": "中国政府采购网",
           "country": "China",
           "email": "",
-          "notes": "[中央招标|2026-12-09|¥196.0万] 中山大学中山眼科中心2027年临床信息系统维护服务项目公开招标公告 | 电话: / 020-376393"
+          "notes": "[中央招标|2026-12-09|¥196.0万] 中山大学中山眼科中心2027年临床信息系统维护服务项目公开招标公告 | 电话: / 020-376393",
+          "url": ""
         },
         {
           "name": "中国医学科学院医学信息研究所 (招标线索)",
@@ -2820,7 +2823,8 @@
           "channel": "中国政府采购网",
           "country": "China",
           "email": "",
-          "notes": "[中央招标|2026-12-10|¥5.0万] 中国医学科学院医学信息研究所国家生物安全监测预警信息平台（病原微生物实验室管理服务子平台）信息化监理采购项目公开招标公告 | 电话:"
+          "notes": "[中央招标|2026-12-10|¥5.0万] 中国医学科学院医学信息研究所国家生物安全监测预警信息平台（病原微生物实验室管理服务子平台）信息化监理采购项目公开招标公告 | 电话:",
+          "url": ""
         },
         {
           "name": "天津市眼科医院 (招标线索)",
@@ -2829,7 +2833,8 @@
           "channel": "中国政府采购网",
           "country": "China",
           "email": "",
-          "notes": "[地方中标|2026-12-11|¥172.0万] 天津市眼科医院 天津市眼科医院基于人工智能的眼科影像信息平台建设项目 (项目编号:ZCZBZC-GK-2026100772)中标"
+          "notes": "[地方中标|2026-12-11|¥172.0万] 天津市眼科医院 天津市眼科医院基于人工智能的眼科影像信息平台建设项目 (项目编号:ZCZBZC-GK-2026100772)中标",
+          "url": ""
         },
         {
           "name": "天津市肿瘤医院 (招标线索)",
@@ -2838,7 +2843,8 @@
           "channel": "中国政府采购网",
           "country": "China",
           "email": "",
-          "notes": "[地方中标|2026-12-11|¥192.8万] 天津市肿瘤医院 天津市肿瘤医院“防治康管”信息平台建设项目 (项目编号:0615-2641032691176)中标公告 | 电话"
+          "notes": "[地方中标|2026-12-11|¥192.8万] 天津市肿瘤医院 天津市肿瘤医院“防治康管”信息平台建设项目 (项目编号:0615-2641032691176)中标公告 | 电话",
+          "url": ""
         },
         {
           "name": "嘉兴市妇幼保健院 (招标线索)",
@@ -2847,7 +2853,8 @@
           "channel": "中国政府采购网",
           "country": "China",
           "email": "",
-          "notes": "[地方中标|2026-12-12|¥147.6万] 浙江国际招投标有限公司关于嘉兴市妇幼保健院AI病历质控系统项目中标(成交)结果公告 | 电话: / 0"
+          "notes": "[地方中标|2026-12-12|¥147.6万] 浙江国际招投标有限公司关于嘉兴市妇幼保健院AI病历质控系统项目中标(成交)结果公告 | 电话: / 0",
+          "url": ""
         },
         {
           "name": "绍兴市上虞人民医院 (招标线索)",
@@ -2856,7 +2863,8 @@
           "channel": "中国政府采购网",
           "country": "China",
           "email": "",
-          "notes": "[地方中标|2026-12-12|¥38.0万] 浙江天平项目咨询有限公司关于绍兴市上虞人民医院云影像建设项目中标(成交)结果公告 | 电话: / 138"
+          "notes": "[地方中标|2026-12-12|¥38.0万] 浙江天平项目咨询有限公司关于绍兴市上虞人民医院云影像建设项目中标(成交)结果公告 | 电话: / 138",
+          "url": ""
         },
         {
           "name": "佛山市第一人民医院 (招标线索)",
@@ -2865,7 +2873,8 @@
           "channel": "中国政府采购网",
           "country": "China",
           "email": "",
-          "notes": "[地方中标|2026-12-12|¥1440.0万] 2026年佛山市第一人民医院公立医院改革与高质量发展示范项目（信息化建设项目）结果公告 | 电话: "
+          "notes": "[地方中标|2026-12-12|¥1440.0万] 2026年佛山市第一人民医院公立医院改革与高质量发展示范项目（信息化建设项目）结果公告 | 电话: ",
+          "url": ""
         },
         {
           "name": "浙江中医药大学 (招标线索)",
@@ -2874,7 +2883,8 @@
           "channel": "中国政府采购网",
           "country": "China",
           "email": "",
-          "notes": "[地方招标|2026-12-12|¥34.1万] 浙江中医药大学19号楼口腔科研实验平台配套小型设备公开招标公告 | 电话: / "
+          "notes": "[地方招标|2026-12-12|¥34.1万] 浙江中医药大学19号楼口腔科研实验平台配套小型设备公开招标公告 | 电话: / ",
+          "url": ""
         },
         {
           "name": "上海市第二康复医院 (招标线索)",
@@ -2883,7 +2893,8 @@
           "channel": "中国政府采购网",
           "country": "China",
           "email": "",
-          "notes": "[地方招标|2026-12-12|¥447.0万] 上海市第二康复医院“双创”配套信息化建设项目的公开招标公告 | 电话: /  |"
+          "notes": "[地方招标|2026-12-12|¥447.0万] 上海市第二康复医院“双创”配套信息化建设项目的公开招标公告 | 电话: /  |",
+          "url": ""
         },
         {
           "name": "高意向学者 #12",
@@ -2892,7 +2903,8 @@
           "channel": "YouTube",
           "country": "Overseas",
           "email": "",
-          "notes": "[DataMethods-Meta 分=3] Combining Sensitivity and NPV in a meta-analysis | 推荐工具:https://med"
+          "notes": "[DataMethods-Meta 分=3] Combining Sensitivity and NPV in a meta-analysis | 推荐工具:https://med",
+          "url": ""
         }
       ],
       "recentInteractions": [
@@ -3224,8 +3236,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-14T01:45:16.700365+00:00",
-    "checked_at_bjt": "2026-12-14 09:45:16",
+    "checked_at_utc": "2026-12-14T02:00:16.863011+00:00",
+    "checked_at_bjt": "2026-12-14 10:00:16",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3330,12 +3342,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 923,
+          "mem_used_mb": 938,
           "mem_total_mb": 7880,
-          "disk_free_gb": 20.69,
-          "load_1m": 0.52
+          "disk_free_gb": 20.68,
+          "load_1m": 0.29
         },
-        "cloud_db_rows": 4325482,
+        "cloud_db_rows": 4337370,
         "services_up": 13,
         "services_total": 13
       },
@@ -3343,8 +3355,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 6,
-        "last_seen_bjt": "2026-12-14 09:45:10",
+        "heartbeat_age_sec": 293,
+        "last_seen_bjt": "2026-12-14 09:55:23",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3366,9 +3378,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 44875,
+        "heartbeat_age_sec": 45775,
         "last_seen_bjt": "2026-12-13 21:17:21",
-        "note": "24h 主机失联 747 分钟"
+        "note": "24h 主机失联 762 分钟"
       }
     },
     "active_alerts": [],
@@ -3480,8 +3492,8 @@
         "cat": "active",
         "area": "学者索引",
         "owner": "TX-02 / TX-11",
-        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 902.8 万）",
-        "detail": "Mac 主库 4,701,686 + Azure 云端 4,325,923，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
+        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 903.7 万）",
+        "detail": "Mac 主库 4,701,686 + Azure 云端 4,335,743，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
         "metric": "净库 624.3 万"
       },
       {
@@ -3701,7 +3713,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线 · 12/12",
         "status": "online",
-        "spec": "云端 12/12 服务 · 内存 953/7880MB · 盘余 21G  27%",
+        "spec": "云端 12/12 服务 · 内存 948/7880MB · 盘余 21G  27%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -3719,7 +3731,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 24% · 内存 31% · 硬盘余 567 GiB",
+        "spec": "CPU 24% · 内存 36% · 硬盘余 567 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3786,7 +3798,7 @@
         "tier": "L3 公海主库",
         "name": "全球医学学者去重净库",
         "used": "净库 624.3 万",
-        "cap": "原双池 902.8 万 · 冲刺千万",
+        "cap": "原双池 903.7 万 · 冲刺千万",
         "pct": 62,
         "role": "27 国临床医生与医学生科研索引（去重后真实净容量 · 纯医学 >=2024 增量）"
       },
@@ -3861,7 +3873,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 09:49:58",
+    "updatedAt": "2026-12-14 10:00:57",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 21,
@@ -3876,56 +3888,98 @@
         "time": "12-14 08:59",
         "seat": "TX-10",
         "task_id": "BIO-002",
-        "summary": "标准化交付已完成自动 QA 归档",
+        "summary": "标准化交付已完成自动自检归档",
         "ledger": "-",
-        "status": "QA_PASS"
+        "status": "QA_PASS",
+        "url": ""
       },
       {
         "time": "12-14 01:28",
         "seat": "TX-11",
         "task_id": "BATCH-01",
-        "summary": "标准化交付已完成自动 QA 归档",
+        "summary": "标准化交付已完成自动自检归档",
         "ledger": "-",
-        "status": "QA_PASS"
+        "status": "QA_PASS",
+        "url": ""
       },
       {
         "time": "12-14 01:22",
         "seat": "GLOBAL-OPS",
         "task_id": "CAMPAIGN-03-PUBLISH",
-        "summary": "标准化交付已完成自动 QA 归档",
+        "summary": "标准化交付已完成自动自检归档",
         "ledger": "-",
-        "status": "QA_PASS"
+        "status": "QA_PASS",
+        "url": "https://youtu.be/8HtXVvwfacA"
       },
       {
         "time": "12-14 01:09",
         "seat": "GLOBAL-OPS",
         "task_id": "TOOL-SOFT-GATE",
-        "summary": "标准化交付已完成自动 QA 归档",
+        "summary": "标准化交付已完成自动自检归档",
         "ledger": "-",
-        "status": "QA_PASS"
+        "status": "QA_PASS",
+        "url": ""
       },
       {
         "time": "12-14 01:08",
         "seat": "TX-12",
         "task_id": "BIZ-007",
-        "summary": "标准化交付已完成自动 QA 归档",
+        "summary": "标准化交付已完成自动自检归档",
         "ledger": "-",
-        "status": "QA_PASS"
+        "status": "QA_PASS",
+        "url": ""
       },
       {
         "time": "12-14 00:58",
         "seat": "TX-12",
         "task_id": "BIZ-006",
-        "summary": "标准化交付已完成自动 QA 归档",
+        "summary": "标准化交付已完成自动自检归档",
         "ledger": "-",
-        "status": "QA_PASS"
+        "status": "QA_PASS",
+        "url": ""
+      },
+      {
+        "time": "12-14 00:53",
+        "seat": "ASSET",
+        "task_id": "AVG-4K-BILI-HANDOFF",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": ""
+      },
+      {
+        "time": "12-14 00:42",
+        "seat": "TX-12",
+        "task_id": "BIZ-005",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": ""
+      },
+      {
+        "time": "12-14 00:35",
+        "seat": "GLOBAL-OPS",
+        "task_id": "SEO-SUBROUTES-BACKLINKS",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": ""
+      },
+      {
+        "time": "12-14 00:28",
+        "seat": "CN-OPS",
+        "task_id": "JOB-014",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": ""
       }
     ]
   },
   "unifiedDataHub": {
     "ok": true,
     "engine": "PostgreSQL 16 (TongXue Unified Data Hub v1.0)",
-    "updatedAt": "2026-12-14 09:42:12",
+    "updatedAt": "2026-12-14 09:52:26",
     "dbSizeMb": 8.55,
     "leads": {
       "total": 193,
@@ -3966,9 +4020,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07990177",
@@ -3980,9 +4035,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07974850",
@@ -3994,9 +4050,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07213700",
@@ -4008,9 +4065,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07990164",
@@ -4022,9 +4080,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07069829",
@@ -4036,9 +4095,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07681115",
@@ -4050,9 +4110,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07245576",
@@ -4064,9 +4125,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07939321",
@@ -4078,9 +4140,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT00358943",
@@ -4092,9 +4155,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07948655",
@@ -4106,9 +4170,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT06252753",
@@ -4120,9 +4185,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07465666",
@@ -4134,9 +4200,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07701070",
@@ -4148,9 +4215,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07938918",
@@ -4162,9 +4230,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07705139",
@@ -4176,9 +4245,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07937800",
@@ -4190,9 +4260,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT07987837",
@@ -4204,9 +4275,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT01524276",
@@ -4218,9 +4290,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         },
         {
           "lead_key": "leadhunter:NCT05533060",
@@ -4232,9 +4305,10 @@
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
-          "updated_bjt": "12-14 09:42",
+          "updated_bjt": "12-14 09:52",
           "contact_email": "",
-          "contact_channel": ""
+          "contact_channel": "",
+          "source_url": ""
         }
       ],
       "verified": 0,
@@ -4829,9 +4903,9 @@
     {
       "name": "海外云节点",
       "status": "12/12正常",
-      "metric": "内存 953MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+4,325,923)",
-      "pct": 87.9
+      "metric": "内存 948MB / 7.8G",
+      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+4,335,743)",
+      "pct": 88.0
     },
     {
       "name": "本地 GPU 节点",
@@ -4859,7 +4933,7 @@
   "processes": [
     {
       "name": "全球学术文献索引引擎",
-      "role": "云地协同医学文献索引（云端增量 +4,325,923）",
+      "role": "云地协同医学文献索引（云端增量 +4,335,743）",
       "alive": true
     },
     {
@@ -4884,9 +4958,9 @@
     }
   ],
   "host": {
-    "cpuPct": 24.1,
-    "memPct": 31.0,
-    "diskFreeGb": 567.3,
+    "cpuPct": 23.6,
+    "memPct": 36.0,
+    "diskFreeGb": 567.2,
     "diskUsedPct": 38.8
   },
   "jobs": [

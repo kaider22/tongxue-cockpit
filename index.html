@@ -178,6 +178,9 @@ html[data-motion="still"] #bg3d { opacity: calc(var(--bg3d-opacity) * 0.6); }
 .row .r .v { font-size: var(--f-body); color: var(--text); font-weight: 600; }
 .row .chev { color: var(--text-3); opacity: .55; font-size: 15px; line-height: 1; margin-left: 2px; }
 .row:hover .chev { opacity: 1; color: var(--text); }
+.src-a { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line-strong);
+  color: var(--accent); font-size: 12px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background .15s ease, border-color .15s ease; }
+.src-a:hover { background: var(--surface-hover); border-color: var(--accent); }
 .row .mini { width: 96px; }
 .btn-ghost { border: 1px solid var(--line-strong); background: transparent; color: var(--text-2); font-size: var(--f-aux); padding: 3px 10px; border-radius: 8px; cursor: pointer; }
 .btn-ghost:hover { color: var(--text); border-color: var(--text-3); }
@@ -440,16 +443,18 @@ function metric({ label, value, unit = "", sub = "", tip = null, st = null, tab 
     ${extra}</div>`;
 }
 function rowHtml(r) {
+  const validHref = /^https?:\/\//.test(String(r.href || "")) ? String(r.href) : "";
   let tp = r.tip;
   if (r.s) {
     tp = tp ? [tp[0], !String(tp[1] || "").includes(r.s) ? `${r.s}\n${tp[1] || ""}`.trim() : tp[1], tp[2]] : [r.t, r.s, ""];
   }
   const t = tp ? tipAttr(tp[0], tp[1], tp[2]) : (r.act ? 'tabindex="0"' : "");
-  const hasMore = Boolean(tp || r.act || r.go || r.href);
-  return `<div class="row${r.go ? " go" : ""}" ${r.act ? `data-act="${esc(r.act)}" data-key="${esc(r.key)}"` : ""} ${r.go ? `data-go="${esc(r.go)}"` : ""} ${r.href ? `data-href="${esc(r.href)}"` : ""} ${t}>
+  const hasMore = Boolean(tp || r.act || r.go);
+  const srcBtn = validHref ? `<a class="src-a" href="${esc(validHref)}" target="_blank" rel="noopener">原链接 ↗</a>` : "";
+  return `<div class="row${r.go ? " go" : ""}" ${r.act ? `data-act="${esc(r.act)}" data-key="${esc(r.key)}"` : ""} ${r.go ? `data-go="${esc(r.go)}"` : ""} ${validHref ? `data-href="${esc(validHref)}"` : ""} ${t}>
     ${dot(r.st || "gray", r.urgent)}
     <div class="main-t"><div class="t">${esc(r.t)}</div></div>
-    <div class="r">${r.r || ""}${hasMore ? '<span class="chev" aria-hidden="true">›</span>' : ""}</div></div>`;
+    <div class="r">${r.r || ""}${srcBtn}${!validHref && hasMore ? '<span class="chev" aria-hidden="true">›</span>' : ""}</div></div>`;
 }
 function listCard(title, aux, rows, empty, link) {
   const cap = innerHeight >= 1200 ? 16 : 12, total = rows.length;
@@ -675,32 +680,61 @@ function renderSocial(d, M) {
       ${metric({ label: "官网留资", value: fmt(wp.web_leads_total), unit: "人", sub: "免费工具留下联系方式", st: num(wp.web_leads_total) ? "green" : "amber" })}
     </div>
     <div class="grid g21">
-      ${listCard("各渠道状态", "悬停看诊断与建议", [...sm].sort((a, b) => (/限流|异常|停/.test(`${b.state || ""}${b.diagnosis || ""}`) ? 1 : 0) - (/限流|异常|停/.test(`${a.state || ""}${a.diagnosis || ""}`) ? 1 : 0)).map(s => {
+      ${listCard("各渠道状态", "悬停看诊断 · 点原链接直达", [...sm].sort((a, b) => (/限流|异常|停/.test(`${b.state || ""}${b.diagnosis || ""}`) ? 1 : 0) - (/限流|异常|停/.test(`${a.state || ""}${a.diagnosis || ""}`) ? 1 : 0)).map(s => {
         const isBad = /限流|异常|停/.test(`${s.state || ""}${s.diagnosis || ""}`);
+        const chUrls = {
+          "多语官网": "https://med.kaixinstudy.cn/",
+          "医院专病": "https://med.kaixinstudy.cn/hospital-solution",
+          "B站": "https://www.bilibili.com/video/BV1V1ywzxEED/",
+          "Telegram": "https://t.me/MedPaperLab_Bot",
+          "YouTube": "https://www.youtube.com/@TongXueMedResearch",
+          "X 平台": "https://x.com/TongXueMed",
+          "抖音": "https://creator.douyin.com/",
+          "小红书": "https://creator.xiaohongshu.com/",
+          "视频号": "https://channels.weixin.qq.com/",
+          "知乎": "https://www.zhihu.com/",
+          "公众号": "https://mp.weixin.qq.com/",
+          "领英": "https://www.linkedin.com/",
+        };
+        const u = /^https?:/.test(s.url || "") ? s.url : (chUrls[s.name] || "");
         return { st: isBad ? "amber" : /起步|起量/.test(s.state || "") ? "gray" : "green", t: `${s.name} · ${s.region || ""}`, s: cut(clean(s.k2 || ""), 48),
-          r: `<span class="v num">${esc(s.k1)}</span><span>${esc(s.l1 || "")}</span>${pill(isBad ? "amber" : "gray", s.state || "--")}`,
+          r: `<span class="v num">${esc(s.k1)}</span><span>${esc(s.l1 || "")}</span>${pill(isBad ? "amber" : "gray", s.state || "--")}`, href: u,
           tip: [`${s.name} · ${s.state || ""}`, `诊断：${cut(clean(s.diagnosis || "--"), 220)}\n\n建议：${cut(clean(s.advice || "--"), 160)}`, clean(s.k2 || "")] };
       }), ["暂无渠道数据", "等待下一次同步"])}
-      ${listCard("今天的发布排期", "先存草稿，审核后再发", todayItems.map(it => ({ st: it.done ? "green" : "gray", t: `${it.platform} · ${it.task || ""}`, r: `<span>${esc(it.quota || "")}</span>` })), ["今天没有排期", "运营会在前一天晚上排好次日内容"])}
+      ${listCard("今天的发布排期", "先存草稿，审核后再发", todayItems.map(it => {
+        const bv = String(it.task || "").match(/BV[0-9A-Za-z]+/);
+        const u = /^https?:/.test(it.url || "") ? it.url : (bv ? `https://www.bilibili.com/video/${bv[0]}/` : "");
+        return { st: it.done ? "green" : "gray", t: `${it.platform} · ${it.task || ""}`, r: `<span>${esc(it.quota || "")}</span>`, href: u };
+      }), ["今天没有排期", "运营会在前一天晚上排好次日内容"])}
     </div>`;
 }
 
 /* ---------- 洞察 ---------- */
 function renderRadar(d) {
-  const r = d.radar || {}, lh = d.leadHunter || {}, tl = lh.topLeads || [], tj = r.topJournals || [];
+  const r = d.radar || {}, lh = d.leadHunter || {}, tl = (lh.topLeads || []).filter(p => /^https?:/.test(p.url || "")), tj = (r.topJournals || []).filter(j => /^https?:/.test(j.url || ""));
+  const ovPosts = ((((d.unifiedDataHub || {}).leads || {}).overseasPosts) || []).filter(o => /^https?:/.test(o.source_url || ""));
+  const ovSignals = (r.overseasSignals || []).filter(o => /^https?:/.test(o.url || ""));
+  const ovMerged = [...ovPosts.map(o => ({ title: o.title, org: o.org_name, tag: "海外求助", url: o.source_url, date: o.updated_md })),
+                    ...ovSignals.map(o => ({ title: o.zhText || o.title || o.text, org: o.source, tag: "海外求助", url: o.url, date: "" }))];
+  const seenU = new Set();
+  const ovUnique = ovMerged.filter(o => { if (!o.url || seenU.has(o.url)) return false; seenU.add(o.url); return true; });
+  const rightRows = [
+    ...ovUnique.slice(0, 6).map(o => ({ st: "amber", t: o.title || "", s: `${o.org || "海外科研社区"} · 高意向求助原帖`, r: `<span>${esc(o.org || "海外社区")}</span>`, href: o.url, tip: [o.title || "", `来源社区：${o.org || ""}\n可直接打开原帖评估方法学/统计切入。`, o.url] })),
+    ...tj.slice(0, 6).map(j => ({ st: "blue", t: j.zhTitle || j.title, s: j.hook || "", r: `<span>${esc(j.journal || "")}</span>`, href: j.url, tip: [j.zhTitle || j.title || "", j.title || "", `${j.journal || ""} · ${j.date || ""}`] })),
+  ];
   const top = tl[0] || {};
   document.getElementById("app").innerHTML = `
-    ${phead("洞察", `外部机会：在研临床课题 <strong>${fmt(lh.totalArchived)}</strong> 项，本轮新抓 <strong>${fmt(lh.lastRunFresh)}</strong> 项；最匹配的是「${esc(cut(top.title || "--", 36))}」`, freshPill(d))}
+    ${phead("洞察", `外部机会：在研临床课题 <strong>${fmt(lh.totalArchived)}</strong> 项，海外求助原帖 <strong>${fmt(ovUnique.length)}</strong> 条；全部附带原始网页链接`, freshPill(d))}
     <div class="grid g4">
       ${metric({ label: "临床课题线索", value: fmt(lh.totalArchived), unit: "项", sub: `本轮新增 ${fmt(lh.lastRunFresh)} · 可联系 ${fmt(lh.withEmail)}` })}
       ${metric({ label: "国内三甲医院", value: fmt(lh.chinaHospitals), unit: "项", sub: "新立项课题与专病库需求" })}
       ${metric({ label: "中东医学中心", value: fmt(lh.middleEastHospitals), unit: "项", sub: "匹配阿拉伯语门户" })}
-      ${metric({ label: "顶刊追踪", value: fmt(tj.length), unit: "篇", sub: "NEJM · Lancet · JAMA · Nature" })}
+      ${metric({ label: "海外求助与顶刊", value: fmt(ovUnique.length + tj.length), unit: "条", sub: `求助帖 ${ovUnique.length} · 顶刊 ${tj.length}` })}
     </div>
     <div class="grid g2">
-      ${listCard("课题协作推荐", "按匹配度排序 · 点击打开原文", tl.slice(0, 8).map(p => ({ st: num(p.score) >= 85 ? "green" : "gray", t: clean(p.title || ""), s: cut(clean(p.hospital || ""), 70),
+      ${listCard("课题协作推荐", "100% 附原链接", tl.slice(0, 12).map(p => ({ st: num(p.score) >= 85 ? "green" : "gray", t: clean(p.title || ""), s: cut(clean(p.hospital || ""), 70),
         r: `<span>${esc(p.service_fit || "")}</span><span class="v num">${num(p.score)}</span>`, href: p.url, tip: [clean(p.title || ""), `${clean(p.hospital || "")}\n适配服务：${p.service_fit || "--"}`, `${p.source || ""} · ${p.updated || ""}`] })), ["暂无课题线索", "课题雷达每 4 小时自动抓取一次"])}
-      ${listCard("顶刊速递", "选题与对话素材", tj.slice(0, 8).map(j => ({ st: "blue", t: j.zhTitle || j.title, s: j.hook || "", r: `<span>${esc(j.journal || "")}</span><span>${esc(j.date || "")}</span>`, href: j.url, tip: [j.zhTitle || j.title || "", j.title || "", `${j.journal || ""} · ${j.date || ""}`] })), ["暂无顶刊更新", "每天 08:30 自动更新"])}
+      ${listCard("海外求助原帖 & 顶刊速递", "点击原链接直达出处", rightRows, ["暂无更新", "每天自动更新"])}
     </div>`;
 }
 
@@ -732,19 +766,24 @@ function renderCrm(d, M) {
 /* ---------- 飞书库 ---------- */
 function renderFeishu(d) {
   const fc = d.feishuCloud || {}, crm = fc.crm || {}, cnt = crm.counts || {}, cl = crm.recentClients || [], ri = crm.recentInteractions || [];
+  const validCl = cl.filter(x => !/(中标|成交|结果公告|qa\.verify|example\.test|^test)/i.test(`${x.name || ""} ${x.email || ""} ${x.notes || ""}`));
   const last = ri[0] || {};
+  const extractUrl = s => { const m = String(s || "").match(/https?:\/\/[^\s|\]"')，,>]+/); return m ? m[0] : ""; };
   document.getElementById("app").innerHTML = `
-    ${phead("飞书库", `谁在跟进：飞书 CRM 里 <strong>${fmt(cnt.clients)}</strong> 个高意向客户，最近一次沟通在 <strong>${esc(String(last.time || "--").slice(5, 16))}</strong>，已成交 <strong>${fmt(cnt.orders)}</strong> 单`, freshPill(d))}
+    ${phead("飞书库", `谁在跟进：飞书 CRM 里 <strong>${fmt(validCl.length || cnt.clients)}</strong> 个有效在跟目标（已剔除已中标旧公告），最近一次沟通在 <strong>${esc(String(last.time || "--").slice(5, 16))}</strong>`, freshPill(d))}
     <div class="grid g4">
-      ${metric({ label: "高意向客户", value: fmt(cnt.clients), unit: "个", sub: "医院课题与学术咨询自动入池" })}
+      ${metric({ label: "有效在跟客户", value: fmt(validCl.length || cnt.clients), unit: "个", sub: "仅保留未开标意向、在招标与主动咨询客户" })}
       ${metric({ label: "沟通记录", value: fmt(cnt.interactions), unit: "条", sub: "邮件往来自动回写" })}
       ${metric({ label: "已成交订单", value: fmt(cnt.orders), unit: "单", st: num(cnt.orders) ? "green" : "gray", sub: "签约后由主管登记" })}
       ${metric({ label: "免打扰名单", value: fmt(cnt.suppression), unit: "人", sub: "退订与退信永不再发" })}
     </div>
     <div class="grid g2">
-      ${listCard("高意向客户", "悬停看备注", cl.filter(x => !/qa\.verify|example\.test|^test/i.test(`${x.name || ""} ${x.email || ""}`)).slice(0, 10).map(x => ({ st: /新线索|待/.test(x.stage || "") ? "gray" : "green", t: clean(x.name || "客户"), s: `${x.role || ""} · ${x.channel || ""}`,
-        r: pill("gray", x.stage || "--"), tip: [clean(x.name || ""), cut(clean(x.notes || ""), 240), `${x.country || ""} · ${x.channel || ""}`] })), ["还没有高意向客户", "有人回信或留资后会自动出现在这里"])}
-      ${listCard("最近沟通", `同步 ${String(fc.updatedAt || "--").slice(5, 16)}`, ri.slice(0, 10).map(x => ({ st: x.outcome === "已送达" ? "green" : "gray", t: `${clean(x.name || "学者")} · ${clean(x.subject || "")}`, s: `${x.country || ""} · ${String(x.time || "").slice(5, 16)}`,
+      ${listCard("高意向客户（未开标 / 在跟进）", "悬停看备注 · 点原链接核验", validCl.slice(0, 12).map(x => {
+        const u = /^https?:/.test(x.url || "") ? x.url : extractUrl(x.notes);
+        return { st: /意向|标前|待切入/.test(`${x.stage || ""}${x.notes || ""}`) ? "amber" : "green", t: clean(x.name || "客户"), s: `${x.role || ""} · ${x.channel || ""}`,
+          r: pill("gray", x.stage || "--"), href: u, tip: [clean(x.name || ""), cut(clean(x.notes || ""), 240), `${x.country || ""} · ${x.channel || ""}`] };
+      }), ["还没有高意向客户", "有人回信或留资后会自动出现在这里"])}
+      ${listCard("最近沟通", `同步 ${String(fc.updatedAt || "--").slice(5, 16)}`, ri.slice(0, 12).map(x => ({ st: x.outcome === "已送达" ? "green" : "gray", t: `${clean(x.name || "学者")} · ${clean(x.subject || "")}`, s: `${x.country || ""} · ${String(x.time || "").slice(5, 16)}`,
         r: pill(x.outcome === "已送达" ? "green" : "gray", x.outcome || "--") })), ["暂无沟通记录", ""])}
     </div>`;
 }
@@ -752,24 +791,74 @@ function renderFeishu(d) {
 /* ---------- 专病库 ---------- */
 function renderMed(d) {
   const lh = d.leadHunter || {}, mg = d.medgemma || {}, br = d.bidRadar || {}, bids = br.recentBids || [], U = d.unifiedDataHub || {};
-  const top10 = num(((U.leads || {}).bySource || {}).tx12_biz007_hospital_top10);
-  const money = b => num(b.award_cny || b.budget_cny);
-  const sorted = [...bids].sort((a, b) => String(b.publish_date || "").localeCompare(String(a.publish_date || "")));
-  const first = sorted[0] || {};
+  const ul = U.leads || {};
+  const pgHosp = (ul.activeDomesticHospitals || []).filter(h => !/(中标|成交|结果公告)/.test(`${h.title || ""}${h.budget_hint || ""}`));
+  const openBids = bids.filter(b => !/(中标|成交|结果公告)/.test(`${b.feed_kind || ""}${b.title || ""}`));
+  const merged = [
+    ...pgHosp.map(h => ({
+      hospital: h.org_name || "",
+      title: h.title || "",
+      kind: h.source === "tx12_biz007_hospital_top10" ? (/(意向|调研|咨询)/.test(`${h.title}${h.window_info}`) ? "标前意向" : "优先标靶") : "公开招标",
+      budget: String(h.budget_hint || "").replace(/人民币|最高限价|预算/g, "").trim(),
+      pitch: `${h.window_info ? "窗口：" + h.window_info + "\n" : ""}${h.pitch_info ? "切入：" + h.pitch_info : ""}`.trim(),
+      url: h.source_url || "",
+      isTop10: h.source === "tx12_biz007_hospital_top10",
+    })),
+    ...openBids.map(b => ({
+      hospital: b.hospital || "",
+      title: b.title || "",
+      kind: b.feed_kind || "公开招标",
+      budget: num(b.budget_cny) ? `¥${(num(b.budget_cny) / 10000).toFixed(1)}万` : "待核",
+      pitch: `发布日期：${b.publish_date || "--"}\n切入角度：${b.pitch_angle || "--"}`,
+      url: b.url || "",
+      isTop10: false,
+    })),
+  ];
+  const seenH = new Set();
+  const liveOpps = merged.filter(x => {
+    const k = x.url || `${x.hospital}|${x.title}`;
+    if (seenH.has(k)) return false;
+    seenH.add(k);
+    return true;
+  });
+  const recentChiCtr = (ul.recentChiCtr || []).filter(c => /^https?:/.test(c.source_url || ""));
+  const top10 = num((ul.bySource || {}).tx12_biz007_hospital_top10) || pgHosp.filter(x => x.source === "tx12_biz007_hospital_top10").length;
+  const first = liveOpps[0] || {};
   document.getElementById("app").innerHTML = `
-    ${phead("专病库", `哪家最近能签：<strong>${esc(first.hospital || "--")}</strong>（${esc(first.feed_kind || "")} ${esc(first.publish_date || "")}${money(first) ? ` · ¥${(money(first) / 10000).toFixed(1)}万` : ""}）；另有 ${top10} 家三甲名单待 1v1`, freshPill(d))}
+    ${phead("专病库", `优先切入：<strong>${esc(first.hospital || "--")}</strong>（${esc(first.kind || "标前意向")}${first.budget ? ` · ${esc(cut(first.budget, 18))}` : ""}）；已剔除全部已中标旧公告，仅保留未开标活商机`, freshPill(d))}
     <div class="grid g4">
-      ${metric({ label: "三甲医院线索", value: fmt(lh.chinaHospitals), unit: "家次", sub: "新立项课题与专病库需求" })}
-      ${metric({ label: "招标 / 中标雷达", value: fmt(br.totalArchived), unit: "条", sub: `更新 ${String(br.updatedAt || "--").slice(5, 16)}` })}
-      ${metric({ label: "Top10 待切入", value: fmt(top10), unit: "家", sub: "主管 1v1 拜访名单", st: top10 ? "amber" : "gray" })}
-      ${metric({ label: "院内实测", value: String(mg.imagingAcc || "4 / 4").split("（")[0], sub: "放射 · 病理 · 心电 · 皮肤盲测" })}
+      ${metric({ label: "可投招标与标前意向", value: fmt(liveOpps.length), unit: "项", sub: "100% 剔除已中标公告 · 均附官方原链接", st: "green" })}
+      ${metric({ label: "Top10 重点切入医院", value: fmt(top10), unit: "家", sub: "标前市场调研与采购意向期 · 竞品未锁标", st: top10 ? "amber" : "gray" })}
+      ${metric({ label: "三甲新立项课题", value: fmt(lh.chinaHospitals), unit: "家次", sub: "刚注册临床队列急需建库支持" })}
+      ${metric({ label: "院内盲测实证", value: String(mg.imagingAcc || "4 / 4").split("（")[0], sub: "放射 · 病理 · 心电 · 皮肤盲测" })}
     </div>
     <div class="grid g21">
-      ${listCard("医院招标与中标动态", "按时间排序 · 点击看公告", sorted.slice(0, 8).map(b => ({ st: /中标/.test(b.feed_kind || "") ? "green" : "blue", t: `${b.hospital || ""} · ${b.title || ""}`, s: cut(b.pitch_angle || "", 60),
-        r: `<span>${esc(b.feed_kind || "")}</span>${money(b) ? `<span class="v num">¥${(money(b) / 10000).toFixed(1)}万</span>` : ""}<span>${esc(String(b.publish_date || "").slice(5))}</span>`, href: b.url,
-        tip: [b.hospital || "", `${b.title || ""}\n\n切入角度：${b.pitch_angle || "--"}`, `${b.feed_kind || ""} · ${b.publish_date || ""}`] })), ["暂无招标动态", "雷达每天自动扫描政府采购网"])}
-      ${listCard("交付方案与院内实测", "给科室主任看的证据", [...(mg.tiers || []).map((t, i) => ({ st: i === 1 ? "blue" : "gray", t: t.name, s: t.target || "", r: i === 1 ? pill("gray", "主推") : "", tip: [t.name, t.deliverable || "", t.target || ""] })),
-        ...(mg.benchmarks || []).map(b => ({ st: "green", t: `实测 · ${b.dept || ""}`, s: cut(b.detail || "", 40), r: pill("green", b.result || "通过"), tip: [b.dept || "", b.detail || "", b.result || ""] }))], ["方案整理中", ""])}
+      ${listCard("未开标采购意向 & 正在公开招标", "0 中标充数 · 点原链接核验官方公告", liveOpps.slice(0, 12).map(b => ({
+        st: b.isTop10 ? "amber" : "blue",
+        t: `${b.hospital} · ${b.title}`,
+        s: b.pitch,
+        r: `${pill(b.isTop10 ? "amber" : "gray", b.kind)}${b.budget ? `<span class="v num">${esc(cut(b.budget, 14))}</span>` : ""}`,
+        href: b.url,
+        tip: [`${b.hospital}（${b.kind}）`, `${b.title}\n预算/窗口：${b.budget || "--"}\n${b.pitch || ""}`, b.url || ""],
+      })), ["暂无未开标项目", "雷达每天自动扫描采购意向与公开招标"])}
+      ${listCard("三甲刚立项临床课题 & 交付方案", "均附注册原链接与方案门户", [
+        ...recentChiCtr.slice(0, 8).map(c => ({
+          st: "green",
+          t: `${c.org_name} · ${c.title}`,
+          s: `注册号 ${c.reg_id} · 样本量 ${c.sample_size || "--"} 例 · ${c.budget_hint || "三甲新立项"}`,
+          r: `<span>${esc(c.reg_date ? c.reg_date.slice(5) : "新立项")}</span>`,
+          href: c.source_url,
+          tip: [c.org_name || "", `${c.title}\n注册号：${c.reg_id}（${c.reg_date}）\n样本量：${c.sample_size || "--"} 例 · ${c.budget_hint || ""}`, c.source_url],
+        })),
+        ...(mg.tiers || []).map((t, i) => ({
+          st: i === 1 ? "blue" : "gray",
+          t: t.name,
+          s: t.target || "",
+          r: i === 1 ? pill("gray", "主推") : "",
+          href: mg.portalUrl || "https://med.kaixinstudy.cn/hospital-solution",
+          tip: [t.name, t.deliverable || "", t.target || ""],
+        })),
+      ], ["方案整理中", ""])}
     </div>`;
 }
 
@@ -815,8 +904,9 @@ function renderPlan(d, M) {
     </div>
     ${M.wb.length ? listCard("等你拍板", "点开看清内容再决定", wbRows, ["", ""]) : ""}
     <div class="grid g21">
-      ${listCard("团队交卷流水", `共 ${fmt(hl.activeItems || rec.length)} 条 · 悬停看完整内容`, rec.slice(0, 10).map(r => { const s = stMap[r.status] || ["gray", r.status || "--"];
-        return { st: s[0], t: `${r.task_id} · ${cut(r.summary || "", 60)}`, s: `${SEAT[r.seat] || r.seat || ""} · ${r.time || ""}${r.reject_reason ? ` · 打回原因：${r.reject_reason}` : ""}`, r: pill(s[0], s[1]),
+      ${listCard("团队交卷流水", `共 ${fmt(hl.activeItems || rec.length)} 条 · 悬停看完整内容`, rec.slice(0, 12).map(r => { const s = stMap[r.status] || ["gray", r.status || "--"];
+        const mUrl = String(r.url || "").startsWith("http") ? r.url : ((String(r.summary || "").match(/https?:\/\/[^\s)"'，,>]+/) || [])[0] || "");
+        return { st: s[0], t: `${r.task_id} · ${cut(r.summary || "", 56)}`, s: `${SEAT[r.seat] || r.seat || ""} · ${r.time || ""}${r.reject_reason ? ` · 打回原因：${r.reject_reason}` : ""}`, r: pill(s[0], s[1]), href: mUrl,
           tip: [`${r.task_id} · ${SEAT[r.seat] || r.seat || ""}`, cut(r.summary || "", 300) + (r.reject_reason ? `\n\n打回原因：${r.reject_reason}` : ""), `台账 ${r.ledger || "-"} · ${r.time || ""}`] }; }), ["今天还没有交卷", "团队完成任务后会自动出现在这里"])}
       ${listCard("计划与到期", "按优先级", plan.map(x => ({ st: x.cat === "deadline" ? "amber" : x.cat === "active" ? "blue" : "gray", t: cut(x.title || "", 50), s: `${x.owner || ""} · ${x.date || ""}`, r: pill(x.cat === "deadline" ? "amber" : "gray", ({ active: "进行中", planned: "待办", deadline: "到期" })[x.cat] || x.cat),
         tip: [x.title || "", x.detail || "", `${x.area || ""} · ${x.metric || ""}`] })), ["没有待办计划", ""])}
@@ -886,6 +976,7 @@ document.addEventListener("click", e => {
   if (staff) { SEL_STAFF = staff.dataset.staff || staff.dataset.key; BUILT = null; render(); return; }
   if (e.target.closest("#sysDot")) { switchTab("compute"); return; }
   const go = e.target.closest("[data-go]"); if (go && !e.target.closest("button.btn-ghost")) { switchTab(go.dataset.go); return; }
+  if (e.target.closest("a.src-a")) return;
   const href = e.target.closest("[data-href]"); if (href && /^https?:\/\//.test(href.dataset.href)) { window.open(href.dataset.href, "_blank", "noopener"); return; }
   const menu = document.getElementById("menu");
   if (e.target.closest("#setBtn")) { menu.classList.toggle("open"); return; }
