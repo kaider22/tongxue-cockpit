@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 13:08:56",
+  "updatedAt": "2026-12-14 13:19:55",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701688,
@@ -1282,11 +1282,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 36%",
+      "badge": "轻载在线 · 内存 34%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 22.6% · 磁盘余 562.5G",
+      "spec": "便携决策终端 · CPU 29.4% · 磁盘余 562.4G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 64.0,
+      "pct": 66.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -2779,7 +2779,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-14 12:45:31",
+    "updatedAt": "2026-12-14 13:16:55",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -2788,7 +2788,7 @@
       "baseToken": "JHNDbVIiwamXvMsCFxucPQR2nOg",
       "counts": {
         "clients": 37,
-        "interactions": 298,
+        "interactions": 299,
         "orders": 0,
         "suppression": 13
       },
@@ -2946,6 +2946,18 @@
       ],
       "recentInteractions": [
         {
+          "subject": "Cohort workflow note for NCT07896291 (Sohag University, n=20): eCRF & Ta",
+          "name": "学术机构联系人",
+          "contact": "",
+          "channel": "Gmail-学术通道B",
+          "outcome": "已送达",
+          "country": "Middle East",
+          "time": "2026-12-14 04:51:51",
+          "email": "",
+          "target": "学术机构联系人",
+          "account": "官方学术通道"
+        },
+        {
           "subject": "Cohort workflow note for NCT07989800 (Sohag University, n=30): eCRF & Ta",
           "name": "学术机构联系人",
           "contact": "",
@@ -3073,18 +3085,6 @@
           "outcome": "已送达",
           "country": "China",
           "time": "2026-12-14 04:34:13",
-          "email": "",
-          "target": "学术机构联系人",
-          "account": "官方学术通道"
-        },
-        {
-          "subject": "关注 NCT07986511 新立项课题（Zhongda Hospital｜n=80）：队列基线清洗与 eCRF 治理免费工具",
-          "name": "学术机构联系人",
-          "contact": "",
-          "channel": "Gmail-学术通道B",
-          "outcome": "已送达",
-          "country": "China",
-          "time": "2026-12-14 04:33:03",
           "email": "",
           "target": "学术机构联系人",
           "account": "官方学术通道"
@@ -3776,7 +3776,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 23% · 内存 36% · 硬盘余 562 GiB",
+        "spec": "CPU 29% · 内存 34% · 硬盘余 562 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3834,7 +3834,7 @@
       {
         "tier": "L2 精客户库",
         "name": "飞书云端 CRM & 知识库",
-        "used": "37 商机 · 298 记录",
+        "used": "37 商机 · 299 记录",
         "cap": "云端实时同步",
         "pct": 18,
         "role": "高意向客户唯一事实源 · 手机/团队随时协同"
@@ -3918,7 +3918,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 13:08:56",
+    "updatedAt": "2026-12-14 13:19:55",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 27,
@@ -5778,9 +5778,9 @@
     }
   ],
   "host": {
-    "cpuPct": 22.6,
-    "memPct": 36.0,
-    "diskFreeGb": 562.5,
+    "cpuPct": 29.4,
+    "memPct": 34.0,
+    "diskFreeGb": 562.4,
     "diskUsedPct": 39.3
   },
   "jobs": [
