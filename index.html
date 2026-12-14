@@ -713,29 +713,32 @@ function renderSocial(d, M) {
 /* ---------- 洞察 ---------- */
 function renderRadar(d) {
   const r = d.radar || {}, lh = d.leadHunter || {}, tl = (lh.topLeads || []).filter(p => /^https?:/.test(p.url || "")), tj = (r.topJournals || []).filter(j => /^https?:/.test(j.url || ""));
-  const ovPosts = ((((d.unifiedDataHub || {}).leads || {}).overseasPosts) || []).filter(o => /^https?:/.test(o.source_url || ""));
+  const ul = ((d.unifiedDataHub || {}).leads) || {}, bySrc = ul.bySource || {};
+  const ovPosts = (ul.overseasPosts || []).filter(o => /^https?:/.test(o.source_url || ""));
+  const partners = (ul.partnerChannels || []).filter(o => /^https?:/.test(o.source_url || ""));
   const ovSignals = (r.overseasSignals || []).filter(o => /^https?:/.test(o.url || ""));
-  const ovMerged = [...ovPosts.map(o => ({ title: o.title, org: o.org_name, tag: "海外求助", url: o.source_url, date: o.updated_md })),
+  const ovMerged = [...ovPosts.map(o => ({ title: o.title, org: o.org_name, tag: o.source === "online_sos_intercept" ? "实时求救截流" : "社区求助", url: o.source_url, date: o.updated_md })),
                     ...ovSignals.map(o => ({ title: o.zhText || o.title || o.text, org: o.source, tag: "海外求助", url: o.url, date: "" }))];
   const seenU = new Set();
   const ovUnique = ovMerged.filter(o => { if (!o.url || seenU.has(o.url)) return false; seenU.add(o.url); return true; });
+  const sosTotal = num(bySrc.online_sos_intercept) + num(bySrc.nonmail_radar) + num(bySrc.overseas_urgent) || ovUnique.length;
+  const partnerTotal = num(bySrc.online_partner_channel) || partners.length;
   const rightRows = [
-    ...ovUnique.slice(0, 6).map(o => ({ st: "amber", t: o.title || "", s: `${o.org || "海外科研社区"} · 高意向求助原帖`, r: `<span>${esc(o.org || "海外社区")}</span>`, href: o.url, tip: [o.title || "", `来源社区：${o.org || ""}\n可直接打开原帖评估方法学/统计切入。`, o.url] })),
-    ...tj.slice(0, 6).map(j => ({ st: "blue", t: j.zhTitle || j.title, s: j.hook || "", r: `<span>${esc(j.journal || "")}</span>`, href: j.url, tip: [j.zhTitle || j.title || "", j.title || "", `${j.journal || ""} · ${j.date || ""}`] })),
+    ...ovUnique.slice(0, 7).map(o => ({ st: "amber", t: o.title || "", s: `${o.org || "科研社区"} · ${o.tag}`, r: `<span>${esc(o.org || "求救原帖")}</span>`, href: o.url, tip: [o.title || "", `来源社区：${o.org || ""}\n已备好一对一专业解答草稿，点原链接直达原帖。`, o.url] })),
+    ...partners.slice(0, 5).map(p => ({ st: "green", t: `${p.org_name || "线上合伙人"} · ${p.title || ""}`, s: p.budget_hint || "分润转介绍渠道", r: pill("green", "合伙渠道"), href: p.source_url, tip: [p.org_name || "线上渠道", `${p.title || ""}\n合作模式：${p.budget_hint || "20%-30%分润合作"}`, p.source_url] })),
   ];
-  const top = tl[0] || {};
   document.getElementById("app").innerHTML = `
-    ${phead("洞察", `外部机会：在研临床课题 <strong>${fmt(lh.totalArchived)}</strong> 项，海外求助原帖 <strong>${fmt(ovUnique.length)}</strong> 条；全部附带原始网页链接`, freshPill(d))}
+    ${phead("洞察", `互联网主动拓客：全网求救真帖 <strong>${fmt(sosTotal)}</strong> 条、线上合伙渠道 <strong>${fmt(partnerTotal)}</strong> 位、在研临床课题 <strong>${fmt(lh.totalArchived)}</strong> 项；全部附原链接`, freshPill(d))}
     <div class="grid g4">
-      ${metric({ label: "临床课题线索", value: fmt(lh.totalArchived), unit: "项", sub: `本轮新增 ${fmt(lh.lastRunFresh)} · 可联系 ${fmt(lh.withEmail)}` })}
-      ${metric({ label: "国内三甲医院", value: fmt(lh.chinaHospitals), unit: "项", sub: "新立项课题与专病库需求" })}
-      ${metric({ label: "中东医学中心", value: fmt(lh.middleEastHospitals), unit: "项", sub: "匹配阿拉伯语门户" })}
-      ${metric({ label: "海外求助与顶刊", value: fmt(ovUnique.length + tj.length), unit: "条", sub: `求助帖 ${ovUnique.length} · 顶刊 ${tj.length}` })}
+      ${metric({ label: "全网求救截流池", value: fmt(sosTotal), unit: "条", sub: "刚发帖卡壳求救 · 均备专业回帖草稿", st: "amber" })}
+      ${metric({ label: "线上分润合伙人", value: fmt(partnerTotal), unit: "位", sub: "生信博主/开发者 · 零底薪转介绍", st: "green" })}
+      ${metric({ label: "新立项临床课题", value: fmt(lh.totalArchived), unit: "项", sub: `三甲 ${fmt(lh.chinaHospitals)} · 中东 ${fmt(lh.middleEastHospitals)}` })}
+      ${metric({ label: "顶刊热点追踪", value: fmt(tj.length), unit: "篇", sub: "五大顶刊最新临床队列选题" })}
     </div>
     <div class="grid g2">
-      ${listCard("课题协作推荐", "100% 附原链接", tl.slice(0, 12).map(p => ({ st: num(p.score) >= 85 ? "green" : "gray", t: clean(p.title || ""), s: cut(clean(p.hospital || ""), 70),
+      ${listCard("全网求救原帖 & 线上合伙人", "点原链接直达出处", rightRows, ["暂无更新", "每 2 小时自动抓取最新求救帖"])}
+      ${listCard("刚立项课题一对一推荐", "100% 附注册原链接", tl.slice(0, 12).map(p => ({ st: num(p.score) >= 85 ? "green" : "gray", t: clean(p.title || ""), s: cut(clean(p.hospital || ""), 70),
         r: `<span>${esc(p.service_fit || "")}</span><span class="v num">${num(p.score)}</span>`, href: p.url, tip: [clean(p.title || ""), `${clean(p.hospital || "")}\n适配服务：${p.service_fit || "--"}`, `${p.source || ""} · ${p.updated || ""}`] })), ["暂无课题线索", "课题雷达每 4 小时自动抓取一次"])}
-      ${listCard("海外求助原帖 & 顶刊速递", "点击原链接直达出处", rightRows, ["暂无更新", "每天自动更新"])}
     </div>`;
 }
 
