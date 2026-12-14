@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 12:08:24",
+  "updatedAt": "2026-12-14 12:10:03",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701687,
@@ -631,8 +631,8 @@
       "rescue:case-report-and-resident-research": 1
     },
     "stats_updated_at": "2026-12-14 11:24:00",
-    "utc": "2026-12-14T04:08:23Z",
-    "fetchedAt": "2026-12-14 12:08:23"
+    "utc": "2026-12-14T04:10:02Z",
+    "fetchedAt": "2026-12-14 12:10:02"
   },
   "seoGeo": {
     "summary": {
@@ -1282,11 +1282,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 44%",
+      "badge": "轻载在线 · 内存 45%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 28.8% · 磁盘余 566.5G",
+      "spec": "便携决策终端 · CPU 31.0% · 磁盘余 566.6G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 56.0,
+      "pct": 55.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -3768,7 +3768,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 29% · 内存 44% · 硬盘余 566 GiB",
+        "spec": "CPU 31% · 内存 45% · 硬盘余 567 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3910,7 +3910,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 12:08:24",
+    "updatedAt": "2026-12-14 12:10:03",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 25,
@@ -5290,6 +5290,12 @@
       "area": "视频号",
       "title": "优化视频号内容推广",
       "detail": "今日新视频表现平稳，继续优化小胶质细胞和司美格鲁肽内容，增加互动率。"
+    },
+    {
+      "level": "今日转化",
+      "area": "知乎",
+      "title": "知乎长答推广",
+      "detail": "今日知乎长答已上线，继续优化内容，增加阅读量，扩大影响力。"
     }
   ],
   "radar": {
@@ -5763,9 +5769,9 @@
     }
   ],
   "host": {
-    "cpuPct": 28.8,
-    "memPct": 44.0,
-    "diskFreeGb": 566.5,
+    "cpuPct": 31.0,
+    "memPct": 45.0,
+    "diskFreeGb": 566.6,
     "diskUsedPct": 38.8
   },
   "jobs": [
