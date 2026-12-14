@@ -115,7 +115,7 @@ html[data-motion="still"] #bg3d { opacity: calc(var(--bg3d-opacity) * 0.6); }
 
 .main { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 .page { max-width: 1600px; min-height: 100%; margin: 0 auto; padding: var(--s4) var(--s4) var(--s5); display: flex; flex-direction: column; gap: var(--s3); }
-@media (min-height: 1200px) { .page { justify-content: center; padding-bottom: 72px; } }
+@media (min-height: 1200px) { .page { justify-content: center; padding-bottom: 72px; } .stage-wrap, .office-side { height: calc(100vh - 480px) !important; } }
 
 /* ---------- 页眉 ---------- */
 .phead { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s3); }
@@ -778,7 +778,7 @@ function renderCompute(d, M) {
     <div class="grid g4">
       ${metric({ label: "云端服务", value: `${num(az.servicesAlive)}/${num(az.servicesTotal)}`, sub: "24 小时值守", st: num(az.servicesAlive) >= num(az.servicesTotal) ? "green" : "red" })}
       ${metric({ label: "本机进程", value: `${alive}/${procs.length}`, sub: "索引 · 同步 · 大屏", st: alive === procs.length ? "green" : "red" })}
-      ${metric({ label: "Windows 算力机", value: winOff ? "离线" : "在线", sub: cut(win.telemetry || "", 34), st: winOff ? "amber" : "green", tip: ["Windows 算力机", `${win.telemetry || ""}\n\n团队可自修：通电联网后自动回归，不需要老板处理。`, ""] })}
+      ${metric({ label: "Windows 算力机", value: winOff ? (win.status === "pending" ? "待命" : "离线") : "在线", sub: cut(win.telemetry || "", 34), st: winOff ? "amber" : "green", tip: ["Windows 算力机", `${win.telemetry || ""}\n\n团队可自修：通电联网后自动回归，不需要老板处理。`, ""] })}
       ${metric({ label: "本机负载", value: `${Math.round(num(host.cpuPct))}%`, sub: `内存 ${Math.round(num(host.memPct))}% · 硬盘余 ${Math.round(num(host.diskFreeGb))}G`, st: num(host.cpuPct) > 85 ? "amber" : "green" })}
     </div>
     <div class="grid g2">
