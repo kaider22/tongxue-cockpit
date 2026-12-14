@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 18:17:12",
+  "updatedAt": "2026-12-14 18:27:59",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4702527,
@@ -568,10 +568,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "在线",
-      "k1": "789",
+      "k1": "790",
       "l1": "PV · 实抓314",
-      "k2": "8语(含阿语RTL) · 5大AI/搜索引擎来访 · 10免费工具 · auto:284 tools:98 sandbox:59 hospital:36",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 789 PV / 303 访客、外部搜索与AI爬虫实抓 314 次（5 引擎活跃）。",
+      "k2": "8语(含阿语RTL) · 5大AI/搜索引擎来访 · 10免费工具 · auto:285 tools:98 sandbox:59 hospital:36",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 790 PV / 304 访客、外部搜索与AI爬虫实抓 314 次（5 引擎活跃）。",
       "advice": "持续追踪 GSC 收录曲线与 ChatGPT/Claude/Perplexity GEO 抓取频次，并同步推进高权重医学工具目录挂榜。"
     },
     {
@@ -596,13 +596,13 @@
     "web_leads_total": 0,
     "posts_total": 4,
     "latest_post": "Air-Gapped On-Premise Clinical AI Evaluation: 4 Real Specialties & Database Structuring Pitfalls",
-    "page_views": 789,
-    "unique_visitors": 303,
+    "page_views": 790,
+    "unique_visitors": 304,
     "post_reads": 26,
     "lang_hits": {
       "zh": 20,
       "ar": 12,
-      "auto": 284,
+      "auto": 285,
       "post": 25,
       "hospital": 36,
       "fr": 5,
@@ -630,9 +630,9 @@
       "rescue:systematic-review-meta-analysis-prisma": 1,
       "rescue:case-report-and-resident-research": 1
     },
-    "stats_updated_at": "2026-12-14 17:57:20",
-    "utc": "2026-12-14T10:15:00Z",
-    "fetchedAt": "2026-12-14 18:15:00"
+    "stats_updated_at": "2026-12-14 18:16:49",
+    "utc": "2026-12-14T10:26:03Z",
+    "fetchedAt": "2026-12-14 18:26:03"
   },
   "seoGeo": {
     "summary": {
@@ -825,8 +825,8 @@
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
-      "pageViews": 789,
-      "uniqueVisitors": 303,
+      "pageViews": 790,
+      "uniqueVisitors": 304,
       "postReads": 26,
       "postsTotal": 4,
       "webLeads": 0,
@@ -1282,11 +1282,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 43%",
+      "badge": "轻载在线 · 内存 38%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 44.4% · 磁盘余 541.4G",
+      "spec": "便携决策终端 · CPU 42.9% · 磁盘余 541.7G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 57.0,
+      "pct": 62.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1423,7 +1423,7 @@
       "online": true,
       "tab": "social",
       "action": "运行 8 语官网、10 大免费科研工具与 11 独立语义路由",
-      "metric": "789 PV",
+      "metric": "790 PV",
       "sub": "10 工具 · AI/SEO实抓 314 次 · 45 URL",
       "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、10 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
       "anim": "globe"
@@ -3273,8 +3273,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-14T10:10:43.722979+00:00",
-    "checked_at_bjt": "2026-12-14 18:10:43",
+    "checked_at_utc": "2026-12-14T10:20:43.845463+00:00",
+    "checked_at_bjt": "2026-12-14 18:20:43",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3379,12 +3379,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 892,
+          "mem_used_mb": 897,
           "mem_total_mb": 7880,
           "disk_free_gb": 20.53,
-          "load_1m": 0.42
+          "load_1m": 0.38
         },
-        "cloud_db_rows": 4549755,
+        "cloud_db_rows": 4562039,
         "services_up": 13,
         "services_total": 13
       },
@@ -3392,8 +3392,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 103,
-        "last_seen_bjt": "2026-12-14 18:09:00",
+        "heartbeat_age_sec": 82,
+        "last_seen_bjt": "2026-12-14 18:19:21",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3415,9 +3415,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 75202,
+        "heartbeat_age_sec": 75802,
         "last_seen_bjt": "2026-12-13 21:17:21",
-        "note": "24h 主机失联 1253 分钟"
+        "note": "24h 主机失联 1263 分钟"
       }
     },
     "active_alerts": [],
@@ -3818,7 +3818,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 44% · 内存 43% · 硬盘余 541 GiB",
+        "spec": "CPU 43% · 内存 38% · 硬盘余 542 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3960,7 +3960,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 18:17:12",
+    "updatedAt": "2026-12-14 18:27:59",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 34,
@@ -5328,7 +5328,7 @@
       "level": "立即执行",
       "area": "邮箱清洗 & 10 工具",
       "title": "624.3 万净库深度清洗 + 双雷达上线",
-      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（789 PV）。"
+      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（790 PV）。"
     },
     {
       "level": "今日转化",
@@ -5814,9 +5814,9 @@
     }
   ],
   "host": {
-    "cpuPct": 44.4,
-    "memPct": 43.0,
-    "diskFreeGb": 541.4,
+    "cpuPct": 42.9,
+    "memPct": 38.0,
+    "diskFreeGb": 541.7,
     "diskUsedPct": 41.5
   },
   "jobs": [
