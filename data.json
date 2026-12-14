@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 19:57:01",
+  "updatedAt": "2026-12-14 20:08:01",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4702527,
@@ -205,9 +205,9 @@
     "validMedical": 5270284,
     "fresh2025Plus": 2522329,
     "nonMedExcluded": 944277,
-    "rawCombined": 9414696,
+    "rawCombined": 9430582,
     "winRows": 0,
-    "dedupPct": 33.7
+    "dedupPct": 33.8
   },
   "emailOutreach": {
     "total": 299,
@@ -631,8 +631,8 @@
       "rescue:case-report-and-resident-research": 1
     },
     "stats_updated_at": "2026-12-14 19:52:29",
-    "utc": "2026-12-14T11:57:00Z",
-    "fetchedAt": "2026-12-14 19:57:00"
+    "utc": "2026-12-14T12:08:01Z",
+    "fetchedAt": "2026-12-14 20:08:01"
   },
   "seoGeo": {
     "summary": {
@@ -640,7 +640,7 @@
       "searchBotHits": 238,
       "aiBotHits": 76,
       "otherBotHits": 66,
-      "externalHumanHits": 7718,
+      "externalHumanHits": 7725,
       "activeEngines": 5,
       "totalEngines": 6,
       "sitemapUrls": 50,
@@ -821,7 +821,7 @@
         "status": 200
       }
     ],
-    "updatedAt": "2026-12-14 19:56:21",
+    "updatedAt": "2026-12-14 20:07:43",
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
@@ -937,7 +937,7 @@
     }
   },
   "azureCloud": {
-    "updatedAt": "2026-12-14 19:55:35",
+    "updatedAt": "2026-12-14 20:06:54",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -959,14 +959,14 @@
     "servicesTotal": 12,
     "tgbotAlive": true,
     "minerAlive": true,
-    "cloudRows": 4712169,
+    "cloudRows": 4728055,
     "mergedNow": 0,
     "totalMerged": 2573,
     "leadsAdded": 0,
     "disk": "21G  28%",
-    "memUsedMb": 915,
+    "memUsedMb": 931,
     "memTotalMb": 7880,
-    "load1": "0.61"
+    "load1": "0.64"
   },
   "leadHunter": {
     "updatedAt": "2026-12-14 19:53:07",
@@ -1251,8 +1251,8 @@
       "badge": "在线 · 12/12 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 915/7880MB (11.6%) · 系统负载 0.61 · 云端索引 +4,712,169",
-      "pct": 88.4,
+      "telemetry": "内存占用 931/7880MB (11.8%) · 系统负载 0.64 · 云端索引 +4,728,055",
+      "pct": 88.2,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
         "全球 8 语（含中东阿语 RTL）多语言学术门户、5 大免费科研工具与医院专病库专题页托管",
@@ -1282,11 +1282,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 34%",
+      "badge": "轻载在线 · 内存 40%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 44.5% · 磁盘余 542.4G",
+      "spec": "便携决策终端 · CPU 34.2% · 磁盘余 542.3G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 66.0,
+      "pct": 60.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1354,7 +1354,7 @@
       "tab": "crm",
       "action": "去重净学者 624.3 万（双端持续扩容）",
       "metric": "624.3 万净库",
-      "sub": "原池 941.5 万去重 · 纯医学 `>=2024` 增量",
+      "sub": "原池 943.1 万去重 · 纯医学 `>=2024` 增量",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，向千万级医学学者库冲刺。",
       "anim": "scan"
     },
@@ -2779,7 +2779,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-14 19:35:39",
+    "updatedAt": "2026-12-14 20:04:44",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -3273,8 +3273,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-14T11:50:46.830902+00:00",
-    "checked_at_bjt": "2026-12-14 19:50:46",
+    "checked_at_utc": "2026-12-14T12:00:46.955730+00:00",
+    "checked_at_bjt": "2026-12-14 20:00:46",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3379,12 +3379,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 896,
+          "mem_used_mb": 902,
           "mem_total_mb": 7880,
-          "disk_free_gb": 20.43,
-          "load_1m": 0.48
+          "disk_free_gb": 20.41,
+          "load_1m": 0.47
         },
-        "cloud_db_rows": 4706333,
+        "cloud_db_rows": 4719121,
         "services_up": 13,
         "services_total": 13
       },
@@ -3392,8 +3392,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 200,
-        "last_seen_bjt": "2026-12-14 19:47:26",
+        "heartbeat_age_sec": 167,
+        "last_seen_bjt": "2026-12-14 19:57:59",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3415,9 +3415,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 81205,
+        "heartbeat_age_sec": 81805,
         "last_seen_bjt": "2026-12-13 21:17:21",
-        "note": "24h 主机失联 1353 分钟"
+        "note": "24h 主机失联 1363 分钟"
       }
     },
     "active_alerts": [],
@@ -3565,8 +3565,8 @@
         "cat": "active",
         "area": "学者索引",
         "owner": "TX-02 / TX-11",
-        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 941.5 万）",
-        "detail": "Mac 主库 4,702,527 + Azure 云端 4,712,169，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
+        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 943.1 万）",
+        "detail": "Mac 主库 4,702,527 + Azure 云端 4,728,055，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
         "metric": "净库 624.3 万"
       },
       {
@@ -3807,7 +3807,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线 · 12/12",
         "status": "online",
-        "spec": "云端 12/12 服务 · 内存 915/7880MB · 盘余 21G  28%",
+        "spec": "云端 12/12 服务 · 内存 931/7880MB · 盘余 21G  28%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -3825,7 +3825,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 44% · 内存 34% · 硬盘余 542 GiB",
+        "spec": "CPU 34% · 内存 40% · 硬盘余 542 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3892,7 +3892,7 @@
         "tier": "L3 公海主库",
         "name": "全球医学学者去重净库",
         "used": "净库 624.3 万",
-        "cap": "原双池 941.5 万 · 冲刺千万",
+        "cap": "原双池 943.1 万 · 冲刺千万",
         "pct": 62,
         "role": "27 国临床医生与医学生科研索引（去重后真实净容量 · 纯医学 >=2024 增量）"
       },
@@ -3967,17 +3967,26 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 19:57:01",
+    "updatedAt": "2026-12-14 20:08:01",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
-    "activeItems": 38,
+    "activeItems": 39,
     "waitBossCount": 0,
     "blockedCount": 0,
     "rejectedCount": 3,
-    "reworkInterceptPct": 7.3,
+    "reworkInterceptPct": 7.1,
     "activeLocks": [],
     "waitBossItems": [],
     "recentItems": [
+      {
+        "time": "12-14 20:00",
+        "seat": "CN-OPS",
+        "task_id": "JOB-018-PUB",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": ""
+      },
       {
         "time": "12-14 19:43",
         "seat": "ASSET",
@@ -4058,22 +4067,13 @@
         "ledger": "-",
         "status": "QA_PASS",
         "url": ""
-      },
-      {
-        "time": "12-14 14:43",
-        "seat": "CN-OPS",
-        "task_id": "BILI-CONVERT-01",
-        "summary": "标准化交付已完成自动自检归档",
-        "ledger": "-",
-        "status": "QA_PASS",
-        "url": ""
       }
     ]
   },
   "unifiedDataHub": {
     "ok": true,
     "engine": "PostgreSQL 16 (TongXue Unified Data Hub v1.0)",
-    "updatedAt": "2026-12-14 19:55:47",
+    "updatedAt": "2026-12-14 20:05:47",
     "dbSizeMb": 8.91,
     "leads": {
       "total": 274,
@@ -4120,7 +4120,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07939321",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4135,7 +4135,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07948655",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4150,7 +4150,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT06252753",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4165,7 +4165,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07701070",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4180,7 +4180,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07069829",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4195,7 +4195,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07245576",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4210,7 +4210,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07465666",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4225,7 +4225,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07937800",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4240,7 +4240,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07987837",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4255,7 +4255,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07990177",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4270,7 +4270,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT05533060",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4285,7 +4285,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07938918",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4300,7 +4300,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07684339",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4315,7 +4315,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07681115",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4330,7 +4330,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07705139",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4345,7 +4345,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07974850",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4360,7 +4360,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07213700",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4375,7 +4375,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT01524276",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4390,7 +4390,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT02402244",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4405,7 +4405,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT00358943",
-          "updated_bjt": "12-14 19:55",
+          "updated_bjt": "12-14 20:05",
           "contact_email": "",
           "contact_channel": ""
         }
@@ -4653,15 +4653,15 @@
       ],
       "recentChiCtr": [
         {
-          "lead_key": "chictr:NCT07989826",
-          "org_name": "Second Affiliated Hospital of Nanchang University",
-          "title": "Probiotics for Autism Spectrum Disorder",
-          "budget_hint": "临床综合/专病中心",
+          "lead_key": "chictr:NCT07988422",
+          "org_name": "Weifang Medical University",
+          "title": "Endovascular Recanalization for Nonacute Symptomatic Intracranial Large Vessel Occlusion With Posterior Circulation: A Randomized Clinical Trial (REVIVE-P Study)",
+          "budget_hint": "神经科/脑科",
           "intent_score": 82,
-          "reg_id": "NCT07989826",
+          "reg_id": "NCT07988422",
           "reg_date": "2026-12-11",
           "sample_size": "176",
-          "source_url": "https://clinicaltrials.gov/study/NCT07989826"
+          "source_url": "https://clinicaltrials.gov/study/NCT07988422"
         },
         {
           "lead_key": "chictr:NCT07988409",
@@ -4675,26 +4675,15 @@
           "source_url": "https://clinicaltrials.gov/study/NCT07988409"
         },
         {
-          "lead_key": "chictr:NCT07988539",
-          "org_name": "Air Force Military Medical University, China",
-          "title": "Shunt Embolization Versus Lactulose to Prevent First Overt Hepatic Encephalopathy in Cirrhosis",
-          "budget_hint": "消化内科/肝病",
+          "lead_key": "chictr:NCT07989826",
+          "org_name": "Second Affiliated Hospital of Nanchang University",
+          "title": "Probiotics for Autism Spectrum Disorder",
+          "budget_hint": "临床综合/专病中心",
           "intent_score": 82,
-          "reg_id": "NCT07988539",
+          "reg_id": "NCT07989826",
           "reg_date": "2026-12-11",
-          "sample_size": "90",
-          "source_url": "https://clinicaltrials.gov/study/NCT07988539"
-        },
-        {
-          "lead_key": "chictr:NCT07988877",
-          "org_name": "Tongji Hospital",
-          "title": "Intermittent Theta-Burst Stimulation Over Right Superior Temporal Sulcus for Children With Autism Spectrum Disorder",
-          "budget_hint": "儿科/新生儿",
-          "intent_score": 82,
-          "reg_id": "NCT07988877",
-          "reg_date": "2026-12-11",
-          "sample_size": "60",
-          "source_url": "https://clinicaltrials.gov/study/NCT07988877"
+          "sample_size": "176",
+          "source_url": "https://clinicaltrials.gov/study/NCT07989826"
         },
         {
           "lead_key": "chictr:NCT07989618",
@@ -4719,15 +4708,15 @@
           "source_url": "https://clinicaltrials.gov/study/NCT07987837"
         },
         {
-          "lead_key": "chictr:NCT07988422",
-          "org_name": "Weifang Medical University",
-          "title": "Endovascular Recanalization for Nonacute Symptomatic Intracranial Large Vessel Occlusion With Posterior Circulation: A Randomized Clinical Trial (REVIVE-P Study)",
-          "budget_hint": "神经科/脑科",
+          "lead_key": "chictr:NCT07988539",
+          "org_name": "Air Force Military Medical University, China",
+          "title": "Shunt Embolization Versus Lactulose to Prevent First Overt Hepatic Encephalopathy in Cirrhosis",
+          "budget_hint": "消化内科/肝病",
           "intent_score": 82,
-          "reg_id": "NCT07988422",
+          "reg_id": "NCT07988539",
           "reg_date": "2026-12-11",
-          "sample_size": "176",
-          "source_url": "https://clinicaltrials.gov/study/NCT07988422"
+          "sample_size": "90",
+          "source_url": "https://clinicaltrials.gov/study/NCT07988539"
         },
         {
           "lead_key": "chictr:NCT07988136",
@@ -4741,6 +4730,17 @@
           "source_url": "https://clinicaltrials.gov/study/NCT07988136"
         },
         {
+          "lead_key": "chictr:NCT07988877",
+          "org_name": "Tongji Hospital",
+          "title": "Intermittent Theta-Burst Stimulation Over Right Superior Temporal Sulcus for Children With Autism Spectrum Disorder",
+          "budget_hint": "儿科/新生儿",
+          "intent_score": 82,
+          "reg_id": "NCT07988877",
+          "reg_date": "2026-12-11",
+          "sample_size": "60",
+          "source_url": "https://clinicaltrials.gov/study/NCT07988877"
+        },
+        {
           "lead_key": "chictr:NCT07986329",
           "org_name": "Shenzhen Sixth People's Hospital",
           "title": "7T MRI Imaging Markers of Cerebral Small Vessel Disease and Their Association With Cognition",
@@ -4750,6 +4750,17 @@
           "reg_date": "2026-12-10",
           "sample_size": "150",
           "source_url": "https://clinicaltrials.gov/study/NCT07986329"
+        },
+        {
+          "lead_key": "chictr:NCT07987226",
+          "org_name": "Qilu Hospital of Shandong University",
+          "title": "Consistency of Aerobic Exercise Intensity Prescription Between the 6-Minute Walk Test and Cardiopulmonary Exercise Testing in Elderly Patients With Coronary Heart Disease",
+          "budget_hint": "心内科/心血管",
+          "intent_score": 92,
+          "reg_id": "NCT07987226",
+          "reg_date": "2026-12-10",
+          "sample_size": "160",
+          "source_url": "https://clinicaltrials.gov/study/NCT07987226"
         },
         {
           "lead_key": "chictr:NCT07986641",
@@ -4772,17 +4783,6 @@
           "reg_date": "2026-12-10",
           "sample_size": "180",
           "source_url": "https://clinicaltrials.gov/study/NCT07985601"
-        },
-        {
-          "lead_key": "chictr:NCT07987226",
-          "org_name": "Qilu Hospital of Shandong University",
-          "title": "Consistency of Aerobic Exercise Intensity Prescription Between the 6-Minute Walk Test and Cardiopulmonary Exercise Testing in Elderly Patients With Coronary Heart Disease",
-          "budget_hint": "心内科/心血管",
-          "intent_score": 92,
-          "reg_id": "NCT07987226",
-          "reg_date": "2026-12-10",
-          "sample_size": "160",
-          "source_url": "https://clinicaltrials.gov/study/NCT07987226"
         }
       ],
       "overseasPosts": [
@@ -5766,9 +5766,9 @@
     {
       "name": "海外云节点",
       "status": "12/12正常",
-      "metric": "内存 915MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+4,712,169)",
-      "pct": 88.4
+      "metric": "内存 931MB / 7.8G",
+      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+4,728,055)",
+      "pct": 88.2
     },
     {
       "name": "本地 GPU 节点",
@@ -5796,7 +5796,7 @@
   "processes": [
     {
       "name": "全球学术文献索引引擎",
-      "role": "云地协同医学文献索引（云端增量 +4,712,169）",
+      "role": "云地协同医学文献索引（云端增量 +4,728,055）",
       "alive": true
     },
     {
@@ -5821,10 +5821,10 @@
     }
   ],
   "host": {
-    "cpuPct": 44.5,
-    "memPct": 34.0,
-    "diskFreeGb": 542.4,
-    "diskUsedPct": 41.4
+    "cpuPct": 34.2,
+    "memPct": 40.0,
+    "diskFreeGb": 542.3,
+    "diskUsedPct": 41.5
   },
   "jobs": [
     {
