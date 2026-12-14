@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 10:05:39",
+  "updatedAt": "2026-12-14 10:11:55",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701686,
@@ -205,9 +205,9 @@
     "validMedical": 5270284,
     "fresh2025Plus": 2522329,
     "nonMedExcluded": 944277,
-    "rawCombined": 9037429,
+    "rawCombined": 9056372,
     "winRows": 0,
-    "dedupPct": 30.9
+    "dedupPct": 31.1
   },
   "emailOutreach": {
     "total": 269,
@@ -626,8 +626,8 @@
       "tool:citation": 10
     },
     "stats_updated_at": "2026-12-14 09:43:12",
-    "utc": "2026-12-14T02:05:38Z",
-    "fetchedAt": "2026-12-14 10:05:38"
+    "utc": "2026-12-14T02:11:54Z",
+    "fetchedAt": "2026-12-14 10:11:54"
   },
   "seoGeo": {
     "summary": {
@@ -635,7 +635,7 @@
       "searchBotHits": 235,
       "aiBotHits": 76,
       "otherBotHits": 53,
-      "externalHumanHits": 5215,
+      "externalHumanHits": 5217,
       "activeEngines": 5,
       "totalEngines": 6,
       "sitemapUrls": 45,
@@ -816,7 +816,7 @@
         "status": 404
       }
     ],
-    "updatedAt": "2026-12-14 10:00:21",
+    "updatedAt": "2026-12-14 10:11:23",
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
@@ -932,7 +932,7 @@
     }
   },
   "azureCloud": {
-    "updatedAt": "2026-12-14 09:59:32",
+    "updatedAt": "2026-12-14 10:10:36",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -954,14 +954,14 @@
     "servicesTotal": 12,
     "tgbotAlive": true,
     "minerAlive": true,
-    "cloudRows": 4335743,
+    "cloudRows": 4354686,
     "mergedNow": 0,
     "totalMerged": 1732,
     "leadsAdded": 0,
     "disk": "21G  27%",
     "memUsedMb": 948,
     "memTotalMb": 7880,
-    "load1": "0.43"
+    "load1": "0.26"
   },
   "leadHunter": {
     "updatedAt": "2026-12-14 09:51:36",
@@ -1244,7 +1244,7 @@
       "badge": "在线 · 12/12 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 948/7880MB (12.0%) · 系统负载 0.43 · 云端索引 +4,335,743",
+      "telemetry": "内存占用 948/7880MB (12.0%) · 系统负载 0.26 · 云端索引 +4,354,686",
       "pct": 88.0,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
@@ -1275,11 +1275,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 36%",
+      "badge": "轻载在线 · 内存 35%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 26.4% · 磁盘余 567.1G",
+      "spec": "便携决策终端 · CPU 17.0% · 磁盘余 567.1G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 64.0,
+      "pct": 65.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1347,7 +1347,7 @@
       "tab": "crm",
       "action": "去重净学者 624.3 万（双端持续扩容）",
       "metric": "624.3 万净库",
-      "sub": "原池 903.7 万去重 · 纯医学 `>=2024` 增量",
+      "sub": "原池 905.6 万去重 · 纯医学 `>=2024` 增量",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，向千万级医学学者库冲刺。",
       "anim": "scan"
     },
@@ -3266,8 +3266,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-14T02:00:16.863011+00:00",
-    "checked_at_bjt": "2026-12-14 10:00:16",
+    "checked_at_utc": "2026-12-14T02:10:16.959461+00:00",
+    "checked_at_bjt": "2026-12-14 10:10:16",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3372,12 +3372,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 938,
+          "mem_used_mb": 921,
           "mem_total_mb": 7880,
-          "disk_free_gb": 20.68,
-          "load_1m": 0.29
+          "disk_free_gb": 20.67,
+          "load_1m": 0.28
         },
-        "cloud_db_rows": 4337370,
+        "cloud_db_rows": 4354686,
         "services_up": 13,
         "services_total": 13
       },
@@ -3385,8 +3385,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 293,
-        "last_seen_bjt": "2026-12-14 09:55:23",
+        "heartbeat_age_sec": 280,
+        "last_seen_bjt": "2026-12-14 10:05:36",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3408,9 +3408,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 45775,
+        "heartbeat_age_sec": 46375,
         "last_seen_bjt": "2026-12-13 21:17:21",
-        "note": "24h 主机失联 762 分钟"
+        "note": "24h 主机失联 772 分钟"
       }
     },
     "active_alerts": [],
@@ -3522,8 +3522,8 @@
         "cat": "active",
         "area": "学者索引",
         "owner": "TX-02 / TX-11",
-        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 903.7 万）",
-        "detail": "Mac 主库 4,701,686 + Azure 云端 4,335,743，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
+        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 905.6 万）",
+        "detail": "Mac 主库 4,701,686 + Azure 云端 4,354,686，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
         "metric": "净库 624.3 万"
       },
       {
@@ -3761,7 +3761,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 26% · 内存 36% · 硬盘余 567 GiB",
+        "spec": "CPU 17% · 内存 35% · 硬盘余 567 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3828,7 +3828,7 @@
         "tier": "L3 公海主库",
         "name": "全球医学学者去重净库",
         "used": "净库 624.3 万",
-        "cap": "原双池 903.7 万 · 冲刺千万",
+        "cap": "原双池 905.6 万 · 冲刺千万",
         "pct": 62,
         "role": "27 国临床医生与医学生科研索引（去重后真实净容量 · 纯医学 >=2024 增量）"
       },
@@ -3903,7 +3903,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 10:05:39",
+    "updatedAt": "2026-12-14 10:11:55",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 21,
@@ -5446,7 +5446,7 @@
       "name": "海外云节点",
       "status": "12/12正常",
       "metric": "内存 948MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+4,335,743)",
+      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+4,354,686)",
       "pct": 88.0
     },
     {
@@ -5475,7 +5475,7 @@
   "processes": [
     {
       "name": "全球学术文献索引引擎",
-      "role": "云地协同医学文献索引（云端增量 +4,335,743）",
+      "role": "云地协同医学文献索引（云端增量 +4,354,686）",
       "alive": true
     },
     {
@@ -5500,8 +5500,8 @@
     }
   ],
   "host": {
-    "cpuPct": 26.4,
-    "memPct": 36.0,
+    "cpuPct": 17.0,
+    "memPct": 35.0,
     "diskFreeGb": 567.1,
     "diskUsedPct": 38.8
   },
