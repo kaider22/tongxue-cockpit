@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 13:19:55",
+  "updatedAt": "2026-12-14 13:31:42",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4701688,
@@ -568,10 +568,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "在线",
-      "k1": "760",
+      "k1": "765",
       "l1": "PV · 实抓313",
-      "k2": "8语(含阿语RTL) · 5大AI/搜索引擎来访 · 10免费工具 · auto:257 tools:97 sandbox:59 hospital:35",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 760 PV / 285 访客、外部搜索与AI爬虫实抓 313 次（5 引擎活跃）。",
+      "k2": "8语(含阿语RTL) · 5大AI/搜索引擎来访 · 10免费工具 · auto:261 tools:97 sandbox:59 hospital:36",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 765 PV / 288 访客、外部搜索与AI爬虫实抓 313 次（5 引擎活跃）。",
       "advice": "持续追踪 GSC 收录曲线与 ChatGPT/Claude/Perplexity GEO 抓取频次，并同步推进高权重医学工具目录挂榜。"
     },
     {
@@ -596,15 +596,15 @@
     "web_leads_total": 0,
     "posts_total": 4,
     "latest_post": "Air-Gapped On-Premise Clinical AI Evaluation: 4 Real Specialties & Database Structuring Pitfalls",
-    "page_views": 760,
-    "unique_visitors": 285,
+    "page_views": 765,
+    "unique_visitors": 288,
     "post_reads": 26,
     "lang_hits": {
       "zh": 20,
       "ar": 12,
-      "auto": 257,
+      "auto": 261,
       "post": 25,
-      "hospital": 35,
+      "hospital": 36,
       "fr": 5,
       "es": 4,
       "en": 5,
@@ -630,9 +630,9 @@
       "rescue:systematic-review-meta-analysis-prisma": 1,
       "rescue:case-report-and-resident-research": 1
     },
-    "stats_updated_at": "2026-12-14 12:46:55",
-    "utc": "2026-12-14T04:52:45Z",
-    "fetchedAt": "2026-12-14 12:52:45"
+    "stats_updated_at": "2026-12-14 13:30:11",
+    "utc": "2026-12-14T05:31:41Z",
+    "fetchedAt": "2026-12-14 13:31:41"
   },
   "seoGeo": {
     "summary": {
@@ -825,8 +825,8 @@
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
-      "pageViews": 760,
-      "uniqueVisitors": 285,
+      "pageViews": 765,
+      "uniqueVisitors": 288,
       "postReads": 26,
       "postsTotal": 4,
       "webLeads": 0,
@@ -847,7 +847,7 @@
           "key": "hospital",
           "name": "医院专病库方案",
           "route": "/hospital-solution",
-          "hits": 35
+          "hits": 36
         },
         {
           "key": "tool:forest-plot",
@@ -1282,11 +1282,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 34%",
+      "badge": "轻载在线 · 内存 38%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 29.4% · 磁盘余 562.4G",
+      "spec": "便携决策终端 · CPU 25.5% · 磁盘余 562.3G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 66.0,
+      "pct": 62.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1423,7 +1423,7 @@
       "online": true,
       "tab": "social",
       "action": "运行 8 语官网、10 大免费科研工具与 11 独立语义路由",
-      "metric": "760 PV",
+      "metric": "765 PV",
       "sub": "10 工具 · AI/SEO实抓 313 次 · 45 URL",
       "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、10 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
       "anim": "globe"
@@ -3776,7 +3776,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 29% · 内存 34% · 硬盘余 562 GiB",
+        "spec": "CPU 26% · 内存 38% · 硬盘余 562 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3918,7 +3918,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-14 13:19:55",
+    "updatedAt": "2026-12-14 13:31:42",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 27,
@@ -5286,7 +5286,7 @@
       "level": "立即执行",
       "area": "邮箱清洗 & 10 工具",
       "title": "624.3 万净库深度清洗 + 双雷达上线",
-      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（760 PV）。"
+      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（765 PV）。"
     },
     {
       "level": "今日转化",
@@ -5778,9 +5778,9 @@
     }
   ],
   "host": {
-    "cpuPct": 29.4,
-    "memPct": 34.0,
-    "diskFreeGb": 562.4,
+    "cpuPct": 25.5,
+    "memPct": 38.0,
+    "diskFreeGb": 562.3,
     "diskUsedPct": 39.3
   },
   "jobs": [
