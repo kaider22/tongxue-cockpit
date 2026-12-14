@@ -703,7 +703,8 @@ function renderSocial(d, M) {
       }), ["暂无渠道数据", "等待下一次同步"])}
       ${listCard("今天的发布排期", "先存草稿，审核后再发", todayItems.map(it => {
         const bv = String(it.task || "").match(/BV[0-9A-Za-z]+/);
-        const u = /^https?:/.test(it.url || "") ? it.url : (bv ? `https://www.bilibili.com/video/${bv[0]}/` : "");
+        const platUrls = { "抖音": "https://creator.douyin.com/", "小红书": "https://creator.xiaohongshu.com/", "视频号": "https://channels.weixin.qq.com/", "B站": "https://www.bilibili.com/video/BV1V1ywzxEED/", "知乎": "https://www.zhihu.com/", "公众号": "https://mp.weixin.qq.com/" };
+        const u = /^https?:/.test(it.url || "") ? it.url : (bv ? `https://www.bilibili.com/video/${bv[0]}/` : (platUrls[it.platform] || ""));
         return { st: it.done ? "green" : "gray", t: `${it.platform} · ${it.task || ""}`, r: `<span>${esc(it.quota || "")}</span>`, href: u };
       }), ["今天没有排期", "运营会在前一天晚上排好次日内容"])}
     </div>`;
@@ -799,7 +800,7 @@ function renderMed(d) {
       hospital: h.org_name || "",
       title: h.title || "",
       kind: h.source === "tx12_biz007_hospital_top10" ? (/(意向|调研|咨询)/.test(`${h.title}${h.window_info}`) ? "标前意向" : "优先标靶") : "公开招标",
-      budget: String(h.budget_hint || "").replace(/人民币|最高限价|预算/g, "").trim(),
+      budget: String(h.budget_hint || "").replace(/^(公开招标|中央招标|地方招标)\s*[·|]\s*/g, "").replace(/人民币|最高限价|预算/g, "").trim(),
       pitch: `${h.window_info ? "窗口：" + h.window_info + "\n" : ""}${h.pitch_info ? "切入：" + h.pitch_info : ""}`.trim(),
       url: h.source_url || "",
       isTop10: h.source === "tx12_biz007_hospital_top10",
@@ -821,7 +822,14 @@ function renderMed(d) {
     seenH.add(k);
     return true;
   });
-  const recentChiCtr = (ul.recentChiCtr || []).filter(c => /^https?:/.test(c.source_url || ""));
+  const seenC = new Set();
+  const recentChiCtr = (ul.recentChiCtr || []).filter(c => {
+    if (!/^https?:/.test(c.source_url || "")) return false;
+    const ck = `${c.org_name}|${(c.title || "").slice(0, 42)}`;
+    if (seenC.has(ck)) return false;
+    seenC.add(ck);
+    return true;
+  });
   const top10 = num((ul.bySource || {}).tx12_biz007_hospital_top10) || pgHosp.filter(x => x.source === "tx12_biz007_hospital_top10").length;
   const first = liveOpps[0] || {};
   document.getElementById("app").innerHTML = `
