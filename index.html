@@ -114,8 +114,11 @@ html[data-motion="still"] #bg3d { opacity: calc(var(--bg3d-opacity) * 0.6); }
 .menu button span { color: var(--text-3); font-size: var(--f-aux); }
 
 .main { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
-.page { max-width: 1600px; min-height: 100%; margin: 0 auto; padding: var(--s4) var(--s4) var(--s5); display: flex; flex-direction: column; gap: var(--s3); }
-@media (min-height: 1200px) { .page { padding-top: 40px; padding-bottom: 56px; } .stage-wrap, .office-side { height: calc(100vh - 380px) !important; } }
+.page { width: 100%; max-width: min(1780px, calc(100vw - 48px)); min-height: 100%; margin: 0 auto; padding: var(--s3) 0 var(--s4); display: flex; flex-direction: column; gap: var(--s3); }
+.ov-layout { display: flex; flex-direction: column; gap: var(--s3); }
+.ov-col { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+.wide-only { display: none; }
+.office-col { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; min-height: 0; }
 
 /* ---------- 页眉 ---------- */
 .phead { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s3); }
@@ -289,6 +292,38 @@ html[data-motion="still"] *, html[data-motion="still"] *::before, html[data-moti
   .tab { padding: 6px 9px; }
   .brand b { display: none; }
 }
+.g3-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3-wide > :nth-child(3) { grid-column: 1 / -1; }
+.g-med-wide { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.g-med-wide > :nth-child(3) { grid-column: 1 / -1; }
+
+/* ===== 21:9 带鱼屏 / 3440×1440 外接显示器原生满屏适配 ===== */
+@media (min-width: 2200px) {
+  :root {
+    --f-hero: 54px; --f-title: 24px; --f-card: 17px; --f-body: 15.5px; --f-aux: 14px;
+    --s2: 18px; --s3: 24px; --s4: 32px; --r: 18px;
+  }
+  .shell { grid-template-rows: 64px 1fr; }
+  .topbar { padding: 0 48px; }
+  .brand img { width: 32px; height: 32px; }
+  .tabs { gap: 6px; }
+  .tab { padding: 8px 16px; border-radius: 10px; }
+  .page { max-width: calc(100vw - 96px); padding: 26px 0 34px; gap: 24px; }
+  .row { min-height: 44px; padding: 7px 12px; gap: 14px; }
+  .src-a { font-size: 13px; padding: 3px 10px; }
+  .tip { max-width: 480px; padding: 14px 18px; }
+  .wide-only { display: block; }
+  .ov-normal-pair { display: contents; }
+  .ov-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.32fr) minmax(0, 1.15fr); gap: 24px; flex: 1; align-items: start; }
+  .g3-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g3-wide > :nth-child(3) { grid-column: auto; }
+  .g-med-wide { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1.12fr) minmax(0, 0.82fr); }
+  .g-med-wide > :nth-child(3) { grid-column: auto; }
+  .office { grid-template-columns: auto minmax(0, 1fr); align-items: stretch; }
+  .stage-wrap { height: max(560px, calc(100vh - 378px)) !important; width: auto; padding: 14px; }
+  .office-side { height: max(560px, calc(100vh - 378px)) !important; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .office-col > .card:last-child, .office-side > .card:last-child { flex: 1; min-height: 0; overflow-y: auto; }
+}
 </style>
 </head>
 <body>
@@ -346,7 +381,7 @@ if (renderer) {
   const pos = new Float32Array(n * 3), seed = new Float32Array(n);
   let p = 0;
   for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-    pos[p * 3] = (i / (cols - 1) - 0.5) * 185; pos[p * 3 + 1] = -18; pos[p * 3 + 2] = (j / (rows - 1) - 0.5) * 95 - 14; seed[p] = Math.random(); p++;
+    pos[p * 3] = (i / (cols - 1) - 0.5) * 240; pos[p * 3 + 1] = -18; pos[p * 3 + 2] = (j / (rows - 1) - 0.5) * 105 - 14; seed[p] = Math.random(); p++;
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -426,7 +461,7 @@ const fmtW = v => { const n = num(v); return n >= 100000 ? (n / 10000).toFixed(n
 const pct = (a, b) => b > 0 ? Math.round(a / b * 1000) / 10 : 0;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 const clean = s => String(s ?? "").replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\.?/g, "").replace(/(?:电话|Tel|tel)[:：]?\s*[\d\-\/\s]{7,}/g, "").replace(/\s{2,}/g, " ").trim();
-const cut = (s, n) => { s = String(s ?? ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+const cut = (s, n) => { s = String(s ?? ""); const lim = innerWidth >= 2200 ? Math.round(n * 1.55) : n; return s.length > lim ? s.slice(0, lim - 1) + "…" : s; };
 const tipAttr = (title, body, meta) => `data-tip="1" tabindex="0" data-tt="${esc(title)}" data-tb="${esc(body || "")}" data-tm="${esc(meta || "")}"`;
 const pill = (st, text) => `<span class="pill is-${st}"><span class="dot is-${st}"></span>${esc(text)}</span>`;
 const dot = (st, key) => `<span class="dot is-${st}"${key ? ` data-urgent="${esc(key)}"` : ""}></span>`;
@@ -457,7 +492,7 @@ function rowHtml(r) {
     <div class="r">${r.r || ""}${srcBtn}${!validHref && hasMore ? '<span class="chev" aria-hidden="true">›</span>' : ""}</div></div>`;
 }
 function listCard(title, aux, rows, empty, link) {
-  const cap = innerHeight >= 1200 ? 16 : 12, total = rows.length;
+  const cap = (innerWidth >= 2200 && innerHeight >= 1200) ? 15 : (innerHeight >= 1200 ? 14 : 12), total = rows.length;
   if (total > cap) { rows = rows.slice(0, cap); aux = `${aux ? aux + " · " : ""}前 ${cap} / 共 ${total}`; }
   const body = rows.length ? `<div class="list">${rows.map(rowHtml).join("")}</div>`
     : `<div class="empty"><div class="ok">✓</div><div><div class="et">${esc(empty[0])}</div><div class="es">${esc(empty[1])}</div></div></div>`;
@@ -571,7 +606,29 @@ function renderOverview(d, M) {
   };
   const actRows = items.map(it => ({ st: "red", urgent: it.key, act: it.kind, key: it.id, t: it.t, s: it.s,
     r: it.r + (LOCAL.quietHtml ? LOCAL.quietHtml(it.key) : "") }));
+  const rec = ((d.hubLive || {}).recentItems || []).slice(0, 9);
+  const stMap = { QA_PASS: ["green", "已交付"], APPROVED: ["green", "已放行"], WAIT_BOSS: ["red", "等你拍板"], BLOCKED: ["amber", "受阻"], REJECTED: ["amber", "已打回"] };
+  const recRows = rec.map(r => {
+    const sm = stMap[r.status] || ["gray", r.status || "--"];
+    const mUrl = String(r.url || "").startsWith("http") ? r.url : ((String(r.summary || "").match(/https?:\/\/[^\s)"'，,>]+/) || [])[0] || "");
+    return { st: sm[0], t: `${SEAT[r.seat] || r.seat || "团队"} · ${cut(r.summary || r.task_id, 46)}`, s: `${r.task_id} · ${r.time || ""}`, r: pill(sm[0], sm[1]), href: mUrl };
+  });
+  const pgHosp = ((M.L.activeDomesticHospitals) || []).slice(0, 6).map(h => ({
+    st: "amber", t: `${h.org_name} · ${h.title}`, s: `${h.budget_hint || ""} · ${h.window_info || ""}`, r: pill("amber", "未开标"), href: h.source_url
+  }));
+  const ovSos = ((M.L.overseasPosts) || []).slice(0, 6).map(o => ({
+    st: "blue", t: o.title || "", s: `${o.org_name || "科研社区"} · 实时求救真帖`, r: `<span>${esc(o.org_name || "求救帖")}</span>`, href: o.source_url
+  }));
+  const sosCount = num(bySrc.online_sos_intercept) + num(bySrc.nonmail_radar) + num(bySrc.overseas_urgent);
+  const partnerCount = num(bySrc.online_partner_channel);
+  const pulseRows = [
+    { st: "amber", t: "全网实时求救截流池", s: "刚发帖卡壳求救的医生与医学生，均备好 3 句话专业回帖草稿", r: `<span class="v num">${fmt(sosCount)}</span><span>条</span>`, go: "radar" },
+    { st: "green", t: "线上零底薪分润合伙人", s: "生信开源作者与临床统计垂直博主，20%–30% 分润转介绍", r: `<span class="v num">${fmt(partnerCount)}</span><span>位</span>`, go: "radar" },
+    { st: "blue", t: "医院未开标采购意向与在招标", s: "100% 剔除已中标旧公告，均附官方原始公告网页", r: `<span class="v num">${fmt((M.L.activeDomesticHospitals || []).length)}</span><span>项</span>`, go: "medgemma" },
+    { st: "green", t: "多语官网访问与科研工具调用", s: `官网累计 ${fmt(wp.page_views)} PV · 搜索与 AI 收录 ${fmt(((d.seoGeo || {}).summary || {}).totalBotHits)} 次`, r: `<span class="v num">${fmt(wp.page_views)}</span><span>PV</span>`, go: "social" },
+  ];
   const app = document.getElementById("app");
+  const wide = innerWidth >= 2200;
   app.innerHTML = `
     ${phead(`14 天创收冲刺 · 第 ${M.day}/${SPRINT.days} 天`, M.stuckSay, freshPill(d))}
     <div class="grid g-hero">
@@ -585,6 +642,27 @@ function renderOverview(d, M) {
       ${metric({ label: "本周真人回复", value: fmt(M.human7), unit: "条", sub: `自动回复 ${fmt(M.auto7)} 条另计`, st: M.human7 ? "green" : "amber", tip: ["本周真人回复", "近 7 天收到的真人回信数。休假、已收到等自动回复单独统计，不计入。", "数据源：统一中台"] })}
       ${metric({ label: "待你拍板", value: fmt(M.wb.length), unit: "项", sub: M.wb.length ? "点开逐项查看再决定" : "没有要你拍板的事", st: M.wb.length ? "red" : "green", tab: "plan", tip: ["待你拍板", "团队提交、必须你点头后才能继续的事项（花钱、定版、公开发布、线上变更等）。", "点击进入计划交付页"] })}
     </div>
+    ${wide ? `
+    <div class="ov-layout">
+      <div class="ov-col">
+        ${listCard("需要你处理", items.length ? `${items.length} 件 · 只放必须你本人动手的事` : "", actRows,
+          ["今天没有需要你处理的事", "团队在后台全速推进；有人真回信或有事项需拍板时第一时间出现。"])}
+        ${listCard("团队最新交卷动态", "悬停看完整交付摘要", recRows, ["今日尚无新交卷", ""], ["全部交付", "plan"])}
+      </div>
+      <div class="ov-col">
+        <section class="card"><div class="card-h"><h2>获客漏斗</h2><span class="aux">统一中台单一数据源 · 悬停看口径</span></div>
+          <div class="funnel">${M.funnel.map(fstep).join("")}</div>
+          <div style="margin-top:var(--s2);font-size:var(--f-aux);color:var(--text-3)">${M.stuck >= 0 ? `瓶颈在「${esc(M.funnel[M.stuck].label)}」：${esc(({ 0: "先开始首批发信", 1: "检查发信域名与名单质量", 2: `一对一课题定制信与精准池正在错峰触达，收到回复第一时间转 1v1`, 3: "逐条查看真人回信，有合作意向的点「需要你处理」确认", 4: "对已确认的询盘安排 1v1 报价与签约" })[M.stuck])}` : "漏斗各环节都有进展"}</div></section>
+        <section class="card"><div class="card-h"><h2>离首单还差的下一步</h2><span class="aux">按顺序推进</span></div>
+          <div class="list">${steps.map((s, i) => `<div class="row go" data-go="${s.go}" ${tipAttr(s.tip[0], `${s.s}\n${s.tip[1]}`, s.tip[2])}>
+            ${dot(s.st)}<div class="main-t"><div class="t">${i + 1}. ${esc(s.t)}</div></div>
+            <div class="r"><div class="bar mini"><i class="is-${s.st === "gray" ? "gray" : s.st}" style="width:${Math.max(0, Math.min(100, s.p))}%"></i></div><span class="chev" aria-hidden="true">›</span></div></div>`).join("")}</div></section>
+        ${listCard("互联网主动拓客脉冲", "点击直达对应分舱", pulseRows, ["", ""])}
+      </div>
+      <div class="ov-col">
+        ${listCard("最新未开标医院 & 全网求救活商机", "点原链接直达官方网页", [...pgHosp, ...ovSos], ["暂无活商机", ""], ["更多商机", "radar"])}
+      </div>
+    </div>` : `
     ${listCard("需要你处理", items.length ? `${items.length} 件 · 只放必须你本人动手的事` : "", actRows,
       ["今天没有需要你处理的事", "团队在自动推进；有人回信、或有事项要你拍板时，这里会第一时间出现。"])}
     <div class="grid g21">
@@ -595,7 +673,7 @@ function renderOverview(d, M) {
         <div class="list">${steps.map((s, i) => `<div class="row go" data-go="${s.go}" ${tipAttr(s.tip[0], `${s.s}\n${s.tip[1]}`, s.tip[2])}>
           ${dot(s.st)}<div class="main-t"><div class="t">${i + 1}. ${esc(s.t)}</div></div>
           <div class="r"><div class="bar mini"><i class="is-${s.st === "gray" ? "gray" : s.st}" style="width:${Math.max(0, Math.min(100, s.p))}%"></i></div><span class="chev" aria-hidden="true">›</span></div></div>`).join("")}</div></section>
-    </div>`;
+    </div>`}`;
 }
 
 /* ---------- 数字员工（3D 办公室） ---------- */
@@ -648,12 +726,25 @@ function renderOffice(d) {
           <span class="bub"></span><span class="ring"></span><img src="./assets/xiaotong-sprite.png" alt=""><span class="lab">${esc(SPOTS[s.id].short)}</span></button>` : "").join("")}
       </div></section>
       <div class="office-side">
-        <section class="card"><div class="spot"><img src="./assets/xiaotong-3d.png" alt="">
+        ${innerWidth >= 2200 ? `<div class="office-col">
+          <section class="card"><div class="spot"><img src="./assets/xiaotong-3d.png" alt="">
+            <div style="min-width:0"><div class="nm">${esc(sel.name || "")} <span class="pill">${esc(sel.code || "")}</span></div>
+            <div class="st">${esc(sel.zone || "")} · ${sel.online ? "在岗" : "待命"}</div></div></div>
+            <div style="margin-top:var(--s2);font-size:var(--f-body);color:var(--text-2)">${esc(sel.action || "")}</div>
+            <div style="margin-top:8px;font-size:var(--f-aux);color:var(--text-3)">${esc(cut(sel.duty || "", 90))}</div>
+            ${sel.tab ? `<button class="btn" style="margin-top:var(--s2);width:100%" data-go="${esc(sel.tab)}">进入负责的页面</button>` : ""}</section>
+          ${listCard("今日实时交卷记录", `已交 ${doneToday} 件`, rec.slice(0, 10).map(r => ({
+            st: /QA_PASS|APPROVED/.test(r.status || "") ? "green" : "amber",
+            t: `${SEAT[r.seat] || r.seat || "团队"} · ${cut(r.summary || r.task_id, 38)}`,
+            s: `${r.task_id} · ${r.time || ""}`,
+            r: `<span>${esc((r.time || "").slice(6))}</span>`
+          })), ["暂无记录", ""])}
+        </div>` : `<section class="card"><div class="spot"><img src="./assets/xiaotong-3d.png" alt="">
           <div style="min-width:0"><div class="nm">${esc(sel.name || "")} <span class="pill">${esc(sel.code || "")}</span></div>
           <div class="st">${esc(sel.zone || "")} · ${sel.online ? "在岗" : "待命"}</div></div></div>
           <div style="margin-top:var(--s2);font-size:var(--f-body);color:var(--text-2)">${esc(sel.action || "")}</div>
           <div style="margin-top:8px;font-size:var(--f-aux);color:var(--text-3)">${esc(cut(sel.duty || "", 90))}</div>
-          ${sel.tab ? `<button class="btn" style="margin-top:var(--s2);width:100%" data-go="${esc(sel.tab)}">进入负责的页面</button>` : ""}</section>
+          ${sel.tab ? `<button class="btn" style="margin-top:var(--s2);width:100%" data-go="${esc(sel.tab)}">进入负责的页面</button>` : ""}</section>`}
         ${listCard("团队名单", `${on}/${staff.length} 在岗`, staff.map(s => ({ st: s.online ? "green" : "amber", t: s.name, s: cut(s.action || "", 28), r: `<span>${esc(cut(s.metric || "", 14))}</span>`, act: "staff", key: s.id })), ["", ""])}
       </div>
     </div>`;
@@ -735,10 +826,14 @@ function renderRadar(d) {
       ${metric({ label: "新立项临床课题", value: fmt(lh.totalArchived), unit: "项", sub: `三甲 ${fmt(lh.chinaHospitals)} · 中东 ${fmt(lh.middleEastHospitals)}` })}
       ${metric({ label: "顶刊热点追踪", value: fmt(tj.length), unit: "篇", sub: "五大顶刊最新临床队列选题" })}
     </div>
-    <div class="grid g2">
-      ${listCard("全网求救原帖 & 线上合伙人", "点原链接直达出处", rightRows, ["暂无更新", "每 2 小时自动抓取最新求救帖"])}
-      ${listCard("刚立项课题一对一推荐", "100% 附注册原链接", tl.slice(0, 12).map(p => ({ st: num(p.score) >= 85 ? "green" : "gray", t: clean(p.title || ""), s: cut(clean(p.hospital || ""), 70),
+    <div class="grid g3-wide">
+      ${listCard("全网实时求救原帖", "点原链接直达求助出处", ovUnique.slice(0, 15).map(o => ({ st: "amber", t: o.title || "", s: `${o.org || "科研社区"} · ${o.tag}`, r: `<span>${esc(o.org || "求救帖")}</span>`, href: o.url, tip: [o.title || "", `来源社区：${o.org || ""}\n已备好一对一专业解答草稿，点原链接直达原帖。`, o.url] })), ["暂无更新", "每 2 小时自动抓取最新求救帖"])}
+      ${listCard("刚立项课题一对一推荐", "100% 附注册原链接", tl.slice(0, 15).map(p => ({ st: num(p.score) >= 85 ? "green" : "gray", t: clean(p.title || ""), s: cut(clean(p.hospital || ""), 70),
         r: `<span>${esc(p.service_fit || "")}</span><span class="v num">${num(p.score)}</span>`, href: p.url, tip: [clean(p.title || ""), `${clean(p.hospital || "")}\n适配服务：${p.service_fit || "--"}`, `${p.source || ""} · ${p.updated || ""}`] })), ["暂无课题线索", "课题雷达每 4 小时自动抓取一次"])}
+      ${listCard("线上分润合伙人 & 顶刊热点", "点原链接看主页与原文", [
+        ...partners.slice(0, 10).map(p => ({ st: "green", t: `${p.org_name || "线上合伙人"} · ${p.title || ""}`, s: p.budget_hint || "20%–30%分润转介绍", r: pill("green", "合伙渠道"), href: p.source_url, tip: [p.org_name || "线上渠道", `${p.title || ""}\n合作模式：${p.budget_hint || "20%-30%分润合作"}`, p.source_url] })),
+        ...tj.slice(0, 5).map(j => ({ st: "blue", t: j.zhTitle || j.title, s: j.hook || "", r: `<span>${esc(j.journal || "")}</span>`, href: j.url, tip: [j.zhTitle || j.title || "", j.title || "", `${j.journal || ""} · ${j.date || ""}`] })),
+      ], ["暂无渠道", ""])}
     </div>`;
 }
 
@@ -843,8 +938,8 @@ function renderMed(d) {
       ${metric({ label: "三甲新立项课题", value: fmt(lh.chinaHospitals), unit: "家次", sub: "刚注册临床队列急需建库支持" })}
       ${metric({ label: "院内盲测实证", value: String(mg.imagingAcc || "4 / 4").split("（")[0], sub: "放射 · 病理 · 心电 · 皮肤盲测" })}
     </div>
-    <div class="grid g21">
-      ${listCard("未开标采购意向 & 正在公开招标", "0 中标充数 · 点原链接核验官方公告", liveOpps.slice(0, 12).map(b => ({
+    <div class="grid g-med-wide">
+      ${listCard("未开标采购意向 & 正在公开招标", "0 中标充数 · 点原链接核验官方公告", liveOpps.slice(0, 15).map(b => ({
         st: b.isTop10 ? "amber" : "blue",
         t: `${b.hospital} · ${b.title}`,
         s: b.pitch,
@@ -852,23 +947,26 @@ function renderMed(d) {
         href: b.url,
         tip: [`${b.hospital}（${b.kind}）`, `${b.title}\n预算/窗口：${b.budget || "--"}\n${b.pitch || ""}`, b.url || ""],
       })), ["暂无未开标项目", "雷达每天自动扫描采购意向与公开招标"])}
-      ${listCard("三甲刚立项临床课题 & 交付方案", "均附注册原链接与方案门户", [
-        ...recentChiCtr.slice(0, 8).map(c => ({
-          st: "green",
-          t: `${c.org_name} · ${c.title}`,
-          s: `注册号 ${c.reg_id} · 样本量 ${c.sample_size || "--"} 例 · ${c.budget_hint || "三甲新立项"}`,
-          r: `<span>${esc(c.reg_date ? c.reg_date.slice(5) : "新立项")}</span>`,
-          href: c.source_url,
-          tip: [c.org_name || "", `${c.title}\n注册号：${c.reg_id}（${c.reg_date}）\n样本量：${c.sample_size || "--"} 例 · ${c.budget_hint || ""}`, c.source_url],
-        })),
+      ${listCard("三甲刚立项临床课题", "均附注册原链接", recentChiCtr.slice(0, 15).map(c => ({
+        st: "green",
+        t: `${c.org_name} · ${c.title}`,
+        s: `注册号 ${c.reg_id} · 样本量 ${c.sample_size || "--"} 例 · ${c.budget_hint || "三甲新立项"}`,
+        r: `<span>${esc(c.reg_date ? c.reg_date.slice(5) : "新立项")}</span>`,
+        href: c.source_url,
+        tip: [c.org_name || "", `${c.title}\n注册号：${c.reg_id}（${c.reg_date}）\n样本量：${c.sample_size || "--"} 例 · ${c.budget_hint || ""}`, c.source_url],
+      })), ["暂无课题", ""])}
+      ${listCard("院内专病库分级交付 & 盲测实证", "纯离线合规部署", [
         ...(mg.tiers || []).map((t, i) => ({
           st: i === 1 ? "blue" : "gray",
           t: t.name,
-          s: t.target || "",
+          s: `${t.target || ""}\n${t.deliverable || ""}`,
           r: i === 1 ? pill("gray", "主推") : "",
           href: mg.portalUrl || "https://med.kaixinstudy.cn/hospital-solution",
           tip: [t.name, t.deliverable || "", t.target || ""],
         })),
+        { st: "green", t: "临床四模态院内盲测 · 放射 / 病理 / 心电 / 皮肤", s: "纯断网环境下完成临床影像与多模态病历抽提验证", r: `<span class="v num">4/4</span>`, href: "https://med.kaixinstudy.cn/hospital-solution" },
+        { st: "green", t: "三甲标书 5 项高频强制模块全覆盖", s: "电子 CRF 补录 · 病历智能结构化 · 可视化高级检索 · 自定义表头导出 · 标准数据字典", r: pill("green", "合规就绪"), href: "https://med.kaixinstudy.cn/hospital-solution" },
+        { st: "blue", t: "在线临床科研脱敏试验台", s: "支持科室主任一对一实机验证病历清洗与队列提取", r: pill("gray", "体验入口"), href: "https://med.kaixinstudy.cn/ai-sandbox?lang=zh" },
       ], ["方案整理中", ""])}
     </div>`;
 }
@@ -996,6 +1094,14 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => {
   if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".row[data-go], .row[data-href], .metric[data-go]")) { e.preventDefault(); e.target.click(); }
   if (e.key === "Escape") { document.getElementById("menu").classList.remove("open"); hideTip(); }
+});
+let RZ_T = null, LAST_WIDE = innerWidth >= 2200;
+window.addEventListener("resize", () => {
+  clearTimeout(RZ_T);
+  RZ_T = setTimeout(() => {
+    const w = innerWidth >= 2200;
+    if (w !== LAST_WIDE || TAB === "office") { LAST_WIDE = w; BUILT = null; render(); }
+  }, 150);
 });
 function applyTheme(t) {
   const light = t === "light";
