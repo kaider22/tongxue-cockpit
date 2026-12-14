@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 00:47:35",
+  "updatedAt": "2026-12-15 00:58:44",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4702630,
@@ -205,9 +205,9 @@
     "validMedical": 5270284,
     "fresh2025Plus": 2522329,
     "nonMedExcluded": 944277,
-    "rawCombined": 9826581,
+    "rawCombined": 9847941,
     "winRows": 0,
-    "dedupPct": 36.5
+    "dedupPct": 36.6
   },
   "emailOutreach": {
     "total": 299,
@@ -569,9 +569,9 @@
       "account": "med.kaixinstudy.cn",
       "state": "在线",
       "k1": "799",
-      "l1": "PV · 实抓317",
+      "l1": "PV · 实抓319",
       "k2": "8语(含阿语RTL) · 5大AI/搜索引擎来访 · 10免费工具 · auto:294 tools:98 sandbox:59 hospital:36",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 799 PV / 308 访客、外部搜索与AI爬虫实抓 317 次（5 引擎活跃）。",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 799 PV / 308 访客、外部搜索与AI爬虫实抓 319 次（5 引擎活跃）。",
       "advice": "持续追踪 GSC 收录曲线与 ChatGPT/Claude/Perplexity GEO 抓取频次，并同步推进高权重医学工具目录挂榜。"
     },
     {
@@ -636,11 +636,11 @@
   },
   "seoGeo": {
     "summary": {
-      "totalBotHits": 317,
-      "searchBotHits": 239,
+      "totalBotHits": 319,
+      "searchBotHits": 241,
       "aiBotHits": 78,
       "otherBotHits": 66,
-      "externalHumanHits": 8642,
+      "externalHumanHits": 8648,
       "activeEngines": 5,
       "totalEngines": 6,
       "sitemapUrls": 50,
@@ -655,11 +655,11 @@
         "id": "google",
         "name": "Googlebot",
         "role": "Google 搜索 / AI Overview",
-        "hits": 215,
-        "okHits": 210,
+        "hits": 217,
+        "okHits": 212,
         "active": true,
-        "lastSeen": "12-14 13:16",
-        "lastPath": "/hospital-solution"
+        "lastSeen": "12-15 00:56",
+        "lastPath": "/sitemap.xml"
       },
       {
         "id": "claude",
@@ -716,13 +716,13 @@
     "geoAssets": [
       {
         "path": "/robots.txt",
-        "botHits": 17,
-        "totalHits": 52
+        "botHits": 18,
+        "totalHits": 53
       },
       {
         "path": "/sitemap.xml",
-        "botHits": 7,
-        "totalHits": 16
+        "botHits": 8,
+        "totalHits": 17
       },
       {
         "path": "/llms.txt",
@@ -747,9 +747,27 @@
       {
         "date": "2026-12-14",
         "hits": 88
+      },
+      {
+        "date": "2026-12-15",
+        "hits": 2
       }
     ],
     "recentCrawls": [
+      {
+        "time": "12-15 00:56",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/sitemap.xml",
+        "status": 200
+      },
+      {
+        "time": "12-15 00:56",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/robots.txt",
+        "status": 200
+      },
       {
         "time": "12-14 23:47",
         "engineId": "bing",
@@ -805,23 +823,9 @@
         "engine": "Googlebot",
         "path": "/api/posts",
         "status": 200
-      },
-      {
-        "time": "12-14 06:57",
-        "engineId": "google",
-        "engine": "Googlebot",
-        "path": "/assets/i18n.js",
-        "status": 200
-      },
-      {
-        "time": "12-14 06:57",
-        "engineId": "google",
-        "engine": "Googlebot",
-        "path": "/",
-        "status": 200
       }
     ],
-    "updatedAt": "2026-12-15 00:46:54",
+    "updatedAt": "2026-12-15 00:58:04",
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
@@ -937,7 +941,7 @@
     }
   },
   "azureCloud": {
-    "updatedAt": "2026-12-15 00:46:20",
+    "updatedAt": "2026-12-15 00:57:28",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -959,14 +963,14 @@
     "servicesTotal": 12,
     "tgbotAlive": true,
     "minerAlive": true,
-    "cloudRows": 5123951,
+    "cloudRows": 5145311,
     "mergedNow": 0,
     "totalMerged": 2676,
     "leadsAdded": 0,
     "disk": "20G  32%",
-    "memUsedMb": 1009,
+    "memUsedMb": 1019,
     "memTotalMb": 7880,
-    "load1": "0.81"
+    "load1": "0.45"
   },
   "leadHunter": {
     "updatedAt": "2026-12-14 23:53:43",
@@ -1251,8 +1255,8 @@
       "badge": "在线 · 12/12 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 1009/7880MB (12.8%) · 系统负载 0.81 · 云端索引 +5,123,951",
-      "pct": 87.2,
+      "telemetry": "内存占用 1019/7880MB (12.9%) · 系统负载 0.45 · 云端索引 +5,145,311",
+      "pct": 87.1,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
         "全球 8 语（含中东阿语 RTL）多语言学术门户、5 大免费科研工具与医院专病库专题页托管",
@@ -1284,7 +1288,7 @@
       "name": "③ 移动指挥与审校终端",
       "badge": "轻载在线 · 内存 30%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 24.4% · 磁盘余 539.7G",
+      "spec": "便携决策终端 · CPU 38.3% · 磁盘余 539.8G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻量低耗",
       "pct": 70.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
@@ -1354,7 +1358,7 @@
       "tab": "crm",
       "action": "去重净学者 624.3 万（双端持续扩容）",
       "metric": "624.3 万净库",
-      "sub": "原池 982.7 万去重 · 纯医学 `>=2024` 增量",
+      "sub": "原池 984.8 万去重 · 纯医学 `>=2024` 增量",
       "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，向千万级医学学者库冲刺。",
       "anim": "scan"
     },
@@ -1424,7 +1428,7 @@
       "tab": "social",
       "action": "运行 8 语官网、10 大免费科研工具与 11 独立语义路由",
       "metric": "799 PV",
-      "sub": "10 工具 · AI/SEO实抓 317 次 · 45 URL",
+      "sub": "10 工具 · AI/SEO实抓 319 次 · 45 URL",
       "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、10 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
       "anim": "globe"
     },
@@ -2427,7 +2431,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-15 00:16:19",
+    "updatedAt": "2026-12-15 00:48:41",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -2921,8 +2925,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-14T16:40:53.644613+00:00",
-    "checked_at_bjt": "2026-12-15 00:40:53",
+    "checked_at_utc": "2026-12-14T16:55:53.813948+00:00",
+    "checked_at_bjt": "2026-12-15 00:55:53",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3027,12 +3031,12 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 989,
+          "mem_used_mb": 986,
           "mem_total_mb": 7880,
-          "disk_free_gb": 19.32,
-          "load_1m": 0.34
+          "disk_free_gb": 19.3,
+          "load_1m": 0.56
         },
-        "cloud_db_rows": 5118276,
+        "cloud_db_rows": 5143717,
         "services_up": 13,
         "services_total": 13
       },
@@ -3040,8 +3044,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 209,
-        "last_seen_bjt": "2026-12-15 00:37:24",
+        "heartbeat_age_sec": 182,
+        "last_seen_bjt": "2026-12-15 00:52:51",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3063,9 +3067,9 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 98612,
+        "heartbeat_age_sec": 99512,
         "last_seen_bjt": "2026-12-13 21:17:21",
-        "note": "24h 主机失联 1643 分钟"
+        "note": "24h 主机失联 1658 分钟"
       }
     },
     "active_alerts": [],
@@ -3213,8 +3217,8 @@
         "cat": "active",
         "area": "学者索引",
         "owner": "TX-02 / TX-11",
-        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 982.7 万）",
-        "detail": "Mac 主库 4,702,630 + Azure 云端 5,123,951，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
+        "title": "云地 27 国医学学者去重净库已达 624.3 万（原池 984.8 万）",
+        "detail": "Mac 主库 4,702,630 + Azure 云端 5,145,311，去重净学者 6,242,505，Mac 已卸载重复扫盘由云端独占增量",
         "metric": "净库 624.3 万"
       },
       {
@@ -3455,7 +3459,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线 · 12/12",
         "status": "online",
-        "spec": "云端 12/12 服务 · 内存 1009/7880MB · 盘余 20G  32%",
+        "spec": "云端 12/12 服务 · 内存 1019/7880MB · 盘余 20G  32%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -3473,7 +3477,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 24% · 内存 30% · 硬盘余 540 GiB",
+        "spec": "CPU 38% · 内存 30% · 硬盘余 540 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -3540,7 +3544,7 @@
         "tier": "L3 公海主库",
         "name": "全球医学学者去重净库",
         "used": "净库 624.3 万",
-        "cap": "原双池 982.7 万 · 冲刺千万",
+        "cap": "原双池 984.8 万 · 冲刺千万",
         "pct": 62,
         "role": "27 国临床医生与医学生科研索引（去重后真实净容量 · 纯医学 >=2024 增量）"
       },
@@ -3615,7 +3619,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-15 00:47:35",
+    "updatedAt": "2026-12-15 00:58:44",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 40,
@@ -3721,7 +3725,7 @@
   "unifiedDataHub": {
     "ok": true,
     "engine": "PostgreSQL 16 (TongXue Unified Data Hub v1.0)",
-    "updatedAt": "2026-12-15 00:45:53",
+    "updatedAt": "2026-12-15 00:55:54",
     "dbSizeMb": 9.55,
     "leads": {
       "total": 315,
@@ -3768,7 +3772,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07939321",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -3783,7 +3787,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07948655",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -3798,7 +3802,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07684339",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -3813,7 +3817,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT06252753",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -3828,7 +3832,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07701070",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -3843,67 +3847,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07069829",
-          "updated_bjt": "12-15 00:45",
-          "contact_email": "",
-          "contact_channel": ""
-        },
-        {
-          "lead_key": "leadhunter:NCT07463300",
-          "source": "lead_hunter",
-          "region": "cn",
-          "org_name": "Department of Nuclear Medicine and PET/CT Center, The Second Affiliated Hospital, School of Medicine, Zhejiang University",
-          "contact_name": "课题负责人 #7",
-          "title": "A Hierarchical Multi-modal AI Framework for Pathological and Genetic Subtyping of Lung Cancer Based on PET/CT Imaging",
-          "budget_hint": "临床研究PI",
-          "intent_score": 100,
-          "stage": "qualified",
-          "source_url": "https://clinicaltrials.gov/study/NCT07463300",
-          "updated_bjt": "12-15 00:45",
-          "contact_email": "",
-          "contact_channel": ""
-        },
-        {
-          "lead_key": "leadhunter:NCT07882758",
-          "source": "lead_hunter",
-          "region": "cn",
-          "org_name": "Union Hospital, Tongji Medical College, Huazhong University of Science and Technology",
-          "contact_name": "课题负责人 #8",
-          "title": "Union-LC-MPE Cohort:A Multicenter Cohort Study on Diagnosis and Prognosis of Malignant Pleural Effusion in Lung Cance",
-          "budget_hint": "临床研究PI",
-          "intent_score": 100,
-          "stage": "qualified",
-          "source_url": "https://clinicaltrials.gov/study/NCT07882758",
-          "updated_bjt": "12-15 00:45",
-          "contact_email": "",
-          "contact_channel": ""
-        },
-        {
-          "lead_key": "leadhunter:NCT07991113",
-          "source": "lead_hunter",
-          "region": "cn",
-          "org_name": "First Affiliated Hospital of the Chinese People's Liberation Army Naval Medical University",
-          "contact_name": "课题负责人 #9",
-          "title": "Predicting Intraoperative Pain Risk During Unsedated Colonoscopy Based on Preoperative Multimodal EEG-fNIRS Brain Functional Features: An Observational Study",
-          "budget_hint": "临床研究PI",
-          "intent_score": 100,
-          "stage": "qualified",
-          "source_url": "https://clinicaltrials.gov/study/NCT07991113",
-          "updated_bjt": "12-15 00:45",
-          "contact_email": "",
-          "contact_channel": ""
-        },
-        {
-          "lead_key": "leadhunter:NCT07992764",
-          "source": "lead_hunter",
-          "region": "cn",
-          "org_name": "Beijing Anzhen Hospital",
-          "contact_name": "课题负责人 #10",
-          "title": "Respiratory Effort and Cardiopulmonary Interaction in Post-cardiac Surgery ARDS",
-          "budget_hint": "临床研究PI",
-          "intent_score": 100,
-          "stage": "qualified",
-          "source_url": "https://clinicaltrials.gov/study/NCT07992764",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -3912,13 +3856,13 @@
           "source": "lead_hunter",
           "region": "me",
           "org_name": "AstraZeneca",
-          "contact_name": "课题负责人 #11",
+          "contact_name": "课题负责人 #7",
           "title": "Assess Accuracy of Primary Care Asthma and COPD Diagnosis Using Oscillometry and FeNO vs Specialist Diagnosis",
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07245576",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -3927,13 +3871,13 @@
           "source": "lead_hunter",
           "region": "me",
           "org_name": "Novartis Pharmaceuticals",
-          "contact_name": "课题负责人 #12",
+          "contact_name": "课题负责人 #8",
           "title": "A Real-world Study of the Effectiveness of Angiotensin Receptor-Neprilysin Inhibitor Therapy in Hypertensive Patients in the United Arab Emirates",
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07465666",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -3942,13 +3886,13 @@
           "source": "lead_hunter",
           "region": "cn",
           "org_name": "Shengjing Hospital",
-          "contact_name": "课题负责人 #13",
+          "contact_name": "课题负责人 #9",
           "title": "Comparative Efficacy of 8-mm Versus 10-mm Biliary Stents for Malignant Distal Biliary Obstruction",
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07937800",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -3957,13 +3901,13 @@
           "source": "lead_hunter",
           "region": "cn",
           "org_name": "Second Affiliated Hospital, Zhejiang University, School of Medicine",
-          "contact_name": "课题负责人 #14",
+          "contact_name": "课题负责人 #10",
           "title": "Prospective Cohort of Biomarkers and Outcomes in Acute Ischemic Stroke After Thrombectomy",
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07987837",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -3972,13 +3916,13 @@
           "source": "lead_hunter",
           "region": "me",
           "org_name": "Minia University",
-          "contact_name": "课题负责人 #15",
+          "contact_name": "课题负责人 #11",
           "title": "Predictors of Hypocalcemia After Thyroidectomy and a Novel Predictive Score",
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07990177",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -3987,13 +3931,13 @@
           "source": "lead_hunter",
           "region": "cn",
           "org_name": "Shanghai 6th People's Hospital",
-          "contact_name": "课题负责人 #16",
+          "contact_name": "课题负责人 #12",
           "title": "Clinical and Molecular Biological Data Collection and Analysis in Patients With TBI",
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT05533060",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4002,13 +3946,13 @@
           "source": "lead_hunter",
           "region": "me",
           "org_name": "Fakih IVF Abu Dhabi",
-          "contact_name": "课题负责人 #17",
+          "contact_name": "课题负责人 #13",
           "title": "Non-Invasive Screening for Embryo Chromosome Abnormalities Using Growth Patterns and Culture Fluid Analysis",
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07938918",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4017,13 +3961,13 @@
           "source": "lead_hunter",
           "region": "me",
           "org_name": "Fakih IVF Abu Dhabi",
-          "contact_name": "课题负责人 #18",
+          "contact_name": "课题负责人 #14",
           "title": "An Investigation of the Effect of Vitamin D Level During Frozen Embryo Transfer (FET) in IVF and Pregnancy Outcomes",
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07681115",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4032,13 +3976,13 @@
           "source": "lead_hunter",
           "region": "cn",
           "org_name": "Zhongnan Hospital",
-          "contact_name": "课题负责人 #19",
+          "contact_name": "课题负责人 #15",
           "title": "The Value of Bowel Sounds in Evaluating Postoperative Intestinal Function Recovery in Colorectal Cancer Patients",
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07705139",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4047,13 +3991,73 @@
           "source": "lead_hunter",
           "region": "me",
           "org_name": "Helwan University",
-          "contact_name": "课题负责人 #20",
+          "contact_name": "课题负责人 #16",
           "title": "Validation of VI-RADS Score of Multiparametric MRI as a Reliable Tool to Guide Decisions Regarding Second Look Transurethral Resection of Bladder Tumor (TURBT)",
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07974850",
-          "updated_bjt": "12-15 00:45",
+          "updated_bjt": "12-15 00:55",
+          "contact_email": "",
+          "contact_channel": ""
+        },
+        {
+          "lead_key": "leadhunter:NCT07213700",
+          "source": "lead_hunter",
+          "region": "me",
+          "org_name": "Stichting International Registry for Alzheimer's Disease and other Dementias Foundation",
+          "contact_name": "课题负责人 #17",
+          "title": "InRAD Observational Study",
+          "budget_hint": "临床研究PI",
+          "intent_score": 100,
+          "stage": "qualified",
+          "source_url": "https://clinicaltrials.gov/study/NCT07213700",
+          "updated_bjt": "12-15 00:55",
+          "contact_email": "",
+          "contact_channel": ""
+        },
+        {
+          "lead_key": "leadhunter:NCT01524276",
+          "source": "lead_hunter",
+          "region": "me",
+          "org_name": "Medtronic",
+          "contact_name": "课题负责人 #18",
+          "title": "Product Surveillance Registry",
+          "budget_hint": "临床研究PI",
+          "intent_score": 100,
+          "stage": "qualified",
+          "source_url": "https://clinicaltrials.gov/study/NCT01524276",
+          "updated_bjt": "12-15 00:55",
+          "contact_email": "",
+          "contact_channel": ""
+        },
+        {
+          "lead_key": "leadhunter:NCT02402244",
+          "source": "lead_hunter",
+          "region": "me",
+          "org_name": "Children's Oncology Group",
+          "contact_name": "课题负责人 #19",
+          "title": "Project: Every Child for Younger Patients With Cancer",
+          "budget_hint": "临床研究PI",
+          "intent_score": 100,
+          "stage": "qualified",
+          "source_url": "https://clinicaltrials.gov/study/NCT02402244",
+          "updated_bjt": "12-15 00:55",
+          "contact_email": "",
+          "contact_channel": ""
+        },
+        {
+          "lead_key": "leadhunter:NCT00358943",
+          "source": "lead_hunter",
+          "region": "me",
+          "org_name": "Genzyme, a Sanofi Company",
+          "contact_name": "课题负责人 #20",
+          "title": "International Collaborative Gaucher Group (ICGG) Gaucher Disease Registry & Pregnancy Sub-registry",
+          "budget_hint": "临床研究PI",
+          "intent_score": 100,
+          "stage": "qualified",
+          "source_url": "https://clinicaltrials.gov/study/NCT00358943",
+          "updated_bjt": "12-15 00:55",
           "contact_email": "",
           "contact_channel": ""
         }
@@ -4345,17 +4349,6 @@
           "source_url": "https://clinicaltrials.gov/study/NCT07992764"
         },
         {
-          "lead_key": "chictr:NCT07991711",
-          "org_name": "West China Hospital",
-          "title": "MCE-First Versus Gastroscopy-First Strategy for Acute Upper GI Bleeding",
-          "budget_hint": "胸外科/普外/外科",
-          "intent_score": 82,
-          "reg_id": "NCT07991711",
-          "reg_date": "2026-12-14",
-          "sample_size": "1120",
-          "source_url": "https://clinicaltrials.gov/study/NCT07991711"
-        },
-        {
           "lead_key": "chictr:NCT07991724",
           "org_name": "Union Hospital, Tongji Medical College, Huazhong University of Science and Technology",
           "title": "CoroMatrix® Biological Vascular Graft With External Support Structure for Coronary Artery Bypass Grafting",
@@ -4365,6 +4358,17 @@
           "reg_date": "2026-12-14",
           "sample_size": "5",
           "source_url": "https://clinicaltrials.gov/study/NCT07991724"
+        },
+        {
+          "lead_key": "chictr:NCT07990931",
+          "org_name": "Nanjing Children's Hospital",
+          "title": "Causes and Outcomes of Respiratory Failure in Newborns in Jiangsu Province",
+          "budget_hint": "儿科/新生儿",
+          "intent_score": 82,
+          "reg_id": "NCT07990931",
+          "reg_date": "2026-12-14",
+          "sample_size": "3500",
+          "source_url": "https://clinicaltrials.gov/study/NCT07990931"
         },
         {
           "lead_key": "chictr:NCT07991113",
@@ -4411,15 +4415,15 @@
           "source_url": "https://clinicaltrials.gov/study/NCT07992829"
         },
         {
-          "lead_key": "chictr:NCT07990931",
-          "org_name": "Nanjing Children's Hospital",
-          "title": "Causes and Outcomes of Respiratory Failure in Newborns in Jiangsu Province",
-          "budget_hint": "儿科/新生儿",
+          "lead_key": "chictr:NCT07991711",
+          "org_name": "West China Hospital",
+          "title": "MCE-First Versus Gastroscopy-First Strategy for Acute Upper GI Bleeding",
+          "budget_hint": "胸外科/普外/外科",
           "intent_score": 82,
-          "reg_id": "NCT07990931",
+          "reg_id": "NCT07991711",
           "reg_date": "2026-12-14",
-          "sample_size": "3500",
-          "source_url": "https://clinicaltrials.gov/study/NCT07990931"
+          "sample_size": "1120",
+          "source_url": "https://clinicaltrials.gov/study/NCT07991711"
         },
         {
           "lead_key": "chictr:NCT07990385",
@@ -5411,9 +5415,9 @@
     {
       "name": "海外云节点",
       "status": "12/12正常",
-      "metric": "内存 1009MB / 7.8G",
-      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+5,123,951)",
-      "pct": 87.2
+      "metric": "内存 1019MB / 7.8G",
+      "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+5,145,311)",
+      "pct": 87.1
     },
     {
       "name": "本地 GPU 节点",
@@ -5441,7 +5445,7 @@
   "processes": [
     {
       "name": "全球学术文献索引引擎",
-      "role": "云地协同医学文献索引（云端增量 +5,123,951）",
+      "role": "云地协同医学文献索引（云端增量 +5,145,311）",
       "alive": true
     },
     {
@@ -5466,9 +5470,9 @@
     }
   ],
   "host": {
-    "cpuPct": 24.4,
+    "cpuPct": 38.3,
     "memPct": 30.0,
-    "diskFreeGb": 539.7,
+    "diskFreeGb": 539.8,
     "diskUsedPct": 41.7
   },
   "jobs": [
