@@ -115,7 +115,7 @@ html[data-motion="still"] #bg3d { opacity: calc(var(--bg3d-opacity) * 0.6); }
 
 .main { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 .page { max-width: 1600px; min-height: 100%; margin: 0 auto; padding: var(--s4) var(--s4) var(--s5); display: flex; flex-direction: column; gap: var(--s3); }
-@media (min-height: 1200px) { .page { justify-content: center; padding-bottom: 72px; } .stage-wrap, .office-side { height: calc(100vh - 480px) !important; } }
+@media (min-height: 1200px) { .page { padding-top: 40px; padding-bottom: 56px; } .stage-wrap, .office-side { height: calc(100vh - 380px) !important; } }
 
 /* ---------- 页眉 ---------- */
 .phead { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s3); }
@@ -167,16 +167,17 @@ html[data-motion="still"] #bg3d { opacity: calc(var(--bg3d-opacity) * 0.6); }
 
 /* ---------- 一行一事列表 ---------- */
 .list { display: flex; flex-direction: column; }
-.row { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 48px; padding: 8px 8px;
+.row { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 38px; padding: 6px 8px;
   border-top: 1px solid var(--line); border-radius: 0; cursor: default; transition: background .15s ease; }
 .row:first-child { border-top: 0; }
-.row[data-act], .row.go { cursor: pointer; }
+.row[data-act], .row.go, .row[data-tip] { cursor: pointer; }
 .row:hover { background: var(--surface-hover); }
 .row .main-t { min-width: 0; }
 .row .t { font-size: var(--f-body); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row .s { font-size: var(--f-aux); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row .r { display: flex; align-items: center; gap: var(--s1); font-size: var(--f-aux); color: var(--text-2); white-space: nowrap; }
 .row .r .v { font-size: var(--f-body); color: var(--text); font-weight: 600; }
+.row .chev { color: var(--text-3); opacity: .55; font-size: 15px; line-height: 1; margin-left: 2px; }
+.row:hover .chev { opacity: 1; color: var(--text); }
 .row .mini { width: 96px; }
 .btn-ghost { border: 1px solid var(--line-strong); background: transparent; color: var(--text-2); font-size: var(--f-aux); padding: 3px 10px; border-radius: 8px; cursor: pointer; }
 .btn-ghost:hover { color: var(--text); border-color: var(--text-3); }
@@ -430,21 +431,28 @@ const todayBJT = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shangh
 function quietToday(key) { try { return (JSON.parse(localStorage.getItem("tx_quiet") || "{}")[key]) === todayBJT(); } catch (e) { return false; } }
 
 function metric({ label, value, unit = "", sub = "", tip = null, st = null, tab = null, extra = "" }) {
-  const t = tip ? tipAttr(tip[0], tip[1], tip[2]) : "";
+  const mergedTip = tip ? [tip[0], sub && !String(tip[1] || "").includes(sub) ? `${sub}\n${tip[1] || ""}`.trim() : tip[1], tip[2]]
+    : (sub ? [label, sub, tab ? "点击查看详情" : ""] : null);
+  const t = mergedTip ? tipAttr(mergedTip[0], mergedTip[1], mergedTip[2]) : "";
   return `<div class="card metric${tab ? " clickable" : ""}" ${tab ? `data-go="${tab}"` : ""} ${t}>
     <div class="lbl"><span>${esc(label)}</span>${st ? `<span class="dot is-${st}"></span>` : ""}</div>
     <div class="val num">${esc(value)}${unit ? `<small>${esc(unit)}</small>` : ""}</div>
-    ${extra}${sub ? `<div class="sub">${esc(sub)}</div>` : ""}</div>`;
+    ${extra}</div>`;
 }
 function rowHtml(r) {
-  const t = r.tip ? tipAttr(r.tip[0], r.tip[1], r.tip[2]) : (r.act ? 'tabindex="0"' : "");
+  let tp = r.tip;
+  if (r.s) {
+    tp = tp ? [tp[0], !String(tp[1] || "").includes(r.s) ? `${r.s}\n${tp[1] || ""}`.trim() : tp[1], tp[2]] : [r.t, r.s, ""];
+  }
+  const t = tp ? tipAttr(tp[0], tp[1], tp[2]) : (r.act ? 'tabindex="0"' : "");
+  const hasMore = Boolean(tp || r.act || r.go || r.href);
   return `<div class="row${r.go ? " go" : ""}" ${r.act ? `data-act="${esc(r.act)}" data-key="${esc(r.key)}"` : ""} ${r.go ? `data-go="${esc(r.go)}"` : ""} ${r.href ? `data-href="${esc(r.href)}"` : ""} ${t}>
     ${dot(r.st || "gray", r.urgent)}
-    <div class="main-t"><div class="t">${esc(r.t)}</div>${r.s ? `<div class="s">${esc(r.s)}</div>` : ""}</div>
-    <div class="r">${r.r || ""}</div></div>`;
+    <div class="main-t"><div class="t">${esc(r.t)}</div></div>
+    <div class="r">${r.r || ""}${hasMore ? '<span class="chev" aria-hidden="true">›</span>' : ""}</div></div>`;
 }
 function listCard(title, aux, rows, empty, link) {
-  const cap = innerHeight >= 1200 ? 12 : 7, total = rows.length;
+  const cap = innerHeight >= 1200 ? 16 : 12, total = rows.length;
   if (total > cap) { rows = rows.slice(0, cap); aux = `${aux ? aux + " · " : ""}前 ${cap} / 共 ${total}`; }
   const body = rows.length ? `<div class="list">${rows.map(rowHtml).join("")}</div>`
     : `<div class="empty"><div class="ok">✓</div><div><div class="et">${esc(empty[0])}</div><div class="es">${esc(empty[1])}</div></div></div>`;
@@ -579,9 +587,9 @@ function renderOverview(d, M) {
         <div class="funnel">${M.funnel.map(fstep).join("")}</div>
         <div style="margin-top:var(--s2);font-size:var(--f-aux);color:var(--text-3)">${M.stuck >= 0 ? `瓶颈在「${esc(M.funnel[M.stuck].label)}」：${esc(({ 0: "先开始首批发信", 1: "检查发信域名与名单质量", 2: `首批 ${fmt(sb.total_count || 1000)} 人已发 ${fmt(sb.sent_count)} 人，继续按批放量，并把有反应的医生转成 1v1`, 3: "逐条查看真人回信，有合作意向的点「需要你处理」里的条目确认", 4: "对已确认的询盘安排 1v1 报价与签约" })[M.stuck])}` : "漏斗各环节都有进展"}</div></section>
       <section class="card"><div class="card-h"><h2>离首单还差的下一步</h2><span class="aux">按顺序推进</span></div>
-        <div class="list">${steps.map((s, i) => `<div class="row go" data-go="${s.go}" ${tipAttr(s.tip[0], s.tip[1], s.tip[2])}>
-          ${dot(s.st)}<div class="main-t"><div class="t">${i + 1}. ${esc(s.t)}</div><div class="s">${esc(s.s)}</div></div>
-          <div class="r"><div class="bar mini"><i class="is-${s.st === "gray" ? "gray" : s.st}" style="width:${Math.max(0, Math.min(100, s.p))}%"></i></div></div></div>`).join("")}</div></section>
+        <div class="list">${steps.map((s, i) => `<div class="row go" data-go="${s.go}" ${tipAttr(s.tip[0], `${s.s}\n${s.tip[1]}`, s.tip[2])}>
+          ${dot(s.st)}<div class="main-t"><div class="t">${i + 1}. ${esc(s.t)}</div></div>
+          <div class="r"><div class="bar mini"><i class="is-${s.st === "gray" ? "gray" : s.st}" style="width:${Math.max(0, Math.min(100, s.p))}%"></i></div><span class="chev" aria-hidden="true">›</span></div></div>`).join("")}</div></section>
     </div>`;
 }
 
