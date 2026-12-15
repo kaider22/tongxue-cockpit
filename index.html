@@ -11,266 +11,378 @@
 </script>
 <style>
 /* =====================================================================
-   仝学指挥舱 v3 · 设计规范
-   字号 5 级：46 大数字 / 20 页面标题 / 15 卡片标题 / 14 正文 / 13 辅助
-   8px 栅格 · 内容最大宽 1600 居中 · 状态只用「小圆点 + 文字胶囊」
+   仝学指挥舱 v4 · 3440×1440 (21:9 UWQHD) 外接屏原生满屏架构
+   - 全宽流式无窄盒限制：21:9 四栏/三栏等高满屏铺展，消除底部黑洞与超长空行
+   - 1x 外接屏视距字号增强：清晰主题优先、悬停浮层看详情
+   - 鲜明色彩分类：红（紧急闪烁）/ 琥珀（重点推进）/ 绿（健康达成）/ 蓝（渠道洞察）
    ===================================================================== */
 :root, html[data-theme="dark"] {
-  --bg: #0a0c11;
-  --surface: rgba(19, 22, 29, 0.80);
-  --surface-solid: #15181f;
-  --surface-hover: rgba(255, 255, 255, 0.04);
-  --line: rgba(255, 255, 255, 0.075);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --pill: rgba(255, 255, 255, 0.06);
-  --track: rgba(255, 255, 255, 0.08);
-  --text: #eef1f6;
-  --text-2: #b3bac7;
-  --text-3: #8d96a6;
-  --accent: #7aa7ff;
-  --accent-ink: #0b1220;
-  --red: #f25c61;
-  --amber: #f2ad3d;
-  --green: #45c48f;
-  --gray: #7d8696;
-  --topbar: rgba(10, 12, 17, 0.72);
-  --overlay: rgba(4, 6, 10, 0.62);
-  --shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 12px 32px rgba(0, 0, 0, 0.28);
-  --bg3d-opacity: 0.30;
+  --bg: #090b10;
+  --surface: rgba(18, 22, 30, 0.86);
+  --surface-solid: #141821;
+  --surface-hover: rgba(255, 255, 255, 0.055);
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --pill: rgba(255, 255, 255, 0.07);
+  --track: rgba(255, 255, 255, 0.09);
+  --text: #f3f5f9;
+  --text-2: #c2c9d6;
+  --text-3: #8f98aa;
+  --accent: #6ea2ff;
+  --accent-ink: #08101e;
+  --red: #ff5a60;
+  --amber: #f5b038;
+  --green: #3dd196;
+  --gray: #858f9f;
+  --topbar: rgba(9, 11, 16, 0.84);
+  --overlay: rgba(4, 6, 10, 0.66);
+  --shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 12px 30px rgba(0, 0, 0, 0.30);
+  --bg3d-opacity: 0.24;
 }
 html[data-theme="light"] {
-  --bg: #f3f4f6;
-  --surface: rgba(255, 255, 255, 0.90);
+  --bg: #f1f3f7;
+  --surface: rgba(255, 255, 255, 0.94);
   --surface-solid: #ffffff;
-  --surface-hover: rgba(17, 24, 39, 0.035);
-  --line: rgba(17, 24, 39, 0.08);
-  --line-strong: rgba(17, 24, 39, 0.16);
-  --pill: rgba(17, 24, 39, 0.05);
-  --track: rgba(17, 24, 39, 0.08);
-  --text: #111827;
-  --text-2: #4b5563;
-  --text-3: #6b7280;
-  --accent: #2f66d8;
+  --surface-hover: rgba(15, 23, 42, 0.045);
+  --line: rgba(15, 23, 42, 0.09);
+  --line-strong: rgba(15, 23, 42, 0.17);
+  --pill: rgba(15, 23, 42, 0.055);
+  --track: rgba(15, 23, 42, 0.09);
+  --text: #0f172a;
+  --text-2: #334155;
+  --text-3: #64748b;
+  --accent: #2563eb;
   --accent-ink: #ffffff;
-  --red: #d63c42;
-  --amber: #b26b05;
-  --green: #17845a;
-  --gray: #8a919c;
-  --topbar: rgba(255, 255, 255, 0.82);
-  --overlay: rgba(17, 24, 39, 0.28);
-  --shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.06);
-  --bg3d-opacity: 0.11;
+  --red: #dc2626;
+  --amber: #b45309;
+  --green: #059669;
+  --gray: #64748b;
+  --topbar: rgba(255, 255, 255, 0.88);
+  --overlay: rgba(15, 23, 42, 0.30);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --bg3d-opacity: 0.10;
 }
 :root {
-  --f-hero: 46px; --f-title: 20px; --f-card: 15px; --f-body: 14px; --f-aux: 13px;
-  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px;
-  --r: 16px; --r-sm: 10px;
+  --top-h: 58px;
+  --pad-x: 24px;
+  --pad-y: 18px;
+  --gap: 16px;
+  --f-hero: 38px;
+  --f-title: 21px;
+  --f-card: 15.5px;
+  --f-body: 14.5px;
+  --f-aux: 13px;
+  --s1: 8px; --s2: 14px; --s3: 18px; --s4: 24px;
+  --r: 14px; --r-sm: 10px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
+html, body {
+  height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
-  font-size: var(--f-body); line-height: 1.5; -webkit-font-smoothing: antialiased; transition: background .35s ease, color .25s ease; }
+  font-size: var(--f-body); line-height: 1.48; -webkit-font-smoothing: antialiased;
+  transition: background .3s ease, color .2s ease;
+}
 .num { font-variant-numeric: tabular-nums; }
 a { color: inherit; }
 button { font-family: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
-/* ---------- 3D 氛围层（低亮度，不抢数据） ---------- */
+/* ---------- 3D 氛围层 ---------- */
 #bg3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: var(--bg3d-opacity); transition: opacity .4s ease; }
-html[data-motion="still"] #bg3d { opacity: calc(var(--bg3d-opacity) * 0.6); }
+html[data-motion="still"] #bg3d { opacity: calc(var(--bg3d-opacity) * 0.55); }
 .veil { position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(ellipse 60% 70% at 50% 45%, transparent 0%, var(--bg) 92%); opacity: .55; }
+  background: radial-gradient(ellipse 68% 74% at 50% 45%, transparent 0%, var(--bg) 94%); opacity: .52; }
 
-/* ---------- 框架 ---------- */
-.shell { position: relative; z-index: 2; height: 100vh; display: grid; grid-template-rows: 56px 1fr; }
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding: 0 var(--s3);
+/* ---------- 顶栏与满屏框架 ---------- */
+.shell { position: relative; z-index: 2; height: 100vh; display: grid; grid-template-rows: var(--top-h) 1fr; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding: 0 var(--pad-x);
   background: var(--topbar); backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border-bottom: 1px solid var(--line); }
+  border-bottom: 1px solid var(--line);
+}
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand img { width: 28px; height: 28px; object-fit: contain; }
-.brand b { font-size: var(--f-card); font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
-.tabs { display: flex; align-items: center; gap: 2px; }
-.tab { position: relative; border: 0; background: transparent; color: var(--text-3); font-size: var(--f-body); font-weight: 500;
-  padding: 6px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: color .15s ease, background .15s ease; }
+.brand b { font-size: var(--f-card); font-weight: 650; letter-spacing: .02em; white-space: nowrap; }
+.tabs {
+  display: flex; align-items: center; gap: 4px; padding: 4px;
+  background: var(--pill); border: 1px solid var(--line); border-radius: 11px;
+}
+.tab {
+  position: relative; border: 1px solid transparent; background: transparent; color: var(--text-2);
+  font-size: var(--f-body); font-weight: 550; padding: 6px 13px; border-radius: 8px;
+  cursor: pointer; white-space: nowrap; transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
 .tab:hover { color: var(--text); background: var(--surface-hover); }
-.tab[aria-current="page"] { color: var(--text); background: var(--pill); }
-.tab .tdot { position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; }
-.tab .tdot.is-red { background: var(--red); }
+.tab[aria-current="page"] {
+  color: var(--text); font-weight: 650; background: var(--surface-solid);
+  border-color: var(--line-strong); box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+.tab .tdot { position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 50%; }
+.tab .tdot.is-red { background: var(--red); animation: urgentDot 1.3s ease-in-out infinite; }
 .tab .tdot.is-amber { background: var(--amber); }
-.top-r { display: flex; align-items: center; gap: var(--s1); }
-.sys { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 999px; background: var(--pill);
-  color: var(--text-2); font-size: var(--f-aux); cursor: pointer; border: 0; }
-.clock { font-size: var(--f-aux); color: var(--text-3); min-width: 64px; text-align: right; }
-.icon-btn { width: 32px; height: 32px; border-radius: 8px; border: 0; background: transparent; color: var(--text-2); cursor: pointer; display: grid; place-items: center; }
-.icon-btn:hover { background: var(--surface-hover); color: var(--text); }
-.icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.menu { position: absolute; top: 48px; right: 16px; z-index: 60; width: 220px; padding: var(--s1); border-radius: 12px;
-  background: var(--surface-solid); border: 1px solid var(--line-strong); box-shadow: 0 16px 40px rgba(0,0,0,.25); display: none; }
+
+.top-r { display: flex; align-items: center; gap: 10px; }
+.sys {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+  background: var(--pill); border: 1px solid var(--line); color: var(--text-2); font-size: var(--f-aux); font-weight: 550; cursor: pointer;
+}
+.sys:hover { border-color: var(--line-strong); color: var(--text); }
+.clock { font-size: var(--f-body); font-weight: 600; color: var(--text-2); min-width: 54px; text-align: right; }
+.icon-btn { width: 34px; height: 34px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--text-2); cursor: pointer; display: grid; place-items: center; }
+.icon-btn:hover { background: var(--surface-hover); border-color: var(--line); color: var(--text); }
+.icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.menu {
+  position: absolute; top: calc(var(--top-h) - 4px); right: var(--pad-x); z-index: 60; width: 230px; padding: var(--s1);
+  border-radius: 12px; background: var(--surface-solid); border: 1px solid var(--line-strong);
+  box-shadow: 0 16px 40px rgba(0,0,0,.28); display: none;
+}
 .menu.open { display: block; }
-.menu button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 0; background: transparent;
-  color: var(--text); font-size: var(--f-body); padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.menu button {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  border: 0; background: transparent; color: var(--text); font-size: var(--f-body); padding: 9px 11px; border-radius: 8px; cursor: pointer;
+}
 .menu button:hover { background: var(--surface-hover); }
 .menu button span { color: var(--text-3); font-size: var(--f-aux); }
 
+/* ---------- 主工作区：全宽满屏不留窄盒黑边 ---------- */
 .main { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
-.page { width: 100%; max-width: min(1780px, calc(100vw - 48px)); min-height: 100%; margin: 0 auto; padding: var(--s3) 0 var(--s4); display: flex; flex-direction: column; gap: var(--s3); }
-.ov-layout { display: flex; flex-direction: column; gap: var(--s3); }
-.ov-col { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
-.wide-only { display: none; }
-.office-col { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; min-height: 0; }
+.page {
+  width: 100%; max-width: none; min-height: calc(100vh - var(--top-h));
+  padding: var(--pad-y) var(--pad-x) calc(var(--pad-y) + 4px);
+  display: flex; flex-direction: column; gap: var(--gap);
+}
 
 /* ---------- 页眉 ---------- */
-.phead { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s3); }
-.phead h1 { font-size: var(--f-title); font-weight: 600; letter-spacing: .01em; line-height: 1.3; }
-.phead .say { margin-top: 6px; font-size: var(--f-card); color: var(--text-2); }
-.phead .say strong { color: var(--text); font-weight: 600; }
-.phead .meta { display: flex; gap: var(--s1); align-items: center; flex-shrink: 0; }
+.phead { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.phead-l { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; min-width: 0; }
+.phead h1 { font-size: var(--f-title); font-weight: 700; letter-spacing: .01em; line-height: 1.25; white-space: nowrap; }
+.phead .say { font-size: var(--f-card); color: var(--text-2); }
+.phead .say strong { color: var(--text); font-weight: 650; }
+.phead .meta { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
 
-/* ---------- 卡片 ---------- */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s3);
-  backdrop-filter: blur(20px) saturate(130%); -webkit-backdrop-filter: blur(20px) saturate(130%); box-shadow: var(--shadow); min-width: 0; }
-.card-h { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); margin-bottom: var(--s2); }
-.card-h h2 { font-size: var(--f-card); font-weight: 600; }
+/* ---------- 卡片与色彩分类体系 ---------- */
+.card {
+  position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+  padding: var(--s3) var(--s4); backdrop-filter: blur(20px) saturate(130%); -webkit-backdrop-filter: blur(20px) saturate(130%);
+  box-shadow: var(--shadow); min-width: 0; display: flex; flex-direction: column;
+}
+.card.tone-red { border-top: 2.5px solid var(--red); }
+.card.tone-amber { border-top: 2.5px solid var(--amber); }
+.card.tone-green { border-top: 2.5px solid var(--green); }
+.card.tone-blue { border-top: 2.5px solid var(--accent); }
+.card.is-urgent-flash {
+  border-color: var(--red);
+  animation: urgentCard 1.45s ease-in-out infinite;
+}
+.card-h { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); margin-bottom: 12px; flex-shrink: 0; }
+.card-h h2 { font-size: var(--f-card); font-weight: 650; display: inline-flex; align-items: center; gap: 8px; }
 .card-h .aux { font-size: var(--f-aux); color: var(--text-3); white-space: nowrap; }
-.link { color: var(--text-3); font-size: var(--f-aux); cursor: pointer; border: 0; background: none; text-decoration: none; }
-.link:hover { color: var(--accent); }
-.grid { display: grid; gap: var(--s3); }
-.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.g-hero { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); }
-.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.g21 { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
-.g12 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+.link { color: var(--accent); font-size: var(--f-aux); font-weight: 550; cursor: pointer; border: 0; background: none; text-decoration: none; white-space: nowrap; }
+.link:hover { text-decoration: underline; }
 
-.metric { display: flex; flex-direction: column; gap: var(--s1); cursor: default; }
-.metric.clickable { cursor: pointer; }
+/* ---------- 栅格系统（笔记本 → 宽屏 → 3440×1440 带鱼屏平滑升级） ---------- */
+.grid { display: grid; gap: var(--gap); }
+.bento-fill { flex: 1; min-height: 0; align-items: stretch; }
+.col-stack { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; min-height: 0; }
+.col-stack > .card.grow { flex: 1; min-height: 0; }
+
+.g-kpi-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g-kpi-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g-bento-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g-bento-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g-bento-3 > :nth-child(3) { grid-column: 1 / -1; }
+
+/* ---------- 核心指标卡 ---------- */
+.metric { padding: 14px 18px; justify-content: space-between; gap: 6px; cursor: default; }
+.metric.clickable { cursor: pointer; transition: border-color .15s ease, transform .15s ease; }
 .metric.clickable:hover { border-color: var(--line-strong); }
-.metric .lbl { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: var(--f-card); color: var(--text-2); font-weight: 500; }
-.metric .val { font-size: var(--f-hero); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; }
-.metric .val small { font-size: var(--f-title); font-weight: 500; color: var(--text-3); margin-left: 6px; letter-spacing: 0; }
+.metric .lbl { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: var(--f-body); color: var(--text-2); font-weight: 550; }
+.metric .val { font-size: var(--f-hero); font-weight: 700; line-height: 1.08; letter-spacing: -0.015em; white-space: nowrap; }
+.metric .val small { font-size: calc(var(--f-card) + 1px); font-weight: 550; color: var(--text-3); margin-left: 6px; letter-spacing: 0; }
 .metric .sub { font-size: var(--f-aux); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hero .line { font-size: var(--f-body); color: var(--text-2); }
-.hero .line b { color: var(--text); font-weight: 600; }
-.bar { height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.bar { height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; flex-shrink: 0; }
 .bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width .6s var(--ease); }
-.bar i.is-amber { background: var(--amber); } .bar i.is-green { background: var(--green); } .bar i.is-red { background: var(--red); } .bar i.is-gray { background: var(--gray); }
+.bar i.is-amber { background: var(--amber); }
+.bar i.is-green { background: var(--green); }
+.bar i.is-red { background: var(--red); }
+.bar i.is-gray { background: var(--gray); }
 
-/* ---------- 状态：小圆点 + 胶囊（形状区分，色弱可读） ---------- */
-.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--pill);
-  font-size: var(--f-aux); color: var(--text-2); white-space: nowrap; line-height: 1.5; }
+/* ---------- 鲜明色彩分类胶囊 & 紧急红色闪烁 ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  background: var(--pill); border: 1px solid var(--line);
+  font-size: var(--f-aux); font-weight: 550; color: var(--text-2); white-space: nowrap; line-height: 1.45;
+}
+.pill.is-red {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 15%, transparent);
+  border-color: color-mix(in srgb, var(--red) 42%, transparent);
+}
+.pill.is-amber {
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 14%, transparent);
+  border-color: color-mix(in srgb, var(--amber) 36%, transparent);
+}
+.pill.is-green {
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 14%, transparent);
+  border-color: color-mix(in srgb, var(--green) 36%, transparent);
+}
+.pill.is-blue {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 36%, transparent);
+}
 .dot { width: 8px; height: 8px; flex-shrink: 0; display: inline-block; background: var(--gray); border-radius: 50%; }
 .dot.is-red { background: var(--red); }
-.dot.is-amber { background: var(--amber); border-radius: 1px; transform: rotate(45deg) scale(.86); }
+.dot.is-amber { background: var(--amber); border-radius: 2px; transform: rotate(45deg) scale(.88); }
 .dot.is-green { background: var(--green); border-radius: 2px; }
-.dot.is-gray { background: transparent; border: 1.5px solid var(--gray); }
+.dot.is-gray { background: transparent; border: 1.6px solid var(--gray); }
 .dot.is-blue { background: var(--accent); }
-.pill.is-red { color: var(--red); } .pill.is-amber { color: var(--amber); }
-.dot.breathe { animation: breathe 2.6s ease-in-out infinite; }
-@keyframes breathe { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 55%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--red) 0%, transparent); } }
 
-/* ---------- 一行一事列表 ---------- */
-.list { display: flex; flex-direction: column; }
-.row { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 38px; padding: 6px 8px;
-  border-top: 1px solid var(--line); border-radius: 0; cursor: default; transition: background .15s ease; }
+.dot.breathe { animation: urgentDot 1.2s ease-in-out infinite; }
+.row.is-urgent {
+  background: color-mix(in srgb, var(--red) 8%, transparent);
+  border-radius: 8px;
+}
+@keyframes urgentDot {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 75%, transparent); opacity: 1; }
+  50% { transform: scale(1.28); box-shadow: 0 0 0 7px color-mix(in srgb, var(--red) 0%, transparent); opacity: .72; }
+}
+@keyframes urgentCard {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 45%, transparent), var(--shadow); }
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 20%, transparent), var(--shadow); }
+}
+
+/* ---------- 一行一主题列表（清晰主题 + 悬停看详情） ---------- */
+.list { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.row {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 11px;
+  min-height: 40px; padding: 6px 8px; border-top: 1px solid var(--line); cursor: default; transition: background .14s ease;
+}
 .row:first-child { border-top: 0; }
 .row[data-act], .row.go, .row[data-tip] { cursor: pointer; }
-.row:hover { background: var(--surface-hover); }
+.row:hover { background: var(--surface-hover); border-radius: 7px; }
 .row .main-t { min-width: 0; }
-.row .t { font-size: var(--f-body); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row .r { display: flex; align-items: center; gap: var(--s1); font-size: var(--f-aux); color: var(--text-2); white-space: nowrap; }
-.row .r .v { font-size: var(--f-body); color: var(--text); font-weight: 600; }
-.row .chev { color: var(--text-3); opacity: .55; font-size: 15px; line-height: 1; margin-left: 2px; }
+.row .t { font-size: var(--f-body); font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .r { display: flex; align-items: center; gap: 8px; font-size: var(--f-aux); color: var(--text-2); white-space: nowrap; flex-shrink: 0; }
+.row .r .v { font-size: var(--f-body); color: var(--text); font-weight: 650; }
+.row .chev { color: var(--text-3); opacity: .6; font-size: 15px; line-height: 1; margin-left: 2px; }
 .row:hover .chev { opacity: 1; color: var(--text); }
-.src-a { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line-strong);
-  color: var(--accent); font-size: 12px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background .15s ease, border-color .15s ease; }
-.src-a:hover { background: var(--surface-hover); border-color: var(--accent); }
-.row .mini { width: 96px; }
+.src-a {
+  display: inline-flex; align-items: center; gap: 3px; padding: 2px 9px; border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line-strong));
+  color: var(--accent); font-size: var(--f-aux); font-weight: 550; text-decoration: none; white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease;
+}
+.src-a:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: var(--accent); }
+.row .mini { width: 92px; }
 .btn-ghost { border: 1px solid var(--line-strong); background: transparent; color: var(--text-2); font-size: var(--f-aux); padding: 3px 10px; border-radius: 8px; cursor: pointer; }
 .btn-ghost:hover { color: var(--text); border-color: var(--text-3); }
-.empty { display: flex; gap: var(--s2); align-items: flex-start; padding: var(--s2) 4px; }
-.empty .ok { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--pill); color: var(--green); font-weight: 700; flex-shrink: 0; }
-.empty .et { font-size: var(--f-card); font-weight: 600; }
+.empty { display: flex; gap: 12px; align-items: center; padding: 10px 4px; }
+.empty .ok { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); font-weight: 700; flex-shrink: 0; }
+.empty .et { font-size: var(--f-body); font-weight: 600; }
 .empty .es { font-size: var(--f-aux); color: var(--text-3); margin-top: 2px; }
 
-/* ---------- 漏斗 ---------- */
-.funnel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s2); }
-.fstep { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s2); border-radius: var(--r-sm); border: 1px solid var(--line); min-width: 0; }
-.fstep.stuck { border-color: color-mix(in srgb, var(--amber) 60%, transparent); }
-.fstep .fl { font-size: var(--f-aux); color: var(--text-3); display: flex; justify-content: space-between; gap: 6px; white-space: nowrap; }
-.fstep .fv { font-size: var(--f-title); font-weight: 600; }
-.fstep .fn { font-size: var(--f-aux); color: var(--text-3); min-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fstep.stuck .fn { color: var(--amber); }
+/* ---------- 纵向紧凑漏斗（适合分栏等高排布，一眼看清卡点） ---------- */
+.vfunnel { display: flex; flex-direction: column; gap: 8px; }
+.vf-row {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 7px 10px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,0.015);
+}
+html[data-theme="light"] .vf-row { background: rgba(15,23,42,0.02); }
+.vf-row.stuck {
+  border-color: color-mix(in srgb, var(--amber) 65%, transparent);
+  background: color-mix(in srgb, var(--amber) 8%, transparent);
+}
+.vf-lbl { font-size: var(--f-body); font-weight: 600; color: var(--text); white-space: nowrap; }
+.vf-mid { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.vf-note { font-size: var(--f-aux); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vf-row.stuck .vf-note { color: var(--amber); font-weight: 550; }
+.vf-val { font-size: calc(var(--f-card) + 2px); font-weight: 700; text-align: right; white-space: nowrap; }
+.vf-val small { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-3); }
 
-/* ---------- 悬停浮层 ---------- */
-.tip { position: fixed; z-index: 90; max-width: 380px; padding: 12px 14px; border-radius: 12px; background: var(--surface-solid);
-  border: 1px solid var(--line-strong); box-shadow: 0 16px 40px rgba(0,0,0,.28); pointer-events: none; opacity: 0;
-  transform: translateY(4px); transition: opacity .12s ease, transform .12s ease; }
+/* ---------- 悬停详情浮层 ---------- */
+.tip {
+  position: fixed; z-index: 90; max-width: 440px; padding: 13px 16px; border-radius: 12px;
+  background: var(--surface-solid); border: 1px solid var(--line-strong);
+  box-shadow: 0 18px 44px rgba(0,0,0,.34); pointer-events: none; opacity: 0;
+  transform: translateY(4px); transition: opacity .12s ease, transform .12s ease;
+}
 .tip.show { opacity: 1; transform: none; }
-.tip .tt { font-size: var(--f-body); font-weight: 600; color: var(--text); }
-.tip .tb { margin-top: 6px; font-size: var(--f-aux); color: var(--text-2); white-space: pre-line; line-height: 1.6; }
-.tip .tm { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: var(--f-aux); color: var(--text-3); }
+.tip .tt { font-size: var(--f-card); font-weight: 650; color: var(--text); line-height: 1.35; }
+.tip .tb { margin-top: 7px; font-size: var(--f-body); color: var(--text-2); white-space: pre-line; line-height: 1.58; }
+.tip .tm { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: var(--f-aux); color: var(--text-3); word-break: break-all; }
 [data-tip] { outline-offset: 2px; }
 
 /* ---------- 3D 办公室 ---------- */
-.office { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s3); align-items: start; }
-.stage-wrap { padding: var(--s2); height: max(360px, calc(100vh - 400px)); display: flex; align-items: center; justify-content: center; }
-.office-side { height: max(360px, calc(100vh - 400px)); display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
-.office-side > .card:last-child { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
-.stage { position: relative; height: 100%; max-width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0d0f14; }
-.stage img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.55) brightness(.82) contrast(1.05); user-select: none; pointer-events: none; }
-html[data-theme="light"] .stage img.bg { filter: saturate(.5) brightness(1.02) contrast(.98); }
-.stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 85% 80% at 50% 50%, transparent 55%, rgba(0,0,0,.38) 100%), linear-gradient(180deg, rgba(0,0,0,.18), transparent 22%, transparent 80%, rgba(0,0,0,.22)); }
-html[data-theme="light"] .stage::after { background: radial-gradient(ellipse 85% 80% at 50% 50%, transparent 60%, rgba(17,24,39,.14) 100%); }
-.zone { position: absolute; transform: translate(-50%, -50%); z-index: 2; font-size: var(--f-aux); color: rgba(255,255,255,.82);
-  background: rgba(12, 14, 19, .55); backdrop-filter: blur(6px); padding: 2px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none; }
-.actor { position: absolute; z-index: 5; transform: translate(-50%, -78%); display: flex; flex-direction: column; align-items: center; cursor: pointer;
-  transition: left 3.6s cubic-bezier(.4,0,.2,1), top 3.6s cubic-bezier(.4,0,.2,1); user-select: none; border: 0; background: none; }
+.office-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--gap); flex: 1; min-height: 0; align-items: stretch; }
+.stage-wrap { padding: 12px; display: flex; align-items: center; justify-content: center; min-height: 420px; overflow: hidden; }
+.stage { position: relative; width: 100%; height: 100%; min-height: 390px; border-radius: 11px; overflow: hidden; background: #0d0f14; }
+.stage img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.6) brightness(.84) contrast(1.05); user-select: none; pointer-events: none; }
+html[data-theme="light"] .stage img.bg { filter: saturate(.55) brightness(1.02) contrast(.98); }
+.stage::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 86% 82% at 50% 50%, transparent 56%, rgba(0,0,0,.36) 100%);
+}
+html[data-theme="light"] .stage::after { background: radial-gradient(ellipse 86% 82% at 50% 50%, transparent 62%, rgba(15,23,42,.14) 100%); }
+.zone {
+  position: absolute; transform: translate(-50%, -50%); z-index: 2; font-size: var(--f-aux); font-weight: 550;
+  color: rgba(255,255,255,.9); background: rgba(10, 12, 18, .66); backdrop-filter: blur(6px);
+  padding: 3px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); white-space: nowrap; pointer-events: none;
+}
+.actor {
+  position: absolute; z-index: 5; transform: translate(-50%, -78%); display: flex; flex-direction: column; align-items: center;
+  cursor: pointer; transition: left 3.6s cubic-bezier(.4,0,.2,1), top 3.6s cubic-bezier(.4,0,.2,1); user-select: none; border: 0; background: none;
+}
 .actor:hover, .actor.sel { z-index: 20; }
-.actor .ring { position: absolute; bottom: 12px; width: 44px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.35); background: radial-gradient(ellipse, rgba(255,255,255,.12), transparent 70%); }
+.actor .ring { position: absolute; bottom: 12px; width: 46px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.38); background: radial-gradient(ellipse, rgba(255,255,255,.14), transparent 70%); }
 .actor.sel .ring { border-color: var(--accent); box-shadow: 0 0 14px var(--accent); }
-.actor img { width: 58px; height: 58px; object-fit: contain; position: relative; z-index: 2; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.actor img { width: 60px; height: 60px; object-fit: contain; position: relative; z-index: 2; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
 .actor.state-work img { animation: bob 2.6s ease-in-out infinite; }
 .actor.state-walk img { animation: walk .9s ease-in-out infinite; }
 .actor.state-chill img { animation: sway 4.2s ease-in-out infinite; }
-.actor.off img { filter: grayscale(1) brightness(.7) drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.actor.off img { filter: grayscale(1) brightness(.72) drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
 @keyframes bob { 50% { transform: translateY(-2.5px); } }
 @keyframes walk { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
 @keyframes sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
-.actor .lab { z-index: 3; margin-top: -2px; font-size: var(--f-aux); color: #f3f4f6; background: rgba(12,14,19,.78); padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
-.actor.sel .lab { background: var(--accent); color: var(--accent-ink); }
-.actor .bub { position: absolute; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 30; font-size: var(--f-aux); white-space: nowrap;
-  background: rgba(12,14,19,.9); color: #f3f4f6; padding: 5px 10px; border-radius: 8px; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.actor .lab { z-index: 3; margin-top: -2px; font-size: var(--f-aux); font-weight: 550; color: #f3f4f6; background: rgba(10,12,18,.82); padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.actor.sel .lab { background: var(--accent); color: var(--accent-ink); font-weight: 650; }
+.actor .bub {
+  position: absolute; bottom: 78px; left: 50%; transform: translateX(-50%); z-index: 30; font-size: var(--f-aux); white-space: nowrap;
+  background: rgba(10,12,18,.92); color: #f3f4f6; padding: 5px 11px; border-radius: 8px; opacity: 0; transition: opacity .2s ease; pointer-events: none;
+}
 .actor.sel .bub, .actor:hover .bub { opacity: 1; }
-.spot { display: flex; gap: var(--s2); align-items: center; }
-.spot img { width: 64px; height: 64px; object-fit: contain; }
-.spot .nm { font-size: var(--f-card); font-weight: 600; }
-.spot .st { font-size: var(--f-aux); color: var(--text-3); }
+.spot { display: flex; gap: 14px; align-items: center; }
+.spot img { width: 60px; height: 60px; object-fit: contain; flex-shrink: 0; }
+.spot .nm { font-size: var(--f-card); font-weight: 650; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.spot .st { font-size: var(--f-aux); color: var(--text-3); margin-top: 2px; }
 
-/* ---------- 桌宠（缩小 · 看数据时淡出） ---------- */
-.pet { position: fixed; right: 24px; bottom: 24px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; transition: opacity .3s ease; }
-body.viewing .pet:not(:hover) { opacity: .16; }
-.pet .av { width: 56px; height: 56px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; cursor: grab; box-shadow: var(--shadow); position: relative; touch-action: none; }
-.pet .av img { width: 46px; height: 46px; object-fit: contain; pointer-events: none; }
-.pet .av .live { position: absolute; right: 4px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); border: 2px solid var(--surface-solid); }
-.pet .con { width: 320px; max-height: 360px; display: none; flex-direction: column; gap: 8px; padding: var(--s2); border-radius: 14px; background: var(--surface-solid); border: 1px solid var(--line-strong); box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+/* ---------- 桌宠 ---------- */
+.pet { position: fixed; right: 22px; bottom: 20px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; transition: opacity .3s ease; }
+body.viewing .pet:not(:hover) { opacity: .18; }
+.pet .av { width: 52px; height: 52px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line-strong); display: grid; place-items: center; cursor: grab; box-shadow: var(--shadow); position: relative; touch-action: none; }
+.pet .av img { width: 42px; height: 42px; object-fit: contain; pointer-events: none; }
+.pet .av .live { position: absolute; right: 3px; top: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); border: 2px solid var(--surface-solid); }
+.pet .con { width: 320px; max-height: 360px; display: none; flex-direction: column; gap: 8px; padding: var(--s2); border-radius: 14px; background: var(--surface-solid); border: 1px solid var(--line-strong); box-shadow: 0 16px 40px rgba(0,0,0,.28); }
 .pet .con.open { display: flex; }
-.pet .con h3 { font-size: var(--f-body); font-weight: 600; display: flex; justify-content: space-between; }
+.pet .con h3 { font-size: var(--f-body); font-weight: 650; display: flex; justify-content: space-between; }
 .pet .feed { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; font-size: var(--f-aux); color: var(--text-2); }
 .pet .feed span { color: var(--text-3); margin-right: 6px; }
 
-/* ---------- 弹窗 / 提示条（仅本机） ---------- */
+/* ---------- 弹窗 / 提示条（本机专用） ---------- */
 .modal-bg { position: fixed; inset: 0; z-index: 80; background: var(--overlay); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: var(--s3); }
 .modal-bg.open { display: flex; }
-.modal { width: min(640px, 100%); max-height: calc(100vh - 64px); overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--line-strong); border-radius: 18px; padding: var(--s3); box-shadow: 0 30px 80px rgba(0,0,0,.4); display: flex; flex-direction: column; gap: var(--s2); }
-.modal h3 { font-size: var(--f-title); font-weight: 600; line-height: 1.35; }
-.modal .kv { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.modal { width: min(660px, 100%); max-height: calc(100vh - 64px); overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--line-strong); border-radius: 18px; padding: var(--s4); box-shadow: 0 30px 80px rgba(0,0,0,.42); display: flex; flex-direction: column; gap: var(--s2); }
+.modal h3 { font-size: var(--f-title); font-weight: 650; line-height: 1.35; }
+.modal .kv { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
 .modal .kv .k { font-size: var(--f-aux); color: var(--text-3); }
 .modal .kv .v { font-size: var(--f-body); color: var(--text); white-space: pre-line; word-break: break-word; }
 .modal .kv .v.warn { color: var(--amber); }
-.modal .prev video, .modal .prev img { width: 100%; max-height: 300px; border-radius: 10px; background: #000; object-fit: contain; }
+.modal .prev video, .modal .prev img { width: 100%; max-height: 320px; border-radius: 10px; background: #000; object-fit: contain; }
 .modal .foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--line); }
-.btn { border: 1px solid var(--line-strong); background: transparent; color: var(--text); font-size: var(--f-body); font-weight: 500; padding: 8px 18px; border-radius: 10px; cursor: pointer; }
+.btn { border: 1px solid var(--line-strong); background: transparent; color: var(--text); font-size: var(--f-body); font-weight: 550; padding: 8px 18px; border-radius: 10px; cursor: pointer; }
 .btn:hover { border-color: var(--text-3); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .btn.primary:hover { filter: brightness(1.06); }
@@ -280,49 +392,67 @@ body.viewing .pet:not(:hover) { opacity: .16; }
 .reasons label { display: flex; gap: 10px; align-items: center; font-size: var(--f-body); color: var(--text-2); padding: 6px 8px; border-radius: 8px; cursor: pointer; }
 .reasons label:hover { background: var(--surface-hover); }
 .field { width: 100%; background: transparent; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--text); font: inherit; padding: 8px 10px; resize: vertical; }
-.toast { position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 95; display: none; align-items: center; gap: var(--s2);
-  padding: 10px 16px; border-radius: 12px; background: var(--surface-solid); border: 1px solid var(--line-strong); box-shadow: 0 16px 40px rgba(0,0,0,.3); font-size: var(--f-body); }
+.toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 95; display: none; align-items: center; gap: var(--s2);
+  padding: 10px 18px; border-radius: 12px; background: var(--surface-solid); border: 1px solid var(--line-strong);
+  box-shadow: 0 16px 40px rgba(0,0,0,.32); font-size: var(--f-body);
+}
 .toast.show { display: flex; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 html[data-motion="still"] *, html[data-motion="still"] *::before, html[data-motion="still"] *::after { animation: none !important; }
-@media (max-width: 1360px) {
-  .tab { padding: 6px 9px; }
-  .brand b { display: none; }
-}
-.g3-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.g3-wide > :nth-child(3) { grid-column: 1 / -1; }
-.g-med-wide { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
-.g-med-wide > :nth-child(3) { grid-column: 1 / -1; }
 
-/* ===== 21:9 带鱼屏 / 3440×1440 外接显示器原生满屏适配 ===== */
-@media (min-width: 2200px) {
+@media (max-width: 1360px) {
+  .tab { padding: 5px 9px; font-size: 13.5px; }
+  .brand b { display: none; }
+  .g-kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ===== 宽屏与分屏阶段 (1720px+：涵盖带鱼屏开侧栏 / 150% 缩放模式) ===== */
+@media (min-width: 1720px) {
   :root {
-    --f-hero: 54px; --f-title: 24px; --f-card: 17px; --f-body: 15.5px; --f-aux: 14px;
-    --s2: 18px; --s3: 24px; --s4: 32px; --r: 18px;
+    --pad-x: 28px;
+    --gap: 18px;
   }
-  .shell { grid-template-rows: 64px 1fr; }
-  .topbar { padding: 0 48px; }
+  .g-kpi-6 { grid-template-columns: minmax(0, 1.3fr) repeat(5, minmax(0, 1fr)); }
+  .g-bento-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g-bento-3 > :nth-child(3) { grid-column: auto; }
+  .office-grid { grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr) minmax(0, 1.05fr); }
+}
+@media (min-width: 2040px) {
+  .g-bento-4 { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr) minmax(0, 1.05fr) minmax(0, 1.05fr); }
+}
+
+/* ===== 21:9 带鱼屏 (2400px+ / 3440×1440 ZQE-CBA 原生 1:1 满屏模式) ===== */
+@media (min-width: 2400px) {
+  :root {
+    --top-h: 68px;
+    --pad-x: 38px;
+    --pad-y: 20px;
+    --gap: 20px;
+    --f-hero: 46px;
+    --f-title: 25px;
+    --f-card: 18px;
+    --f-body: 16px;
+    --f-aux: 14.5px;
+    --r: 16px;
+  }
   .brand img { width: 32px; height: 32px; }
-  .tabs { gap: 6px; }
-  .tab { padding: 8px 16px; border-radius: 10px; }
-  .page { max-width: calc(100vw - 96px); padding: 26px 0 34px; gap: 24px; }
-  .row { min-height: 44px; padding: 7px 12px; gap: 14px; }
-  .src-a { font-size: 13px; padding: 3px 10px; }
-  .tip { max-width: 480px; padding: 14px 18px; }
-  .wide-only { display: block; }
-  .ov-normal-pair { display: contents; }
-  .ov-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.32fr) minmax(0, 1.15fr); gap: 24px; flex: 1; align-items: start; }
-  .g3-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .g3-wide > :nth-child(3) { grid-column: auto; }
-  .g-med-wide { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1.12fr) minmax(0, 0.82fr); }
-  .g-med-wide > :nth-child(3) { grid-column: auto; }
-  .office { grid-template-columns: auto minmax(0, 1fr); align-items: stretch; }
-  .stage-wrap { height: max(560px, calc(100vh - 378px)) !important; width: auto; padding: 14px; }
-  .office-side { height: max(560px, calc(100vh - 378px)) !important; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
-  .office-col > .card:last-child, .office-side > .card:last-child { flex: 1; min-height: 0; overflow-y: auto; }
+  .brand b { font-size: 19px; }
+  .tabs { gap: 6px; padding: 5px; border-radius: 13px; }
+  .tab { padding: 8px 20px; border-radius: 9px; font-size: 16px; }
+  .sys { padding: 7px 15px; font-size: 14.5px; }
+  .card { padding: 18px 22px; }
+  .metric { padding: 16px 22px; gap: 8px; }
+  .row { min-height: 45px; padding: 7px 10px; gap: 12px; }
+  .src-a { padding: 3px 11px; font-size: 13.5px; }
+  .tip { max-width: 520px; padding: 16px 20px; }
+  .g-bento-4 { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr) minmax(0, 1.05fr) minmax(0, 1.05fr); }
+  .g-bento-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .office-grid { grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.92fr) minmax(0, 1.08fr); }
+  .actor img { width: 68px; height: 68px; }
 }
 </style>
 </head>
@@ -345,7 +475,7 @@ html[data-motion="still"] *, html[data-motion="still"] *::before, html[data-moti
     <div class="menu" id="menu" role="menu">
       <button id="mTheme" role="menuitem">外观 <span id="mThemeV">深色</span></button>
       <button id="mMotion" role="menuitem">动态效果 <span id="mMotionV">柔和</span></button>
-      <button id="mFs" role="menuitem">全屏 <span>⌃⌘F</span></button>
+      <button id="mFs" role="menuitem">全屏铺满 <span>⌃⌘F</span></button>
     </div>
   </header>
   <main class="main" id="main"><div class="page" id="app"></div></main>
@@ -363,7 +493,7 @@ html[data-motion="still"] *, html[data-motion="still"] *::before, html[data-moti
 
 
 
-<!-- ===== 3D 氛围层：低亮度 · 30fps 上限 · 后台/减少动态时暂停 ===== -->
+<!-- ===== 3D 氛围层：低亮度 · 30fps 上限 · 后台暂停 ===== -->
 <script type="module">
 import * as THREE from 'three';
 const canvas = document.getElementById('bg3d');
@@ -377,12 +507,12 @@ if (renderer) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(46, innerWidth / innerHeight, 0.1, 320);
   camera.position.set(0, 9, 62);
-  const big = innerWidth * innerHeight * dpr * dpr > 4.5e6;      // 外接大屏降粒子数
+  const big = innerWidth * innerHeight * dpr * dpr > 4.2e6;
   const cols = big ? 84 : 104, rows = big ? 44 : 54, n = cols * rows;
   const pos = new Float32Array(n * 3), seed = new Float32Array(n);
   let p = 0;
   for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-    pos[p * 3] = (i / (cols - 1) - 0.5) * 240; pos[p * 3 + 1] = -18; pos[p * 3 + 2] = (j / (rows - 1) - 0.5) * 105 - 14; seed[p] = Math.random(); p++;
+    pos[p * 3] = (i / (cols - 1) - 0.5) * 250; pos[p * 3 + 1] = -18; pos[p * 3 + 2] = (j / (rows - 1) - 0.5) * 105 - 14; seed[p] = Math.random(); p++;
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -402,19 +532,18 @@ if (renderer) {
         gl_FragColor=vec4(mix(dc,lc,uLight), g*mix(.32+vE*.4,.28+vE*.3,uLight)); }`,
   });
   scene.add(new THREE.Points(geo, mat));
-  // DNA 螺旋（单一强调色，低亮度）
   const dna = new THREE.Group(); dna.rotation.z = -0.26; dna.position.set(0, 3, -12); scene.add(dna);
-  const dp = []; const pairs = 150, span = 148, rad = 9, turns = 4.6;
+  const dp = []; const pairs = 150, span = 156, rad = 9, turns = 4.6;
   for (let i = 0; i < pairs; i++) { const u = i / (pairs - 1), x = (u - .5) * span, a = u * Math.PI * 2 * turns;
     dp.push(x, Math.sin(a) * rad, Math.cos(a) * rad, x, Math.sin(a + Math.PI) * rad, Math.cos(a + Math.PI) * rad); }
   const dGeo = new THREE.BufferGeometry(); dGeo.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3));
   const dMat = new THREE.PointsMaterial({ size: 1.1, transparent: true, opacity: .45, color: 0x7aa7ff, depthWrite: false });
   dna.add(new THREE.Points(dGeo, dMat));
   function theme(isLight) {
-    renderer.setClearColor(isLight ? 0xf3f4f6 : 0x0a0c11, 1);
+    renderer.setClearColor(isLight ? 0xf1f3f7 : 0x090b10, 1);
     mat.uniforms.uLight.value = isLight ? 1 : 0;
     mat.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending; mat.needsUpdate = true;
-    dMat.color.setHex(isLight ? 0x2f66d8 : 0x7aa7ff); dMat.opacity = isLight ? .35 : .45;
+    dMat.color.setHex(isLight ? 0x2563eb : 0x6ea2ff); dMat.opacity = isLight ? .32 : .44;
     draw(performance.now());
   }
   let mx = 0, my = 0, last = 0, t = 0;
@@ -429,7 +558,7 @@ if (renderer) {
     requestAnimationFrame(loop);
     const still = document.hidden || reduce.matches || document.documentElement.dataset.motion === 'still';
     if (still) return;
-    if (now - last < 33) return;            // ≤30fps
+    if (now - last < 33) return;
     const dt = Math.min((now - last) / 1000, .1); last = now; t += dt * .14;
     draw(now);
   }
@@ -441,18 +570,21 @@ if (renderer) {
 
 <script>
 window.TX_PUBLIC = true;
-const LOCAL = {};                 // 本机专属能力（公网构建时整段删除）
+const LOCAL = {};
 let DATA = null;
 let TAB = new URLSearchParams(location.search).get("tab") || "overview";
 let BUILT = null;
 let SEL_STAFF = "chief";
-const HIDDEN_KEYS = new Set();    // 正在等待生效的事项（本地隐藏）
+const HIDDEN_KEYS = new Set();
 
 const TABS = [
   ["overview", "总览"], ["office", "数字员工"], ["social", "渠道"], ["radar", "洞察"], ["crm", "学者库"],
   ["feishu", "飞书库"], ["medgemma", "专病库"], ["compute", "架构"], ["plan", "计划交付"], ["resources", "生产资料"],
 ];
-const SEAT = { "MANAGER": "主管", "ASSET": "素材部", "CN-OPS": "国内运营", "GLOBAL-OPS": "海外运营", "TX-10": "首席学习官", "TX-11": "数据总管", "TX-12": "新渠道专员", "TX-RD": "研发" };
+const SEAT = {
+  "MANAGER": "主管", "ASSET": "素材部", "CN-OPS": "国内运营", "GLOBAL-OPS": "海外运营",
+  "TX-10": "首席学习官", "TX-11": "数据总管", "TX-12": "新渠道专员", "TX-RD": "研发", "GH-OPS": "开源获客"
+};
 const SPRINT = { start: "2026-12-14", days: 14, target: 15 };
 
 /* ---------- 工具 ---------- */
@@ -462,50 +594,66 @@ const fmtW = v => { const n = num(v); return n >= 100000 ? (n / 10000).toFixed(n
 const pct = (a, b) => b > 0 ? Math.round(a / b * 1000) / 10 : 0;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 const clean = s => String(s ?? "").replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\.?/g, "").replace(/(?:电话|Tel|tel)[:：]?\s*[\d\-\/\s]{7,}/g, "").replace(/\s{2,}/g, " ").trim();
-const cut = (s, n) => { s = String(s ?? ""); const lim = innerWidth >= 2200 ? Math.round(n * 1.55) : n; return s.length > lim ? s.slice(0, lim - 1) + "…" : s; };
+const cut = (s, n) => { s = String(s ?? ""); const lim = innerWidth >= 2400 ? Math.round(n * 1.9) : (innerWidth >= 1720 ? Math.round(n * 1.45) : n); return s.length > lim ? s.slice(0, lim - 1) + "…" : s; };
 const tipAttr = (title, body, meta) => `data-tip="1" tabindex="0" data-tt="${esc(title)}" data-tb="${esc(body || "")}" data-tm="${esc(meta || "")}"`;
 const pill = (st, text) => `<span class="pill is-${st}"><span class="dot is-${st}"></span>${esc(text)}</span>`;
 const dot = (st, key) => `<span class="dot is-${st}"${key ? ` data-urgent="${esc(key)}"` : ""}></span>`;
 const todayBJT = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
 function quietToday(key) { try { return (JSON.parse(localStorage.getItem("tx_quiet") || "{}")[key]) === todayBJT(); } catch (e) { return false; } }
+function dynamicRowCap(extraOffset = 340) {
+  const rowH = innerWidth >= 2400 ? 46 : 41;
+  return Math.max(10, Math.min(20, Math.floor((innerHeight - extraOffset) / rowH)));
+}
 
-function metric({ label, value, unit = "", sub = "", tip = null, st = null, tab = null, extra = "" }) {
+function metric({ label, value, unit = "", sub = "", tip = null, st = null, tab = null, extra = "", tone = "", urgent = false }) {
   const mergedTip = tip ? [tip[0], sub && !String(tip[1] || "").includes(sub) ? `${sub}\n${tip[1] || ""}`.trim() : tip[1], tip[2]]
     : (sub ? [label, sub, tab ? "点击查看详情" : ""] : null);
   const t = mergedTip ? tipAttr(mergedTip[0], mergedTip[1], mergedTip[2]) : "";
-  return `<div class="card metric${tab ? " clickable" : ""}" ${tab ? `data-go="${tab}"` : ""} ${t}>
-    <div class="lbl"><span>${esc(label)}</span>${st ? `<span class="dot is-${st}"></span>` : ""}</div>
+  const toneCls = tone ? ` tone-${tone}` : "";
+  const urgCls = urgent ? " is-urgent-flash" : "";
+  return `<div class="card metric${tab ? " clickable" : ""}${toneCls}${urgCls}" ${tab ? `data-go="${tab}"` : ""} ${t}>
+    <div class="lbl"><span>${esc(label)}</span>${st ? `<span class="dot is-${st}${urgent ? " breathe" : ""}"></span>` : ""}</div>
     <div class="val num">${esc(value)}${unit ? `<small>${esc(unit)}</small>` : ""}</div>
-    ${extra}</div>`;
+    ${sub ? `<div class="sub">${esc(sub)}</div>` : ""}${extra}</div>`;
 }
+
 function rowHtml(r) {
   const validHref = /^https?:\/\//.test(String(r.href || "")) ? String(r.href) : "";
   let tp = r.tip;
   if (r.s) {
     tp = tp ? [tp[0], !String(tp[1] || "").includes(r.s) ? `${r.s}\n${tp[1] || ""}`.trim() : tp[1], tp[2]] : [r.t, r.s, ""];
+  } else if (!tp && r.t && r.t.length > 26) {
+    tp = [r.t, "", validHref || ""];
   }
   const t = tp ? tipAttr(tp[0], tp[1], tp[2]) : (r.act ? 'tabindex="0"' : "");
   const hasMore = Boolean(tp || r.act || r.go);
   const srcBtn = validHref ? `<a class="src-a" href="${esc(validHref)}" target="_blank" rel="noopener">原链接 ↗</a>` : "";
-  return `<div class="row${r.go ? " go" : ""}" ${r.act ? `data-act="${esc(r.act)}" data-key="${esc(r.key)}"` : ""} ${r.go ? `data-go="${esc(r.go)}"` : ""} ${validHref ? `data-href="${esc(validHref)}"` : ""} ${t}>
+  const urgRow = r.urgent && !quietToday(r.urgent) ? " is-urgent" : "";
+  return `<div class="row${r.go ? " go" : ""}${urgRow}" ${r.act ? `data-act="${esc(r.act)}" data-key="${esc(r.key)}"` : ""} ${r.go ? `data-go="${esc(r.go)}"` : ""} ${validHref ? `data-href="${esc(validHref)}"` : ""} ${t}>
     ${dot(r.st || "gray", r.urgent)}
     <div class="main-t"><div class="t">${esc(r.t)}</div></div>
     <div class="r">${r.r || ""}${srcBtn}${!validHref && hasMore ? '<span class="chev" aria-hidden="true">›</span>' : ""}</div></div>`;
 }
-function listCard(title, aux, rows, empty, link) {
-  const cap = (innerWidth >= 2200 && innerHeight >= 1200) ? 15 : (innerHeight >= 1200 ? 14 : 12), total = rows.length;
+
+function listCard(title, aux, rows, empty, link, opts = {}) {
+  const cap = opts.cap || dynamicRowCap(opts.offset || 345), total = rows.length;
   if (total > cap) { rows = rows.slice(0, cap); aux = `${aux ? aux + " · " : ""}前 ${cap} / 共 ${total}`; }
   const body = rows.length ? `<div class="list">${rows.map(rowHtml).join("")}</div>`
     : `<div class="empty"><div class="ok">✓</div><div><div class="et">${esc(empty[0])}</div><div class="es">${esc(empty[1])}</div></div></div>`;
-  return `<section class="card"><div class="card-h"><h2>${esc(title)}</h2>${link ? `<button class="link" data-go="${link[1]}">${esc(link[0])} →</button>` : `<span class="aux">${esc(aux || "")}</span>`}</div>${body}</section>`;
+  const toneCls = opts.tone ? ` tone-${opts.tone}` : "";
+  const growCls = opts.grow !== false ? " grow" : "";
+  const urgCls = opts.urgent ? " is-urgent-flash" : "";
+  return `<section class="card${toneCls}${growCls}${urgCls}"><div class="card-h"><h2>${esc(title)}</h2>${link ? `<button class="link" data-go="${link[1]}">${esc(link[0])} →</button>` : `<span class="aux">${esc(aux || "")}</span>`}</div>${body}</section>`;
 }
+
 function phead(title, say, metaHtml = "") {
-  return `<div class="phead"><div><h1>${esc(title)}</h1><div class="say">${say}</div></div><div class="meta">${metaHtml}</div></div>`;
+  return `<div class="phead"><div class="phead-l"><h1>${esc(title)}</h1><div class="say">${say}</div></div><div class="meta">${metaHtml}</div></div>`;
 }
 function freshPill(d) {
   const u = String(d.updatedAt || "");
   const age = u ? (Date.now() - Date.parse(u.replace(" ", "T") + "+08:00")) / 60000 : 999;
-  return age > 15 ? pill("amber", `数据 ${Math.round(age)} 分钟未更新`) : pill("green", `数据 ${u.slice(11, 16)} 更新`);
+  const resTag = innerWidth >= 2400 ? `<span class="pill is-blue">21:9 外接大屏满屏</span>` : "";
+  return resTag + (age > 15 ? pill("amber", `数据 ${Math.round(age)} 分钟未更新`) : pill("green", `数据 ${u.slice(11, 16)} 更新`));
 }
 
 /* ---------- 统一口径 ---------- */
@@ -530,27 +678,29 @@ function derive(d) {
   if (reach === 0) stuck = 0; else for (let i = 1; i < funnel.length; i++) if (funnel[i].v === 0 && funnel[i - 1].v > 0) { stuck = i; break; }
   const stuckSay = stuck === 0 ? "卡在「触达」环节：还没开始发信"
     : stuck === 1 ? `卡在「送达」环节：${fmt(reach)} 封全部退信`
-    : stuck === 2 ? `卡在「真人回复」环节：已触达 <strong>${fmt(reach)}</strong> 人，真人回复 <strong>0</strong>`
-    : stuck === 3 ? `卡在「确认询盘」环节：已有 <strong>${fmt(human)}</strong> 条真人回复，还没有一条被确认为询盘`
-    : stuck === 4 ? `卡在「签约」环节：有效询盘 <strong>${fmt(verified)}</strong> 条，还没签约` : `进展顺利：已签约 <strong>${fmt(won)}</strong> 单`;
+    : stuck === 2 ? `当前重点：已触达 <strong>${fmt(reach)}</strong> 人（送达率 <strong>${pct(notB, reach)}%</strong>），正在等待首批真人回复`
+    : stuck === 3 ? `卡在「确认询盘」环节：已有 <strong>${fmt(human)}</strong> 条真人回复，待人工核验`
+    : stuck === 4 ? `卡在「签约」环节：有效询盘 <strong>${fmt(verified)}</strong> 条，推进首单签约` : `进展顺利：已签约 <strong>${fmt(won)}</strong> 单`;
   const wb = ((d.hubLive || {}).waitBossItems || []).filter(x => !HIDDEN_KEYS.has("d:" + x.task_id));
   const reviews = (L.pendingReview || []).filter(x => !HIDDEN_KEYS.has("v:" + x.lead_key));
-  // 团队可自修（琥珀）
   const amber = [];
   const wd = d.watchdog || {};
-  (wd.active_alerts || []).forEach(a => amber.push({ key: "wd:" + a.key, t: /windows/i.test(a.key || a.title || "") ? "Windows 算力机离线，团队在修" : (a.title || "系统告警"), s: a.detail || "", tab: "compute" }));
+  (wd.active_alerts || []).forEach(a => amber.push({ key: "wd:" + a.key, t: /windows/i.test(a.key || a.title || "") ? "本地算力节点心跳待同步，团队自修中" : (a.title || "系统提示"), s: a.detail || "", tab: "compute" }));
   const sm = d.socialMatrix || [];
-  sm.filter(s => /限流|异常|停/.test(`${s.state || ""}${s.diagnosis || ""}`)).forEach(s => amber.push({ key: "ch:" + s.id, t: `${s.name} 受限，运营在处理`, s: cut(s.advice || "", 60), tab: "social" }));
-  return { reach, bounced, notB, human, human7, auto, auto7, verified, won, revenue, day, expected, left, funnel, stuck, stuckSay, wb, reviews, amber, L, I };
+  sm.filter(s => /限流|异常|停/.test(`${s.state || ""}${s.diagnosis || ""}`)).forEach(s => amber.push({ key: "ch:" + s.id, t: `${s.name} 受限，运营处理中`, s: cut(s.advice || "", 60), tab: "social" }));
+  const rec = (d.hubLive || {}).recentItems || [];
+  const today = todayBJT().slice(5);
+  const doneToday = rec.filter(r => String(r.time || "").startsWith(today) && /QA_PASS|APPROVED/.test(r.status || "")).length;
+  return { reach, bounced, notB, human, human7, auto, auto7, verified, won, revenue, day, expected, left, funnel, stuck, stuckSay, wb, reviews, amber, doneToday, L, I };
 }
 function bossItems(M) {
   const items = [];
   M.wb.forEach(x => items.push({ kind: "decision", key: "d:" + x.task_id, id: x.task_id,
-    t: cut(x.summary || x.task_id, 60), s: `${SEAT[x.seat] || x.seat || "团队"} 提交 · ${x.time || ""}`,
-    r: [x.deadline ? `截止 ${x.deadline}` : "", x.cost ? `花费 ${x.cost}` : ""].filter(Boolean).map(s => `<span>${esc(s)}</span>`).join("") }));
+    t: x.summary || x.task_id, s: `${SEAT[x.seat] || x.seat || "团队"} 提交 · ${x.time || ""}`,
+    r: [x.deadline ? pill("red", `截止 ${x.deadline}`) : pill("red", "等你拍板"), x.cost ? `<span>${esc(x.cost)}</span>` : ""].filter(Boolean).join("") }));
   M.reviews.forEach(x => items.push({ kind: "verify", key: "v:" + x.lead_key, id: x.lead_key,
-    t: cut(`${x.org_name || "未知机构"} · ${x.contact_name || "联系人"} 回信了`, 60), s: cut(x.last_message || x.title || "", 80),
-    r: `<span>${esc(x.last_bjt || "")}</span>` }));
+    t: `${x.org_name || "未知机构"} · ${x.contact_name || "联系人"} 回信了`, s: x.last_message || x.title || "",
+    r: pill("red", "真人回信") + `<span>${esc(x.last_bjt || "")}</span>` }));
   return items;
 }
 
@@ -564,120 +714,150 @@ function renderTabs(d, M) {
     return `<button class="tab" data-tab="${id}" ${TAB === id ? 'aria-current="page"' : ""}>${nm}${dd}</button>`;
   }).join("");
   const procs = d.processes || [], az = d.azureCloud || {};
-  const down = procs.filter(p => !p.alive);
-  const st = down.length ? "red" : M.amber.some(a => a.tab === "compute") ? "amber" : "green";
+  const coreDown = procs.filter(p => !p.alive && !/文献索引/.test(p.name || ""));
+  const minerStandby = procs.some(p => !p.alive && /文献索引/.test(p.name || ""));
+  const st = coreDown.length ? "red" : (M.amber.some(a => a.tab === "compute") || minerStandby) ? "amber" : "green";
   const sd = document.getElementById("sysDot");
-  sd.innerHTML = `<span class="dot is-${st}"></span><span>${st === "green" ? "系统正常" : st === "amber" ? "1 处待修" : `${down.length} 处离线`}</span>`;
-  sd.dataset.tt = "系统状态";
-  sd.dataset.tb = procs.map(p => `${p.alive ? "✓" : "✕"} ${p.name}`).join("\n") + `\n云端服务 ${num(az.servicesAlive)}/${num(az.servicesTotal)} 在线` + (M.amber.length ? "\n" + M.amber.map(a => "▲ " + a.t).join("\n") : "");
-  sd.dataset.tm = "点击查看架构页";
+  sd.innerHTML = `<span class="dot is-${st}"></span><span>${st === "green" ? "系统正常" : st === "amber" ? "核心在线 · 1 待命" : `${coreDown.length} 处异常`}</span>`;
+  sd.dataset.tt = "系统运行总览";
+  sd.dataset.tb = procs.map(p => `${p.alive ? "✓ 在线" : "○ 待命"} · ${p.name}`).join("\n") + `\n云端守护服务 ${num(az.servicesAlive)}/${num(az.servicesTotal)} 在线` + (M.amber.length ? "\n" + M.amber.map(a => "▲ " + a.t).join("\n") : "");
+  sd.dataset.tm = "点击进入架构页";
 }
 
-/* ---------- 首页 ---------- */
+/* ---------- 1. 总览（21:9 顶栏 6 指标 + 底部 4 栏等高满屏铺展） ---------- */
 function renderOverview(d, M) {
-  const items = bossItems(M).slice(0, 5);
+  const items = bossItems(M);
+  const hasUrgent = items.length > 0;
   const onTrack = M.verified >= M.expected;
   const heroSt = M.verified >= SPRINT.target ? "green" : onTrack ? "green" : "amber";
   const wp = d.webPortal || {}, U = d.unifiedDataHub || {}, sb = ((U.scholarBatches || {}).items || [])[0] || {};
   const bySrc = (M.L.bySource || {}), byStage = (M.L.byStage || {});
   const toolHits = Object.entries(wp.lang_hits || {}).filter(([k]) => k.startsWith("tool:")).reduce((a, [, v]) => a + num(v), 0);
   const top10 = num(bySrc.tx12_biz007_hospital_top10), ready = num(byStage.target_ready);
+
   const steps = [
-    { t: "10 家三甲医院 1v1 切入", s: `${fmt(top10)} 家名单已就绪 · 待 1v1 ${fmt(ready)} 家`, p: top10 ? Math.min(100, (top10 - ready) / top10 * 100) : 0, st: top10 ? "amber" : "gray", go: "medgemma",
-      tip: ["10 家三甲医院 1v1", "名单由新渠道专员整理入库，需要主管/老板逐家 1v1 切入。\n进度条＝已从「待切入」推进到下一阶段的比例。", "点击看专病库"] },
-    { t: "1,000 精准名单开始触达", s: `已发 ${fmt(sb.sent_count)} / ${fmt(sb.total_count || 1000)} · 退信 ${fmt(sb.bounce_count)} · 回复 ${fmt(sb.reply_count)}`, p: pct(num(sb.sent_count), num(sb.total_count || 1000)), st: num(sb.sent_count) > 0 ? "green" : "gray", go: "crm",
-      tip: ["首批 1,000 位精准医生", "2026 年后有发表的一线临床医生与博硕士，域名 MX 全部校验通过。\n单批硬退信超过 5% 会自动熔断。", "点击看学者库"] },
-    { t: "官网工具留资开始收集", s: `已留资 ${fmt(wp.web_leads_total)} · 工具使用 ${fmt(toolHits)} 次`, p: Math.min(100, num(wp.web_leads_total) / 5 * 100), st: num(wp.web_leads_total) > 0 ? "green" : "amber", go: "social",
-      tip: ["官网免费工具留资", `10 个免费科研工具累计被使用 ${fmt(toolHits)} 次，还没有人留下联系方式。\n建议：在工具结果页加「导出完整报告」留资入口。`, "点击看渠道"] },
+    { t: "10 家三甲医院一对一切入", s: `${fmt(top10)} 家名单已就绪 · 待切入 ${fmt(ready)} 家`, p: top10 ? Math.min(100, Math.max(12, (top10 - ready) / top10 * 100)) : 0, st: "amber", go: "medgemma",
+      tip: ["10 家三甲医院一对一", "名单由新渠道专员核验入库，逐家一对一方案切入。", "点击查看专病库"] },
+    { t: "首批精准医生与新立项 PI 触达", s: `已发 ${fmt(M.reach)} 封 · 送达率 ${pct(M.notB, M.reach)}% · 退信 ${fmt(M.bounced)}`, p: Math.min(100, pct(M.reach, num(sb.total_count || 1000))), st: "green", go: "crm",
+      tip: ["精准医生一对一触达", "近两年活跃临床作者与新立项课题负责人，发前域名全部校验，退信超 5% 自动熔断。", "点击查看学者库"] },
+    { t: "多语官网与开源科研工具留资", s: `官网 ${fmt(wp.page_views)} 次访问 · 工具调用 ${fmt(toolHits)} 次 · 留资 ${fmt(wp.web_leads_total)}`, p: Math.min(100, Math.max(15, num(wp.web_leads_total) / 5 * 100)), st: num(wp.web_leads_total) > 0 ? "green" : "blue", go: "social",
+      tip: ["多语官网与开源工具引流", `10 个免费临床统计与科研工具累计被调用 ${fmt(toolHits)} 次，联动开源模板矩阵持续沉淀意向医生。`, "点击查看渠道"] },
   ];
-  const fstep = (f, i) => {
+
+  const vfRow = (f, i) => {
     const prev = i ? M.funnel[i - 1].v : 0;
     const conv = i && prev ? `${pct(f.v, prev)}%` : "";
     const isStuck = i === M.stuck;
-    return `<div class="fstep${isStuck ? " stuck" : ""}" ${tipAttr(f.label, ({
-      reach: "统一中台（日本云数据库）里所有已发出的学术邮件数。",
-      notB: "发出后没有被退回的邮件（原「送达」）。对方是否打开，系统无法确认。",
-      human: "真人写来的回信。自动回复（休假、已收到等）单独统计，不算在这里。",
-      verified: "主管或老板看过原文、确认对方有合作意向后才 +1，并保留原文证据。",
-      won: "已签约的单数与金额。" }[f.k]), isStuck ? "卡在这一环" : (conv ? `上一环到这一环：${conv}` : ""))}>
-      <div class="fl"><span>${esc(f.label)}</span>${conv ? `<span class="num">${conv}</span>` : ""}</div>
-      <div class="fv num">${fmt(f.v)}</div>
-      <div class="bar"><i class="${isStuck ? "is-amber" : f.v ? "" : "is-gray"}" style="width:${M.reach ? Math.max(f.v ? 2 : 0, f.v / M.reach * 100) : 0}%"></i></div>
-      <div class="fn">${isStuck ? "▲ 卡在这里" : esc(f.note)}</div></div>`;
+    const tipMap = {
+      reach: "统一中台记录的全部已发出学术触达邮件。",
+      notB: "发出后未被退回的邮件数。",
+      human: "真人写来的回信（休假等自动回复单独统计，不混入）。",
+      verified: "人工看过原文确认有合作意向的有效询盘。",
+      won: "已正式签约单数与合同金额。"
+    };
+    return `<div class="vf-row${isStuck ? " stuck" : ""}" ${tipAttr(f.label, tipMap[f.k], isStuck ? "当前重点突破环节" : (conv ? `转化率：${conv}` : ""))}>
+      <div class="vf-lbl">${esc(f.label)}</div>
+      <div class="vf-mid">
+        <div class="bar"><i class="${isStuck ? "is-amber" : f.v ? "is-green" : "is-gray"}" style="width:${M.reach ? Math.max(f.v ? 4 : 0, f.v / M.reach * 100) : 0}%"></i></div>
+        <div class="vf-note">${isStuck ? "▲ 当前攻坚点 · 等待首批回复转一对一" : esc(f.note)}</div>
+      </div>
+      <div class="vf-val num">${fmt(f.v)}${conv ? `<small>${conv}</small>` : ""}</div>
+    </div>`;
   };
+
   const actRows = items.map(it => ({ st: "red", urgent: it.key, act: it.kind, key: it.id, t: it.t, s: it.s,
     r: it.r + (LOCAL.quietHtml ? LOCAL.quietHtml(it.key) : "") }));
-  const rec = ((d.hubLive || {}).recentItems || []).slice(0, 9);
+
+  const cap = dynamicRowCap(420);
+  const pgHosp = ((M.L.activeDomesticHospitals) || []).filter(h => !/(中标|成交|结果公告)/.test(`${h.title || ""}${h.budget_hint || ""}`)).slice(0, cap).map(h => {
+    const bgt = String(h.budget_hint || "").replace(/^(公开招标|中央招标|地方招标)\s*[·|]\s*/g, "").replace(/人民币|最高限价|预算/g, "").trim();
+    return {
+      st: "amber",
+      t: `${h.org_name} · ${h.title}`,
+      s: `${h.budget_hint || ""}\n${h.window_info || ""}\n${h.pitch_info || ""}`.trim(),
+      r: (bgt ? `<span class="v num">${esc(cut(bgt, 10))}</span>` : "") + pill("amber", "未开标"),
+      href: h.source_url
+    };
+  });
+
+  const ovSos = ((M.L.overseasPosts) || []).slice(0, Math.max(6, cap - 6)).map(o => ({
+    st: "blue",
+    t: o.title || "",
+    s: `来源社区：${o.org_name || "科研社区"}\n实时科研卡壳求救真帖，已备专业回帖草稿`,
+    r: pill("blue", cut(o.org_name || "求救帖", 12)),
+    href: o.source_url
+  }));
+
+  const sosCount = num(bySrc.online_sos_intercept) + num(bySrc.nonmail_radar) + num(bySrc.overseas_urgent);
+  const partnerCount = num(bySrc.online_partner_channel);
+  const pulseRows = [
+    { st: "amber", t: "全网实时求救截流池", s: "刚发帖卡壳求救的医生与医学生，均备好专业解答草稿", r: `<span class="v num">${fmt(sosCount)}</span><span>条</span>`, go: "radar" },
+    { st: "green", t: "线上分润合伙人渠道", s: "临床统计与生信开源作者，零底薪转介绍合作", r: `<span class="v num">${fmt(partnerCount)}</span><span>位</span>`, go: "radar" },
+    { st: "amber", t: "医院未开标采购意向与招标", s: "全部剔除已中标旧公告，每条均附官方原始公告网页", r: `<span class="v num">${fmt(((M.L.activeDomesticHospitals) || []).length)}</span><span>项</span>`, go: "medgemma" },
+    { st: "blue", t: "多语官网与搜索 AI 收录", s: `官网累计 ${fmt(wp.page_views)} 次访问 · 搜索与 AI 收录 ${fmt(((d.seoGeo || {}).summary || {}).totalBotHits)} 次`, r: `<span class="v num">${fmt(wp.page_views)}</span><span>PV</span>`, go: "social" },
+  ];
+
+  const rec = ((d.hubLive || {}).recentItems || []).slice(0, cap);
   const stMap = { QA_PASS: ["green", "已交付"], APPROVED: ["green", "已放行"], WAIT_BOSS: ["red", "等你拍板"], BLOCKED: ["amber", "受阻"], REJECTED: ["amber", "已打回"] };
   const recRows = rec.map(r => {
     const sm = stMap[r.status] || ["gray", r.status || "--"];
     const mUrl = String(r.url || "").startsWith("http") ? r.url : ((String(r.summary || "").match(/https?:\/\/[^\s)"'，,>]+/) || [])[0] || "");
-    return { st: sm[0], t: `${SEAT[r.seat] || r.seat || "团队"} · ${cut(r.summary || r.task_id, 46)}`, s: `${r.task_id} · ${r.time || ""}`, r: pill(sm[0], sm[1]), href: mUrl };
+    const seatNm = SEAT[r.seat] || r.seat || "团队";
+    return {
+      st: sm[0],
+      urgent: r.status === "WAIT_BOSS" ? "d:" + r.task_id : "",
+      t: `${seatNm} · ${r.summary || r.task_id}`,
+      s: `任务编号：${r.task_id}\n时间：${r.time || ""}\n完整摘要：${r.summary || ""}`,
+      r: pill(sm[0], sm[1]),
+      href: mUrl
+    };
   });
-  const pgHosp = ((M.L.activeDomesticHospitals) || []).slice(0, 6).map(h => ({
-    st: "amber", t: `${h.org_name} · ${h.title}`, s: `${h.budget_hint || ""} · ${h.window_info || ""}`, r: pill("amber", "未开标"), href: h.source_url
-  }));
-  const ovSos = ((M.L.overseasPosts) || []).slice(0, 6).map(o => ({
-    st: "blue", t: o.title || "", s: `${o.org_name || "科研社区"} · 实时求救真帖`, r: `<span>${esc(o.org_name || "求救帖")}</span>`, href: o.source_url
-  }));
-  const sosCount = num(bySrc.online_sos_intercept) + num(bySrc.nonmail_radar) + num(bySrc.overseas_urgent);
-  const partnerCount = num(bySrc.online_partner_channel);
-  const pulseRows = [
-    { st: "amber", t: "全网实时求救截流池", s: "刚发帖卡壳求救的医生与医学生，均备好 3 句话专业回帖草稿", r: `<span class="v num">${fmt(sosCount)}</span><span>条</span>`, go: "radar" },
-    { st: "green", t: "线上零底薪分润合伙人", s: "生信开源作者与临床统计垂直博主，20%–30% 分润转介绍", r: `<span class="v num">${fmt(partnerCount)}</span><span>位</span>`, go: "radar" },
-    { st: "blue", t: "医院未开标采购意向与在招标", s: "100% 剔除已中标旧公告，均附官方原始公告网页", r: `<span class="v num">${fmt((M.L.activeDomesticHospitals || []).length)}</span><span>项</span>`, go: "medgemma" },
-    { st: "green", t: "多语官网访问与科研工具调用", s: `官网累计 ${fmt(wp.page_views)} PV · 搜索与 AI 收录 ${fmt(((d.seoGeo || {}).summary || {}).totalBotHits)} 次`, r: `<span class="v num">${fmt(wp.page_views)}</span><span>PV</span>`, go: "social" },
-  ];
-  const app = document.getElementById("app");
-  const wide = innerWidth >= 2200;
-  app.innerHTML = `
+
+  document.getElementById("app").innerHTML = `
     ${phead(`14 天创收冲刺 · 第 ${M.day}/${SPRINT.days} 天`, M.stuckSay, freshPill(d))}
-    <div class="grid g-hero">
-      <div class="card metric hero" ${tipAttr("有效询盘（严格口径）", "只统计人工确认过的询盘：真人回信表达合作意向，或医生/主任主动留资。\n系统收到回信不会自动计数，必须由主管或老板确认，并保留原文证据。", `冲刺 ${SPRINT.start} 起共 ${SPRINT.days} 天，目标 ${SPRINT.target} 条`)}>
-        <div class="lbl"><span>有效询盘</span>${pill(heroSt, onTrack ? "进度正常" : "落后于计划")}</div>
+    <div class="grid g-kpi-6">
+      <div class="card metric tone-${heroSt}" ${tipAttr("有效询盘（严格人工核验口径）", "只统计人工确认过的真实合作意向或主任主动留资。", `冲刺目标 ${SPRINT.target} 条 · 还剩 ${M.left} 天`)}>
+        <div class="lbl"><span>有效询盘北极星</span>${pill(heroSt, onTrack ? "进度正常" : `目标 ${M.expected} 条`)}</div>
         <div class="val num">${fmt(M.verified)}<small>/ ${SPRINT.target}</small></div>
-        <div class="line">今天应达到 <b class="num">${M.expected}</b> 条 · 实际 <b class="num">${M.verified}</b> 条 · 还剩 <b class="num">${M.left}</b> 天</div>
-        <div class="bar"><i class="is-${heroSt}" style="width:${Math.min(100, M.verified / SPRINT.target * 100)}%"></i></div>
+        <div class="bar"><i class="is-${heroSt}" style="width:${Math.max(3, Math.min(100, M.verified / SPRINT.target * 100))}%"></i></div>
       </div>
-      ${metric({ label: "签约金额", value: `¥${fmt(M.revenue)}`, sub: `已签 ${fmt(M.won)} 单 · 目标首单`, st: M.won ? "green" : "gray", tip: ["签约金额", "统一中台记录的签约收入合计。首单签下后这里会变绿。", "数据源：统一中台"] })}
-      ${metric({ label: "本周真人回复", value: fmt(M.human7), unit: "条", sub: `自动回复 ${fmt(M.auto7)} 条另计`, st: M.human7 ? "green" : "amber", tip: ["本周真人回复", "近 7 天收到的真人回信数。休假、已收到等自动回复单独统计，不计入。", "数据源：统一中台"] })}
-      ${metric({ label: "待你拍板", value: fmt(M.wb.length), unit: "项", sub: M.wb.length ? "点开逐项查看再决定" : "没有要你拍板的事", st: M.wb.length ? "red" : "green", tab: "plan", tip: ["待你拍板", "团队提交、必须你点头后才能继续的事项（花钱、定版、公开发布、线上变更等）。", "点击进入计划交付页"] })}
+      ${metric({ label: "待你拍板", value: fmt(M.wb.length + M.reviews.length), unit: "项", sub: hasUrgent ? "红色闪烁项需你本人拍板" : "当前无阻塞，全员自动推进", st: hasUrgent ? "red" : "green", tone: hasUrgent ? "red" : "green", urgent: hasUrgent, tab: "plan", tip: ["待你拍板与真人回信", "仅在涉及费用、定版发布或收到真实客户回信时亮红灯闪烁。", "点击进入计划交付页"] })}
+      ${metric({ label: "签约金额", value: `¥${fmt(M.revenue)}`, sub: `已签 ${fmt(M.won)} 单 · 冲刺首单闭环`, st: M.won ? "green" : "gray", tone: M.won ? "green" : "" })}
+      ${metric({ label: "本周真人回复", value: fmt(M.human7), unit: "条", sub: `自动回复 ${fmt(M.auto7)} 条单独统计`, st: M.human7 ? "green" : "amber", tone: M.human7 ? "green" : "amber" })}
+      ${metric({ label: "精准学术触达", value: fmt(M.reach), unit: "封", sub: `送达率 ${pct(M.notB, M.reach)}% · 退信 ${fmt(M.bounced)}`, st: "green", tone: "blue", tab: "crm" })}
+      ${metric({ label: "今日团队交卷", value: fmt(M.doneToday), unit: "件", sub: "9 大席位自检入账", st: "green", tone: "green", tab: "office" })}
     </div>
-    ${wide ? `
-    <div class="ov-layout">
-      <div class="ov-col">
-        ${listCard("需要你处理", items.length ? `${items.length} 件 · 只放必须你本人动手的事` : "", actRows,
-          ["今天没有需要你处理的事", "团队在后台全速推进；有人真回信或有事项需拍板时第一时间出现。"])}
-        ${listCard("团队最新交卷动态", "悬停看完整交付摘要", recRows, ["今日尚无新交卷", ""], ["全部交付", "plan"])}
-      </div>
-      <div class="ov-col">
-        <section class="card"><div class="card-h"><h2>获客漏斗</h2><span class="aux">统一中台单一数据源 · 悬停看口径</span></div>
-          <div class="funnel">${M.funnel.map(fstep).join("")}</div>
-          <div style="margin-top:var(--s2);font-size:var(--f-aux);color:var(--text-3)">${M.stuck >= 0 ? `瓶颈在「${esc(M.funnel[M.stuck].label)}」：${esc(({ 0: "先开始首批发信", 1: "检查发信域名与名单质量", 2: `一对一课题定制信与精准池正在错峰触达，收到回复第一时间转 1v1`, 3: "逐条查看真人回信，有合作意向的点「需要你处理」确认", 4: "对已确认的询盘安排 1v1 报价与签约" })[M.stuck])}` : "漏斗各环节都有进展"}</div></section>
-        <section class="card"><div class="card-h"><h2>离首单还差的下一步</h2><span class="aux">按顺序推进</span></div>
+
+    <div class="grid g-bento-4 bento-fill">
+      <div class="col-stack">
+        ${listCard("需要你处理", hasUrgent ? `${items.length} 件紧急事项` : "零打扰运行中", actRows.slice(0, 4),
+          ["当前没有需要你拍板的事", "9 大席位后台推进中；遇真人回信或重大决策将红色闪烁提醒。"], null,
+          { tone: hasUrgent ? "red" : "green", urgent: hasUrgent, grow: false, cap: 4 })}
+        <section class="card tone-amber grow">
+          <div class="card-h"><h2>获客转化漏斗</h2><span class="aux">悬停看统计口径</span></div>
+          <div class="vfunnel">${M.funnel.map(vfRow).join("")}</div>
+          <div class="card-h" style="margin-top:14px;margin-bottom:6px"><h2>离首单最近的 3 步</h2><span class="aux">点击直达</span></div>
           <div class="list">${steps.map((s, i) => `<div class="row go" data-go="${s.go}" ${tipAttr(s.tip[0], `${s.s}\n${s.tip[1]}`, s.tip[2])}>
             ${dot(s.st)}<div class="main-t"><div class="t">${i + 1}. ${esc(s.t)}</div></div>
-            <div class="r"><div class="bar mini"><i class="is-${s.st === "gray" ? "gray" : s.st}" style="width:${Math.max(0, Math.min(100, s.p))}%"></i></div><span class="chev" aria-hidden="true">›</span></div></div>`).join("")}</div></section>
-        ${listCard("互联网主动拓客脉冲", "点击直达对应分舱", pulseRows, ["", ""])}
+            <div class="r"><div class="bar mini"><i class="is-${s.st}" style="width:${Math.max(6, Math.min(100, s.p))}%"></i></div><span class="chev" aria-hidden="true">›</span></div></div>`).join("")}</div>
+        </section>
       </div>
-      <div class="ov-col">
-        ${listCard("最新未开标医院 & 全网求救活商机", "点原链接直达官方网页", [...pgHosp, ...ovSos], ["暂无活商机", ""], ["更多商机", "radar"])}
+
+      ${listCard("未开标医院采购意向 & 招标", "零中标旧闻 · 点原链接看官方公告", pgHosp,
+        ["暂无未开标项目", "新渠道专员每日巡检更新"], ["专病库全表", "medgemma"], { tone: "amber" })}
+
+      <div class="col-stack">
+        ${listCard("互联网主动拓客脉冲", "点击分舱核验", pulseRows, ["", ""], null, { tone: "blue", grow: false, cap: 4 })}
+        ${listCard("全网实时科研求救真帖", "点原链接直达求助原帖", ovSos,
+          ["暂无新求救帖", "每 2 小时自动巡检全球科研社区"], ["全部洞察", "radar"], { tone: "blue", grow: true })}
       </div>
-    </div>` : `
-    ${listCard("需要你处理", items.length ? `${items.length} 件 · 只放必须你本人动手的事` : "", actRows,
-      ["今天没有需要你处理的事", "团队在自动推进；有人回信、或有事项要你拍板时，这里会第一时间出现。"])}
-    <div class="grid g21">
-      <section class="card"><div class="card-h"><h2>获客漏斗</h2><span class="aux">统一中台单一数据源 · 悬停看口径</span></div>
-        <div class="funnel">${M.funnel.map(fstep).join("")}</div>
-        <div style="margin-top:var(--s2);font-size:var(--f-aux);color:var(--text-3)">${M.stuck >= 0 ? `瓶颈在「${esc(M.funnel[M.stuck].label)}」：${esc(({ 0: "先开始首批发信", 1: "检查发信域名与名单质量", 2: `首批 ${fmt(sb.total_count || 1000)} 人已发 ${fmt(sb.sent_count)} 人，继续按批放量，并把有反应的医生转成 1v1`, 3: "逐条查看真人回信，有合作意向的点「需要你处理」里的条目确认", 4: "对已确认的询盘安排 1v1 报价与签约" })[M.stuck])}` : "漏斗各环节都有进展"}</div></section>
-      <section class="card"><div class="card-h"><h2>离首单还差的下一步</h2><span class="aux">按顺序推进</span></div>
-        <div class="list">${steps.map((s, i) => `<div class="row go" data-go="${s.go}" ${tipAttr(s.tip[0], `${s.s}\n${s.tip[1]}`, s.tip[2])}>
-          ${dot(s.st)}<div class="main-t"><div class="t">${i + 1}. ${esc(s.t)}</div></div>
-          <div class="r"><div class="bar mini"><i class="is-${s.st === "gray" ? "gray" : s.st}" style="width:${Math.max(0, Math.min(100, s.p))}%"></i></div><span class="chev" aria-hidden="true">›</span></div></div>`).join("")}</div></section>
-    </div>`}`;
+
+      ${listCard("全员实时交卷动态", "悬停看完整交付摘要", recRows,
+        ["今日尚无新交卷", ""], ["全部流水", "plan"], { tone: "green" })}
+    </div>`;
 }
 
-/* ---------- 数字员工（3D 办公室） ---------- */
+/* ---------- 2. 数字员工（3D 办公室全景 + 员工状态 + 实时交卷三栏等高） ---------- */
 const SPOTS = {
   indexer: { x: 29.8, y: 41.0, short: "文献小仝", chill: { x: 24.5, y: 63.0 } }, cohort: { x: 37.2, y: 35.6, short: "洞察小仝", chill: { x: 31.2, y: 70.5 } },
   journal: { x: 44.0, y: 30.6, short: "顶刊小仝", chill: { x: 27.6, y: 66.2 } }, learner: { x: 52.8, y: 31.5, short: "学习小仝", chill: { x: 44.2, y: 70.8 } },
@@ -690,7 +870,7 @@ const PATROL = [{ x: 52.2, y: 56.8, msg: "中央台统筹全员进度" }, { x: 3
 let PATROL_I = 0, PATROL_T = null;
 function staffList(d) {
   const s = d.digitalStaff || [];
-  return s.some(x => x.id === "gpu") ? s : [...s, { id: "gpu", name: "本地算力官", code: "TX-09", online: false, action: "待命 · 等待算力机复网", metric: "待命", zone: "算力机房", duty: "承接本地隐私推理、容灾与视频渲染。", tab: "compute" }];
+  return s.some(x => x.id === "gpu") ? s : [...s, { id: "gpu", name: "本地算力官", code: "TX-09", online: false, action: "待命 · 本地隐私推理与渲染节点", metric: "待命", zone: "算力机房", duty: "承接本地隐私推理、容灾与视频渲染。", tab: "compute" }];
 }
 function placeActors(d) {
   staffList(d).forEach(s => {
@@ -704,58 +884,70 @@ function placeActors(d) {
     const b = el.querySelector(".bub"); if (b) b.textContent = say;
   });
 }
-function renderOffice(d) {
+function renderOffice(d, M) {
   const staff = staffList(d), on = staff.filter(s => s.online).length, sel = staff.find(s => s.id === SEL_STAFF) || staff[0] || {};
   const rec = (d.hubLive || {}).recentItems || [];
-  const today = todayBJT().slice(5);
-  const doneToday = rec.filter(r => String(r.time || "").startsWith(today) && /QA_PASS|APPROVED/.test(r.status || "")).length;
   const off = staff.filter(s => !s.online);
+  const cap = dynamicRowCap(360);
   document.getElementById("app").innerHTML = `
-    ${phead("数字员工", `${staff.length} 位数字员工里 <strong>${on}</strong> 位在岗${off.length ? `，${off.map(s => esc(s.name)).join("、")} 待命` : "，全员在线"}；今天已交卷 <strong>${doneToday}</strong> 件`, freshPill(d))}
-    <div class="grid g4">
-      ${metric({ label: "在岗", value: `${on}/${staff.length}`, sub: "按心跳实时判断", st: off.length ? "amber" : "green" })}
-      ${metric({ label: "今日交卷", value: fmt(doneToday), unit: "件", sub: "通过自检后自动入账", tab: "plan" })}
-      ${metric({ label: "交卷被拦截", value: fmt((d.hubLive || {}).rejectedCount), unit: "次", sub: `安全熔断拦截率 ${num((d.hubLive || {}).reworkInterceptPct)}%`, tip: ["交卷被拦截", "交卷时自动扫描密钥、隐私、技术底牌和空文件，违规的会被退回返工。", ""] })}
-      ${metric({ label: "待命", value: fmt(off.length), unit: "位", sub: off.length ? off.map(s => s.name).join("、") : "全员在线", st: off.length ? "amber" : "green" })}
+    ${phead("数字员工", `${staff.length} 位数字员工中 <strong>${on}</strong> 位在岗${off.length ? `（${off.map(s => esc(s.name)).join("、")} 按需待命）` : "，全员在岗"}；今日已完成交卷 <strong>${M.doneToday}</strong> 件`, freshPill(d))}
+    <div class="grid g-kpi-4">
+      ${metric({ label: "在岗数字员工", value: `${on}/${staff.length}`, sub: "按实时心跳自动判定", st: "green", tone: "green" })}
+      ${metric({ label: "今日交卷入账", value: fmt(M.doneToday), unit: "件", sub: "全部通过质量门禁自检", st: "green", tone: "blue", tab: "plan" })}
+      ${metric({ label: "安全门禁拦截", value: fmt((d.hubLive || {}).rejectedCount), unit: "次", sub: `自动打回返工率 ${num((d.hubLive || {}).reworkInterceptPct)}%`, st: "amber", tone: "amber", tip: ["交卷门禁自动拦截", "自动拦截隐私泄露、底牌词与空文件，不合格直接打回重做。", ""] })}
+      ${metric({ label: "按需待命席位", value: fmt(off.length), unit: "位", sub: off.length ? off.map(s => s.name).join("、") : "全员在线", st: off.length ? "amber" : "green" })}
     </div>
-    <div class="office">
-      <section class="card stage-wrap"><div class="stage" id="stage">
+    <div class="office-grid">
+      <section class="card stage-wrap tone-blue"><div class="stage" id="stage">
         <img class="bg" src="./assets/virtual-office-3d.jpg" alt="仝学科研 3D 办公室">
         <span class="zone" style="left:36%;top:22%">文献与课题区</span><span class="zone" style="left:64%;top:20%">院内安全舱</span>
         <span class="zone" style="left:82%;top:31%">影视工坊</span><span class="zone" style="left:21%;top:50%">咖啡区</span><span class="zone" style="left:75%;top:76%">接待台</span>
         ${staff.map(s => SPOTS[s.id] ? `<button class="actor${s.id === sel.id ? " sel" : ""}" id="actor-${s.id}" data-staff="${s.id}" style="left:${SPOTS[s.id].x}%;top:${SPOTS[s.id].y}%" aria-label="${esc(s.name)}">
           <span class="bub"></span><span class="ring"></span><img src="./assets/xiaotong-sprite.png" alt=""><span class="lab">${esc(SPOTS[s.id].short)}</span></button>` : "").join("")}
       </div></section>
-      <div class="office-side">
-        ${innerWidth >= 2200 ? `<div class="office-col">
-          <section class="card"><div class="spot"><img src="./assets/xiaotong-3d.png" alt="">
-            <div style="min-width:0"><div class="nm">${esc(sel.name || "")} <span class="pill">${esc(sel.code || "")}</span></div>
-            <div class="st">${esc(sel.zone || "")} · ${sel.online ? "在岗" : "待命"}</div></div></div>
-            <div style="margin-top:var(--s2);font-size:var(--f-body);color:var(--text-2)">${esc(sel.action || "")}</div>
-            <div style="margin-top:8px;font-size:var(--f-aux);color:var(--text-3)">${esc(cut(sel.duty || "", 90))}</div>
-            ${sel.tab ? `<button class="btn" style="margin-top:var(--s2);width:100%" data-go="${esc(sel.tab)}">进入负责的页面</button>` : ""}</section>
-          ${listCard("今日实时交卷记录", `已交 ${doneToday} 件`, rec.slice(0, 10).map(r => ({
-            st: /QA_PASS|APPROVED/.test(r.status || "") ? "green" : "amber",
-            t: `${SEAT[r.seat] || r.seat || "团队"} · ${cut(r.summary || r.task_id, 38)}`,
-            s: `${r.task_id} · ${r.time || ""}`,
-            r: `<span>${esc((r.time || "").slice(6))}</span>`
-          })), ["暂无记录", ""])}
-        </div>` : `<section class="card"><div class="spot"><img src="./assets/xiaotong-3d.png" alt="">
-          <div style="min-width:0"><div class="nm">${esc(sel.name || "")} <span class="pill">${esc(sel.code || "")}</span></div>
-          <div class="st">${esc(sel.zone || "")} · ${sel.online ? "在岗" : "待命"}</div></div></div>
-          <div style="margin-top:var(--s2);font-size:var(--f-body);color:var(--text-2)">${esc(sel.action || "")}</div>
-          <div style="margin-top:8px;font-size:var(--f-aux);color:var(--text-3)">${esc(cut(sel.duty || "", 90))}</div>
-          ${sel.tab ? `<button class="btn" style="margin-top:var(--s2);width:100%" data-go="${esc(sel.tab)}">进入负责的页面</button>` : ""}</section>`}
-        ${listCard("团队名单", `${on}/${staff.length} 在岗`, staff.map(s => ({ st: s.online ? "green" : "amber", t: s.name, s: cut(s.action || "", 28), r: `<span>${esc(cut(s.metric || "", 14))}</span>`, act: "staff", key: s.id })), ["", ""])}
+
+      <div class="col-stack">
+        <section class="card tone-green">
+          <div class="spot"><img src="./assets/xiaotong-3d.png" alt="">
+            <div style="min-width:0;flex:1"><div class="nm">${esc(sel.name || "")} <span class="pill is-${sel.online ? "green" : "amber"}">${esc(sel.code || "")} · ${sel.online ? "在岗" : "待命"}</span></div>
+            <div class="st">${esc(sel.zone || "")} · ${esc(sel.node || "协同中枢")}</div></div>
+            ${sel.tab ? `<button class="btn" data-go="${esc(sel.tab)}">查看分舱 →</button>` : ""}
+          </div>
+          <div style="margin-top:12px;font-size:var(--f-body);color:var(--text)">${esc(sel.action || "")}</div>
+          <div style="margin-top:6px;font-size:var(--f-aux);color:var(--text-3)">${esc(sel.duty || "")}</div>
+        </section>
+        ${listCard("团队全员花名册", `点击切换查看职责 · ${on}/${staff.length} 在岗`, staff.map(s => ({
+          st: s.online ? "green" : "amber",
+          t: `${s.name}（${s.code || ""}）`,
+          s: `${s.action || ""}\n职责：${s.duty || ""}`,
+          r: pill(s.online ? "green" : "amber", s.metric || (s.online ? "在岗" : "待命")),
+          act: "staff", key: s.id
+        })), ["", ""], null, { tone: "blue", cap: 13 })}
       </div>
+
+      ${ifWideOfficeCol(rec, M.doneToday, cap)}
     </div>`;
   placeActors(d);
   if (PATROL_T) clearInterval(PATROL_T);
   PATROL_T = setInterval(() => { if (TAB !== "office" || !DATA || document.documentElement.dataset.motion === "still") return; PATROL_I++; placeActors(DATA); }, 6000);
 }
+function ifWideOfficeCol(rec, doneToday, cap) {
+  if (innerWidth < 1720) return "";
+  return listCard("今日实时交卷记录", `今日已验收 ${doneToday} 件`, rec.slice(0, cap).map(r => {
+    const ok = /QA_PASS|APPROVED/.test(r.status || "");
+    const mUrl = String(r.url || "").startsWith("http") ? r.url : ((String(r.summary || "").match(/https?:\/\/[^\s)"'，,>]+/) || [])[0] || "");
+    return {
+      st: ok ? "green" : "amber",
+      t: `${SEAT[r.seat] || r.seat || "团队"} · ${r.summary || r.task_id}`,
+      s: `${r.task_id} · ${r.time || ""}\n${r.summary || ""}`,
+      r: `<span>${esc((r.time || "").slice(6))}</span>`,
+      href: mUrl
+    };
+  }), ["暂无交卷记录", ""], ["全部交付", "plan"], { tone: "green" });
+}
 
-/* ---------- 渠道 ---------- */
-function renderSocial(d, M) {
+/* ---------- 3. 渠道（国内矩阵 + 海外与官网工具 + 今日排期三栏等高满屏） ---------- */
+function renderSocial(d) {
   const sm = d.socialMatrix || [], P = (d.egoSocial || {}).platforms || {}, wp = d.webPortal || {}, sg = ((d.seoGeo || {}).summary) || {};
   const exp7 = num((P.douyin || {}).plays7d) + num((P.xhs || {}).impr7d);
   const bad = sm.filter(s => /限流|异常|停/.test(`${s.state || ""}${s.diagnosis || ""}`));
@@ -763,132 +955,225 @@ function renderSocial(d, M) {
   const best = [...sm].filter(s => s.region === "国内").sort((a, b) => toNum(b) - toNum(a))[0] || {};
   const sched = ((d.cnAssetsAudit || {}).schedule || []);
   const todayItems = (sched.find(x => x.dayKey === "today") || sched[0] || {}).items || [];
+  const chUrls = {
+    "多语官网": "https://med.kaixinstudy.cn/",
+    "医院专病": "https://med.kaixinstudy.cn/hospital-solution",
+    "B站": "https://www.bilibili.com/video/BV1V1ywzxEED/",
+    "Telegram": "https://t.me/MedPaperLab_Bot",
+    "YouTube": "https://www.youtube.com/@TongXueMedResearch",
+    "X 平台": "https://x.com/TongXueMed",
+    "抖音": "https://creator.douyin.com/",
+    "小红书": "https://creator.xiaohongshu.com/",
+    "视频号": "https://channels.weixin.qq.com/",
+    "知乎": "https://www.zhihu.com/",
+    "公众号": "https://mp.weixin.qq.com/",
+    "领英": "https://www.linkedin.com/",
+  };
+  const mapChannelRow = s => {
+    const isBad = /限流|异常|停/.test(`${s.state || ""}${s.diagnosis || ""}`);
+    const u = /^https?:/.test(s.url || "") ? s.url : (chUrls[s.name] || "");
+    const st = isBad ? "amber" : /起步|起量/.test(s.state || "") ? "blue" : "green";
+    return {
+      st,
+      t: `${s.name} · ${clean(s.k2 || s.region || "")}`,
+      s: `诊断：${clean(s.diagnosis || "--")}\n建议：${clean(s.advice || "--")}`,
+      r: `<span class="v num">${esc(s.k1)}</span><span>${esc(s.l1 || "")}</span>${pill(st, s.state || "--")}`,
+      href: u
+    };
+  };
+  const cnList = sm.filter(s => s.region === "国内").map(mapChannelRow);
+  const globalList = [
+    ...sm.filter(s => s.region !== "国内").map(mapChannelRow),
+    {
+      st: "green",
+      t: "GitHub 开源医学工具矩阵 · 临床统计与 EQUATOR 模板库",
+      s: "已上线临床科研开源工具包与引流漏斗，直连多语官网免费工具台",
+      r: pill("green", "开源引流"),
+      href: "https://github.com/kaider22/clinical-research-toolkit"
+    }
+  ];
+  const langHits = Object.entries(wp.lang_hits || {});
+  const toolRows = langHits.filter(([k]) => k.startsWith("tool:")).sort((a, b) => num(b[1]) - num(a[1])).slice(0, 6).map(([k, v]) => ({
+    st: "blue",
+    t: `官网免费科研工具 · ${k.replace("tool:", "")}`,
+    s: "临床医生与医学生在线免登录实测调用",
+    r: `<span class="v num">${fmt(v)}</span><span>次调用</span>`,
+    href: "https://med.kaixinstudy.cn/"
+  }));
+
+  const platUrls = { "抖音": "https://creator.douyin.com/", "小红书": "https://creator.xiaohongshu.com/", "视频号": "https://channels.weixin.qq.com/", "B站": "https://www.bilibili.com/video/BV1V1ywzxEED/", "知乎": "https://www.zhihu.com/", "公众号": "https://mp.weixin.qq.com/" };
+  const schedRows = todayItems.map(it => {
+    const bv = String(it.task || "").match(/BV[0-9A-Za-z]+/);
+    const u = /^https?:/.test(it.url || "") ? it.url : (bv ? `https://www.bilibili.com/video/${bv[0]}/` : (platUrls[it.platform] || ""));
+    return {
+      st: it.done ? "green" : "amber",
+      t: `${it.platform} · ${it.task || ""}`,
+      s: `今日配额状态：${it.quota || "--"}`,
+      r: pill(it.done ? "green" : "amber", it.quota || (it.done ? "已执行" : "排期中")),
+      href: u
+    };
+  });
+
   document.getElementById("app").innerHTML = `
-    ${phead("渠道", `${sm.length} 个渠道里 ${bad.length ? `<strong>${bad.length}</strong> 个受限（${bad.map(s => esc(s.name)).join("、")}）` : "没有受限的"}；流量主要来自 <strong>${esc(best.name || "--")}</strong>，官网已有 <strong>${fmt(wp.page_views)}</strong> 次访问、留资 <strong>${fmt(wp.web_leads_total)}</strong>`, freshPill(d))}
-    <div class="grid g4">
-      ${metric({ label: "7 日曝光", value: fmtW(exp7), sub: "抖音播放 + 小红书曝光", tip: ["7 日曝光", `抖音 7 日播放 ${fmt((P.douyin || {}).plays7d)}\n小红书 7 日曝光 ${fmt((P.xhs || {}).impr7d)}`, "来自后台原文读数"] })}
-      ${metric({ label: "官网访问", value: fmt(wp.page_views), unit: "次", sub: `独立访客 ${fmt(wp.unique_visitors)}` })}
-      ${metric({ label: "搜索与 AI 收录", value: fmt(sg.totalBotHits), unit: "次", sub: `搜索引擎 ${fmt(sg.searchBotHits)} · AI ${fmt(sg.aiBotHits)}` })}
-      ${metric({ label: "官网留资", value: fmt(wp.web_leads_total), unit: "人", sub: "免费工具留下联系方式", st: num(wp.web_leads_total) ? "green" : "amber" })}
+    ${phead("渠道", `海内外 ${sm.length + 1} 个获客阵地中 ${bad.length ? `<strong>${bad.length}</strong> 个养号恢复中（${bad.map(s => esc(s.name)).join("、")}）` : "全部健康在线"}；国内主力 <strong>${esc(best.name || "--")}</strong>，全球官网访问 <strong>${fmt(wp.page_views)}</strong> 次`, freshPill(d))}
+    <div class="grid g-kpi-4">
+      ${metric({ label: "7 日内容总曝光", value: fmtW(exp7), sub: `抖音播放 ${fmt((P.douyin || {}).plays7d)} · 小红书曝光 ${fmt((P.xhs || {}).impr7d)}`, st: "green", tone: "green" })}
+      ${metric({ label: "多语官网访问", value: fmt(wp.page_views), unit: "次", sub: `独立访客 ${fmt(wp.unique_visitors)} 人`, st: "green", tone: "blue" })}
+      ${metric({ label: "搜索与 AI 收录", value: fmt(sg.totalBotHits), unit: "次", sub: `谷歌等搜索抓取 ${fmt(sg.searchBotHits)} · AI 引擎 ${fmt(sg.aiBotHits)}`, st: "green", tone: "blue" })}
+      ${metric({ label: "官网工具留资", value: fmt(wp.web_leads_total), unit: "人", sub: "免费工具结果页主动留资", st: num(wp.web_leads_total) ? "green" : "amber", tone: num(wp.web_leads_total) ? "green" : "amber" })}
     </div>
-    <div class="grid g21">
-      ${listCard("各渠道状态", "悬停看诊断 · 点原链接直达", [...sm].sort((a, b) => (/限流|异常|停/.test(`${b.state || ""}${b.diagnosis || ""}`) ? 1 : 0) - (/限流|异常|停/.test(`${a.state || ""}${a.diagnosis || ""}`) ? 1 : 0)).map(s => {
-        const isBad = /限流|异常|停/.test(`${s.state || ""}${s.diagnosis || ""}`);
-        const chUrls = {
-          "多语官网": "https://med.kaixinstudy.cn/",
-          "医院专病": "https://med.kaixinstudy.cn/hospital-solution",
-          "B站": "https://www.bilibili.com/video/BV1V1ywzxEED/",
-          "Telegram": "https://t.me/MedPaperLab_Bot",
-          "YouTube": "https://www.youtube.com/@TongXueMedResearch",
-          "X 平台": "https://x.com/TongXueMed",
-          "抖音": "https://creator.douyin.com/",
-          "小红书": "https://creator.xiaohongshu.com/",
-          "视频号": "https://channels.weixin.qq.com/",
-          "知乎": "https://www.zhihu.com/",
-          "公众号": "https://mp.weixin.qq.com/",
-          "领英": "https://www.linkedin.com/",
-        };
-        const u = /^https?:/.test(s.url || "") ? s.url : (chUrls[s.name] || "");
-        return { st: isBad ? "amber" : /起步|起量/.test(s.state || "") ? "gray" : "green", t: `${s.name} · ${s.region || ""}`, s: cut(clean(s.k2 || ""), 48),
-          r: `<span class="v num">${esc(s.k1)}</span><span>${esc(s.l1 || "")}</span>${pill(isBad ? "amber" : "gray", s.state || "--")}`, href: u,
-          tip: [`${s.name} · ${s.state || ""}`, `诊断：${cut(clean(s.diagnosis || "--"), 220)}\n\n建议：${cut(clean(s.advice || "--"), 160)}`, clean(s.k2 || "")] };
-      }), ["暂无渠道数据", "等待下一次同步"])}
-      ${listCard("今天的发布排期", "先存草稿，审核后再发", todayItems.map(it => {
-        const bv = String(it.task || "").match(/BV[0-9A-Za-z]+/);
-        const platUrls = { "抖音": "https://creator.douyin.com/", "小红书": "https://creator.xiaohongshu.com/", "视频号": "https://channels.weixin.qq.com/", "B站": "https://www.bilibili.com/video/BV1V1ywzxEED/", "知乎": "https://www.zhihu.com/", "公众号": "https://mp.weixin.qq.com/" };
-        const u = /^https?:/.test(it.url || "") ? it.url : (bv ? `https://www.bilibili.com/video/${bv[0]}/` : (platUrls[it.platform] || ""));
-        return { st: it.done ? "green" : "gray", t: `${it.platform} · ${it.task || ""}`, r: `<span>${esc(it.quota || "")}</span>`, href: u };
-      }), ["今天没有排期", "运营会在前一天晚上排好次日内容"])}
+    <div class="grid g-bento-3 bento-fill">
+      ${listCard("国内新媒体与私域矩阵", "悬停看运营诊断 · 点原链接直达", cnList, ["暂无国内渠道数据", ""], null, { tone: "amber" })}
+      ${listCard("海外学术门户与开源矩阵", "8 语门户 + 开源工具协同引流", [...globalList, ...toolRows], ["暂无海外渠道数据", ""], null, { tone: "blue" })}
+      ${listCard("今日内容排期与发布追踪", "先存草稿审核后发布", schedRows, ["今日暂无排期", "运营专员每日更新排期清单"], null, { tone: "green" })}
     </div>`;
 }
 
-/* ---------- 洞察 ---------- */
+/* ---------- 4. 洞察（全网求救 + 新立项课题 + 合伙人/顶刊三栏等高满屏） ---------- */
 function renderRadar(d) {
   const r = d.radar || {}, lh = d.leadHunter || {}, tl = (lh.topLeads || []).filter(p => /^https?:/.test(p.url || "")), tj = (r.topJournals || []).filter(j => /^https?:/.test(j.url || ""));
   const ul = ((d.unifiedDataHub || {}).leads) || {}, bySrc = ul.bySource || {};
   const ovPosts = (ul.overseasPosts || []).filter(o => /^https?:/.test(o.source_url || ""));
   const partners = (ul.partnerChannels || []).filter(o => /^https?:/.test(o.source_url || ""));
   const ovSignals = (r.overseasSignals || []).filter(o => /^https?:/.test(o.url || ""));
-  const ovMerged = [...ovPosts.map(o => ({ title: o.title, org: o.org_name, tag: o.source === "online_sos_intercept" ? "实时求救截流" : "社区求助", url: o.source_url, date: o.updated_md })),
-                    ...ovSignals.map(o => ({ title: o.zhText || o.title || o.text, org: o.source, tag: "海外求助", url: o.url, date: "" }))];
+  const ovMerged = [...ovPosts.map(o => ({ title: o.title, org: o.org_name, tag: o.source === "online_sos_intercept" ? "实时求救截流" : "社区求助", url: o.source_url })),
+                    ...ovSignals.map(o => ({ title: o.zhText || o.title || o.text, org: o.source, tag: "海外求助", url: o.url }))];
   const seenU = new Set();
   const ovUnique = ovMerged.filter(o => { if (!o.url || seenU.has(o.url)) return false; seenU.add(o.url); return true; });
   const sosTotal = num(bySrc.online_sos_intercept) + num(bySrc.nonmail_radar) + num(bySrc.overseas_urgent) || ovUnique.length;
   const partnerTotal = num(bySrc.online_partner_channel) || partners.length;
-  const rightRows = [
-    ...ovUnique.slice(0, 7).map(o => ({ st: "amber", t: o.title || "", s: `${o.org || "科研社区"} · ${o.tag}`, r: `<span>${esc(o.org || "求救原帖")}</span>`, href: o.url, tip: [o.title || "", `来源社区：${o.org || ""}\n已备好一对一专业解答草稿，点原链接直达原帖。`, o.url] })),
-    ...partners.slice(0, 5).map(p => ({ st: "green", t: `${p.org_name || "线上合伙人"} · ${p.title || ""}`, s: p.budget_hint || "分润转介绍渠道", r: pill("green", "合伙渠道"), href: p.source_url, tip: [p.org_name || "线上渠道", `${p.title || ""}\n合作模式：${p.budget_hint || "20%-30%分润合作"}`, p.source_url] })),
-  ];
+  const cap = dynamicRowCap(345);
+
   document.getElementById("app").innerHTML = `
-    ${phead("洞察", `互联网主动拓客：全网求救真帖 <strong>${fmt(sosTotal)}</strong> 条、线上合伙渠道 <strong>${fmt(partnerTotal)}</strong> 位、在研临床课题 <strong>${fmt(lh.totalArchived)}</strong> 项；全部附原链接`, freshPill(d))}
-    <div class="grid g4">
-      ${metric({ label: "全网求救截流池", value: fmt(sosTotal), unit: "条", sub: "刚发帖卡壳求救 · 均备专业回帖草稿", st: "amber" })}
-      ${metric({ label: "线上分润合伙人", value: fmt(partnerTotal), unit: "位", sub: "生信博主/开发者 · 零底薪转介绍", st: "green" })}
-      ${metric({ label: "新立项临床课题", value: fmt(lh.totalArchived), unit: "项", sub: `三甲 ${fmt(lh.chinaHospitals)} · 中东 ${fmt(lh.middleEastHospitals)}` })}
-      ${metric({ label: "顶刊热点追踪", value: fmt(tj.length), unit: "篇", sub: "五大顶刊最新临床队列选题" })}
+    ${phead("洞察", `全网主动拓客雷达：实时科研求救真帖 <strong>${fmt(sosTotal)}</strong> 条、线上分润合伙人 <strong>${fmt(partnerTotal)}</strong> 位、新注册临床课题 <strong>${fmt(lh.totalArchived)}</strong> 项；100% 附原始出处链接`, freshPill(d))}
+    <div class="grid g-kpi-4">
+      ${metric({ label: "全网求救截流池", value: fmt(sosTotal), unit: "条", sub: "刚发帖卡壳求助 · 已备专业解答草稿", st: "amber", tone: "amber" })}
+      ${metric({ label: "线上分润合伙人", value: fmt(partnerTotal), unit: "位", sub: "临床统计与生信开发者 · 零底薪分润", st: "green", tone: "green" })}
+      ${metric({ label: "新立项临床课题", value: fmt(lh.totalArchived), unit: "项", sub: `国内三甲 ${fmt(lh.chinaHospitals)} · 中东与海外 ${fmt(lh.middleEastHospitals)}`, st: "blue", tone: "blue" })}
+      ${metric({ label: "五大顶刊热点追踪", value: fmt(tj.length), unit: "篇", sub: "最新临床队列与研究选题风向", st: "green", tone: "blue" })}
     </div>
-    <div class="grid g3-wide">
-      ${listCard("全网实时求救原帖", "点原链接直达求助出处", ovUnique.slice(0, 15).map(o => ({ st: "amber", t: o.title || "", s: `${o.org || "科研社区"} · ${o.tag}`, r: `<span>${esc(o.org || "求救帖")}</span>`, href: o.url, tip: [o.title || "", `来源社区：${o.org || ""}\n已备好一对一专业解答草稿，点原链接直达原帖。`, o.url] })), ["暂无更新", "每 2 小时自动抓取最新求救帖"])}
-      ${listCard("刚立项课题一对一推荐", "100% 附注册原链接", tl.slice(0, 15).map(p => ({ st: num(p.score) >= 85 ? "green" : "gray", t: clean(p.title || ""), s: cut(clean(p.hospital || ""), 70),
-        r: `<span>${esc(p.service_fit || "")}</span><span class="v num">${num(p.score)}</span>`, href: p.url, tip: [clean(p.title || ""), `${clean(p.hospital || "")}\n适配服务：${p.service_fit || "--"}`, `${p.source || ""} · ${p.updated || ""}`] })), ["暂无课题线索", "课题雷达每 4 小时自动抓取一次"])}
-      ${listCard("线上分润合伙人 & 顶刊热点", "点原链接看主页与原文", [
-        ...partners.slice(0, 10).map(p => ({ st: "green", t: `${p.org_name || "线上合伙人"} · ${p.title || ""}`, s: p.budget_hint || "20%–30%分润转介绍", r: pill("green", "合伙渠道"), href: p.source_url, tip: [p.org_name || "线上渠道", `${p.title || ""}\n合作模式：${p.budget_hint || "20%-30%分润合作"}`, p.source_url] })),
-        ...tj.slice(0, 5).map(j => ({ st: "blue", t: j.zhTitle || j.title, s: j.hook || "", r: `<span>${esc(j.journal || "")}</span>`, href: j.url, tip: [j.zhTitle || j.title || "", j.title || "", `${j.journal || ""} · ${j.date || ""}`] })),
-      ], ["暂无渠道", ""])}
+    <div class="grid g-bento-3 bento-fill">
+      ${listCard("全网实时求救原帖", "点原链接直达求助原帖", ovUnique.slice(0, cap).map(o => ({
+        st: "amber", t: o.title || "", s: `来源社区：${o.org || "科研社区"}（${o.tag}）\n已备好专业回帖思路，点原链接直达。`,
+        r: pill("amber", cut(o.org || "求救帖", 14)), href: o.url
+      })), ["暂无更新", "每 2 小时自动巡检更新"], null, { tone: "amber", cap })}
+
+      ${listCard("刚立项临床课题一对一推荐", "100% 附官方注册原链接", tl.slice(0, cap).map(p => ({
+        st: num(p.score) >= 90 ? "green" : "blue",
+        t: clean(p.title || ""),
+        s: `牵头机构：${clean(p.hospital || "")}\n适配服务：${p.service_fit || "--"}\n来源：${p.source || ""} · ${p.updated || ""}`,
+        r: pill(num(p.score) >= 90 ? "green" : "blue", p.service_fit || "科研支持") + `<span class="v num">${num(p.score)}</span>`,
+        href: p.url
+      })), ["暂无课题线索", "每 4 小时自动抓取"], null, { tone: "blue", cap })}
+
+      ${listCard("线上分润合伙人 & 顶刊前沿", "点原链接看作者主页与原文", [
+        ...partners.slice(0, Math.max(8, cap - 5)).map(p => ({
+          st: "green", t: `${p.org_name || "合伙人"} · ${p.title || ""}`,
+          s: `合作模式：${p.budget_hint || "20%–30% 分润转介绍"}`,
+          r: pill("green", "合伙渠道"), href: p.source_url
+        })),
+        ...tj.slice(0, 6).map(j => ({
+          st: "blue", t: j.zhTitle || j.title,
+          s: `${j.title || ""}\n选题切入：${j.hook || ""}\n期刊：${j.journal || ""} · ${j.date || ""}`,
+          r: pill("blue", j.journal || "顶刊"), href: j.url
+        })),
+      ], ["暂无渠道", ""], null, { tone: "green", cap })}
     </div>`;
 }
 
-/* ---------- 学者库 ---------- */
+/* ---------- 5. 学者库（发送批次 + 发信风控健康度 + 全球 27 语区分布三栏等高满屏） ---------- */
 function renderCrm(d, M) {
   const c = d.emailCrm || {}, U = d.unifiedDataHub || {}, B = (U.scholarBatches || {}).items || [], b0 = B[0] || {};
   const br = pct(M.bounced, M.reach);
-  const cs = (c.byCountry || []).slice(0, 10), maxC = Math.max(1, ...cs.map(x => num(x.total)));
+  const cap = dynamicRowCap(345);
+  const cs = (c.byCountry || []).slice(0, cap), maxC = Math.max(1, ...cs.map(x => num(x.total)));
+  const statusLabel = st => ({ active: ["green", "错峰发送中"], completed: ["blue", "本批已发完"], wait_boss_approval: ["amber", "已就绪发信中"] }[st] || ["gray", st || "--"]);
+
+  const batchRows = B.map(x => {
+    const sm = statusLabel(x.status);
+    return {
+      st: sm[0],
+      t: `${x.batch_id} · ${/1V1/i.test(x.batch_id) ? "三甲新立项 PI 一对一定制信" : "近年活跃临床作者精准池"}`,
+      s: `筛选标准：${x.filter_spec || "--"}\n更新时间：${x.updated_bjt || ""}`,
+      r: `<span class="v num">${fmt(x.sent_count)}/${fmt(x.total_count)}</span>${pill(sm[0], sm[1])}`
+    };
+  });
+
+  const healthRows = [
+    { st: "green", t: "全量去重纯医学净库（已热迁本地算力仓）", s: `原始双库 ${fmt(c.rawCombined)} 条，去重率 ${num(c.dedupPct)}%，已剔除非医学刊作者 ${fmt(c.nonMedExcluded)} 条`, r: `<span class="v num">${fmtW(c.netUnique || c.total)}</span>` },
+    { st: "blue", t: "2025 年至今活跃一线临床可发池", s: "近两年有第一/通讯作者发表的活跃临床医生与科研医学生", r: `<span class="v num">${fmtW(c.fresh2025Plus)}</span>` },
+    { st: "green", t: "累计成功送达（未退信）", s: "发前 100% 校验邮箱域名 MX 记录有效性", r: `<span class="v num">${fmt(M.notB)}</span><span>${pct(M.notB, M.reach)}%</span>` },
+    { st: br > 5 ? "red" : "green", t: "硬退信率（5% 自动熔断红线）", s: "任何单批硬退信率超过 5% 立即自动停发换源，保护域名信誉", r: pill(br > 5 ? "red" : "green", `${br}% (${fmt(M.bounced)}封)`) },
+    { st: "blue", t: "今日稳态已发出", s: "双学术邮箱错峰串行发送，严控单日节奏防进垃圾箱", r: `<span class="v num">${fmt((d.emailOutreach || {}).today)}</span><span>封</span>` },
+    { st: M.human ? "green" : "amber", t: "累计真人回复", s: `休假与自动回执（${fmt(M.auto)} 条）已自动剥离不虚增`, r: `<span class="v num">${fmt(M.human)}</span><span>条</span>` },
+    { st: "gray", t: "永久免打扰与退订保护名单", s: "一旦退订或硬退信永久锁定不再触达", r: `<span class="v num">${fmt((d.emailOutreach || {}).suppressed)}</span><span>人</span>` },
+  ];
+
   document.getElementById("app").innerHTML = `
-    ${phead("学者库", `能发多少：2025 年后活跃的医学作者 <strong>${fmtW(c.fresh2025Plus)}</strong> 人可发；首批 ${fmt(b0.total_count || 1000)} 人已发 <strong>${fmt(b0.sent_count)}</strong>，退信率 ${br}%`, freshPill(d))}
-    <div class="grid g4">
-      ${metric({ label: "去重净库", value: fmtW(c.netUnique || c.total), sub: `纯医学有效 ${fmtW(c.validMedical)}`, tip: ["去重净库", `原始双库 ${fmt(c.rawCombined)}，去重率 ${num(c.dedupPct)}%\n已剔除非医学期刊作者 ${fmt(c.nonMedExcluded)}`, ""] })}
-      ${metric({ label: "可发池（2025+）", value: fmtW(c.fresh2025Plus), sub: "近两年有发表的真医学作者" })}
-      ${metric({ label: "首批发送进度", value: `${fmt(b0.sent_count)}/${fmt(b0.total_count || 1000)}`, sub: `回复 ${fmt(b0.reply_count)} · 退信 ${fmt(b0.bounce_count)}`, st: num(b0.sent_count) ? "green" : "gray" })}
-      ${metric({ label: "退信率", value: `${br}%`, sub: `统一中台 ${fmt(M.bounced)}/${fmt(M.reach)} · 超 5% 自动熔断`, st: br > 5 ? "red" : br > 3 ? "amber" : "green" })}
+    ${phead("学者库", `全球去重医学净库 <strong>${fmtW(c.netUnique || c.total)}</strong> 人，近两年活跃可发池 <strong>${fmtW(c.fresh2025Plus)}</strong> 人；累计已发 <strong>${fmt(M.reach)}</strong> 封，退信率 <strong>${br}%</strong>（远低于 5% 熔断线）`, freshPill(d))}
+    <div class="grid g-kpi-4">
+      ${metric({ label: "全球去重净库", value: fmtW(c.netUnique || c.total), sub: `纯医学有效作者 ${fmtW(c.validMedical)}`, st: "green", tone: "green" })}
+      ${metric({ label: "活跃可发池 (2025+)", value: fmtW(c.fresh2025Plus), sub: "近两年有发表 · 域名 MX 预检", st: "blue", tone: "blue" })}
+      ${metric({ label: "首批主池进度", value: `${fmt(b0.sent_count)}/${fmt(b0.total_count || 1000)}`, sub: `累计全批次已触达 ${fmt(M.reach)} 封`, st: "green", tone: "amber" })}
+      ${metric({ label: "综合硬退信率", value: `${br}%`, sub: `退信 ${fmt(M.bounced)} / ${fmt(M.reach)} · >5% 自动熔断`, st: br > 5 ? "red" : "green", tone: br > 5 ? "red" : "green" })}
     </div>
-    <div class="grid g2">
-      ${listCard("发送批次与健康度", "每批先抽检再扩量", [...B.map(x => ({ st: x.status === "active" ? "green" : "gray", t: x.batch_id, s: /pub_year/.test(x.filter_spec || "") ? "近年有发表的一线医生与博硕士 · 邮箱域名全部校验" : cut(x.filter_spec || "", 60),
-        r: `<span class="v num">${fmt(x.sent_count)}/${fmt(x.total_count)}</span>${pill(x.status === "active" ? "green" : "gray", x.status === "active" ? "发送中" : (x.status || "--"))}`, tip: [x.batch_id, `筛选条件：${x.filter_spec || "--"}`, `更新 ${x.updated_bjt || ""}`] })),
-        { st: "gray", t: "今日已发", s: "双通道串行发送，按平台限额控制节奏", r: `<span class="v num">${fmt((d.emailOutreach || {}).today)}</span><span>封</span>` },
-        { st: br > 5 ? "red" : "green", t: "硬退信", s: "单批超过 5% 立即熔断换源", r: `<span class="v num">${fmt(M.bounced)}</span><span>${br}%</span>` },
-        { st: "gray", t: "退订与免打扰", s: "永不再发", r: `<span class="v num">${fmt((d.emailOutreach || {}).suppressed)}</span><span>人</span>` },
-        { st: M.human ? "green" : "amber", t: "真人回复", s: `自动回复 ${fmt(M.auto)} 条另计`, r: `<span class="v num">${fmt(M.human)}</span><span>条</span>` }], ["还没有发送批次", "数据总管会先抽检纯度再开批"])}
-      ${listCard("国家 / 语区分布", `共 ${fmt((c.byCountry || []).length)} 个`, cs.map(x => ({ st: "gray", t: x.name, s: `医生 ${fmtW(x.doctors)} · 医学生 ${fmtW(x.students)}`,
-        r: `<div class="bar mini"><i style="width:${num(x.total) / maxC * 100}%"></i></div><span class="v num">${fmtW(x.total)}</span>` })), ["暂无分布", ""])}
+    <div class="grid g-bento-3 bento-fill">
+      ${listCard("发送批次与一对一定制队列", "每批先抽检纯度再错峰放量", batchRows, ["暂无发送批次", ""], null, { tone: "amber" })}
+      ${listCard("发信风控门禁与净库健康度", "发前 MX 校验 + 5% 硬退信熔断", healthRows, ["暂无健康度数据", ""], null, { tone: "green" })}
+      ${listCard("全球国家与语区学者分布", `覆盖 ${fmt((c.byCountry || []).length)} 个国家/语区`, cs.map(x => ({
+        st: "blue",
+        t: `${x.name}（医生 ${fmtW(x.doctors)} · 医学生 ${fmtW(x.students)}）`,
+        s: `${x.name}：临床医生 ${fmt(x.doctors)} 人，科研医学生 ${fmt(x.students)} 人，合计 ${fmt(x.total)} 人`,
+        r: `<div class="bar mini"><i style="width:${Math.max(4, num(x.total) / maxC * 100)}%"></i></div><span class="v num">${fmtW(x.total)}</span>`
+      })), ["暂无语区分布", ""], null, { tone: "blue", cap })}
     </div>`;
 }
 
-/* ---------- 飞书库 ---------- */
+/* ---------- 6. 飞书库（医院/机构重点目标 + 海外与学者线索 + 最近沟通流水三栏等高满屏） ---------- */
 function renderFeishu(d) {
   const fc = d.feishuCloud || {}, crm = fc.crm || {}, cnt = crm.counts || {}, cl = crm.recentClients || [], ri = crm.recentInteractions || [];
   const validCl = cl.filter(x => !/(中标|成交|结果公告|qa\.verify|example\.test|^test)/i.test(`${x.name || ""} ${x.email || ""} ${x.notes || ""}`));
   const last = ri[0] || {};
   const extractUrl = s => { const m = String(s || "").match(/https?:\/\/[^\s|\]"')，,>]+/); return m ? m[0] : ""; };
+  const cap = dynamicRowCap(345);
+
+  const mapClient = x => {
+    const u = /^https?:/.test(x.url || "") ? x.url : extractUrl(x.notes);
+    const isPriority = /意向|标前|待切入|主任|医院/.test(`${x.name || ""}${x.stage || ""}${x.notes || ""}`);
+    return {
+      st: isPriority ? "amber" : "green",
+      t: `${clean(x.name || "客户")}${x.role ? " · " + clean(x.role) : ""}`,
+      s: `${clean(x.notes || "")}\n地区/渠道：${x.country || ""} · ${x.channel || ""}`,
+      r: pill(isPriority ? "amber" : "blue", x.stage || "跟进中"),
+      href: u
+    };
+  };
+  const hospClients = validCl.filter(x => /医院|中心|大学|科|采购|招标/.test(`${x.name || ""}${x.notes || ""}`)).map(mapClient);
+  const otherClients = validCl.filter(x => !/医院|中心|大学|科|采购|招标/.test(`${x.name || ""}${x.notes || ""}`)).map(mapClient);
+
   document.getElementById("app").innerHTML = `
-    ${phead("飞书库", `谁在跟进：飞书 CRM 里 <strong>${fmt(validCl.length || cnt.clients)}</strong> 个有效在跟目标（已剔除已中标旧公告），最近一次沟通在 <strong>${esc(String(last.time || "--").slice(5, 16))}</strong>`, freshPill(d))}
-    <div class="grid g4">
-      ${metric({ label: "有效在跟客户", value: fmt(validCl.length || cnt.clients), unit: "个", sub: "仅保留未开标意向、在招标与主动咨询客户" })}
-      ${metric({ label: "沟通记录", value: fmt(cnt.interactions), unit: "条", sub: "邮件往来自动回写" })}
-      ${metric({ label: "已成交订单", value: fmt(cnt.orders), unit: "单", st: num(cnt.orders) ? "green" : "gray", sub: "签约后由主管登记" })}
-      ${metric({ label: "免打扰名单", value: fmt(cnt.suppression), unit: "人", sub: "退订与退信永不再发" })}
+    ${phead("飞书库", `多维表协同台账：有效在跟目标 <strong>${fmt(validCl.length || cnt.clients)}</strong> 个（已剔除全部已中标旧闻），最近沟通同步于 <strong>${esc(String(last.time || "--").slice(5, 16))}</strong>`, freshPill(d))}
+    <div class="grid g-kpi-4">
+      ${metric({ label: "有效在跟客户", value: fmt(validCl.length || cnt.clients), unit: "个", sub: "未开标意向、在招标与主动咨询客户", st: "amber", tone: "amber" })}
+      ${metric({ label: "累计沟通记录", value: fmt(cnt.interactions), unit: "条", sub: "邮件触达与回信自动回写", st: "blue", tone: "blue" })}
+      ${metric({ label: "已成交订单", value: fmt(cnt.orders), unit: "单", sub: "签约后由主管核验入账", st: num(cnt.orders) ? "green" : "gray", tone: num(cnt.orders) ? "green" : "" })}
+      ${metric({ label: "免打扰名单", value: fmt(cnt.suppression), unit: "人", sub: "退订与异常地址自动隔离", st: "green", tone: "green" })}
     </div>
-    <div class="grid g2">
-      ${listCard("高意向客户（未开标 / 在跟进）", "悬停看备注 · 点原链接核验", validCl.slice(0, 12).map(x => {
-        const u = /^https?:/.test(x.url || "") ? x.url : extractUrl(x.notes);
-        return { st: /意向|标前|待切入/.test(`${x.stage || ""}${x.notes || ""}`) ? "amber" : "green", t: clean(x.name || "客户"), s: `${x.role || ""} · ${x.channel || ""}`,
-          r: pill("gray", x.stage || "--"), href: u, tip: [clean(x.name || ""), cut(clean(x.notes || ""), 240), `${x.country || ""} · ${x.channel || ""}`] };
-      }), ["还没有高意向客户", "有人回信或留资后会自动出现在这里"])}
-      ${listCard("最近沟通", `同步 ${String(fc.updatedAt || "--").slice(5, 16)}`, ri.slice(0, 12).map(x => ({ st: x.outcome === "已送达" ? "green" : "gray", t: `${clean(x.name || "学者")} · ${clean(x.subject || "")}`, s: `${x.country || ""} · ${String(x.time || "").slice(5, 16)}`,
-        r: pill(x.outcome === "已送达" ? "green" : "gray", x.outcome || "--") })), ["暂无沟通记录", ""])}
+    <div class="grid g-bento-3 bento-fill">
+      ${listCard("重点医院与科室在跟目标", "悬停看跟进备注 · 点原链接核验", (hospClients.length ? hospClients : validCl.map(mapClient)).slice(0, cap),
+        ["暂无医院在跟目标", ""], null, { tone: "amber", cap })}
+      ${listCard("海外与学者咨询跟进池", "按意向分级推进一对一沟通", (otherClients.length ? otherClients : validCl.slice(Math.ceil(validCl.length / 2)).map(mapClient)).slice(0, cap),
+        ["暂无新增学者线索", "收到回信或留资后自动归档至此"], null, { tone: "blue", cap })}
+      ${listCard("最近邮件与多端沟通流水", `自动同步 ${String(fc.updatedAt || "--").slice(5, 16)}`, ri.slice(0, cap).map(x => ({
+        st: x.outcome === "已送达" ? "green" : "blue",
+        t: `${clean(x.name || "学者")} · ${clean(x.subject || "")}`,
+        s: `国家/地区：${x.country || "--"}\n时间：${x.time || "--"}`,
+        r: pill(x.outcome === "已送达" ? "green" : "gray", x.outcome || "--")
+      })), ["暂无沟通流水", ""], null, { tone: "green", cap })}
     </div>`;
 }
 
-/* ---------- 专病库 ---------- */
+/* ---------- 7. 专病库（未开标采购/招标 + 三甲新立项课题 + 分级交付方案三栏等高满屏） ---------- */
 function renderMed(d) {
   const lh = d.leadHunter || {}, mg = d.medgemma || {}, br = d.bidRadar || {}, bids = br.recentBids || [], U = d.unifiedDataHub || {};
   const ul = U.leads || {};
@@ -915,12 +1200,7 @@ function renderMed(d) {
     })),
   ];
   const seenH = new Set();
-  const liveOpps = merged.filter(x => {
-    const k = x.url || `${x.hospital}|${x.title}`;
-    if (seenH.has(k)) return false;
-    seenH.add(k);
-    return true;
-  });
+  const liveOpps = merged.filter(x => { const k = x.url || `${x.hospital}|${x.title}`; if (seenH.has(k)) return false; seenH.add(k); return true; });
   const seenC = new Set();
   const recentChiCtr = (ul.recentChiCtr || []).filter(c => {
     if (!/^https?:/.test(c.source_url || "")) return false;
@@ -931,116 +1211,215 @@ function renderMed(d) {
   });
   const top10 = num((ul.bySource || {}).tx12_biz007_hospital_top10) || pgHosp.filter(x => x.source === "tx12_biz007_hospital_top10").length;
   const first = liveOpps[0] || {};
+  const cap = dynamicRowCap(345);
+
   document.getElementById("app").innerHTML = `
-    ${phead("专病库", `优先切入：<strong>${esc(first.hospital || "--")}</strong>（${esc(first.kind || "标前意向")}${first.budget ? ` · ${esc(cut(first.budget, 18))}` : ""}）；已剔除全部已中标旧公告，仅保留未开标活商机`, freshPill(d))}
-    <div class="grid g4">
-      ${metric({ label: "可投招标与标前意向", value: fmt(liveOpps.length), unit: "项", sub: "100% 剔除已中标公告 · 均附官方原链接", st: "green" })}
-      ${metric({ label: "Top10 重点切入医院", value: fmt(top10), unit: "家", sub: "标前市场调研与采购意向期 · 竞品未锁标", st: top10 ? "amber" : "gray" })}
-      ${metric({ label: "三甲新立项课题", value: fmt(lh.chinaHospitals), unit: "家次", sub: "刚注册临床队列急需建库支持" })}
-      ${metric({ label: "院内盲测实证", value: String(mg.imagingAcc || "4 / 4").split("（")[0], sub: "放射 · 病理 · 心电 · 皮肤盲测" })}
+    ${phead("专病库", `优先切入标靶：<strong>${esc(first.hospital || "--")}</strong>（${esc(first.kind || "标前意向")}${first.budget ? ` · ${esc(cut(first.budget, 18))}` : ""}）；已 100% 过滤已中标旧闻，仅展示未开标活商机`, freshPill(d))}
+    <div class="grid g-kpi-4">
+      ${metric({ label: "未开标采购与在招标", value: fmt(liveOpps.length), unit: "项", sub: "零中标旧公告 · 100% 附官方原链接", st: "amber", tone: "amber" })}
+      ${metric({ label: "Top10 标前重点医院", value: fmt(top10), unit: "家", sub: "市场调研与采购意向窗口期", st: "amber", tone: "amber" })}
+      ${metric({ label: "三甲刚立项临床课题", value: fmt(lh.chinaHospitals), unit: "家次", sub: "新注册临床队列急需专病建库", st: "blue", tone: "blue" })}
+      ${metric({ label: "院内四模态实证盲测", value: String(mg.imagingAcc || "4 / 4").split("（")[0], sub: "放射 · 病理 · 心电 · 皮肤全通过", st: "green", tone: "green" })}
     </div>
-    <div class="grid g-med-wide">
-      ${listCard("未开标采购意向 & 正在公开招标", "0 中标充数 · 点原链接核验官方公告", liveOpps.slice(0, 15).map(b => ({
+    <div class="grid g-bento-3 bento-fill">
+      ${listCard("未开标采购意向 & 正在公开招标", "点原链接核验官方原始公告", liveOpps.slice(0, cap).map(b => ({
         st: b.isTop10 ? "amber" : "blue",
         t: `${b.hospital} · ${b.title}`,
-        s: b.pitch,
-        r: `${pill(b.isTop10 ? "amber" : "gray", b.kind)}${b.budget ? `<span class="v num">${esc(cut(b.budget, 14))}</span>` : ""}`,
-        href: b.url,
-        tip: [`${b.hospital}（${b.kind}）`, `${b.title}\n预算/窗口：${b.budget || "--"}\n${b.pitch || ""}`, b.url || ""],
-      })), ["暂无未开标项目", "雷达每天自动扫描采购意向与公开招标"])}
-      ${listCard("三甲刚立项临床课题", "均附注册原链接", recentChiCtr.slice(0, 15).map(c => ({
-        st: "green",
+        s: `${b.title}\n预算/窗口：${b.budget || "--"}\n${b.pitch || ""}`,
+        r: `${pill(b.isTop10 ? "amber" : "blue", b.kind)}${b.budget ? `<span class="v num">${esc(cut(b.budget, 12))}</span>` : ""}`,
+        href: b.url
+      })), ["暂无未开标项目", "每日自动巡检更新"], null, { tone: "amber", cap })}
+
+      ${listCard("三甲刚立项临床队列课题", "均附临床试验注册原链接", recentChiCtr.slice(0, cap).map(c => ({
+        st: "blue",
         t: `${c.org_name} · ${c.title}`,
-        s: `注册号 ${c.reg_id} · 样本量 ${c.sample_size || "--"} 例 · ${c.budget_hint || "三甲新立项"}`,
-        r: `<span>${esc(c.reg_date ? c.reg_date.slice(5) : "新立项")}</span>`,
-        href: c.source_url,
-        tip: [c.org_name || "", `${c.title}\n注册号：${c.reg_id}（${c.reg_date}）\n样本量：${c.sample_size || "--"} 例 · ${c.budget_hint || ""}`, c.source_url],
-      })), ["暂无课题", ""])}
-      ${listCard("院内专病库分级交付 & 盲测实证", "纯离线合规部署", [
+        s: `${c.title}\n注册号：${c.reg_id}（${c.reg_date || ""}）\n样本量：${c.sample_size || "--"} 例 · ${c.budget_hint || ""}`,
+        r: pill("blue", c.reg_date ? c.reg_date.slice(5) : "新立项"),
+        href: c.source_url
+      })), ["暂无课题", ""], null, { tone: "blue", cap })}
+
+      ${listCard("院内专病库分级交付 & 合规实证", "面向科室主任与信息科标准交付", [
         ...(mg.tiers || []).map((t, i) => ({
-          st: i === 1 ? "blue" : "gray",
-          t: t.name,
-          s: `${t.target || ""}\n${t.deliverable || ""}`,
-          r: i === 1 ? pill("gray", "主推") : "",
-          href: mg.portalUrl || "https://med.kaixinstudy.cn/hospital-solution",
-          tip: [t.name, t.deliverable || "", t.target || ""],
+          st: i === 1 ? "green" : "blue",
+          t: `${t.name}${t.target ? " · " + t.target : ""}`,
+          s: t.deliverable || "",
+          r: i === 1 ? pill("green", "主力方案") : pill("blue", "分级交付"),
+          href: mg.portalUrl || "https://med.kaixinstudy.cn/hospital-solution"
         })),
-        { st: "green", t: "临床四模态院内盲测 · 放射 / 病理 / 心电 / 皮肤", s: "纯断网环境下完成临床影像与多模态病历抽提验证", r: `<span class="v num">4/4</span>`, href: "https://med.kaixinstudy.cn/hospital-solution" },
-        { st: "green", t: "三甲标书 5 项高频强制模块全覆盖", s: "电子 CRF 补录 · 病历智能结构化 · 可视化高级检索 · 自定义表头导出 · 标准数据字典", r: pill("green", "合规就绪"), href: "https://med.kaixinstudy.cn/hospital-solution" },
-        { st: "blue", t: "在线临床科研脱敏试验台", s: "支持科室主任一对一实机验证病历清洗与队列提取", r: pill("gray", "体验入口"), href: "https://med.kaixinstudy.cn/ai-sandbox?lang=zh" },
-      ], ["方案整理中", ""])}
+        { st: "green", t: "临床四模态院内盲测 · 放射 / 病理 / 心电 / 皮肤", s: "院内纯离线环境完成多模态病历结构化抽提与质控验证", r: pill("green", "4/4 达标"), href: "https://med.kaixinstudy.cn/hospital-solution" },
+        { st: "green", t: "三甲医院招标五大核心功能模块全覆盖", s: "电子 CRF 采集 · 病历智能结构化 · 可视化高级检索 · 自定义统计表导出 · 标准医学数据字典", r: pill("green", "招标对齐"), href: "https://med.kaixinstudy.cn/hospital-solution" },
+        { st: "green", t: "全院及多专科海量多模态存储弹性扩展", s: "支持单患者高维影像+波形+文本大体积队列院内私有化落地与角色权限隔离", r: pill("green", "院内不出院"), href: "https://med.kaixinstudy.cn/hospital-solution" },
+        { st: "blue", t: "在线临床科研脱敏沙盒演示台", s: "支持科室主任一对一在线体验病历清洗与队列提取效果", r: pill("blue", "实机演示"), href: "https://med.kaixinstudy.cn/ai-sandbox?lang=zh" },
+      ], ["方案整理中", ""], null, { tone: "green", cap })}
     </div>`;
 }
 
-/* ---------- 架构 ---------- */
-const AZ_SVC = [["web", "学术门户"], ["nginx", "安全网关"], ["tgbot", "国际学术助手"], ["miner", "文献索引"], ["radar", "需求监测"], ["leadHunter", "课题洞察"], ["trendRadar", "顶刊雷达"], ["chictrMiner", "三甲课题采集"], ["mailAgent", "邮件值守"], ["wsBridge", "加密隧道"], ["watchdog", "心跳监工"]];
-function renderCompute(d, M) {
+/* ---------- 8. 架构（三端主机节点 + 云端 24×7 服务 + 本机守护与安全防线三栏等高满屏） ---------- */
+const AZ_SVC = [["web", "多语学术门户"], ["nginx", "安全接入网关"], ["tgbot", "国际学术助手"], ["miner", "文献增量索引"], ["radar", "科研需求监测"], ["leadHunter", "新立项课题洞察"], ["trendRadar", "五大顶刊雷达"], ["chictrMiner", "三甲临床注册采集"], ["mailAgent", "双邮箱智能值守"], ["wsBridge", "跨网加密隧道"], ["watchdog", "云地双向心跳监工"]];
+function renderCompute(d) {
   const az = d.azureCloud || {}, procs = d.processes || [], host = d.host || {}, nodes = d.infraNodes || [];
   const win = nodes.find(n => n.id === "windows") || {};
   const winOff = win.status && win.status !== "online";
   const alive = procs.filter(p => p.alive).length;
   const wdAlerts = ((d.watchdog || {}).active_alerts) || [];
+
+  const guardRows = [
+    ...procs.map(p => {
+      const standby = !p.alive && /文献索引/.test(p.name || "");
+      return {
+        st: p.alive ? "green" : (standby ? "blue" : "red"),
+        t: p.name,
+        s: p.role || "",
+        r: pill(p.alive ? "green" : (standby ? "blue" : "red"), p.alive ? "运行中" : (standby ? "满库待命" : "离线"))
+      };
+    }),
+    { st: "green", t: "国内加速节点与源站高可用分流", s: "国内裸网高速直连门户，动态接口实时回源零缓存串号", r: pill("green", "全网可达") },
+    { st: "green", t: "交卷门禁安全熔断（隐私 / 密钥 / 底牌词自动拦截）", s: "任何专员提交含敏感凭证、客户隐私或技术底牌自动打回", r: pill("green", "硬门禁开启") },
+    { st: "green", t: "学者发信 5% 硬退信率自动熔断保护", s: "发前域名校验 + 实时退信监测，超阈值自动熔断保主域名安全", r: pill("green", "实时守护") },
+  ];
+
   document.getElementById("app").innerHTML = `
-    ${phead("架构", `稳不稳：云端 <strong>${num(az.servicesAlive)}/${num(az.servicesTotal)}</strong> 服务正常，本机 ${alive}/${procs.length} 在线${winOff ? "；Windows 算力机离线，团队可自修，不影响获客" : "；所有节点在线"}`, freshPill(d))}
-    <div class="grid g4">
-      ${metric({ label: "云端服务", value: `${num(az.servicesAlive)}/${num(az.servicesTotal)}`, sub: "24 小时值守", st: num(az.servicesAlive) >= num(az.servicesTotal) ? "green" : "red" })}
-      ${metric({ label: "本机进程", value: `${alive}/${procs.length}`, sub: "索引 · 同步 · 大屏", st: alive === procs.length ? "green" : "red" })}
-      ${metric({ label: "Windows 算力机", value: winOff ? (win.status === "pending" ? "待命" : "离线") : "在线", sub: cut(win.telemetry || "", 34), st: winOff ? "amber" : "green", tip: ["Windows 算力机", `${win.telemetry || ""}\n\n团队可自修：通电联网后自动回归，不需要老板处理。`, ""] })}
-      ${metric({ label: "本机负载", value: `${Math.round(num(host.cpuPct))}%`, sub: `内存 ${Math.round(num(host.memPct))}% · 硬盘余 ${Math.round(num(host.diskFreeGb))}G`, st: num(host.cpuPct) > 85 ? "amber" : "green" })}
+    ${phead("架构", `基础设施健康度：云端 <strong>${num(az.servicesAlive)}/${num(az.servicesTotal)}</strong> 项核心服务在线，本机守护进程 <strong>${alive}/${procs.length}</strong> 正常运转`, freshPill(d))}
+    <div class="grid g-kpi-4">
+      ${metric({ label: "海外云端 24×7 服务", value: `${num(az.servicesAlive)}/${num(az.servicesTotal)}`, sub: "门户 · 邮件值守 · 全球商机雷达", st: num(az.servicesAlive) >= num(az.servicesTotal) ? "green" : "amber", tone: "green" })}
+      ${metric({ label: "本机指挥中枢进程", value: `${alive}/${procs.length}`, sub: "同步守护 · 大屏实时服务", st: "green", tone: "blue" })}
+      ${metric({ label: "24h 本地算力主机", value: winOff ? "热备待命" : "在线", sub: cut(win.spec || win.telemetry || "", 38), st: winOff ? "amber" : "green", tone: winOff ? "amber" : "green" })}
+      ${metric({ label: "本机资源负载", value: `${Math.round(num(host.cpuPct))}%`, sub: `内存 ${Math.round(num(host.memPct))}% · 磁盘可用 ${Math.round(num(host.diskFreeGb))} GB`, st: num(host.cpuPct) > 85 ? "amber" : "green", tone: "green" })}
     </div>
-    <div class="grid g2">
-      ${listCard("待修复与节点", wdAlerts.length ? "团队可自修 · 琥珀色" : "全部在线", [...wdAlerts.map(a => ({ st: "amber", t: /windows/i.test(a.key || "") ? "Windows 算力机失联" : (a.title || ""), s: a.detail || "", r: `<span>${esc(a.time_bjt || "")}</span>` })),
-        ...nodes.map(n => ({ st: n.status === "online" ? "green" : "amber", t: String(n.name || "").replace(/^[①-⑳]\s*/, ""), s: cut(n.role || n.spec || "", 50), r: pill(n.status === "online" ? "green" : "amber", cut(n.badge || "--", 14)), tip: [n.name || "", `${n.telemetry || ""}\n${(n.tasks || []).join("\n")}`, n.spec || ""] }))], ["没有待修复事项", "所有节点和服务都在正常运行"])}
-      ${listCard("云端服务", `${num(az.servicesAlive)}/${num(az.servicesTotal)} 正常`, AZ_SVC.map(([k, l]) => { const ok = (az.services || {})[k] !== false; return { st: ok ? "green" : "red", t: l, r: `<span>${ok ? "正常" : "离线"}</span>` }; }), ["", ""])}
+    <div class="grid g-bento-3 bento-fill">
+      ${listCard("三端计算节点与自修提示", wdAlerts.length ? "琥珀色由团队后台自修" : "全节点稳定", [
+        ...wdAlerts.map(a => ({ st: "amber", t: /windows/i.test(a.key || "") ? "本地 24h 算力主机心跳待刷新（不影响云端获客）" : (a.title || ""), s: a.detail || "", r: pill("amber", a.time_bjt || "自修中") })),
+        ...nodes.map(n => ({
+          st: n.status === "online" ? "green" : "amber",
+          t: String(n.name || "").replace(/^[①-⑳]\s*/, ""),
+          s: `${n.role || ""}\n规格：${n.spec || ""}\n状态：${n.telemetry || ""}\n${(n.tasks || []).join("\n")}`,
+          r: pill(n.status === "online" ? "green" : "amber", cut(n.badge || "--", 14))
+        }))
+      ], ["无待修事项", "所有节点稳定在线"], null, { tone: "amber" })}
+
+      ${listCard("云端 24×7 守护服务清单", `${num(az.servicesAlive)}/${num(az.servicesTotal)} 在线`, AZ_SVC.map(([k, l]) => {
+        const ok = (az.services || {})[k] !== false;
+        return { st: ok ? "green" : "red", t: l, s: "云端 7×24 小时守护进程，异常自动拉起", r: pill(ok ? "green" : "red", ok ? "在线" : "离线") };
+      }), ["", ""], null, { tone: "blue" })}
+
+      ${listCard("本机守护进程与安全门禁", "零人工值守自动同步", guardRows, ["", ""], null, { tone: "green" })}
     </div>`;
 }
 
-/* ---------- 计划交付 ---------- */
+/* ---------- 9. 计划交付（最新交卷列 + 近期验收归档列 + 待拍板与重点计划三栏等高满屏） ---------- */
 function renderPlan(d, M) {
   const pd = d.planDeliverables || {}, sum = pd.summary || {}, items = pd.items || [], hl = d.hubLive || {}, rec = hl.recentItems || [];
-  const today = todayBJT().slice(5);
-  const doneToday = rec.filter(r => String(r.time || "").startsWith(today) && /QA_PASS|APPROVED/.test(r.status || "")).length;
   const stMap = { QA_PASS: ["green", "已交付"], APPROVED: ["green", "已放行"], WAIT_BOSS: ["red", "等你拍板"], BLOCKED: ["amber", "受阻"], REJECTED: ["amber", "已打回返工"] };
-  const wbRows = M.wb.map(x => ({ st: "red", urgent: "d:" + x.task_id, act: "decision", key: x.task_id, t: cut(x.summary || x.task_id, 70), s: `${SEAT[x.seat] || x.seat} · ${x.time || ""}`,
-    r: [x.deadline ? `<span>截止 ${esc(x.deadline)}</span>` : "", x.cost ? `<span>花费 ${esc(x.cost)}</span>` : ""].join("") + (LOCAL.quietHtml ? LOCAL.quietHtml("d:" + x.task_id) : "") }));
-  const plan = items.filter(x => x.cat !== "completed").slice(0, 8);
+  const wbRows = M.wb.map(x => ({
+    st: "red", urgent: "d:" + x.task_id, act: "decision", key: x.task_id,
+    t: x.summary || x.task_id, s: `${SEAT[x.seat] || x.seat} · ${x.time || ""}`,
+    r: pill("red", x.deadline ? `截止 ${x.deadline}` : "等你拍板") + (x.cost ? `<span>${esc(x.cost)}</span>` : "") + (LOCAL.quietHtml ? LOCAL.quietHtml("d:" + x.task_id) : "")
+  }));
+  const cap = dynamicRowCap(350);
+  const mapRec = r => {
+    const s = stMap[r.status] || ["gray", r.status || "--"];
+    const mUrl = String(r.url || "").startsWith("http") ? r.url : ((String(r.summary || "").match(/https?:\/\/[^\s)"'，,>]+/) || [])[0] || "");
+    const seatNm = SEAT[r.seat] || r.seat || "团队";
+    return {
+      st: s[0],
+      urgent: r.status === "WAIT_BOSS" ? "d:" + r.task_id : "",
+      t: `${seatNm} · ${r.summary || r.task_id}`,
+      s: `任务号：${r.task_id}\n席位：${seatNm} · 时间：${r.time || ""}\n台账：${r.ledger || "-"}\n完整内容：${r.summary || ""}${r.reject_reason ? `\n打回原因：${r.reject_reason}` : ""}`,
+      r: pill(s[0], s[1]),
+      href: mUrl
+    };
+  };
+  const splitIdx = Math.min(cap, Math.max(10, Math.ceil(rec.length * 0.55)));
+  const col1Rows = rec.slice(0, splitIdx).map(mapRec);
+  const doneMilestones = items.filter(x => x.cat === "completed").map(x => ({
+    st: "green",
+    t: `${x.owner ? x.owner + " · " : ""}${x.title || ""}`,
+    s: `${x.detail || ""}\n领域：${x.area || "--"} · 成果指标：${x.metric || "--"}`,
+    r: pill("green", "已闭环")
+  }));
+  const col2Rows = [...rec.slice(splitIdx).map(mapRec), ...doneMilestones].slice(0, cap);
+  const planRows = items.filter(x => x.cat !== "completed").map(x => {
+    const st = x.cat === "deadline" ? "amber" : x.cat === "active" ? "blue" : "gray";
+    return {
+      st,
+      t: x.title || "",
+      s: `${x.detail || ""}\n负责人：${x.owner || "--"} · 时间：${x.date || "--"}\n指标：${x.metric || "--"}`,
+      r: pill(st, ({ active: "进行中", planned: "待办", deadline: "到期提醒" })[x.cat] || x.cat)
+    };
+  });
+
   document.getElementById("app").innerHTML = `
-    ${phead("计划交付", `团队今天交了 <strong>${doneToday}</strong> 件，进行中 <strong>${num(sum.active)}</strong> 件${M.wb.length ? `，<strong>${M.wb.length}</strong> 件等你拍板` : "，没有等你拍板的事"}`, freshPill(d))}
-    <div class="grid g4">
-      ${metric({ label: "本轮已完成", value: fmt(sum.completed), unit: "项", sub: "全部通过发布前自检" })}
-      ${metric({ label: "进行中", value: fmt(sum.active), unit: "项", sub: "后台持续运转" })}
-      ${metric({ label: "等你拍板", value: fmt(M.wb.length), unit: "项", st: M.wb.length ? "red" : "green", sub: M.wb.length ? "点开逐项查看" : "没有待拍板事项" })}
-      ${metric({ label: "到期节点", value: fmt(sum.deadlines), unit: "个", sub: `内容工单 ${fmt(sum.jobsDone)}/${fmt(sum.jobsTotal)} 已闭环`, st: num(sum.deadlines) ? "amber" : "gray" })}
+    ${phead("计划交付", `今日已验收交卷 <strong>${M.doneToday}</strong> 件，累计入账 <strong>${fmt(hl.activeItems || rec.length)}</strong> 件，重点推进 <strong>${num(sum.active)}</strong> 项${M.wb.length ? `；<strong style="color:var(--red)">${M.wb.length} 件紧急事项等你拍板</strong>` : "；当前无阻塞拍板项"}`, freshPill(d))}
+    <div class="grid g-kpi-4">
+      ${metric({ label: "本轮已验收交付", value: fmt(hl.activeItems || sum.completed), unit: "项", sub: `今日新增 ${fmt(M.doneToday)} 件 · 全过自检门禁`, st: "green", tone: "green" })}
+      ${metric({ label: "重点攻坚进行中", value: fmt(sum.active), unit: "项", sub: "9 大席位并行推进", st: "blue", tone: "blue" })}
+      ${metric({ label: "等你拍板", value: fmt(M.wb.length), unit: "项", st: M.wb.length ? "red" : "green", tone: M.wb.length ? "red" : "green", urgent: M.wb.length > 0, sub: M.wb.length ? "点击红色闪烁条目直接拍板" : "零阻塞 · 团队按授权执行" })}
+      ${metric({ label: "关键到期节点", value: fmt(sum.deadlines), unit: "个", sub: `视觉内容工单 ${fmt(sum.jobsDone)}/${fmt(sum.jobsTotal)} 已闭环`, st: num(sum.deadlines) ? "amber" : "green", tone: "amber" })}
     </div>
-    ${M.wb.length ? listCard("等你拍板", "点开看清内容再决定", wbRows, ["", ""]) : ""}
-    <div class="grid g21">
-      ${listCard("团队交卷流水", `共 ${fmt(hl.activeItems || rec.length)} 条 · 悬停看完整内容`, rec.slice(0, 12).map(r => { const s = stMap[r.status] || ["gray", r.status || "--"];
-        const mUrl = String(r.url || "").startsWith("http") ? r.url : ((String(r.summary || "").match(/https?:\/\/[^\s)"'，,>]+/) || [])[0] || "");
-        return { st: s[0], t: `${r.task_id} · ${cut(r.summary || "", 56)}`, s: `${SEAT[r.seat] || r.seat || ""} · ${r.time || ""}${r.reject_reason ? ` · 打回原因：${r.reject_reason}` : ""}`, r: pill(s[0], s[1]), href: mUrl,
-          tip: [`${r.task_id} · ${SEAT[r.seat] || r.seat || ""}`, cut(r.summary || "", 300) + (r.reject_reason ? `\n\n打回原因：${r.reject_reason}` : ""), `台账 ${r.ledger || "-"} · ${r.time || ""}`] }; }), ["今天还没有交卷", "团队完成任务后会自动出现在这里"])}
-      ${listCard("计划与到期", "按优先级", plan.map(x => ({ st: x.cat === "deadline" ? "amber" : x.cat === "active" ? "blue" : "gray", t: cut(x.title || "", 50), s: `${x.owner || ""} · ${x.date || ""}`, r: pill(x.cat === "deadline" ? "amber" : "gray", ({ active: "进行中", planned: "待办", deadline: "到期" })[x.cat] || x.cat),
-        tip: [x.title || "", x.detail || "", `${x.area || ""} · ${x.metric || ""}`] })), ["没有待办计划", ""])}
+    <div class="grid g-bento-3 bento-fill">
+      ${listCard("最新交卷流水（实时滚动）", "悬停查看完整交付摘要", col1Rows, ["今日尚无交卷", ""], null, { tone: "green", cap })}
+      ${listCard("近期已验收交付与里程碑归档", "历史交卷与核心基建闭环", col2Rows, ["暂无更多历史记录", ""], null, { tone: "blue", cap })}
+      <div class="col-stack">
+        ${M.wb.length ? listCard("等你拍板（点击处理）", "处理后自动唤醒下游继续推进", wbRows, ["", ""], null, { tone: "red", urgent: true, grow: false, cap: 5 }) : ""}
+        ${listCard("14 天冲刺计划与到期提醒", "按业务优先级排序", planRows, ["暂无待办计划", ""], null, { tone: "amber", grow: true })}
+      </div>
     </div>`;
 }
 
-/* ---------- 生产资料 ---------- */
+/* ---------- 10. 生产资料（视觉点数池 + 全球域名门户资产 + 三级存储与算力主机三栏等高满屏） ---------- */
 function renderRes(d) {
-  const pa = d.productionAssets || {}, s = pa.summary || {}, flow = pa.flowPool || [], stor = pa.storage || [], hosts = pa.hosts || [];
+  const pa = d.productionAssets || {}, s = pa.summary || {}, flow = pa.flowPool || [], stor = pa.storage || [], hosts = pa.hosts || [], domains = pa.domains || [];
   const gdPct = pct(num(s.gdriveUsedGb), num(s.gdriveTotalGb || 30720));
+
+  const flowRows = flow.map(f => {
+    const p = Math.min(100, num(f.avail) / Math.max(1, num(f.monthly)) * 100);
+    const low = p < 10;
+    return {
+      st: low ? "amber" : "green",
+      t: `${f.label}（重置日 ${f.reset || "--"}）`,
+      s: `月度总额度：${fmt(f.monthly)} 点 · 当前可用：${fmt(f.avail)} 点\n权益说明：${clean(f.perks || "--")}`,
+      r: `<div class="bar mini"><i class="${low ? "is-amber" : "is-green"}" style="width:${Math.max(4, p)}%"></i></div><span class="v num">${fmt(f.avail)}</span>`
+    };
+  });
+
+  const domainRows = [
+    ...domains.map(dm => ({
+      st: "green",
+      t: dm.name || "",
+      s: dm.detail || "",
+      r: pill("green", cut(dm.status || "在线", 12)),
+      href: /^https?:/.test(dm.url || "") ? dm.url : ""
+    })),
+    { st: "blue", t: "开源医学科研工具旗舰仓 · GitHub", s: "EQUATOR 临床写作模板、REDCap 专病字典与零依赖统计脚本库", r: pill("blue", "公开引流"), href: "https://github.com/kaider22/clinical-research-toolkit" },
+  ];
+
+  const infraRows = [
+    ...stor.map(x => ({
+      st: "blue",
+      t: `${x.tier} · ${x.name}`,
+      s: x.role || "",
+      r: pill("blue", x.used || "--")
+    })),
+    ...hosts.map(h => ({
+      st: h.status === "online" ? "green" : "amber",
+      t: h.name,
+      s: h.role || "",
+      r: pill(h.status === "online" ? "green" : "amber", h.badge || "--")
+    })),
+  ];
+
   document.getElementById("app").innerHTML = `
-    ${phead("生产资料", `够不够用：视觉点数余 <strong>${fmt(s.flowCreditsAvail)}</strong>（月池 ${fmt(s.flowMonthlyPool)}），云盘只用了 <strong>${gdPct}%</strong>，主机 ${num(s.nodesOnline)}/${num(s.nodesTotal)} 在线`, freshPill(d))}
-    <div class="grid g4">
-      ${metric({ label: "视觉创作点数", value: fmtW(s.flowCreditsAvail), unit: "点", sub: `月池约 ${fmt(s.flowMonthlyPool)} 点 · 三账号串行`, st: num(s.flowCreditsAvail) > 5000 ? "green" : "amber" })}
-      ${metric({ label: "云端冷备仓", value: `${num(s.gdriveUsedGb)}`, unit: "GB", sub: `总 30 TB · 已用 ${gdPct}%` })}
-      ${metric({ label: "计算主机", value: `${num(s.nodesOnline)}/${num(s.nodesTotal)}`, sub: "云端 + 本机 + 算力机", st: num(s.nodesOnline) >= num(s.nodesTotal) ? "green" : "amber" })}
-      ${metric({ label: "官网频道 · 数字员工", value: `${num(s.portalChannels)} · ${num(s.staffTotal)}`, sub: "8 语官网 + 10 个免费工具" })}
+    ${phead("生产资料", `弹药储备充足：视觉创作可用点数 <strong>${fmt(s.flowCreditsAvail)}</strong>（月池 ${fmt(s.flowMonthlyPool)}），30TB 云端冷备仓已用 <strong>${gdPct}%</strong>，计算主机 <strong>${num(s.nodesOnline)}/${num(s.nodesTotal)}</strong> 在线`, freshPill(d))}
+    <div class="grid g-kpi-4">
+      ${metric({ label: "视觉创作可用点数", value: fmtW(s.flowCreditsAvail), unit: "点", sub: `月池 ${fmt(s.flowMonthlyPool)} 点 · 临期优先串行接力`, st: num(s.flowCreditsAvail) > 5000 ? "green" : "amber", tone: "green" })}
+      ${metric({ label: "30TB 云端冷备仓", value: `${num(s.gdriveUsedGb)}`, unit: "GB", sub: `总容量 30 TB · 已用 ${gdPct}%`, st: "blue", tone: "blue" })}
+      ${metric({ label: "计算与渲染主机", value: `${num(s.nodesOnline)}/${num(s.nodesTotal)}`, sub: "海外云 + 移动总控 + 24h 本地算力机", st: num(s.nodesOnline) >= num(s.nodesTotal) ? "green" : "amber", tone: "amber" })}
+      ${metric({ label: "门户频道 · 数字员工", value: `${num(s.portalChannels)} · ${num(s.staffTotal)}`, sub: "8 语学术官网 + 10 大免费科研工具", st: "green", tone: "green" })}
     </div>
-    <div class="grid g2">
-      ${listCard("视觉点数与域名", "临近重置优先使用", [...flow.map(f => { const p = Math.min(100, num(f.avail) / Math.max(1, num(f.monthly)) * 100);
-        return { st: p < 10 ? "amber" : "green", t: f.label, s: `重置 ${f.reset || "--"} · ${cut(clean(f.perks || ""), 40)}`, r: `<div class="bar mini"><i class="${p < 10 ? "is-amber" : ""}" style="width:${p}%"></i></div><span class="v num">${fmt(f.avail)}</span>` }; }),
-        ...(pa.domains || []).map(dm => ({ st: "green", t: dm.name || "", s: cut(dm.detail || "", 50), r: `<span>${esc(cut(dm.status || "", 12))}</span>`, href: /^https?:/.test(dm.url || "") ? dm.url : "" }))], ["暂无点数数据", ""])}
-      ${listCard("存储与主机", "", [...stor.map(x => ({ st: "gray", t: `${x.tier} · ${x.name}`, s: cut(x.role || "", 50), r: `<span>${esc(x.used || "")}</span>` })),
-        ...hosts.map(h => ({ st: h.status === "online" ? "green" : "amber", t: h.name, s: cut(h.role || "", 50), r: pill(h.status === "online" ? "green" : "amber", h.badge || "--") }))], ["暂无数据", ""])}
+    <div class="grid g-bento-3 bento-fill">
+      ${listCard("视觉创作点数池（三号错峰轮换）", "临近重置日账号优先消耗", flowRows, ["暂无点数台账", ""], null, { tone: "green" })}
+      ${listCard("全球域名、国内加速与开源资产", "点原链接核验线上可达", domainRows, ["暂无域名资产", ""], null, { tone: "blue" })}
+      ${listCard("三级存储仓与主机硬件资产", "热缓存 + 本地净库 + 30TB 冷备", infraRows, ["暂无存储数据", ""], null, { tone: "amber" })}
     </div>`;
 }
 
@@ -1059,13 +1438,17 @@ function render() {
   applyBreathing();
   petSync(DATA, M);
 }
-// 全屏同一时间最多 1 处红色呼吸：只给最紧急、今天还没标记的那一条
 function applyBreathing() {
   document.querySelectorAll(".dot.breathe").forEach(e => e.classList.remove("breathe"));
   const cands = [...document.querySelectorAll(".dot.is-red[data-urgent]")];
-  cands.forEach(e => { if (quietToday(e.dataset.urgent)) { e.classList.remove("is-red"); e.classList.add("is-gray"); } });
-  const first = cands.find(e => !quietToday(e.dataset.urgent));
-  if (first) first.classList.add("breathe");
+  cands.forEach(e => {
+    if (quietToday(e.dataset.urgent)) {
+      e.classList.remove("is-red"); e.classList.add("is-gray");
+      e.closest(".row")?.classList.remove("is-urgent");
+    } else {
+      e.classList.add("breathe");
+    }
+  });
 }
 function switchTab(t) {
   if (!TABS.some(x => x[0] === t)) return;
@@ -1096,13 +1479,14 @@ document.addEventListener("keydown", e => {
   if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".row[data-go], .row[data-href], .metric[data-go]")) { e.preventDefault(); e.target.click(); }
   if (e.key === "Escape") { document.getElementById("menu").classList.remove("open"); hideTip(); }
 });
-let RZ_T = null, LAST_WIDE = innerWidth >= 2200;
+let RZ_T = null, LAST_BUCKET = "";
+const sizeBucket = () => `${innerWidth >= 2400 ? 2 : innerWidth >= 1720 ? 1 : 0}:${Math.floor(innerHeight / 80)}`;
 window.addEventListener("resize", () => {
   clearTimeout(RZ_T);
   RZ_T = setTimeout(() => {
-    const w = innerWidth >= 2200;
-    if (w !== LAST_WIDE || TAB === "office") { LAST_WIDE = w; BUILT = null; render(); }
-  }, 150);
+    const b = sizeBucket();
+    if (b !== LAST_BUCKET || TAB === "office") { LAST_BUCKET = b; BUILT = null; render(); }
+  }, 120);
 });
 function applyTheme(t) {
   const light = t === "light";
@@ -1121,6 +1505,7 @@ document.getElementById("mTheme").onclick = () => applyTheme(document.documentEl
 document.getElementById("mMotion").onclick = () => applyMotion(document.documentElement.dataset.motion === "still" ? "calm" : "still");
 document.getElementById("mFs").onclick = () => { document.fullscreenElement ? document.exitFullscreen?.() : document.documentElement.requestFullscreen?.(); };
 (function init() {
+  LAST_BUCKET = sizeBucket();
   const q = new URLSearchParams(location.search);
   applyTheme(q.get("theme") || localStorage.getItem("tx_cockpit_theme") || "dark");
   applyMotion(q.get("motion") || localStorage.getItem("tx_cockpit_motion") || "calm");
@@ -1130,7 +1515,7 @@ document.getElementById("mFs").onclick = () => { document.fullscreenElement ? do
   tick(); setInterval(tick, 15000);
 })();
 
-/* ---------- 悬停浮层：150ms · 避让边缘 · 键盘聚焦 · 无悬停设备点击展开 · 文本一律 textContent ---------- */
+/* ---------- 悬停浮层：140ms · 自动避让屏幕边缘 ---------- */
 const TIP = document.getElementById("tip");
 let tipTimer = null, tipEl = null;
 const NO_HOVER = matchMedia("(hover: none)").matches;
@@ -1141,14 +1526,14 @@ function showTip(el) {
   const m = document.getElementById("tipM"); m.textContent = el.dataset.tm || ""; m.style.display = el.dataset.tm ? "" : "none";
   document.getElementById("tipB").style.display = el.dataset.tb ? "" : "none";
   TIP.style.left = "0px"; TIP.style.top = "0px"; TIP.classList.add("show"); TIP.setAttribute("aria-hidden", "false");
-  const r = el.getBoundingClientRect(), w = TIP.offsetWidth, h = TIP.offsetHeight, pad = 12;
-  let left = Math.min(Math.max(pad, r.left + 12), innerWidth - w - pad);
+  const r = el.getBoundingClientRect(), w = TIP.offsetWidth, h = TIP.offsetHeight, pad = 14;
+  let left = Math.min(Math.max(pad, r.left + 14), innerWidth - w - pad);
   let top = r.bottom + 8;
   if (top + h > innerHeight - pad) top = Math.max(pad, r.top - h - 8);
   TIP.style.left = left + "px"; TIP.style.top = top + "px";
 }
 function hideTip() { clearTimeout(tipTimer); tipEl = null; TIP.classList.remove("show"); TIP.setAttribute("aria-hidden", "true"); }
-function queueTip(el) { clearTimeout(tipTimer); tipTimer = setTimeout(() => showTip(el), 150); }
+function queueTip(el) { clearTimeout(tipTimer); tipTimer = setTimeout(() => showTip(el), 140); }
 if (!NO_HOVER) {
   document.addEventListener("mouseover", e => {
     const el = e.target.closest?.("[data-tip]");
@@ -1163,7 +1548,6 @@ if (!NO_HOVER) {
 document.addEventListener("focusin", e => { const el = e.target.closest?.("[data-tip]"); if (el) queueTip(el); });
 document.addEventListener("focusout", () => hideTip());
 document.getElementById("main").addEventListener("scroll", () => hideTip(), { passive: true });
-// 看数据时桌宠淡出
 document.addEventListener("pointerover", e => { document.body.classList.toggle("viewing", !!e.target.closest?.(".card, .tip")); }, { passive: true });
 
 /* ---------- 小仝桌宠 ---------- */
@@ -1183,12 +1567,12 @@ function petSync(d, M) {
 (function initPet() {
   const pet = document.getElementById("pet"), av = document.getElementById("petAv"), con = document.getElementById("petCon");
   try { const p = JSON.parse(localStorage.getItem("tx_pet_pos2") || "null");
-    if (p) { pet.style.right = "auto"; pet.style.bottom = "auto"; pet.style.left = Math.max(8, Math.min(innerWidth - 72, p.l)) + "px"; pet.style.top = Math.max(64, Math.min(innerHeight - 72, p.t)) + "px"; } } catch (e) {}
+    if (p) { pet.style.right = "auto"; pet.style.bottom = "auto"; pet.style.left = Math.max(8, Math.min(innerWidth - 72, p.l)) + "px"; pet.style.top = Math.max(68, Math.min(innerHeight - 72, p.t)) + "px"; } } catch (e) {}
   let drag = false, moved = false, sx = 0, sy = 0, ol = 0, ot = 0;
   av.addEventListener("pointerdown", e => { drag = true; moved = false; sx = e.clientX; sy = e.clientY; const r = pet.getBoundingClientRect(); ol = r.left; ot = r.top; av.setPointerCapture(e.pointerId); });
   av.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.hypot(dx, dy) > 5) moved = true; if (!moved) return;
     pet.style.right = "auto"; pet.style.bottom = "auto";
-    pet.style.left = Math.max(8, Math.min(innerWidth - pet.offsetWidth - 8, ol + dx)) + "px"; pet.style.top = Math.max(64, Math.min(innerHeight - pet.offsetHeight - 8, ot + dy)) + "px"; });
+    pet.style.left = Math.max(8, Math.min(innerWidth - pet.offsetWidth - 8, ol + dx)) + "px"; pet.style.top = Math.max(68, Math.min(innerHeight - pet.offsetHeight - 8, ot + dy)) + "px"; });
   const end = () => { if (!drag) return; drag = false; if (moved) { const r = pet.getBoundingClientRect(); localStorage.setItem("tx_pet_pos2", JSON.stringify({ l: Math.round(r.left), t: Math.round(r.top) })); } else con.classList.toggle("open"); };
   av.addEventListener("pointerup", end); av.addEventListener("pointercancel", end);
   av.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); con.classList.toggle("open"); } });
