@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 23:37:02",
+  "updatedAt": "2026-12-15 23:45:36",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4702902,
@@ -633,8 +633,8 @@
       "studio:clinical": 2
     },
     "stats_updated_at": "2026-12-15 23:35:41",
-    "utc": "2026-12-15T15:37:02Z",
-    "fetchedAt": "2026-12-15 23:37:01"
+    "utc": "2026-12-15T15:45:35Z",
+    "fetchedAt": "2026-12-15 23:45:35"
   },
   "seoGeo": {
     "summary": {
@@ -1280,11 +1280,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 32%",
+      "badge": "轻载在线 · 内存 34%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 42.2% · 磁盘余 540.8G",
+      "spec": "便携决策终端 · CPU 33.1% · 磁盘余 540.2G",
       "telemetry": "当前 4/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 68.0,
+      "pct": 66.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -2778,7 +2778,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-15 23:13:36",
+    "updatedAt": "2026-12-15 23:43:09",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -3272,8 +3272,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-15T15:35:57.974876+00:00",
-    "checked_at_bjt": "2026-12-15 23:35:57",
+    "checked_at_utc": "2026-12-15T15:40:58.857447+00:00",
+    "checked_at_bjt": "2026-12-15 23:40:58",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3303,9 +3303,9 @@
       "tongxue-miner.service": {
         "owner": "TX-02 学者小仝(云)",
         "desc": "云端 PMC 医学学者采集",
-        "status": "ONLINE_WORKING",
+        "status": "SELF_HEALED",
         "active": true,
-        "heal_count": 42
+        "heal_count": 43
       },
       "tongxue-radar.service": {
         "owner": "TX-03 热点小仝(急)",
@@ -3378,10 +3378,10 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 943,
+          "mem_used_mb": 939,
           "mem_total_mb": 7880,
           "disk_free_gb": 18.63,
-          "load_1m": 0.35
+          "load_1m": 0.56
         },
         "cloud_db_rows": 5841186,
         "services_up": 13,
@@ -3391,8 +3391,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 39,
-        "last_seen_bjt": "2026-12-15 23:35:18",
+        "heartbeat_age_sec": 110,
+        "last_seen_bjt": "2026-12-15 23:39:08",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3423,7 +3423,7 @@
         "expected_24x7": true,
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
-        "last_seen_bjt": "2026-12-15 23:39:00",
+        "last_seen_bjt": "2026-12-15 23:44:04",
         "gpu": {
           "name": "NVIDIA GeForce 独立 GPU",
           "vram_used_mb": 6644,
@@ -3477,6 +3477,13 @@
     },
     "active_alerts": [],
     "recent_heals": [
+      {
+        "time_bjt": "2026-12-15 23:40:58",
+        "node": "azure",
+        "target": "tongxue-miner.service",
+        "owner": "TX-02 学者小仝(云)",
+        "recovered": true
+      },
       {
         "time_bjt": "2026-12-15 23:15:52",
         "node": "azure",
@@ -3537,13 +3544,6 @@
         "time_bjt": "2026-12-15 20:25:04",
         "node": "azure",
         "target": "tongxue-miner.service",
-        "owner": "TX-02 学者小仝(云)",
-        "recovered": true
-      },
-      {
-        "time_bjt": "2026-12-15 19:49:57",
-        "node": "azure",
-        "target": "tongxue-miner.service (stall-heal)",
         "owner": "TX-02 学者小仝(云)",
         "recovered": true
       }
@@ -3943,7 +3943,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 42% · 内存 32% · 硬盘余 541 GiB",
+        "spec": "CPU 33% · 内存 34% · 硬盘余 540 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4085,7 +4085,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-15 23:37:02",
+    "updatedAt": "2026-12-15 23:45:36",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 89,
@@ -5789,10 +5789,10 @@
     }
   ],
   "host": {
-    "cpuPct": 42.2,
-    "memPct": 32.0,
-    "diskFreeGb": 540.8,
-    "diskUsedPct": 41.6
+    "cpuPct": 33.1,
+    "memPct": 34.0,
+    "diskFreeGb": 540.2,
+    "diskUsedPct": 41.7
   },
   "jobs": [
     {
