@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 02:27:13",
+  "updatedAt": "2026-12-16 02:49:00",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4702909,
@@ -633,8 +633,8 @@
       "studio:clinical": 2
     },
     "stats_updated_at": "2026-12-16 02:13:29",
-    "utc": "2026-12-15T18:27:13Z",
-    "fetchedAt": "2026-12-16 02:27:12"
+    "utc": "2026-12-15T18:48:59Z",
+    "fetchedAt": "2026-12-16 02:48:58"
   },
   "seoGeo": {
     "summary": {
@@ -642,7 +642,7 @@
       "searchBotHits": 79,
       "aiBotHits": 10,
       "otherBotHits": 85,
-      "externalHumanHits": 4812,
+      "externalHumanHits": 4815,
       "activeEngines": 5,
       "totalEngines": 6,
       "sitemapUrls": 50,
@@ -823,7 +823,7 @@
         "status": 200
       }
     ],
-    "updatedAt": "2026-12-16 02:26:33",
+    "updatedAt": "2026-12-16 02:48:01",
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
@@ -939,7 +939,7 @@
     }
   },
   "azureCloud": {
-    "updatedAt": "2026-12-16 02:26:05",
+    "updatedAt": "2026-12-16 02:47:32",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -968,7 +968,7 @@
     "disk": "19G  34%",
     "memUsedMb": 932,
     "memTotalMb": 7880,
-    "load1": "0.18"
+    "load1": "0.37"
   },
   "leadHunter": {
     "updatedAt": "2026-12-16 01:58:11",
@@ -1252,7 +1252,7 @@
       "badge": "在线 · 11/12 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 932/7880MB (11.8%) · 系统负载 0.18 · 云端索引 +5,841,186",
+      "telemetry": "内存占用 932/7880MB (11.8%) · 系统负载 0.37 · 云端索引 +5,841,186",
       "pct": 88.2,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
@@ -1266,10 +1266,10 @@
     {
       "id": "windows",
       "name": "② 本地 GPU 算力与渲染节点（24×7）",
-      "badge": "24×7 在线 · 27°C",
+      "badge": "24×7 在线 · 26°C",
       "status": "online",
       "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
-      "telemetry": "显存 6644/8151MB · 内存 37.1% · 本地模型 在线(1模型) · 心跳正常",
+      "telemetry": "显存 6654/8151MB · 内存 37.4% · 本地模型 在线(1模型) · 心跳正常",
       "pct": 63,
       "role": "本地隐私推理 · 819 万主库容灾 · 硬件视频渲染",
       "tasks": [
@@ -1283,11 +1283,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 43%",
+      "badge": "轻载在线 · 内存 53%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 28.1% · 磁盘余 530.0G",
+      "spec": "便携决策终端 · CPU 59.0% · 磁盘余 528.9G",
       "telemetry": "当前 4/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 57.0,
+      "pct": 47.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1451,8 +1451,8 @@
       "node": "Windows 24×7",
       "online": true,
       "tab": "compute",
-      "action": "24h 独显在线 (27°C) · 本地模型就绪",
-      "metric": "27°C 在岗",
+      "action": "24h 独显在线 (26°C) · 本地模型就绪",
+      "metric": "26°C 在岗",
       "sub": "8G 独显 · 31.8G 内存 · 三盘余 378G · 零梯子 443",
       "duty": "承接 24h 本地隐私推理、819 万主库合库容灾、硬件视频渲染与院内专病库离线演示。",
       "anim": "render"
@@ -3275,8 +3275,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-15T18:21:41.821880+00:00",
-    "checked_at_bjt": "2026-12-16 02:21:41",
+    "checked_at_utc": "2026-12-15T18:46:51.335053+00:00",
+    "checked_at_bjt": "2026-12-16 02:46:51",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3308,7 +3308,7 @@
         "desc": "云端 PMC 医学学者采集",
         "status": "ONLINE_WORKING",
         "active": true,
-        "heal_count": 45
+        "heal_count": 47
       },
       "tongxue-radar.service": {
         "owner": "TX-03 热点小仝(急)",
@@ -3381,10 +3381,10 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 938,
+          "mem_used_mb": 952,
           "mem_total_mb": 7880,
           "disk_free_gb": 18.62,
-          "load_1m": 0.38
+          "load_1m": 0.28
         },
         "cloud_db_rows": 5841186,
         "services_up": 13,
@@ -3394,8 +3394,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 205,
-        "last_seen_bjt": "2026-12-16 02:18:16",
+        "heartbeat_age_sec": 197,
+        "last_seen_bjt": "2026-12-16 02:43:34",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3425,23 +3425,23 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 118,
-        "last_seen_bjt": "2026-12-16 02:19:43",
+        "heartbeat_age_sec": 0,
+        "last_seen_bjt": "2026-12-16 02:49:54",
         "gpu": {
           "name": "NVIDIA GeForce 独立 GPU",
-          "vram_used_mb": 6644,
+          "vram_used_mb": 6654,
           "vram_total_mb": 8151,
           "util_pct": 0,
-          "temp_c": 27
+          "temp_c": 26
         },
         "ram": {
-          "used_gb": 11.8,
+          "used_gb": 11.9,
           "total_gb": 31.8,
-          "pct": 37.1
+          "pct": 37.4
         },
         "disks": {
           "C:": {
-            "free_gb": 86.8,
+            "free_gb": 86.9,
             "total_gb": 299.3
           },
           "D:": {
@@ -3480,6 +3480,20 @@
     },
     "active_alerts": [],
     "recent_heals": [
+      {
+        "time_bjt": "2026-12-16 02:41:47",
+        "node": "azure",
+        "target": "tongxue-miner.service",
+        "owner": "TX-02 学者小仝(云)",
+        "recovered": true
+      },
+      {
+        "time_bjt": "2026-12-16 02:36:43",
+        "node": "azure",
+        "target": "tongxue-miner.service",
+        "owner": "TX-02 学者小仝(云)",
+        "recovered": true
+      },
       {
         "time_bjt": "2026-12-16 02:11:37",
         "node": "azure",
@@ -3531,20 +3545,6 @@
       },
       {
         "time_bjt": "2026-12-15 23:00:47",
-        "node": "azure",
-        "target": "tongxue-miner.service",
-        "owner": "TX-02 学者小仝(云)",
-        "recovered": true
-      },
-      {
-        "time_bjt": "2026-12-15 22:50:40",
-        "node": "azure",
-        "target": "tongxue-miner.service (stall-heal)",
-        "owner": "TX-02 学者小仝(云)",
-        "recovered": true
-      },
-      {
-        "time_bjt": "2026-12-15 22:50:40",
         "node": "azure",
         "target": "tongxue-miner.service",
         "owner": "TX-02 学者小仝(云)",
@@ -3946,7 +3946,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 28% · 内存 43% · 硬盘余 530 GiB",
+        "spec": "CPU 59% · 内存 53% · 硬盘余 529 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4088,7 +4088,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-16 02:27:13",
+    "updatedAt": "2026-12-16 02:49:00",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 94,
@@ -4194,7 +4194,7 @@
   "unifiedDataHub": {
     "ok": true,
     "engine": "PostgreSQL 16 (TongXue Unified Data Hub v1.0)",
-    "updatedAt": "2026-12-16 02:20:42",
+    "updatedAt": "2026-12-16 02:40:49",
     "dbSizeMb": 9.82,
     "leads": {
       "total": 313,
@@ -4244,7 +4244,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07948655",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4259,7 +4259,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07701070",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4274,7 +4274,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07069829",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4289,7 +4289,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT05533060",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4304,7 +4304,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07974850",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4319,7 +4319,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995104",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4334,7 +4334,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07993921",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4349,7 +4349,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07848516",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4364,7 +4364,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07882758",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4379,7 +4379,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT06252753",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4394,7 +4394,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995234",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4409,7 +4409,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07684339",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4424,7 +4424,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07681115",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4439,7 +4439,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07991113",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4454,7 +4454,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07937800",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4469,7 +4469,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07992764",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4484,7 +4484,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995143",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4499,7 +4499,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995832",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4514,7 +4514,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07938918",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4529,7 +4529,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07939321",
-          "updated_bjt": "12-16 02:20",
+          "updated_bjt": "12-16 02:40",
           "contact_email": "",
           "contact_channel": ""
         }
@@ -5330,7 +5330,7 @@
     }
   ],
   "radar": {
-    "updatedAt": "2026-12-16 01:42:57",
+    "updatedAt": "2026-12-16 02:43:01",
     "topJournals": [
       {
         "pmid": "41421837",
@@ -5636,9 +5636,9 @@
       },
       {
         "source": "国内临床重点专科",
-        "title": "贵州实施“942”计划打造临床重点专科群 让群众“大病不出省” - https://www.gzastv.cn/",
-        "detail": "Wed, 28 Oct 2026 07:00",
-        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ySVdHSnV4eVdUdGoxM0N5V3lnTElXbm1qUHdxTkotcnRJZ1Q1OWlSaHp2cTJ6QzE5MmRucFllSDZPdlF6WktPZTdsd0RvaG1rQ0xsUF9iUGNHNEk?oc=5"
+        "title": "2026年国家临床重点专科建设项目来了（附名单） - QQ News",
+        "detail": "Wed, 22 Apr 2026 07:00",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0yZm5aZGdXMzZYTndHeVZROGV1YzBNUFZOTGFkQXVPNWZHaVJnT1hqNVdBMVJhc2FBcHBmRk5TR2UyM0hqOXJQR3Q2OE5EMkdDVVJxdHJn?oc=5"
       },
       {
         "source": "医院专病库动态",
@@ -5741,7 +5741,7 @@
     {
       "name": "本地 GPU 节点",
       "status": "24×7在线",
-      "metric": "8G 独显 · 27°C · 31.8G",
+      "metric": "8G 独显 · 26°C · 31.8G",
       "sub": "零梯子 443 穿透 · D盘余 165.1G · 本地模型在线",
       "pct": 63
     },
@@ -5789,10 +5789,10 @@
     }
   ],
   "host": {
-    "cpuPct": 28.1,
-    "memPct": 43.0,
-    "diskFreeGb": 530.0,
-    "diskUsedPct": 42.8
+    "cpuPct": 59.0,
+    "memPct": 53.0,
+    "diskFreeGb": 528.9,
+    "diskUsedPct": 42.9
   },
   "jobs": [
     {
