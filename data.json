@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 05:48:04",
+  "updatedAt": "2026-12-16 05:55:53",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4703053,
@@ -633,8 +633,8 @@
       "studio:clinical": 2
     },
     "stats_updated_at": "2026-12-16 05:37:40",
-    "utc": "2026-12-15T21:48:02Z",
-    "fetchedAt": "2026-12-16 05:48:02"
+    "utc": "2026-12-15T21:55:51Z",
+    "fetchedAt": "2026-12-16 05:55:51"
   },
   "seoGeo": {
     "summary": {
@@ -1283,11 +1283,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 41%",
+      "badge": "轻载在线 · 内存 43%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 64.8% · 磁盘余 527.3G",
+      "spec": "便携决策终端 · CPU 69.9% · 磁盘余 527.3G",
       "telemetry": "当前 4/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 59.0,
+      "pct": 57.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -3275,8 +3275,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-15T21:42:38.095703+00:00",
-    "checked_at_bjt": "2026-12-16 05:42:38",
+    "checked_at_utc": "2026-12-15T21:52:38.984162+00:00",
+    "checked_at_bjt": "2026-12-16 05:52:38",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3381,10 +3381,10 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 937,
+          "mem_used_mb": 969,
           "mem_total_mb": 7880,
           "disk_free_gb": 18.6,
-          "load_1m": 0.36
+          "load_1m": 0.5
         },
         "cloud_db_rows": 5841186,
         "services_up": 13,
@@ -3394,8 +3394,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 26,
-        "last_seen_bjt": "2026-12-16 05:42:12",
+        "heartbeat_age_sec": 14,
+        "last_seen_bjt": "2026-12-16 05:52:24",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3425,8 +3425,8 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 118,
-        "last_seen_bjt": "2026-12-16 05:40:40",
+        "heartbeat_age_sec": 0,
+        "last_seen_bjt": "2026-12-16 05:55:44",
         "gpu": {
           "name": "NVIDIA GeForce 独立 GPU",
           "vram_used_mb": 6616,
@@ -3480,6 +3480,13 @@
     },
     "active_alerts": [],
     "recent_heals": [
+      {
+        "time_bjt": "2026-12-16 05:52:38",
+        "node": "azure",
+        "target": "tongxue-miner.service (stall-heal)",
+        "owner": "TX-02 学者小仝(云)",
+        "recovered": true
+      },
       {
         "time_bjt": "2026-12-16 05:27:33",
         "node": "azure",
@@ -3540,13 +3547,6 @@
         "time_bjt": "2026-12-16 02:51:52",
         "node": "azure",
         "target": "tongxue-miner.service (stall-heal)",
-        "owner": "TX-02 学者小仝(云)",
-        "recovered": true
-      },
-      {
-        "time_bjt": "2026-12-16 02:41:47",
-        "node": "azure",
-        "target": "tongxue-miner.service",
         "owner": "TX-02 学者小仝(云)",
         "recovered": true
       }
@@ -3946,7 +3946,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 65% · 内存 41% · 硬盘余 527 GiB",
+        "spec": "CPU 70% · 内存 43% · 硬盘余 527 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4088,7 +4088,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-16 05:48:04",
+    "updatedAt": "2026-12-16 05:55:53",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 94,
@@ -5798,8 +5798,8 @@
     }
   ],
   "host": {
-    "cpuPct": 64.8,
-    "memPct": 41.0,
+    "cpuPct": 69.9,
+    "memPct": 43.0,
     "diskFreeGb": 527.3,
     "diskUsedPct": 43.1
   },
