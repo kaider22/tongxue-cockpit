@@ -1586,16 +1586,22 @@ function renderRes(d) {
     </div>`;
 }
 
-/* ---------- 渲染入口 ---------- */
+/* ---------- 渲染入口（保留各卡片内部滚动位置 + 操作中防打断） ---------- */
+let LAST_USER_ACT = 0, DEFER_RENDER = false;
+["pointerdown", "wheel", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, () => { LAST_USER_ACT = Date.now(); }, { passive: true }));
 function render() {
   if (!DATA) return;
   const M = derive(DATA);
   renderTabs(DATA, M);
   const mainEl = document.getElementById("main"), y = mainEl.scrollTop;
+  const listScrolls = BUILT === TAB ? [...document.querySelectorAll("#app .card .list")].map(el => el.scrollTop) : null;
   if (TAB === "office" && BUILT === "office") { placeActors(DATA); }
   else {
     ({ overview: renderOverview, office: renderOffice, social: renderSocial, radar: renderRadar, crm: renderCrm, feishu: renderFeishu, medgemma: renderMed, compute: renderCompute, plan: renderPlan, resources: renderRes }[TAB] || renderOverview)(DATA, M);
-    if (BUILT === TAB) mainEl.scrollTop = y;
+    if (BUILT === TAB) {
+      mainEl.scrollTop = y;
+      if (listScrolls) [...document.querySelectorAll("#app .card .list")].forEach((el, idx) => { if (listScrolls[idx]) el.scrollTop = listScrolls[idx]; });
+    }
   }
   BUILT = TAB;
   applyBreathing();
@@ -1620,9 +1626,18 @@ function switchTab(t) {
   document.getElementById("main").scrollTop = 0;
   hideTip(); render();
 }
-async function load() {
-  try { const r = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { DATA = await r.json(); render(); } }
-  catch (e) { console.warn("data load failed", e); }
+async function load(force = false) {
+  try {
+    const r = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return;
+    DATA = await r.json();
+    const busy = !force && BUILT && (document.getElementById("mdBg")?.classList.contains("open") || document.getElementById("menu")?.classList.contains("open") || (Date.now() - LAST_USER_ACT < 10000));
+    if (busy) {
+      if (!DEFER_RENDER) { DEFER_RENDER = true; setTimeout(() => { DEFER_RENDER = false; render(); }, 10500); }
+      return;
+    }
+    render();
+  } catch (e) { console.warn("data load failed", e); }
 }
 
 /* ---------- 交互：导航 / 设置 / 主题 ---------- */
