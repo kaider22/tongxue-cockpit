@@ -243,9 +243,55 @@ html[data-motion="still"] #bg3d { opacity: calc(var(--bg3d-opacity) * 0.55); }
 
 .dot.breathe { animation: urgentDot 1.2s ease-in-out infinite; }
 .row.is-urgent {
-  background: color-mix(in srgb, var(--red) 8%, transparent);
-  border-radius: 8px;
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  border-left: 3.5px solid var(--red);
+  border-radius: 7px;
+  padding-left: 10px;
 }
+.row.tier-amber {
+  border-left: 3px solid color-mix(in srgb, var(--amber) 75%, transparent);
+  padding-left: 10px;
+}
+.row.tier-calm {
+  opacity: 0.78;
+}
+.row.tier-calm:hover { opacity: 1; }
+.u-tag {
+  display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 5px;
+  font-size: 12.5px; font-weight: 700; margin-right: 8px; vertical-align: 1px; letter-spacing: .02em;
+}
+.u-tag.is-red {
+  background: var(--red); color: #fff;
+  animation: tagPulse 1.35s ease-in-out infinite;
+}
+.u-tag.is-amber {
+  background: color-mix(in srgb, var(--amber) 20%, transparent);
+  color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent);
+}
+.u-tag.is-gray {
+  background: var(--pill); color: var(--text-3); border: 1px solid var(--line); font-weight: 550;
+}
+@keyframes tagPulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 65%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--red) 0%, transparent); }
+}
+.urg-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 6px 8px; margin-bottom: 8px; border-radius: 9px; background: var(--pill); border: 1px solid var(--line); flex-shrink: 0;
+}
+.urg-chips { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.uchip {
+  border: 1px solid transparent; background: transparent; color: var(--text-2);
+  font-size: var(--f-aux); font-weight: 600; padding: 3px 10px; border-radius: 7px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; transition: all .14s ease;
+}
+.uchip:hover { background: var(--surface-hover); color: var(--text); }
+.uchip.active { background: var(--surface-solid); color: var(--text); border-color: var(--line-strong); box-shadow: 0 1px 4px rgba(0,0,0,.16); }
+.uchip.c-red { color: var(--red); }
+.uchip.c-amber { color: var(--amber); }
+.uchip.c-gray { color: var(--text-3); }
+.owner-tag { font-size: var(--f-aux); color: var(--text-2); font-weight: 550; white-space: nowrap; }
+.owner-tag b { color: var(--accent); font-weight: 650; }
 @keyframes urgentDot {
   0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 75%, transparent); opacity: 1; }
   50% { transform: scale(1.28); box-shadow: 0 0 0 7px color-mix(in srgb, var(--red) 0%, transparent); opacity: .72; }
@@ -575,6 +621,7 @@ let DATA = null;
 let TAB = new URLSearchParams(location.search).get("tab") || "overview";
 let BUILT = null;
 let SEL_STAFF = "chief";
+let HOSP_FILTER = "all"; // all | red | amber | gray
 const HIDDEN_KEYS = new Set();
 
 const TABS = [
@@ -628,22 +675,133 @@ function rowHtml(r) {
   const t = tp ? tipAttr(tp[0], tp[1], tp[2]) : (r.act ? 'tabindex="0"' : "");
   const hasMore = Boolean(tp || r.act || r.go);
   const srcBtn = validHref ? `<a class="src-a" href="${esc(validHref)}" target="_blank" rel="noopener">原链接 ↗</a>` : "";
-  const urgRow = r.urgent && !quietToday(r.urgent) ? " is-urgent" : "";
+  const urgRow = (r.urgent && !quietToday(r.urgent)) || r.tierCls === "urgent" ? " is-urgent" : (r.tierCls ? ` ${r.tierCls}` : "");
+  const prefixTag = r.uTag ? `<span class="u-tag is-${esc(r.uTag[0])}">${esc(r.uTag[1])}</span>` : "";
   return `<div class="row${r.go ? " go" : ""}${urgRow}" ${r.act ? `data-act="${esc(r.act)}" data-key="${esc(r.key)}"` : ""} ${r.go ? `data-go="${esc(r.go)}"` : ""} ${validHref ? `data-href="${esc(validHref)}"` : ""} ${t}>
     ${dot(r.st || "gray", r.urgent)}
-    <div class="main-t"><div class="t">${esc(r.t)}</div></div>
+    <div class="main-t"><div class="t">${prefixTag}${esc(r.t)}</div></div>
     <div class="r">${r.r || ""}${srcBtn}${!validHref && hasMore ? '<span class="chev" aria-hidden="true">›</span>' : ""}</div></div>`;
 }
 
 function listCard(title, aux, rows, empty, link, opts = {}) {
   const cap = opts.cap || dynamicRowCap(opts.offset || 345), total = rows.length;
   if (total > cap) { rows = rows.slice(0, cap); aux = `${aux ? aux + " · " : ""}前 ${cap} / 共 ${total}`; }
+  const subBar = opts.subBar || "";
   const body = rows.length ? `<div class="list">${rows.map(rowHtml).join("")}</div>`
     : `<div class="empty"><div class="ok">✓</div><div><div class="et">${esc(empty[0])}</div><div class="es">${esc(empty[1])}</div></div></div>`;
   const toneCls = opts.tone ? ` tone-${opts.tone}` : "";
   const growCls = opts.grow !== false ? " grow" : "";
   const urgCls = opts.urgent ? " is-urgent-flash" : "";
-  return `<section class="card${toneCls}${growCls}${urgCls}"><div class="card-h"><h2>${esc(title)}</h2>${link ? `<button class="link" data-go="${link[1]}">${esc(link[0])} →</button>` : `<span class="aux">${esc(aux || "")}</span>`}</div>${body}</section>`;
+  return `<section class="card${toneCls}${growCls}${urgCls}"><div class="card-h"><h2>${esc(title)}</h2>${link ? `<button class="link" data-go="${link[1]}">${esc(link[0])} →</button>` : `<span class="aux">${esc(aux || "")}</span>`}</div>${subBar}${body}</section>`;
+}
+
+/* ---------- 医院专病库线索：三级紧急度引擎 + 专人深挖责任绑定 ---------- */
+function buildRankedHospitals(d) {
+  const ul = ((d.unifiedDataHub || {}).leads) || {};
+  const br = d.bidRadar || {}, bids = br.recentBids || [];
+  const noiseRe = /(中标|成交|结果公告|信息化监理|小型设备|电梯|物业|保洁)/;
+  const raw = [
+    {
+      hospital: "北京大学第一医院（介入血管等四专科）",
+      title: "四专科大规模多模态专病科研平台（方案与实证报告已发主任）",
+      budget: "院内四专科重点",
+      window: "12-14 已发 36 页定制方案，黄金 48h 一对一跟进期",
+      pitch: "专人盯进：老板 + 主管直连跟进主任反馈与实机演示预约",
+      url: "https://med.kaixinstudy.cn/hospital-solution",
+      forceTier: 1,
+      forceBadge: "着急 · 方案跟进中",
+      owner: "老板 + 主管直跟"
+    },
+    ...(ul.activeDomesticHospitals || []).filter(h => !noiseRe.test(`${h.title || ""}${h.budget_hint || ""}`)).map(h => ({
+      hospital: h.org_name || "",
+      title: h.title || "",
+      budget: String(h.budget_hint || "").replace(/^(公开招标|中央招标|地方招标)\s*[·|]\s*/g, "").replace(/人民币|最高限价|预算/g, "").trim(),
+      window: h.window_info || "",
+      pitch: h.pitch_info || "",
+      url: h.source_url || "",
+      owner: "商机专员 TX-12 专责深挖"
+    })),
+    ...bids.filter(b => !noiseRe.test(`${b.feed_kind || ""}${b.title || ""}`)).map(b => ({
+      hospital: b.hospital || "",
+      title: b.title || "",
+      budget: num(b.budget_cny) ? `¥${(num(b.budget_cny) / 10000).toFixed(1)}万` : "",
+      window: b.publish_date || "",
+      pitch: b.pitch_angle || "",
+      url: b.url || "",
+      owner: "商机专员 TX-12 专责深挖"
+    })),
+  ];
+  const seen = new Set();
+  const uniq = raw.filter(x => {
+    const k = (x.url && x.url !== "https://med.kaixinstudy.cn/hospital-solution") ? x.url : `${x.hospital}|${x.title}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+
+  const nowTs = Date.parse(todayBJT());
+  const classify = x => {
+    const blob = `${x.title} ${x.budget} ${x.window}`;
+    if (x.forceTier === 1 || /\[着急/.test(blob)) {
+      return { tier: 1, st: "red", tag: ["red", "着急"], badge: x.forceBadge || "着急 · 立即跟进", tierCls: "urgent" };
+    }
+    if (/\[不着急/.test(blob)) {
+      return { tier: 3, st: "gray", tag: ["gray", "不着急"], badge: "长期储备", tierCls: "tier-calm" };
+    }
+    // Check explicit MM-DD开标 / 截止
+    const openM = blob.match(/(?:2026[-年/])?(1[0-2]|0?[1-9])[-月/]([0-3]?\d)日?\s*(?:开标|截止)/);
+    if (openM) {
+      const dt = Date.parse(`2026-${String(openM[1]).padStart(2, "0")}-${String(openM[2]).padStart(2, "0")}`);
+      const diff = Math.round((dt - nowTs) / 864e5);
+      if (diff >= 0 && diff <= 7) {
+        return { tier: 1, st: "red", tag: ["red", diff <= 2 ? `着急·剩${diff}天` : `着急·${diff}天内`], badge: `${openM[1]}-${openM[2]}开标`, tierCls: "urgent" };
+      }
+      if (diff < 0) {
+        return { tier: 3, st: "gray", tag: ["gray", "待核截标"], badge: "核查是否已开标", tierCls: "tier-calm" };
+      }
+    }
+    // Recent December tender announcement (2026-12-08 .. 12-15)
+    const pubM = blob.match(/2026-(1[0-2]|0?[1-9])-([0-3]\d)/);
+    if (pubM) {
+      const dt = Date.parse(`2026-${pubM[1]}-${pubM[2]}`);
+      const ageDays = Math.round((nowTs - dt) / 864e5);
+      if (ageDays >= 0 && ageDays <= 7 && /招标/.test(blob)) {
+        return { tier: 1, st: "red", tag: ["red", "着急·刚发标"], badge: `${pubM[1]}-${pubM[2]}新标抢报名`, tierCls: "urgent" };
+      }
+      if (ageDays > 32 && /公开招标/.test(blob)) {
+        return { tier: 3, st: "gray", tag: ["gray", "不着急"], badge: "旧公告待核验", tierCls: "tier-calm" };
+      }
+    }
+    if (/2027|3年建设|三年建设/.test(blob)) {
+      return { tier: 3, st: "gray", tag: ["gray", "不着急"], badge: /2027/.test(blob) ? "明年预算储备" : "三年建设储备", tierCls: "tier-calm" };
+    }
+    if (/预计.*12月|标前|调研|市场咨询|采购意向|方案设计|优势专科|结构化专病库/.test(blob)) {
+      return { tier: 2, st: "amber", tag: ["amber", "近期重点"], badge: /预计.*12月/.test(blob) ? "本月即将发标" : "标前黄金窗口", tierCls: "tier-amber" };
+    }
+    return { tier: 3, st: "gray", tag: ["gray", "不着急"], badge: "常规跟进", tierCls: "tier-calm" };
+  };
+
+  const enriched = uniq.map((x, idx) => ({ ...x, ...classify(x), _idx: idx }));
+  enriched.sort((a, b) => a.tier - b.tier || a._idx - b._idx);
+  const counts = {
+    all: enriched.length,
+    red: enriched.filter(x => x.tier === 1).length,
+    amber: enriched.filter(x => x.tier === 2).length,
+    gray: enriched.filter(x => x.tier === 3).length,
+  };
+  const filtered = HOSP_FILTER === "red" ? enriched.filter(x => x.tier === 1)
+    : HOSP_FILTER === "amber" ? enriched.filter(x => x.tier === 2)
+    : HOSP_FILTER === "gray" ? enriched.filter(x => x.tier === 3) : enriched;
+  const barHtml = `<div class="urg-bar">
+    <div class="urg-chips" role="tablist" aria-label="紧急度筛选">
+      <button class="uchip ${HOSP_FILTER === "all" ? "active" : ""}" data-hfilter="all">全部 ${counts.all}</button>
+      <button class="uchip c-red ${HOSP_FILTER === "red" ? "active" : ""}" data-hfilter="red"><span class="dot is-red breathe"></span>着急 ${counts.red}</button>
+      <button class="uchip c-amber ${HOSP_FILTER === "amber" ? "active" : ""}" data-hfilter="amber"><span class="dot is-amber"></span>近期重点 ${counts.amber}</button>
+      <button class="uchip c-gray ${HOSP_FILTER === "gray" ? "active" : ""}" data-hfilter="gray">不着急 ${counts.gray}</button>
+    </div>
+    <span class="owner-tag">专人深挖：<b>商机专员 TX-12</b></span>
+  </div>`;
+  return { all: enriched, filtered, counts, barHtml };
 }
 
 function phead(title, say, metaHtml = "") {
@@ -765,35 +923,44 @@ function renderOverview(d, M) {
     </div>`;
   };
 
-  const actRows = items.map(it => ({ st: "red", urgent: it.key, act: it.kind, key: it.id, t: it.t, s: it.s,
+  const actRows = items.map(it => ({ st: "red", urgent: it.key, uTag: ["red", "着急"], act: it.kind, key: it.id, t: it.t, s: it.s,
     r: it.r + (LOCAL.quietHtml ? LOCAL.quietHtml(it.key) : "") }));
 
-  const cap = dynamicRowCap(420);
-  const pgHosp = ((M.L.activeDomesticHospitals) || []).filter(h => !/(中标|成交|结果公告)/.test(`${h.title || ""}${h.budget_hint || ""}`)).slice(0, cap).map(h => {
-    const bgt = String(h.budget_hint || "").replace(/^(公开招标|中央招标|地方招标)\s*[·|]\s*/g, "").replace(/人民币|最高限价|预算/g, "").trim();
+  const cap = dynamicRowCap(435);
+  const hospPack = buildRankedHospitals(d);
+  const pgHosp = hospPack.filtered.slice(0, Math.max(8, cap - 1)).map((h, i) => ({
+    st: h.st,
+    urgent: h.tier === 1 ? `hosp:${i}` : "",
+    tierCls: h.tierCls,
+    uTag: h.tag,
+    t: `${h.hospital} · ${h.title}`,
+    s: `紧急度：${h.tag[1]}（${h.badge}）\n跟进专员：${h.owner}\n预算：${h.budget || "待核"}\n窗口期：${h.window || "--"}\n切入方案：${h.pitch || "--"}`,
+    r: (h.budget ? `<span class="v num">${esc(cut(h.budget, 10))}</span>` : "") + pill(h.st, h.badge),
+    href: h.url
+  }));
+
+  const rawSos = [...((M.L.overseasPosts) || [])];
+  const isHotSos = o => /(大修|审稿|拒稿|打回|紧急|崩溃|crazy|3000|1440|epic|医院|临床)/i.test(o.title || "");
+  rawSos.sort((a, b) => (isHotSos(b) ? 1 : 0) - (isHotSos(a) ? 1 : 0));
+  const ovSos = rawSos.slice(0, Math.max(6, cap - 6)).map(o => {
+    const hot = isHotSos(o);
     return {
-      st: "amber",
-      t: `${h.org_name} · ${h.title}`,
-      s: `${h.budget_hint || ""}\n${h.window_info || ""}\n${h.pitch_info || ""}`.trim(),
-      r: (bgt ? `<span class="v num">${esc(cut(bgt, 10))}</span>` : "") + pill("amber", "未开标"),
-      href: h.source_url
+      st: hot ? "amber" : "blue",
+      uTag: hot ? ["amber", "着急截流"] : ["gray", "常规"],
+      tierCls: hot ? "tier-amber" : "",
+      t: o.title || "",
+      s: `紧急度：${hot ? "高意向返修/临床建库急单（优先回帖截流）" : "常规方法求助（标准工具引流）"}\n来源社区：${o.org_name || "科研社区"}`,
+      r: pill(hot ? "amber" : "blue", cut(o.org_name || "求救帖", 11)),
+      href: o.source_url
     };
   });
-
-  const ovSos = ((M.L.overseasPosts) || []).slice(0, Math.max(6, cap - 6)).map(o => ({
-    st: "blue",
-    t: o.title || "",
-    s: `来源社区：${o.org_name || "科研社区"}\n实时科研卡壳求救真帖，已备专业回帖草稿`,
-    r: pill("blue", cut(o.org_name || "求救帖", 12)),
-    href: o.source_url
-  }));
 
   const sosCount = num(bySrc.online_sos_intercept) + num(bySrc.nonmail_radar) + num(bySrc.overseas_urgent);
   const partnerCount = num(bySrc.online_partner_channel);
   const pulseRows = [
+    { st: "red", uTag: ["red", `着急 ${hospPack.counts.red}`], t: "医院专病库商机（专员 TX-12 逐条深挖联系人）", s: `共 ${hospPack.counts.all} 项：着急 ${hospPack.counts.red} 项（红闪置顶）、近期重点 ${hospPack.counts.amber} 项、不着急储备 ${hospPack.counts.gray} 项`, r: `<span class="v num">${fmt(hospPack.counts.all)}</span><span>项</span>`, go: "medgemma" },
     { st: "amber", t: "全网实时求救截流池", s: "刚发帖卡壳求救的医生与医学生，均备好专业解答草稿", r: `<span class="v num">${fmt(sosCount)}</span><span>条</span>`, go: "radar" },
     { st: "green", t: "线上分润合伙人渠道", s: "临床统计与生信开源作者，零底薪转介绍合作", r: `<span class="v num">${fmt(partnerCount)}</span><span>位</span>`, go: "radar" },
-    { st: "amber", t: "医院未开标采购意向与招标", s: "全部剔除已中标旧公告，每条均附官方原始公告网页", r: `<span class="v num">${fmt(((M.L.activeDomesticHospitals) || []).length)}</span><span>项</span>`, go: "medgemma" },
     { st: "blue", t: "多语官网与搜索 AI 收录", s: `官网累计 ${fmt(wp.page_views)} 次访问 · 搜索与 AI 收录 ${fmt(((d.seoGeo || {}).summary || {}).totalBotHits)} 次`, r: `<span class="v num">${fmt(wp.page_views)}</span><span>PV</span>`, go: "social" },
   ];
 
@@ -843,8 +1010,8 @@ function renderOverview(d, M) {
         </section>
       </div>
 
-      ${listCard("未开标医院采购意向 & 招标", "零中标旧闻 · 点原链接看官方公告", pgHosp,
-        ["暂无未开标项目", "新渠道专员每日巡检更新"], ["专病库全表", "medgemma"], { tone: "amber" })}
+      ${listCard("医院专病库商机（按紧急度置顶）", "点标签一键只看着急项", pgHosp,
+        ["当前筛选下无项目", "点击「全部」查看所有医院线索"], ["专病库全表", "medgemma"], { tone: hospPack.counts.red ? "red" : "amber", subBar: hospPack.barHtml })}
 
       <div class="col-stack">
         ${listCard("互联网主动拓客脉冲", "点击分舱核验", pulseRows, ["", ""], null, { tone: "blue", grow: false, cap: 4 })}
@@ -1173,34 +1340,11 @@ function renderFeishu(d) {
     </div>`;
 }
 
-/* ---------- 7. 专病库（未开标采购/招标 + 三甲新立项课题 + 分级交付方案三栏等高满屏） ---------- */
+/* ---------- 7. 专病库（按紧急度分级置顶 + 专人深挖提示 + 三甲课题 + 分级交付三栏等高满屏） ---------- */
 function renderMed(d) {
-  const lh = d.leadHunter || {}, mg = d.medgemma || {}, br = d.bidRadar || {}, bids = br.recentBids || [], U = d.unifiedDataHub || {};
+  const lh = d.leadHunter || {}, mg = d.medgemma || {}, U = d.unifiedDataHub || {};
   const ul = U.leads || {};
-  const pgHosp = (ul.activeDomesticHospitals || []).filter(h => !/(中标|成交|结果公告)/.test(`${h.title || ""}${h.budget_hint || ""}`));
-  const openBids = bids.filter(b => !/(中标|成交|结果公告)/.test(`${b.feed_kind || ""}${b.title || ""}`));
-  const merged = [
-    ...pgHosp.map(h => ({
-      hospital: h.org_name || "",
-      title: h.title || "",
-      kind: h.source === "tx12_biz007_hospital_top10" ? (/(意向|调研|咨询)/.test(`${h.title}${h.window_info}`) ? "标前意向" : "优先标靶") : "公开招标",
-      budget: String(h.budget_hint || "").replace(/^(公开招标|中央招标|地方招标)\s*[·|]\s*/g, "").replace(/人民币|最高限价|预算/g, "").trim(),
-      pitch: `${h.window_info ? "窗口：" + h.window_info + "\n" : ""}${h.pitch_info ? "切入：" + h.pitch_info : ""}`.trim(),
-      url: h.source_url || "",
-      isTop10: h.source === "tx12_biz007_hospital_top10",
-    })),
-    ...openBids.map(b => ({
-      hospital: b.hospital || "",
-      title: b.title || "",
-      kind: b.feed_kind || "公开招标",
-      budget: num(b.budget_cny) ? `¥${(num(b.budget_cny) / 10000).toFixed(1)}万` : "待核",
-      pitch: `发布日期：${b.publish_date || "--"}\n切入角度：${b.pitch_angle || "--"}`,
-      url: b.url || "",
-      isTop10: false,
-    })),
-  ];
-  const seenH = new Set();
-  const liveOpps = merged.filter(x => { const k = x.url || `${x.hospital}|${x.title}`; if (seenH.has(k)) return false; seenH.add(k); return true; });
+  const hospPack = buildRankedHospitals(d);
   const seenC = new Set();
   const recentChiCtr = (ul.recentChiCtr || []).filter(c => {
     if (!/^https?:/.test(c.source_url || "")) return false;
@@ -1209,31 +1353,34 @@ function renderMed(d) {
     seenC.add(ck);
     return true;
   });
-  const top10 = num((ul.bySource || {}).tx12_biz007_hospital_top10) || pgHosp.filter(x => x.source === "tx12_biz007_hospital_top10").length;
-  const first = liveOpps[0] || {};
-  const cap = dynamicRowCap(345);
+  const urgentFirst = hospPack.all[0] || {};
+  const cap = dynamicRowCap(360);
 
   document.getElementById("app").innerHTML = `
-    ${phead("专病库", `优先切入标靶：<strong>${esc(first.hospital || "--")}</strong>（${esc(first.kind || "标前意向")}${first.budget ? ` · ${esc(cut(first.budget, 18))}` : ""}）；已 100% 过滤已中标旧闻，仅展示未开标活商机`, freshPill(d))}
+    ${phead("专病库", `专人负责：<strong>商机专员 TX-12</strong>（逐条深挖截止日与科室电话）｜当前 <strong style="color:var(--red)">着急 ${hospPack.counts.red} 项</strong>（红闪置顶）、近期重点 <strong>${hospPack.counts.amber} 项</strong>、不着急储备 <strong>${hospPack.counts.gray} 项</strong>`, freshPill(d))}
     <div class="grid g-kpi-4">
-      ${metric({ label: "未开标采购与在招标", value: fmt(liveOpps.length), unit: "项", sub: "零中标旧公告 · 100% 附官方原链接", st: "amber", tone: "amber" })}
-      ${metric({ label: "Top10 标前重点医院", value: fmt(top10), unit: "家", sub: "市场调研与采购意向窗口期", st: "amber", tone: "amber" })}
-      ${metric({ label: "三甲刚立项临床课题", value: fmt(lh.chinaHospitals), unit: "家次", sub: "新注册临床队列急需专病建库", st: "blue", tone: "blue" })}
-      ${metric({ label: "院内四模态实证盲测", value: String(mg.imagingAcc || "4 / 4").split("（")[0], sub: "放射 · 病理 · 心电 · 皮肤全通过", st: "green", tone: "green" })}
+      ${metric({ label: "着急 · 立即跟进/抢标", value: fmt(hospPack.counts.red), unit: "项", sub: `置顶首项：${cut(urgentFirst.hospital || "--", 18)}`, st: "red", tone: "red", urgent: hospPack.counts.red > 0 })}
+      ${metric({ label: "近期重点 · 本月标前窗口", value: fmt(hospPack.counts.amber), unit: "项", sub: "正在标前调研或本月即将发标 · 竞品未锁标", st: "amber", tone: "amber" })}
+      ${metric({ label: "不着急 · 中长期储备", value: fmt(hospPack.counts.gray), unit: "项", sub: `另有三甲新立项临床课题 ${fmt(lh.chinaHospitals)} 项`, st: "blue", tone: "blue" })}
+      ${metric({ label: "专责深挖负责人", value: "TX-12", unit: "专岗", sub: "商机专员逐条核实截止期 + 采购/科室联系人", st: "green", tone: "green", tab: "office" })}
     </div>
     <div class="grid g-bento-3 bento-fill">
-      ${listCard("未开标采购意向 & 正在公开招标", "点原链接核验官方原始公告", liveOpps.slice(0, cap).map(b => ({
-        st: b.isTop10 ? "amber" : "blue",
+      ${listCard("医院专病库商机（着急置顶 · 不着急沉底）", "点原链接核验官方原始公告", hospPack.filtered.slice(0, Math.max(8, cap - 1)).map((b, i) => ({
+        st: b.st,
+        urgent: b.tier === 1 ? `medhosp:${i}` : "",
+        tierCls: b.tierCls,
+        uTag: b.tag,
         t: `${b.hospital} · ${b.title}`,
-        s: `${b.title}\n预算/窗口：${b.budget || "--"}\n${b.pitch || ""}`,
-        r: `${pill(b.isTop10 ? "amber" : "blue", b.kind)}${b.budget ? `<span class="v num">${esc(cut(b.budget, 12))}</span>` : ""}`,
+        s: `紧急度：${b.tag[1]}（${b.badge}）\n专责跟进：${b.owner}\n预算：${b.budget || "待核"}\n窗口说明：${b.window || "--"}\n切入打法：${b.pitch || "--"}`,
+        r: `${b.budget ? `<span class="v num">${esc(cut(b.budget, 12))}</span>` : ""}${pill(b.st, b.badge)}`,
         href: b.url
-      })), ["暂无未开标项目", "每日自动巡检更新"], null, { tone: "amber", cap })}
+      })), ["当前筛选下无项目", "点击上方「全部」查看完整清单"], null, { tone: hospPack.counts.red ? "red" : "amber", subBar: hospPack.barHtml, cap: Math.max(8, cap - 1) })}
 
-      ${listCard("三甲刚立项临床队列课题", "均附临床试验注册原链接", recentChiCtr.slice(0, cap).map(c => ({
+      ${listCard("三甲刚立项临床队列课题（一对一破冰池）", "数据总管按批错峰一对一触达主任", recentChiCtr.slice(0, cap).map(c => ({
         st: "blue",
+        uTag: ["gray", "常规培育"],
         t: `${c.org_name} · ${c.title}`,
-        s: `${c.title}\n注册号：${c.reg_id}（${c.reg_date || ""}）\n样本量：${c.sample_size || "--"} 例 · ${c.budget_hint || ""}`,
+        s: `${c.title}\n注册号：${c.reg_id}（${c.reg_date || ""}）\n样本量：${c.sample_size || "--"} 例 · 由数据总管 TX-11 负责一对一定制学术信触达`,
         r: pill("blue", c.reg_date ? c.reg_date.slice(5) : "新立项"),
         href: c.source_url
       })), ["暂无课题", ""], null, { tone: "blue", cap })}
@@ -1338,13 +1485,22 @@ function renderPlan(d, M) {
     r: pill("green", "已闭环")
   }));
   const col2Rows = [...rec.slice(splitIdx).map(mapRec), ...doneMilestones].slice(0, cap);
-  const planRows = items.filter(x => x.cat !== "completed").map(x => {
-    const st = x.cat === "deadline" ? "amber" : x.cat === "active" ? "blue" : "gray";
+  const planOrdered = [...items.filter(x => x.cat !== "completed")].sort((a, b) => {
+    const rank = c => c === "deadline" ? 0 : c === "active" ? 1 : 2;
+    return rank(a.cat) - rank(b.cat);
+  });
+  const planRows = planOrdered.map((x, i) => {
+    const isUrgDeadline = x.cat === "deadline" && /明晚|1月5日|48h|今日/.test(`${x.title || ""}${x.date || ""}`);
+    const st = isUrgDeadline ? "red" : x.cat === "deadline" ? "amber" : x.cat === "active" ? "amber" : "gray";
+    const uTag = isUrgDeadline ? ["red", "着急到期"] : x.cat === "deadline" ? ["amber", "近期到期"] : x.cat === "active" ? ["amber", "近期推进"] : ["gray", "不着急"];
     return {
       st,
+      urgent: isUrgDeadline ? `plan:${i}` : "",
+      tierCls: isUrgDeadline ? "urgent" : x.cat === "planned" ? "tier-calm" : "tier-amber",
+      uTag,
       t: x.title || "",
       s: `${x.detail || ""}\n负责人：${x.owner || "--"} · 时间：${x.date || "--"}\n指标：${x.metric || "--"}`,
-      r: pill(st, ({ active: "进行中", planned: "待办", deadline: "到期提醒" })[x.cat] || x.cat)
+      r: pill(st, ({ active: "推进中", planned: "不着急·待办", deadline: isUrgDeadline ? "立即关注" : "到期提醒" })[x.cat] || x.cat)
     };
   });
 
@@ -1464,6 +1620,8 @@ async function load() {
 
 /* ---------- 交互：导航 / 设置 / 主题 ---------- */
 document.addEventListener("click", e => {
+  const hf = e.target.closest("[data-hfilter]");
+  if (hf) { HOSP_FILTER = hf.dataset.hfilter || "all"; BUILT = null; render(); return; }
   const tab = e.target.closest(".tab"); if (tab) { switchTab(tab.dataset.tab); return; }
   const staff = e.target.closest("[data-staff]") || e.target.closest('.row[data-act="staff"]');
   if (staff) { SEL_STAFF = staff.dataset.staff || staff.dataset.key; BUILT = null; render(); return; }
