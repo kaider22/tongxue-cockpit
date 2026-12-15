@@ -451,9 +451,16 @@ body.viewing .pet:not(:hover) { opacity: .18; }
 html[data-motion="still"] *, html[data-motion="still"] *::before, html[data-motion="still"] *::after { animation: none !important; }
 
 @media (max-width: 1360px) {
-  .tab { padding: 5px 9px; font-size: 13.5px; }
+  .tab { padding: 6px 9px; font-size: 13.5px; }
   .brand b { display: none; }
-  .g-kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-kpi-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (pointer: coarse) {
+  .tab { min-height: 38px; padding: 7px 11px; }
+  .uchip { min-height: 34px; padding: 5px 12px; }
+  .row { min-height: 46px; padding: 8px 10px; }
+  .src-a { padding: 5px 11px; }
+  .btn { min-height: 42px; padding: 10px 20px; }
 }
 
 /* ===== 宽屏与分屏阶段 (1720px+：涵盖带鱼屏开侧栏 / 150% 缩放模式) ===== */
