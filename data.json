@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 14:54:57",
+  "updatedAt": "2026-12-15 15:00:10",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4702737,
@@ -631,8 +631,8 @@
       "rescue:case-report-and-resident-research": 7
     },
     "stats_updated_at": "2026-12-15 14:48:33",
-    "utc": "2026-12-15T06:54:55Z",
-    "fetchedAt": "2026-12-15 14:54:56"
+    "utc": "2026-12-15T07:00:09Z",
+    "fetchedAt": "2026-12-15 15:00:09"
   },
   "seoGeo": {
     "summary": {
@@ -1280,11 +1280,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 50%",
+      "badge": "轻载在线 · 内存 49%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 37.7% · 磁盘余 547.0G",
+      "spec": "便携决策终端 · CPU 38.7% · 磁盘余 547.0G",
       "telemetry": "当前 3/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 50.0,
+      "pct": 51.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -3911,7 +3911,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 38% · 内存 50% · 硬盘余 547 GiB",
+        "spec": "CPU 39% · 内存 49% · 硬盘余 547 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4053,7 +4053,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-15 14:54:57",
+    "updatedAt": "2026-12-15 15:00:10",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 61,
@@ -5926,10 +5926,10 @@
     }
   ],
   "host": {
-    "cpuPct": 37.7,
-    "memPct": 50.0,
+    "cpuPct": 38.7,
+    "memPct": 49.0,
     "diskFreeGb": 547.0,
-    "diskUsedPct": 40.9
+    "diskUsedPct": 41.0
   },
   "jobs": [
     {
