@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 15:00:10",
+  "updatedAt": "2026-12-15 15:06:55",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4702737,
@@ -631,8 +631,8 @@
       "rescue:case-report-and-resident-research": 7
     },
     "stats_updated_at": "2026-12-15 14:48:33",
-    "utc": "2026-12-15T07:00:09Z",
-    "fetchedAt": "2026-12-15 15:00:09"
+    "utc": "2026-12-15T07:06:54Z",
+    "fetchedAt": "2026-12-15 15:06:54"
   },
   "seoGeo": {
     "summary": {
@@ -1280,11 +1280,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 49%",
+      "badge": "轻载在线 · 内存 48%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 38.7% · 磁盘余 547.0G",
+      "spec": "便携决策终端 · CPU 32.9% · 磁盘余 547.8G",
       "telemetry": "当前 3/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 51.0,
+      "pct": 52.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -3911,7 +3911,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 39% · 内存 49% · 硬盘余 547 GiB",
+        "spec": "CPU 33% · 内存 48% · 硬盘余 548 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4053,17 +4053,26 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-15 15:00:10",
+    "updatedAt": "2026-12-15 15:06:55",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
-    "activeItems": 61,
+    "activeItems": 62,
     "waitBossCount": 0,
     "blockedCount": 0,
     "rejectedCount": 3,
-    "reworkInterceptPct": 4.7,
+    "reworkInterceptPct": 4.6,
     "activeLocks": [],
     "waitBossItems": [],
     "recentItems": [
+      {
+        "time": "12-15 15:00",
+        "seat": "CN-OPS",
+        "task_id": "ZHIHU-INVITE-AI-ETHICS",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": "https://www.zhihu.com/question/2112956303588975360/answer/2116185903228007313"
+      },
       {
         "time": "12-15 14:50",
         "seat": "GLOBAL-OPS",
@@ -4140,15 +4149,6 @@
         "time": "12-15 13:38",
         "seat": "TX-RD",
         "task_id": "RD-20261215-GH-DUAL-HANDOFF",
-        "summary": "标准化交付已完成自动自检归档",
-        "ledger": "-",
-        "status": "QA_PASS",
-        "url": ""
-      },
-      {
-        "time": "12-15 13:33",
-        "seat": "TX-11",
-        "task_id": "BATCH-1V1-TRIAL-30-B2-SENT",
         "summary": "标准化交付已完成自动自检归档",
         "ledger": "-",
         "status": "QA_PASS",
@@ -4879,6 +4879,13 @@
         }
       ],
       "overseasPosts": [
+        {
+          "title": "[平板真机] sci硕论求助",
+          "org_name": "小红书App(未登录推荐流)",
+          "source": "online_sos_intercept",
+          "source_url": "https://www.xiaohongshu.com/search_result?keyword=sci%E7%A1%95%E8%AE%BA%E6%B1%82%E5%8A%A9",
+          "updated_md": "12-15 15:05"
+        },
         {
           "lead_key": "online_hunt01_sos_en_06",
           "source": "online_sos_intercept",
@@ -5926,10 +5933,10 @@
     }
   ],
   "host": {
-    "cpuPct": 38.7,
-    "memPct": 49.0,
-    "diskFreeGb": 547.0,
-    "diskUsedPct": 41.0
+    "cpuPct": 32.9,
+    "memPct": 48.0,
+    "diskFreeGb": 547.8,
+    "diskUsedPct": 40.9
   },
   "jobs": [
     {
