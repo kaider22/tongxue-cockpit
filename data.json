@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 13:52:38",
+  "updatedAt": "2026-12-15 14:54:57",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4702737,
@@ -568,10 +568,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "在线",
-      "k1": "922",
+      "k1": "939",
       "l1": "PV · 实抓49",
-      "k2": "8语(含阿语RTL) · 3大AI/搜索引擎来访 · 10免费工具 · auto:349 tools:105 sandbox:60 hospital:37",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 922 PV / 372 访客、外部搜索与AI爬虫实抓 49 次（3 引擎活跃）。",
+      "k2": "8语(含阿语RTL) · 3大AI/搜索引擎来访 · 10免费工具 · auto:354 tools:107 sandbox:63 hospital:43",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 939 PV / 378 访客、外部搜索与AI爬虫实抓 49 次（3 引擎活跃）。",
       "advice": "持续追踪 GSC 收录曲线与 ChatGPT/Claude/Perplexity GEO 抓取频次，并同步推进高权重医学工具目录挂榜。"
     },
     {
@@ -596,23 +596,23 @@
     "web_leads_total": 0,
     "posts_total": 4,
     "latest_post": "Air-Gapped On-Premise Clinical AI Evaluation: 4 Real Specialties & Database Structuring Pitfalls",
-    "page_views": 922,
-    "unique_visitors": 372,
+    "page_views": 939,
+    "unique_visitors": 378,
     "post_reads": 26,
     "lang_hits": {
-      "zh": 21,
+      "zh": 22,
       "ar": 13,
-      "auto": 349,
+      "auto": 354,
       "post": 25,
-      "hospital": 37,
+      "hospital": 43,
       "fr": 6,
       "es": 4,
       "en": 6,
       "de": 4,
       "ja": 6,
       "pt": 4,
-      "tools": 105,
-      "sandbox": 60,
+      "tools": 107,
+      "sandbox": 63,
       "tool:prisma-2020": 32,
       "tool:sample-size": 23,
       "tool:pubmed-mesh": 24,
@@ -630,9 +630,9 @@
       "rescue:systematic-review-meta-analysis-prisma": 8,
       "rescue:case-report-and-resident-research": 7
     },
-    "stats_updated_at": "2026-12-15 13:48:00",
-    "utc": "2026-12-15T05:52:38Z",
-    "fetchedAt": "2026-12-15 13:52:37"
+    "stats_updated_at": "2026-12-15 14:48:33",
+    "utc": "2026-12-15T06:54:55Z",
+    "fetchedAt": "2026-12-15 14:54:56"
   },
   "seoGeo": {
     "summary": {
@@ -821,8 +821,8 @@
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
-      "pageViews": 922,
-      "uniqueVisitors": 372,
+      "pageViews": 939,
+      "uniqueVisitors": 378,
       "postReads": 26,
       "postsTotal": 4,
       "webLeads": 0,
@@ -831,19 +831,19 @@
           "key": "tools",
           "name": "10合1工具总台",
           "route": "/tools",
-          "hits": 105
+          "hits": 107
         },
         {
           "key": "sandbox",
           "name": "AI 脱敏科研沙箱",
           "route": "/ai-sandbox",
-          "hits": 60
+          "hits": 63
         },
         {
           "key": "hospital",
           "name": "医院专病库方案",
           "route": "/hospital-solution",
-          "hits": 37
+          "hits": 43
         },
         {
           "key": "tool:forest-plot",
@@ -892,7 +892,7 @@
         {
           "code": "zh",
           "label": "中文",
-          "hits": 21
+          "hits": 22
         },
         {
           "code": "ar",
@@ -1263,11 +1263,11 @@
     {
       "id": "windows",
       "name": "② 本地 GPU 算力与渲染节点（24×7）",
-      "badge": "24×7 在线 · 46°C",
+      "badge": "24×7 在线 · 45°C",
       "status": "online",
       "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
-      "telemetry": "显存 6594/8151MB · 内存 41.2% · 本地模型 在线(1模型) · 心跳正常",
-      "pct": 59,
+      "telemetry": "显存 6594/8151MB · 内存 41.5% · 本地模型 在线(1模型) · 心跳正常",
+      "pct": 58,
       "role": "本地隐私推理 · 819 万主库容灾 · 硬件视频渲染",
       "tasks": [
         "已完成深度体检瘦身（+79.9G 可用）+ 禁休眠/禁自动重启 + 加密反向穿透接入",
@@ -1280,11 +1280,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 47%",
+      "badge": "轻载在线 · 内存 50%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 32.4% · 磁盘余 545.8G",
-      "telemetry": "当前 4/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 53.0,
+      "spec": "便携决策终端 · CPU 37.7% · 磁盘余 547.0G",
+      "telemetry": "当前 3/5 核心引擎稳定运行 · 轻量低耗",
+      "pct": 50.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1337,7 +1337,7 @@
       "online": true,
       "tab": "feishu",
       "action": "统筹 12 位数字员工、飞书容灾与保险库",
-      "metric": "4/5 引擎",
+      "metric": "3/5 引擎",
       "sub": "飞书 58 份知识资产 · 30TB 热备",
       "duty": "统筹 1+6+1 全席架构与 12 位数字员工排班、飞书多维表同步、AES-256 保险库与 30TB 容灾。",
       "anim": "hub"
@@ -1421,7 +1421,7 @@
       "online": true,
       "tab": "social",
       "action": "运行 8 语官网、10 大免费科研工具与 11 独立语义路由",
-      "metric": "922 PV",
+      "metric": "939 PV",
       "sub": "10 工具 · AI/SEO实抓 49 次 · 45 URL",
       "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、10 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
       "anim": "globe"
@@ -1448,8 +1448,8 @@
       "node": "Windows 24×7",
       "online": true,
       "tab": "compute",
-      "action": "24h 独显在线 (46°C) · 本地模型就绪",
-      "metric": "46°C 在岗",
+      "action": "24h 独显在线 (45°C) · 本地模型就绪",
+      "metric": "45°C 在岗",
       "sub": "8G 独显 · 31.8G 内存 · 三盘余 378G · 零梯子 443",
       "duty": "承接 24h 本地隐私推理、819 万主库合库容灾、硬件视频渲染与院内专病库离线演示。",
       "anim": "render"
@@ -3276,8 +3276,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-15T05:47:36.620120+00:00",
-    "checked_at_bjt": "2026-12-15 13:47:36",
+    "checked_at_utc": "2026-12-15T06:02:43.399862+00:00",
+    "checked_at_bjt": "2026-12-15 14:02:43",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3382,10 +3382,10 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 902,
+          "mem_used_mb": 884,
           "mem_total_mb": 7880,
           "disk_free_gb": 18.82,
-          "load_1m": 0.52
+          "load_1m": 0.45
         },
         "cloud_db_rows": 5841186,
         "services_up": 13,
@@ -3394,29 +3394,43 @@
       "mac": {
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
-        "status": "OFFLINE_EXPECTED",
-        "heartbeat_age_sec": 8664,
-        "last_seen_bjt": "2026-12-15 11:23:12",
-        "note": "设备休眠或外出离线已 144 分钟（正常挂起，不报警）",
-        "email_sent_today": 0
+        "status": "ONLINE_WORKING",
+        "heartbeat_age_sec": 606,
+        "last_seen_bjt": "2026-12-15 13:52:37",
+        "workers": {
+          "com.tongxue.cockpit-http": {
+            "owner": "TX-01 大屏服务",
+            "running": true,
+            "healed_now": false
+          },
+          "com.tongxue.cockpit-sync": {
+            "owner": "TX-01 中台同步",
+            "running": true,
+            "healed_now": false
+          }
+        },
+        "local_db_rows": 4702737,
+        "email_sent_today": 50,
+        "gmail_direct_ok": true,
+        "recent_heals": []
       },
       "windows": {
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
-        "last_seen_bjt": "2026-12-15 13:50:41",
+        "last_seen_bjt": "2026-12-15 14:05:45",
         "gpu": {
           "name": "NVIDIA GeForce 独立 GPU",
           "vram_used_mb": 6594,
           "vram_total_mb": 8151,
           "util_pct": 0,
-          "temp_c": 46
+          "temp_c": 45
         },
         "ram": {
-          "used_gb": 13.1,
+          "used_gb": 13.2,
           "total_gb": 31.8,
-          "pct": 41.2
+          "pct": 41.5
         },
         "disks": {
           "C:": {
@@ -3897,7 +3911,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 32% · 内存 47% · 硬盘余 546 GiB",
+        "spec": "CPU 38% · 内存 50% · 硬盘余 547 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4039,17 +4053,80 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-15 13:52:38",
+    "updatedAt": "2026-12-15 14:54:57",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
-    "activeItems": 54,
+    "activeItems": 61,
     "waitBossCount": 0,
     "blockedCount": 0,
     "rejectedCount": 3,
-    "reworkInterceptPct": 5.3,
+    "reworkInterceptPct": 4.7,
     "activeLocks": [],
     "waitBossItems": [],
     "recentItems": [
+      {
+        "time": "12-15 14:50",
+        "seat": "GLOBAL-OPS",
+        "task_id": "JOB016-X-CLIP-AND-YT-CLOUD",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": ""
+      },
+      {
+        "time": "12-15 14:42",
+        "seat": "GH-OPS",
+        "task_id": "GH-004-TO-GLOBAL-OPS",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": ""
+      },
+      {
+        "time": "12-15 14:27",
+        "seat": "GLOBAL-OPS",
+        "task_id": "JOB016-YT-PUB",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": "https://youtu.be/V0SFZvA1A58"
+      },
+      {
+        "time": "12-15 14:24",
+        "seat": "CN-OPS",
+        "task_id": "ZHIHU-INVITE-NSFC",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": "https://www.zhihu.com/question/1945609281882783936/answer/2116176715630367744"
+      },
+      {
+        "time": "12-15 14:21",
+        "seat": "CN-OPS",
+        "task_id": "ZHIHU-INVITE-META",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": "https://www.zhihu.com/question/8891168264/answer/2116176050765967824"
+      },
+      {
+        "time": "12-15 14:13",
+        "seat": "GH-OPS",
+        "task_id": "GH-003-COLDSTART",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": ""
+      },
+      {
+        "time": "12-15 14:05",
+        "seat": "TX-12",
+        "task_id": "HOSP-DEEPDIG-1215",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": ""
+      },
       {
         "time": "12-15 13:48",
         "seat": "GH-OPS",
@@ -4072,69 +4149,6 @@
         "time": "12-15 13:33",
         "seat": "TX-11",
         "task_id": "BATCH-1V1-TRIAL-30-B2-SENT",
-        "summary": "标准化交付已完成自动自检归档",
-        "ledger": "-",
-        "status": "QA_PASS",
-        "url": ""
-      },
-      {
-        "time": "12-15 13:11",
-        "seat": "GH-OPS",
-        "task_id": "GH-002-ECOSYSTEM",
-        "summary": "标准化交付已完成自动自检归档",
-        "ledger": "-",
-        "status": "QA_PASS",
-        "url": ""
-      },
-      {
-        "time": "12-15 13:04",
-        "seat": "CN-OPS",
-        "task_id": "JOB016-BILI-PUB",
-        "summary": "标准化交付已完成自动自检归档",
-        "ledger": "-",
-        "status": "QA_PASS",
-        "url": ""
-      },
-      {
-        "time": "12-15 12:44",
-        "seat": "TX-11",
-        "task_id": "DATA-003-WIN-MIGRATE",
-        "summary": "标准化交付已完成自动自检归档",
-        "ledger": "-",
-        "status": "QA_PASS",
-        "url": ""
-      },
-      {
-        "time": "12-15 12:44",
-        "seat": "TX-11",
-        "task_id": "BATCH-1V1-TRIAL-30-B2",
-        "summary": "标准化交付已完成自动自检归档",
-        "ledger": "-",
-        "status": "QA_PASS",
-        "url": ""
-      },
-      {
-        "time": "12-15 12:23",
-        "seat": "GLOBAL-OPS",
-        "task_id": "PATROL-1215-OVERSEAS",
-        "summary": "标准化交付已完成自动自检归档",
-        "ledger": "-",
-        "status": "QA_PASS",
-        "url": ""
-      },
-      {
-        "time": "12-15 12:23",
-        "seat": "TX-12",
-        "task_id": "DAILY-HUNT-20261215",
-        "summary": "标准化交付已完成自动自检归档",
-        "ledger": "-",
-        "status": "QA_PASS",
-        "url": ""
-      },
-      {
-        "time": "12-15 12:21",
-        "seat": "GH-OPS",
-        "task_id": "GH-001",
         "summary": "标准化交付已完成自动自检归档",
         "ledger": "-",
         "status": "QA_PASS",
@@ -5425,7 +5439,7 @@
       "level": "立即执行",
       "area": "邮箱清洗 & 10 工具",
       "title": "624.3 万净库深度清洗 + 双雷达上线",
-      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（922 PV）。"
+      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（939 PV）。"
     },
     {
       "level": "今日转化",
@@ -5864,9 +5878,9 @@
     {
       "name": "本地 GPU 节点",
       "status": "24×7在线",
-      "metric": "8G 独显 · 46°C · 31.8G",
+      "metric": "8G 独显 · 45°C · 31.8G",
       "sub": "零梯子 443 穿透 · D盘余 165.1G · 本地模型在线",
-      "pct": 59
+      "pct": 58
     },
     {
       "name": "视觉与云算力",
@@ -5903,7 +5917,7 @@
     {
       "name": "多端数据同步中枢",
       "role": "本地实时同步 + 公网刷新 + 飞书协作同步",
-      "alive": true
+      "alive": false
     },
     {
       "name": "指挥舱展示服务",
@@ -5912,10 +5926,10 @@
     }
   ],
   "host": {
-    "cpuPct": 32.4,
-    "memPct": 47.0,
-    "diskFreeGb": 545.8,
-    "diskUsedPct": 41.1
+    "cpuPct": 37.7,
+    "memPct": 50.0,
+    "diskFreeGb": 547.0,
+    "diskUsedPct": 40.9
   },
   "jobs": [
     {
