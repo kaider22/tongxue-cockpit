@@ -463,19 +463,62 @@ html[data-motion="still"] *, html[data-motion="still"] *::before, html[data-moti
   .btn { min-height: 42px; padding: 10px 20px; }
 }
 
-/* ===== 宽屏与分屏阶段 (1720px+：涵盖带鱼屏开侧栏 / 150% 缩放模式) ===== */
-@media (min-width: 1720px) {
+/* ===== 外接带鱼屏左右二分屏黄金区间 (1550px–2099px，覆盖 1720×1310 及 1620–1820px 半屏) ===== */
+@media (min-width: 1550px) and (max-width: 2099px) {
+  :root {
+    --top-h: 60px;
+    --pad-x: 26px;
+    --pad-y: 18px;
+    --gap: 16px;
+    --f-hero: 38px;
+    --f-title: 22px;
+    --f-card: 16px;
+    --f-body: 14.5px;
+    --f-aux: 13px;
+  }
+  .tabs { gap: 4px; padding: 4px; }
+  .tab { padding: 7px 13px; font-size: 14.5px; }
+  .metric { padding: 13px 16px; gap: 6px; }
+  .g-kpi-6 { grid-template-columns: minmax(0, 1.24fr) repeat(5, minmax(0, 1fr)); }
+  .g-bento-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-bento-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+  }
+  .g-bento-3 > :nth-child(3) { grid-column: 1 / -1; }
+  .g-bento-3 > .card:nth-child(3) .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    align-content: start;
+  }
+  .g-bento-3 > .card:nth-child(3) .list > .row:nth-child(-n+2) { border-top: 0; }
+  .g-bento-3 > .col-stack:nth-child(3) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: var(--gap);
+    align-items: stretch;
+  }
+  .office-grid { grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); }
+}
+@media (min-width: 1550px) and (max-width: 2099px) and (min-height: 1100px) {
+  .g-bento-4 > .card { max-height: 760px; }
+  .g-bento-3 > .card:nth-child(-n+2) { max-height: 560px; }
+  .g-bento-3 > .col-stack:nth-child(3) > .card { max-height: 460px; }
+  .office-grid .stage-wrap { min-height: 540px; }
+}
+
+/* ===== 超宽屏阶段 (2100px+：3440 带鱼屏开窄侧栏 / 大屏多栏铺展) ===== */
+@media (min-width: 2100px) {
   :root {
     --pad-x: 28px;
     --gap: 18px;
   }
   .g-kpi-6 { grid-template-columns: minmax(0, 1.3fr) repeat(5, minmax(0, 1fr)); }
+  .g-bento-4 { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr) minmax(0, 1.05fr) minmax(0, 1.05fr); }
   .g-bento-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .g-bento-3 > :nth-child(3) { grid-column: auto; }
   .office-grid { grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr) minmax(0, 1.05fr); }
-}
-@media (min-width: 2040px) {
-  .g-bento-4 { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr) minmax(0, 1.05fr) minmax(0, 1.05fr); }
 }
 
 /* ===== 21:9 带鱼屏 (2400px+ / 3440×1440 ZQE-CBA 原生 1:1 满屏模式) ===== */
@@ -1106,7 +1149,7 @@ function renderOffice(d, M) {
   PATROL_T = setInterval(() => { if (TAB !== "office" || !DATA || document.documentElement.dataset.motion === "still") return; PATROL_I++; placeActors(DATA); }, 6000);
 }
 function ifWideOfficeCol(rec, doneToday, cap) {
-  if (innerWidth < 1720) return "";
+  if (innerWidth < 2100) return "";
   return listCard("今日实时交卷记录", `今日已验收 ${doneToday} 件`, rec.slice(0, cap).map(r => {
     const ok = /QA_PASS|APPROVED/.test(r.status || "");
     const mUrl = String(r.url || "").startsWith("http") ? r.url : ((String(r.summary || "").match(/https?:\/\/[^\s)"'，,>]+/) || [])[0] || "");
@@ -1660,7 +1703,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") { document.getElementById("menu").classList.remove("open"); hideTip(); }
 });
 let RZ_T = null, LAST_BUCKET = "";
-const sizeBucket = () => `${innerWidth >= 2400 ? 2 : innerWidth >= 1720 ? 1 : 0}:${Math.floor(innerHeight / 80)}`;
+const sizeBucket = () => `${innerWidth >= 2400 ? 3 : innerWidth >= 2100 ? 2 : innerWidth >= 1550 ? 1 : 0}:${Math.floor(innerHeight / 80)}`;
 window.addEventListener("resize", () => {
   clearTimeout(RZ_T);
   RZ_T = setTimeout(() => {
