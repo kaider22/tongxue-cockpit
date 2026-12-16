@@ -1165,7 +1165,7 @@ function ifWideOfficeCol(rec, doneToday, cap) {
 
 /* ---------- 3. 渠道（国内矩阵 + 海外与官网工具 + 今日排期三栏等高满屏） ---------- */
 function renderSocial(d) {
-  const sm = d.socialMatrix || [], P = (d.egoSocial || {}).platforms || {}, wp = d.webPortal || {}, sg = ((d.seoGeo || {}).summary) || {};
+  const sm = d.socialMatrix || [], P = (d.egoSocial || {}).platforms || {}, wp = d.webPortal || {}, sg = ((d.seoGeo || {}).summary) || {}, vg = ((d.seoGeo || {}).visitorGeo) || {};
   const exp7 = num((P.douyin || {}).plays7d) + num((P.xhs || {}).impr7d);
   const bad = sm.filter(s => /限流|异常|停/.test(`${s.state || ""}${s.diagnosis || ""}`));
   const toNum = s => num(String(s.k1 || "").replace(/[^\d.]/g, ""));
@@ -1199,7 +1199,16 @@ function renderSocial(d) {
     };
   };
   const cnList = sm.filter(s => s.region === "国内").map(mapChannelRow);
+  const geoCountries = (vg.countries || []).slice(0, 10);
+  const geoRow = geoCountries.length ? [{
+    st: "blue",
+    t: `官网真实访客国家分布 · 覆盖 ${fmt(vg.countryCount)} 个国家/地区（已剔除 ${fmt(vg.filteredDatacenterIps)} 个云机房扫描 IP）`,
+    s: geoCountries.map(c => `${c.country} ${c.humanVisitors}人(${c.humanPageViews}次)`).join(" · "),
+    r: `<span class="v num">${fmt(vg.realHumanVisitors)}</span><span>位真人</span>${pill("green", `${fmt(vg.realHumanPageViews)} 次浏览`)}`,
+    href: "https://med.kaixinstudy.cn/"
+  }] : [];
   const globalList = [
+    ...geoRow,
     ...sm.filter(s => s.region !== "国内").map(mapChannelRow),
     {
       st: "green",
@@ -1235,7 +1244,7 @@ function renderSocial(d) {
     ${phead("渠道", `海内外 ${sm.length + 1} 个获客阵地中 ${bad.length ? `<strong>${bad.length}</strong> 个养号恢复中（${bad.map(s => esc(s.name)).join("、")}）` : "全部健康在线"}；国内主力 <strong>${esc(best.name || "--")}</strong>，全球官网访问 <strong>${fmt(wp.page_views)}</strong> 次`, freshPill(d))}
     <div class="grid g-kpi-4">
       ${metric({ label: "7 日内容总曝光", value: fmtW(exp7), sub: `抖音播放 ${fmt((P.douyin || {}).plays7d)} · 小红书曝光 ${fmt((P.xhs || {}).impr7d)}`, st: "green", tone: "green" })}
-      ${metric({ label: "多语官网访问", value: fmt(wp.page_views), unit: "次", sub: `独立访客 ${fmt(wp.unique_visitors)} 人`, st: "green", tone: "blue" })}
+      ${metric({ label: "多语官网访问", value: fmt(wp.page_views), unit: "次", sub: vg.realHumanVisitors ? `真实访客 ${fmt(vg.realHumanVisitors)} 人 · ${fmt(vg.countryCount)} 个国家/地区` : `独立访客 ${fmt(wp.unique_visitors)} 人`, st: "green", tone: "blue" })}
       ${metric({ label: "搜索与 AI 收录", value: fmt(sg.totalBotHits), unit: "次", sub: `谷歌等搜索抓取 ${fmt(sg.searchBotHits)} · AI 引擎 ${fmt(sg.aiBotHits)}`, st: "green", tone: "blue" })}
       ${metric({ label: "官网工具留资", value: fmt(wp.web_leads_total), unit: "人", sub: "免费工具结果页主动留资", st: num(wp.web_leads_total) ? "green" : "amber", tone: num(wp.web_leads_total) ? "green" : "amber" })}
     </div>
