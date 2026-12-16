@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 19:16:48",
+  "updatedAt": "2026-12-16 19:20:04",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4703144,
@@ -9,7 +9,7 @@
     "nsfc": 238772,
     "sent": 0,
     "ratePerMin": 20,
-    "etaHours": 4414.0,
+    "etaHours": null,
     "byCountry": [
       {
         "key": "cn",
@@ -568,10 +568,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "在线",
-      "k1": "1,086",
+      "k1": "1,088",
       "l1": "PV · 实抓72",
-      "k2": "8语(含阿语RTL) · 5大AI/搜索引擎来访 · 10免费工具 · auto:448 tools:131 sandbox:70 hospital:46",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 1086 PV / 484 访客、外部搜索与AI爬虫实抓 72 次（5 引擎活跃）。",
+      "k2": "8语(含阿语RTL) · 5大AI/搜索引擎来访 · 10免费工具 · auto:449 tools:132 sandbox:70 hospital:46",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 1088 PV / 484 访客、外部搜索与AI爬虫实抓 72 次（5 引擎活跃）。",
       "advice": "持续追踪 GSC 收录曲线与 ChatGPT/Claude/Perplexity GEO 抓取频次，并同步推进高权重医学工具目录挂榜。"
     },
     {
@@ -593,16 +593,16 @@
     "url": "https://med.kaixinstudy.cn/",
     "languages": 8,
     "bridge_loaded": true,
-    "web_leads_total": 0,
+    "web_leads_total": 1,
     "posts_total": 4,
     "latest_post": "Air-Gapped On-Premise Clinical AI Evaluation: 4 Real Specialties & Database Structuring Pitfalls",
-    "page_views": 1086,
+    "page_views": 1088,
     "unique_visitors": 484,
     "post_reads": 26,
     "lang_hits": {
       "zh": 24,
       "ar": 16,
-      "auto": 448,
+      "auto": 449,
       "post": 25,
       "hospital": 46,
       "fr": 8,
@@ -611,7 +611,7 @@
       "de": 4,
       "ja": 8,
       "pt": 4,
-      "tools": 131,
+      "tools": 132,
       "sandbox": 70,
       "tool:prisma-2020": 36,
       "tool:sample-size": 23,
@@ -632,9 +632,9 @@
       "studio:research": 2,
       "studio:clinical": 2
     },
-    "stats_updated_at": "2026-12-16 19:07:21",
-    "utc": "2026-12-16T11:16:48Z",
-    "fetchedAt": "2026-12-16 19:16:47"
+    "stats_updated_at": "2026-12-16 19:18:59",
+    "utc": "2026-12-16T11:20:02Z",
+    "fetchedAt": "2026-12-16 19:20:03"
   },
   "seoGeo": {
     "summary": {
@@ -642,9 +642,9 @@
       "searchBotHits": 59,
       "aiBotHits": 13,
       "otherBotHits": 59,
-      "externalHumanHits": 1548,
+      "externalHumanHits": 1581,
       "activeEngines": 5,
-      "totalEngines": 6,
+      "totalEngines": 9,
       "sitemapUrls": 50,
       "llmsReady": true,
       "llmsFullReady": true,
@@ -713,18 +713,48 @@
         "active": false,
         "lastSeen": "--",
         "lastPath": "--"
+      },
+      {
+        "id": "bytespider",
+        "name": "Bytespider",
+        "role": "字节豆包 / 头条搜索",
+        "hits": 0,
+        "okHits": 0,
+        "active": false,
+        "lastSeen": "--",
+        "lastPath": "--"
+      },
+      {
+        "id": "baidu",
+        "name": "Baiduspider",
+        "role": "百度搜索 / 文心一言",
+        "hits": 0,
+        "okHits": 0,
+        "active": false,
+        "lastSeen": "--",
+        "lastPath": "--"
+      },
+      {
+        "id": "sogou",
+        "name": "Sogou",
+        "role": "搜狗 / 腾讯元宝底座",
+        "hits": 0,
+        "okHits": 0,
+        "active": false,
+        "lastSeen": "--",
+        "lastPath": "--"
       }
     ],
     "geoAssets": [
       {
         "path": "/robots.txt",
         "botHits": 8,
-        "totalHits": 35
+        "totalHits": 38
       },
       {
         "path": "/sitemap.xml",
         "botHits": 4,
-        "totalHits": 14
+        "totalHits": 15
       },
       {
         "path": "/llms.txt",
@@ -819,21 +849,21 @@
         "status": 200
       }
     ],
-    "updatedAt": "2026-12-16 19:04:21",
+    "updatedAt": "2026-12-16 19:19:15",
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
-      "pageViews": 1086,
+      "pageViews": 1088,
       "uniqueVisitors": 484,
       "postReads": 26,
       "postsTotal": 4,
-      "webLeads": 0,
+      "webLeads": 1,
       "topRoutes": [
         {
           "key": "tools",
           "name": "10合1工具总台",
           "route": "/tools",
-          "hits": 131
+          "hits": 132
         },
         {
           "key": "sandbox",
@@ -934,18 +964,18 @@
       ]
     },
     "visitorGeo": {
-      "realHumanVisitors": 33,
-      "realHumanPageViews": 263,
-      "filteredDatacenterIps": 193,
+      "realHumanVisitors": 34,
+      "realHumanPageViews": 266,
+      "filteredDatacenterIps": 197,
       "countryCount": 10,
       "countries": [
         {
           "country": "中国",
           "code": "CN",
-          "humanVisitors": 17,
-          "humanPageViews": 219,
+          "humanVisitors": 18,
+          "humanPageViews": 222,
           "datacenterIps": 7,
-          "totalRequests": 499
+          "totalRequests": 507
         },
         {
           "country": "荷兰",
@@ -953,15 +983,15 @@
           "humanVisitors": 4,
           "humanPageViews": 9,
           "datacenterIps": 21,
-          "totalRequests": 135
+          "totalRequests": 136
         },
         {
           "country": "美国",
           "code": "US",
           "humanVisitors": 3,
           "humanPageViews": 24,
-          "datacenterIps": 108,
-          "totalRequests": 336
+          "datacenterIps": 109,
+          "totalRequests": 356
         },
         {
           "country": "英国",
@@ -969,7 +999,7 @@
           "humanVisitors": 3,
           "humanPageViews": 4,
           "datacenterIps": 12,
-          "totalRequests": 57
+          "totalRequests": 58
         },
         {
           "country": "芬兰",
@@ -1351,10 +1381,10 @@
     {
       "id": "windows",
       "name": "② 本地 GPU 算力与渲染节点（24×7）",
-      "badge": "24×7 在线 · 46°C",
+      "badge": "24×7 在线 · 43°C",
       "status": "online",
       "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
-      "telemetry": "显存 1468/8151MB · 内存 42.1% · 本地模型 在线(1模型) · 心跳正常",
+      "telemetry": "显存 1472/8151MB · 内存 42.1% · 本地模型 在线(1模型) · 心跳正常",
       "pct": 58,
       "role": "本地隐私推理 · 819 万主库容灾 · 硬件视频渲染",
       "tasks": [
@@ -1368,11 +1398,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 30%",
+      "badge": "轻载在线 · 内存 39%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 21.4% · 磁盘余 516.1G",
+      "spec": "便携决策终端 · CPU 47.0% · 磁盘余 516.1G",
       "telemetry": "当前 4/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 70.0,
+      "pct": 61.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1509,7 +1539,7 @@
       "online": true,
       "tab": "social",
       "action": "运行 8 语官网、10 大免费科研工具与 11 独立语义路由",
-      "metric": "1086 PV",
+      "metric": "1088 PV",
       "sub": "10 工具 · AI/SEO实抓 72 次 · 45 URL",
       "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、10 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
       "anim": "globe"
@@ -1536,8 +1566,8 @@
       "node": "Windows 24×7",
       "online": true,
       "tab": "compute",
-      "action": "24h 独显在线 (46°C) · 本地模型就绪",
-      "metric": "46°C 在岗",
+      "action": "24h 独显在线 (43°C) · 本地模型就绪",
+      "metric": "43°C 在岗",
       "sub": "8G 独显 · 31.8G 内存 · 三盘余 378G · 零梯子 443",
       "duty": "承接 24h 本地隐私推理、819 万主库合库容灾、硬件视频渲染与院内专病库离线演示。",
       "anim": "render"
@@ -3360,8 +3390,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-16T11:11:58.417404+00:00",
-    "checked_at_bjt": "2026-12-16 19:11:58",
+    "checked_at_utc": "2026-12-16T11:16:58.469519+00:00",
+    "checked_at_bjt": "2026-12-16 19:16:58",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3391,9 +3421,9 @@
       "tongxue-miner.service": {
         "owner": "TX-02 学者小仝(云)",
         "desc": "云端 PMC 医学学者采集",
-        "status": "ONLINE_WORKING",
+        "status": "SELF_HEALED",
         "active": true,
-        "heal_count": 85
+        "heal_count": 86
       },
       "tongxue-radar.service": {
         "owner": "TX-03 热点小仝(急)",
@@ -3466,10 +3496,10 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 971,
+          "mem_used_mb": 978,
           "mem_total_mb": 7880,
           "disk_free_gb": 18.55,
-          "load_1m": 0.42
+          "load_1m": 0.35
         },
         "cloud_db_rows": 5841186,
         "services_up": 13,
@@ -3479,8 +3509,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 251,
-        "last_seen_bjt": "2026-12-16 19:07:47",
+        "heartbeat_age_sec": 198,
+        "last_seen_bjt": "2026-12-16 19:13:40",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3510,14 +3540,14 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 117,
-        "last_seen_bjt": "2026-12-16 19:10:01",
+        "heartbeat_age_sec": 0,
+        "last_seen_bjt": "2026-12-16 19:20:05",
         "gpu": {
           "name": "NVIDIA GeForce 独立 GPU",
-          "vram_used_mb": 1468,
+          "vram_used_mb": 1472,
           "vram_total_mb": 8151,
           "util_pct": 0,
-          "temp_c": 46
+          "temp_c": 43
         },
         "ram": {
           "used_gb": 13.4,
@@ -3565,6 +3595,13 @@
     },
     "active_alerts": [],
     "recent_heals": [
+      {
+        "time_bjt": "2026-12-16 19:16:58",
+        "node": "azure",
+        "target": "tongxue-miner.service",
+        "owner": "TX-02 学者小仝(云)",
+        "recovered": true
+      },
       {
         "time_bjt": "2026-12-16 18:56:52",
         "node": "azure",
@@ -3625,13 +3662,6 @@
         "time_bjt": "2026-12-16 15:56:01",
         "node": "azure",
         "target": "tongxue-miner.service (stall-heal)",
-        "owner": "TX-02 学者小仝(云)",
-        "recovered": true
-      },
-      {
-        "time_bjt": "2026-12-16 15:50:57",
-        "node": "azure",
-        "target": "tongxue-miner.service",
         "owner": "TX-02 学者小仝(云)",
         "recovered": true
       }
@@ -4038,7 +4068,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 21% · 内存 30% · 硬盘余 516 GiB",
+        "spec": "CPU 47% · 内存 39% · 硬盘余 516 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4180,7 +4210,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-16 19:16:48",
+    "updatedAt": "2026-12-16 19:20:04",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 103,
@@ -5458,7 +5488,7 @@
       "level": "立即执行",
       "area": "邮箱清洗 & 10 工具",
       "title": "624.3 万净库深度清洗 + 双雷达上线",
-      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（1086 PV）。"
+      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（1088 PV）。"
     },
     {
       "level": "今日转化",
@@ -5883,7 +5913,7 @@
     {
       "name": "本地 GPU 节点",
       "status": "24×7在线",
-      "metric": "8G 独显 · 46°C · 31.8G",
+      "metric": "8G 独显 · 43°C · 31.8G",
       "sub": "零梯子 443 穿透 · D盘余 160.3G · 本地模型在线",
       "pct": 58
     },
@@ -5931,8 +5961,8 @@
     }
   ],
   "host": {
-    "cpuPct": 21.4,
-    "memPct": 30.0,
+    "cpuPct": 47.0,
+    "memPct": 39.0,
     "diskFreeGb": 516.1,
     "diskUsedPct": 44.3
   },
