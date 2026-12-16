@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 19:58:45",
+  "updatedAt": "2026-12-16 20:06:52",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4703144,
@@ -633,8 +633,8 @@
       "studio:clinical": 2
     },
     "stats_updated_at": "2026-12-16 19:36:22",
-    "utc": "2026-12-16T11:58:43Z",
-    "fetchedAt": "2026-12-16 19:58:43"
+    "utc": "2026-12-16T12:06:50Z",
+    "fetchedAt": "2026-12-16 20:06:51"
   },
   "seoGeo": {
     "summary": {
@@ -1399,11 +1399,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 48%",
+      "badge": "轻载在线 · 内存 62%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 48.0% · 磁盘余 512.8G",
+      "spec": "便携决策终端 · CPU 46.5% · 磁盘余 513.2G",
       "telemetry": "当前 4/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 52.0,
+      "pct": 38.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -2897,7 +2897,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-16 19:29:27",
+    "updatedAt": "2026-12-16 20:02:00",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -4069,7 +4069,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 48% · 内存 48% · 硬盘余 513 GiB",
+        "spec": "CPU 46% · 内存 62% · 硬盘余 513 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4211,10 +4211,10 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-16 19:58:45",
+    "updatedAt": "2026-12-16 20:06:52",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
-    "activeItems": 103,
+    "activeItems": 104,
     "waitBossCount": 0,
     "blockedCount": 0,
     "rejectedCount": 4,
@@ -4222,6 +4222,15 @@
     "activeLocks": [],
     "waitBossItems": [],
     "recentItems": [
+      {
+        "time": "12-16 19:58",
+        "seat": "CN-OPS",
+        "task_id": "JOB024-DOUYIN-OK-BILI-NETBLOCK",
+        "summary": "标准化交付已完成自动自检归档",
+        "ledger": "-",
+        "status": "QA_PASS",
+        "url": ""
+      },
       {
         "time": "12-16 18:55",
         "seat": "CN-OPS",
@@ -4298,15 +4307,6 @@
         "time": "12-16 08:59",
         "seat": "TX-10",
         "task_id": "BIO-DAY04",
-        "summary": "标准化交付已完成自动自检归档",
-        "ledger": "-",
-        "status": "QA_PASS",
-        "url": ""
-      },
-      {
-        "time": "12-16 02:11",
-        "seat": "CN-OPS",
-        "task_id": "BILI-RISK-CLEANUP",
         "summary": "标准化交付已完成自动自检归档",
         "ledger": "-",
         "status": "QA_PASS",
@@ -5963,9 +5963,9 @@
     }
   ],
   "host": {
-    "cpuPct": 48.0,
-    "memPct": 48.0,
-    "diskFreeGb": 512.8,
+    "cpuPct": 46.5,
+    "memPct": 62.0,
+    "diskFreeGb": 513.2,
     "diskUsedPct": 44.6
   },
   "jobs": [
