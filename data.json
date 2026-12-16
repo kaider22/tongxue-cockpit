@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 20:56:08",
+  "updatedAt": "2026-12-16 20:59:19",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4703144,
@@ -9,7 +9,7 @@
     "nsfc": 238772,
     "sent": 0,
     "ratePerMin": 20,
-    "etaHours": 4414.0,
+    "etaHours": null,
     "byCountry": [
       {
         "key": "cn",
@@ -568,10 +568,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "在线",
-      "k1": "1,116",
-      "l1": "PV · 实抓72",
-      "k2": "8语(含阿语RTL) · 5大AI/搜索引擎来访 · 10免费工具 · auto:465 tools:136 sandbox:70 hospital:47",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 1116 PV / 491 访客、外部搜索与AI爬虫实抓 72 次（5 引擎活跃）。",
+      "k1": "1,131",
+      "l1": "PV · 实抓73",
+      "k2": "8语(含阿语RTL) · 5大AI/搜索引擎来访 · 10免费工具 · auto:467 tools:136 sandbox:70 hospital:47",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 1131 PV / 496 访客、外部搜索与AI爬虫实抓 73 次（5 引擎活跃）。",
       "advice": "持续追踪 GSC 收录曲线与 ChatGPT/Claude/Perplexity GEO 抓取频次，并同步推进高权重医学工具目录挂榜。"
     },
     {
@@ -596,14 +596,14 @@
     "web_leads_total": 3,
     "posts_total": 4,
     "latest_post": "Air-Gapped On-Premise Clinical AI Evaluation: 4 Real Specialties & Database Structuring Pitfalls",
-    "page_views": 1116,
-    "unique_visitors": 491,
-    "post_reads": 26,
+    "page_views": 1131,
+    "unique_visitors": 496,
+    "post_reads": 27,
     "lang_hits": {
       "zh": 28,
       "ar": 16,
-      "auto": 465,
-      "post": 25,
+      "auto": 467,
+      "post": 26,
       "hospital": 47,
       "fr": 8,
       "es": 4,
@@ -615,10 +615,10 @@
       "sandbox": 70,
       "tool:prisma-2020": 36,
       "tool:sample-size": 23,
-      "tool:pubmed-mesh": 24,
+      "tool:pubmed-mesh": 25,
       "tool:care-timeline": 4,
       "tool:robvis": 33,
-      "tool:journal-finder": 5,
+      "tool:journal-finder": 6,
       "tool:clinicaltrials": 26,
       "tool:checklists": 25,
       "tool:forest-plot": 34,
@@ -632,27 +632,36 @@
       "studio:research": 2,
       "studio:clinical": 2,
       "guides:index": 1,
-      "guide:retrospective-study-statistical-bias": 1
+      "guide:retrospective-study-statistical-bias": 1,
+      "guide:sci-major-revision-rebuttal": 2,
+      "guide:tripod-ai-prediction-model-checklist": 1,
+      "guide:radiomics-multicenter-icc-combat": 1,
+      "guide:mendelian-randomization-strobe-mr-2026": 1,
+      "guide:hospital-specialty-disease-database-guide": 1,
+      "guide:meta-analysis-prisma-2020-rob-guide": 1,
+      "guide:scrna-seq-clinical-cohort-validation": 1,
+      "guide:clinical-trial-sample-size-pass-r-guide": 1,
+      "guide:tongxue-free-clinical-research-tools": 1
     },
-    "stats_updated_at": "2026-12-16 20:56:07",
-    "utc": "2026-12-16T12:56:07Z",
-    "fetchedAt": "2026-12-16 20:56:07"
+    "stats_updated_at": "2026-12-16 20:57:38",
+    "utc": "2026-12-16T12:59:19Z",
+    "fetchedAt": "2026-12-16 20:59:18"
   },
   "seoGeo": {
     "summary": {
-      "totalBotHits": 72,
-      "searchBotHits": 59,
+      "totalBotHits": 73,
+      "searchBotHits": 60,
       "aiBotHits": 13,
-      "otherBotHits": 59,
-      "externalHumanHits": 1581,
+      "otherBotHits": 66,
+      "externalHumanHits": 1757,
       "activeEngines": 5,
       "totalEngines": 9,
-      "sitemapUrls": 50,
+      "sitemapUrls": 61,
       "llmsReady": true,
       "llmsFullReady": true,
       "gscStatus": "已验权 · 45页已交 · 5核页已申索引",
-      "indexNowStatus": "Bing/ChatGPT 45 URL HTTP 200",
-      "recheckDate": "2026-12-15"
+      "indexNowStatus": "Bing/ChatGPT 61 URL HTTP 200",
+      "recheckDate": "2026-12-16"
     },
     "engines": [
       {
@@ -690,11 +699,11 @@
         "id": "bing",
         "name": "Bingbot",
         "role": "Bing / ChatGPT 索引底座",
-        "hits": 13,
-        "okHits": 13,
+        "hits": 14,
+        "okHits": 14,
         "active": true,
-        "lastSeen": "12-16 18:53",
-        "lastPath": "/"
+        "lastSeen": "12-16 20:57",
+        "lastPath": "/tools/journal-finder"
       },
       {
         "id": "apple",
@@ -751,22 +760,22 @@
       {
         "path": "/robots.txt",
         "botHits": 8,
-        "totalHits": 38
+        "totalHits": 44
       },
       {
         "path": "/sitemap.xml",
         "botHits": 4,
-        "totalHits": 15
+        "totalHits": 19
       },
       {
         "path": "/llms.txt",
         "botHits": 0,
-        "totalHits": 0
+        "totalHits": 1
       },
       {
         "path": "/llms-full.txt",
         "botHits": 0,
-        "totalHits": 0
+        "totalHits": 1
       }
     ],
     "dailyTrend": [
@@ -776,10 +785,17 @@
       },
       {
         "date": "2026-12-16",
-        "hits": 36
+        "hits": 37
       }
     ],
     "recentCrawls": [
+      {
+        "time": "12-16 20:57",
+        "engineId": "bing",
+        "engine": "Bingbot",
+        "path": "/tools/journal-finder",
+        "status": 200
+      },
       {
         "time": "12-16 18:53",
         "engineId": "bing",
@@ -842,22 +858,15 @@
         "engine": "Applebot",
         "path": "/assets/advisor-widget.js",
         "status": 200
-      },
-      {
-        "time": "12-16 11:25",
-        "engineId": "apple",
-        "engine": "Applebot",
-        "path": "/tools",
-        "status": 200
       }
     ],
-    "updatedAt": "2026-12-16 19:19:15",
+    "updatedAt": "2026-12-16 20:58:45",
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
-      "pageViews": 1116,
-      "uniqueVisitors": 491,
-      "postReads": 26,
+      "pageViews": 1131,
+      "uniqueVisitors": 496,
+      "postReads": 27,
       "postsTotal": 4,
       "webLeads": 3,
       "topRoutes": [
@@ -910,16 +919,16 @@
           "hits": 26
         },
         {
+          "key": "tool:pubmed-mesh",
+          "name": "PubMed MeSH 检索式",
+          "route": "/tools/pubmed-mesh",
+          "hits": 25
+        },
+        {
           "key": "tool:checklists",
           "name": "CONSORT/TRIPOD+AI 核对表",
           "route": "/tools/checklists",
           "hits": 25
-        },
-        {
-          "key": "tool:pubmed-mesh",
-          "name": "PubMed MeSH 检索式",
-          "route": "/tools/pubmed-mesh",
-          "hits": 24
         }
       ],
       "langMix": [
@@ -966,18 +975,18 @@
       ]
     },
     "visitorGeo": {
-      "realHumanVisitors": 34,
-      "realHumanPageViews": 266,
-      "filteredDatacenterIps": 197,
-      "countryCount": 10,
+      "realHumanVisitors": 35,
+      "realHumanPageViews": 278,
+      "filteredDatacenterIps": 206,
+      "countryCount": 11,
       "countries": [
         {
           "country": "中国",
           "code": "CN",
           "humanVisitors": 18,
-          "humanPageViews": 222,
-          "datacenterIps": 7,
-          "totalRequests": 507
+          "humanPageViews": 233,
+          "datacenterIps": 8,
+          "totalRequests": 552
         },
         {
           "country": "荷兰",
@@ -985,15 +994,15 @@
           "humanVisitors": 4,
           "humanPageViews": 9,
           "datacenterIps": 21,
-          "totalRequests": 136
+          "totalRequests": 140
         },
         {
           "country": "美国",
           "code": "US",
           "humanVisitors": 3,
           "humanPageViews": 24,
-          "datacenterIps": 109,
-          "totalRequests": 356
+          "datacenterIps": 115,
+          "totalRequests": 419
         },
         {
           "country": "英国",
@@ -1001,7 +1010,7 @@
           "humanVisitors": 3,
           "humanPageViews": 4,
           "datacenterIps": 12,
-          "totalRequests": 58
+          "totalRequests": 59
         },
         {
           "country": "芬兰",
@@ -1016,8 +1025,8 @@
           "code": "CA",
           "humanVisitors": 1,
           "humanPageViews": 1,
-          "datacenterIps": 3,
-          "totalRequests": 287
+          "datacenterIps": 4,
+          "totalRequests": 291
         },
         {
           "country": "瑞士",
@@ -1042,6 +1051,14 @@
           "humanPageViews": 1,
           "datacenterIps": 0,
           "totalRequests": 6
+        },
+        {
+          "country": "丹麦",
+          "code": "DK",
+          "humanVisitors": 1,
+          "humanPageViews": 1,
+          "datacenterIps": 0,
+          "totalRequests": 3
         },
         {
           "country": "阿联酋",
@@ -1403,7 +1420,7 @@
       "name": "③ 移动指挥与审校终端",
       "badge": "轻载在线 · 内存 38%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 31.1% · 磁盘余 514.1G",
+      "spec": "便携决策终端 · CPU 34.8% · 磁盘余 514.1G",
       "telemetry": "当前 4/5 核心引擎稳定运行 · 轻量低耗",
       "pct": 62.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
@@ -1542,8 +1559,8 @@
       "online": true,
       "tab": "social",
       "action": "运行 8 语官网、10 大免费科研工具与 11 独立语义路由",
-      "metric": "1116 PV",
-      "sub": "10 工具 · AI/SEO实抓 72 次 · 45 URL",
+      "metric": "1131 PV",
+      "sub": "10 工具 · AI/SEO实抓 73 次 · 45 URL",
       "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、10 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
       "anim": "globe"
     },
@@ -3393,8 +3410,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-16T12:52:25.474676+00:00",
-    "checked_at_bjt": "2026-12-16 20:52:25",
+    "checked_at_utc": "2026-12-16T12:57:26.580131+00:00",
+    "checked_at_bjt": "2026-12-16 20:57:26",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3499,10 +3516,10 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 976,
+          "mem_used_mb": 974,
           "mem_total_mb": 7880,
           "disk_free_gb": 18.54,
-          "load_1m": 0.49
+          "load_1m": 0.3
         },
         "cloud_db_rows": 5841186,
         "services_up": 13,
@@ -3512,8 +3529,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 109,
-        "last_seen_bjt": "2026-12-16 20:50:36",
+        "heartbeat_age_sec": 85,
+        "last_seen_bjt": "2026-12-16 20:56:01",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3543,7 +3560,7 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 0,
+        "heartbeat_age_sec": 117,
         "last_seen_bjt": "2026-12-16 20:55:29",
         "gpu": {
           "name": "NVIDIA GeForce 独立 GPU",
@@ -3598,6 +3615,13 @@
     },
     "active_alerts": [],
     "recent_heals": [
+      {
+        "time_bjt": "2026-12-16 20:57:26",
+        "node": "azure",
+        "target": "tongxue-miner.service (stall-heal)",
+        "owner": "TX-02 学者小仝(云)",
+        "recovered": true
+      },
       {
         "time_bjt": "2026-12-16 20:17:17",
         "node": "azure",
@@ -3658,13 +3682,6 @@
         "time_bjt": "2026-12-16 17:31:27",
         "node": "azure",
         "target": "tongxue-miner.service",
-        "owner": "TX-02 学者小仝(云)",
-        "recovered": true
-      },
-      {
-        "time_bjt": "2026-12-16 16:56:20",
-        "node": "azure",
-        "target": "tongxue-miner.service (stall-heal)",
         "owner": "TX-02 学者小仝(云)",
         "recovered": true
       }
@@ -4071,7 +4088,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 31% · 内存 38% · 硬盘余 514 GiB",
+        "spec": "CPU 35% · 内存 38% · 硬盘余 514 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4213,7 +4230,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-16 20:56:08",
+    "updatedAt": "2026-12-16 20:59:19",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 105,
@@ -5492,7 +5509,7 @@
       "level": "立即执行",
       "area": "邮箱清洗 & 10 工具",
       "title": "624.3 万净库深度清洗 + 双雷达上线",
-      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（1116 PV）。"
+      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（1131 PV）。"
     },
     {
       "level": "今日转化",
@@ -5965,7 +5982,7 @@
     }
   ],
   "host": {
-    "cpuPct": 31.1,
+    "cpuPct": 34.8,
     "memPct": 38.0,
     "diskFreeGb": 514.1,
     "diskUsedPct": 44.5
