@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 11:43:58",
+  "updatedAt": "2026-12-16 11:49:20",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4703074,
@@ -633,8 +633,8 @@
       "studio:clinical": 2
     },
     "stats_updated_at": "2026-12-16 11:41:36",
-    "utc": "2026-12-16T03:43:57Z",
-    "fetchedAt": "2026-12-16 11:43:57"
+    "utc": "2026-12-16T03:49:20Z",
+    "fetchedAt": "2026-12-16 11:49:19"
   },
   "seoGeo": {
     "summary": {
@@ -1262,10 +1262,10 @@
     {
       "id": "windows",
       "name": "② 本地 GPU 算力与渲染节点（24×7）",
-      "badge": "24×7 在线 · 33°C",
+      "badge": "24×7 在线 · 32°C",
       "status": "online",
       "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
-      "telemetry": "显存 6617/8151MB · 内存 38.1% · 本地模型 在线(1模型) · 心跳正常",
+      "telemetry": "显存 6611/8151MB · 内存 38.1% · 本地模型 在线(1模型) · 心跳正常",
       "pct": 62,
       "role": "本地隐私推理 · 819 万主库容灾 · 硬件视频渲染",
       "tasks": [
@@ -1279,11 +1279,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 32%",
+      "badge": "轻载在线 · 内存 31%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 37.3% · 磁盘余 528.5G",
+      "spec": "便携决策终端 · CPU 26.8% · 磁盘余 529.4G",
       "telemetry": "当前 4/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 68.0,
+      "pct": 69.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1447,8 +1447,8 @@
       "node": "Windows 24×7",
       "online": true,
       "tab": "compute",
-      "action": "24h 独显在线 (33°C) · 本地模型就绪",
-      "metric": "33°C 在岗",
+      "action": "24h 独显在线 (32°C) · 本地模型就绪",
+      "metric": "32°C 在岗",
       "sub": "8G 独显 · 31.8G 内存 · 三盘余 378G · 零梯子 443",
       "duty": "承接 24h 本地隐私推理、819 万主库合库容灾、硬件视频渲染与院内专病库离线演示。",
       "anim": "render"
@@ -3271,8 +3271,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-16T03:39:32.351534+00:00",
-    "checked_at_bjt": "2026-12-16 11:39:32",
+    "checked_at_utc": "2026-12-16T03:44:33.240873+00:00",
+    "checked_at_bjt": "2026-12-16 11:44:33",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3377,10 +3377,10 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 994,
+          "mem_used_mb": 975,
           "mem_total_mb": 7880,
           "disk_free_gb": 18.58,
-          "load_1m": 0.39
+          "load_1m": 0.25
         },
         "cloud_db_rows": 5841186,
         "services_up": 13,
@@ -3389,24 +3389,46 @@
       "mac": {
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
-        "status": "OFFLINE_EXPECTED",
-        "heartbeat_age_sec": 6645,
-        "last_seen_bjt": "2026-12-16 09:48:47",
-        "note": "设备休眠或外出离线已 110 分钟（正常挂起，不报警）",
-        "email_sent_today": 0
+        "status": "ONLINE_WORKING",
+        "heartbeat_age_sec": 293,
+        "last_seen_bjt": "2026-12-16 11:39:40",
+        "workers": {
+          "com.tongxue.cockpit-http": {
+            "owner": "TX-01 大屏服务",
+            "running": true,
+            "healed_now": false
+          },
+          "com.tongxue.cockpit-sync": {
+            "owner": "TX-01 中台同步",
+            "running": true,
+            "healed_now": false
+          }
+        },
+        "local_db_rows": 4703074,
+        "email_sent_today": 0,
+        "gmail_direct_ok": true,
+        "recent_heals": [
+          {
+            "time_bjt": "2026-12-15 15:52:58",
+            "node": "mac",
+            "target": "com.tongxue.cockpit-sync",
+            "owner": "TX-01 中台同步",
+            "recovered": false
+          }
+        ]
       },
       "windows": {
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
-        "last_seen_bjt": "2026-12-16 11:42:35",
+        "last_seen_bjt": "2026-12-16 11:47:36",
         "gpu": {
           "name": "NVIDIA GeForce 独立 GPU",
-          "vram_used_mb": 6617,
+          "vram_used_mb": 6611,
           "vram_total_mb": 8151,
           "util_pct": 0,
-          "temp_c": 33
+          "temp_c": 32
         },
         "ram": {
           "used_gb": 12.1,
@@ -3415,7 +3437,7 @@
         },
         "disks": {
           "C:": {
-            "free_gb": 86.5,
+            "free_gb": 86.7,
             "total_gb": 299.3
           },
           "D:": {
@@ -3920,7 +3942,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 37% · 内存 32% · 硬盘余 528 GiB",
+        "spec": "CPU 27% · 内存 31% · 硬盘余 529 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4062,7 +4084,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-16 11:43:58",
+    "updatedAt": "2026-12-16 11:49:20",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 96,
@@ -5755,7 +5777,7 @@
     {
       "name": "本地 GPU 节点",
       "status": "24×7在线",
-      "metric": "8G 独显 · 33°C · 31.8G",
+      "metric": "8G 独显 · 32°C · 31.8G",
       "sub": "零梯子 443 穿透 · D盘余 165.1G · 本地模型在线",
       "pct": 62
     },
@@ -5803,9 +5825,9 @@
     }
   ],
   "host": {
-    "cpuPct": 37.3,
-    "memPct": 32.0,
-    "diskFreeGb": 528.5,
+    "cpuPct": 26.8,
+    "memPct": 31.0,
+    "diskFreeGb": 529.4,
     "diskUsedPct": 42.9
   },
   "jobs": [
