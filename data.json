@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 19:37:41",
+  "updatedAt": "2026-12-16 19:44:32",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4703144,
@@ -633,8 +633,8 @@
       "studio:clinical": 2
     },
     "stats_updated_at": "2026-12-16 19:36:22",
-    "utc": "2026-12-16T11:37:40Z",
-    "fetchedAt": "2026-12-16 19:37:40"
+    "utc": "2026-12-16T11:44:31Z",
+    "fetchedAt": "2026-12-16 19:44:31"
   },
   "seoGeo": {
     "summary": {
@@ -1382,7 +1382,7 @@
     {
       "id": "windows",
       "name": "② 本地 GPU 算力与渲染节点（24×7）",
-      "badge": "24×7 在线 · 43°C",
+      "badge": "24×7 在线 · 44°C",
       "status": "online",
       "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
       "telemetry": "显存 1522/8151MB · 内存 42.1% · 本地模型 在线(1模型) · 心跳正常",
@@ -1399,11 +1399,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 38%",
+      "badge": "轻载在线 · 内存 42%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 30.7% · 磁盘余 515.0G",
+      "spec": "便携决策终端 · CPU 32.6% · 磁盘余 514.2G",
       "telemetry": "当前 4/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 62.0,
+      "pct": 58.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -1567,8 +1567,8 @@
       "node": "Windows 24×7",
       "online": true,
       "tab": "compute",
-      "action": "24h 独显在线 (43°C) · 本地模型就绪",
-      "metric": "43°C 在岗",
+      "action": "24h 独显在线 (44°C) · 本地模型就绪",
+      "metric": "44°C 在岗",
       "sub": "8G 独显 · 31.8G 内存 · 三盘余 378G · 零梯子 443",
       "duty": "承接 24h 本地隐私推理、819 万主库合库容灾、硬件视频渲染与院内专病库离线演示。",
       "anim": "render"
@@ -3391,8 +3391,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-16T11:32:05.072853+00:00",
-    "checked_at_bjt": "2026-12-16 19:32:05",
+    "checked_at_utc": "2026-12-16T11:37:05.915784+00:00",
+    "checked_at_bjt": "2026-12-16 19:37:05",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3497,10 +3497,10 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 981,
+          "mem_used_mb": 975,
           "mem_total_mb": 7880,
           "disk_free_gb": 18.55,
-          "load_1m": 0.42
+          "load_1m": 0.46
         },
         "cloud_db_rows": 5841186,
         "services_up": 13,
@@ -3510,8 +3510,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 63,
-        "last_seen_bjt": "2026-12-16 19:31:02",
+        "heartbeat_age_sec": 197,
+        "last_seen_bjt": "2026-12-16 19:33:48",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3542,13 +3542,13 @@
         "expected_24x7": true,
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
-        "last_seen_bjt": "2026-12-16 19:35:08",
+        "last_seen_bjt": "2026-12-16 19:40:09",
         "gpu": {
           "name": "NVIDIA GeForce 独立 GPU",
           "vram_used_mb": 1522,
           "vram_total_mb": 8151,
           "util_pct": 0,
-          "temp_c": 43
+          "temp_c": 44
         },
         "ram": {
           "used_gb": 13.4,
@@ -4069,7 +4069,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 31% · 内存 38% · 硬盘余 515 GiB",
+        "spec": "CPU 33% · 内存 42% · 硬盘余 514 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4211,7 +4211,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-16 19:37:41",
+    "updatedAt": "2026-12-16 19:44:32",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 103,
@@ -5915,7 +5915,7 @@
     {
       "name": "本地 GPU 节点",
       "status": "24×7在线",
-      "metric": "8G 独显 · 43°C · 31.8G",
+      "metric": "8G 独显 · 44°C · 31.8G",
       "sub": "零梯子 443 穿透 · D盘余 160.3G · 本地模型在线",
       "pct": 58
     },
@@ -5963,10 +5963,10 @@
     }
   ],
   "host": {
-    "cpuPct": 30.7,
-    "memPct": 38.0,
-    "diskFreeGb": 515.0,
-    "diskUsedPct": 44.4
+    "cpuPct": 32.6,
+    "memPct": 42.0,
+    "diskFreeGb": 514.2,
+    "diskUsedPct": 44.5
   },
   "jobs": [
     {
