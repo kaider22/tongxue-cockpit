@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 04:12:11",
+  "updatedAt": "2026-12-17 04:22:52",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4703171,
@@ -644,8 +644,8 @@
       "guide:tongxue-free-clinical-research-tools": 1
     },
     "stats_updated_at": "2026-12-17 04:12:03",
-    "utc": "2026-12-16T20:12:10Z",
-    "fetchedAt": "2026-12-17 04:12:10"
+    "utc": "2026-12-16T20:22:51Z",
+    "fetchedAt": "2026-12-17 04:22:51"
   },
   "seoGeo": {
     "summary": {
@@ -653,7 +653,7 @@
       "searchBotHits": 64,
       "aiBotHits": 13,
       "otherBotHits": 72,
-      "externalHumanHits": 2211,
+      "externalHumanHits": 2212,
       "activeEngines": 5,
       "totalEngines": 9,
       "sitemapUrls": 61,
@@ -864,7 +864,7 @@
         "status": 200
       }
     ],
-    "updatedAt": "2026-12-17 04:12:05",
+    "updatedAt": "2026-12-17 04:22:41",
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
@@ -1068,7 +1068,7 @@
     }
   },
   "azureCloud": {
-    "updatedAt": "2026-12-17 04:10:41",
+    "updatedAt": "2026-12-17 04:21:18",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -1095,9 +1095,9 @@
     "totalMerged": 3052,
     "leadsAdded": 0,
     "disk": "19G  35%",
-    "memUsedMb": 970,
+    "memUsedMb": 971,
     "memTotalMb": 7880,
-    "load1": "0.32"
+    "load1": "0.56"
   },
   "leadHunter": {
     "updatedAt": "2026-12-17 04:02:54",
@@ -1383,7 +1383,7 @@
       "badge": "在线 · 11/12 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 970/7880MB (12.3%) · 系统负载 0.32 · 云端索引 +5,841,186",
+      "telemetry": "内存占用 971/7880MB (12.3%) · 系统负载 0.56 · 云端索引 +5,841,186",
       "pct": 87.7,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
@@ -1414,11 +1414,11 @@
     {
       "id": "mac",
       "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 33%",
+      "badge": "轻载在线 · 内存 32%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 21.6% · 磁盘余 510.7G",
+      "spec": "便携决策终端 · CPU 20.4% · 磁盘余 510.7G",
       "telemetry": "当前 4/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 67.0,
+      "pct": 68.0,
       "role": "全局调度 · 质量把关 · 客户 1v1 决策",
       "tasks": [
         "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
@@ -3406,8 +3406,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-16T20:09:24.100100+00:00",
-    "checked_at_bjt": "2026-12-17 04:09:24",
+    "checked_at_utc": "2026-12-16T20:19:25.566120+00:00",
+    "checked_at_bjt": "2026-12-17 04:19:25",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3437,9 +3437,9 @@
       "tongxue-miner.service": {
         "owner": "TX-02 学者小仝(云)",
         "desc": "云端 PMC 医学学者采集",
-        "status": "ONLINE_WORKING",
+        "status": "SELF_HEALED",
         "active": true,
-        "heal_count": 100
+        "heal_count": 101
       },
       "tongxue-radar.service": {
         "owner": "TX-03 热点小仝(急)",
@@ -3512,10 +3512,10 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 960,
+          "mem_used_mb": 964,
           "mem_total_mb": 7880,
           "disk_free_gb": 18.46,
-          "load_1m": 0.41
+          "load_1m": 0.58
         },
         "cloud_db_rows": 5841186,
         "services_up": 13,
@@ -3525,8 +3525,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 8,
-        "last_seen_bjt": "2026-12-17 04:09:16",
+        "heartbeat_age_sec": 283,
+        "last_seen_bjt": "2026-12-17 04:14:42",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3556,8 +3556,8 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 0,
-        "last_seen_bjt": "2026-12-17 04:12:28",
+        "heartbeat_age_sec": 116,
+        "last_seen_bjt": "2026-12-17 04:17:29",
         "gpu": {
           "name": "NVIDIA GeForce 独立 GPU",
           "vram_used_mb": 1570,
@@ -3611,6 +3611,13 @@
     },
     "active_alerts": [],
     "recent_heals": [
+      {
+        "time_bjt": "2026-12-17 04:19:25",
+        "node": "azure",
+        "target": "tongxue-miner.service",
+        "owner": "TX-02 学者小仝(云)",
+        "recovered": true
+      },
       {
         "time_bjt": "2026-12-17 03:59:19",
         "node": "azure",
@@ -3671,13 +3678,6 @@
         "time_bjt": "2026-12-17 00:58:32",
         "node": "azure",
         "target": "tongxue-miner.service (stall-heal)",
-        "owner": "TX-02 学者小仝(云)",
-        "recovered": true
-      },
-      {
-        "time_bjt": "2026-12-17 00:23:23",
-        "node": "azure",
-        "target": "tongxue-miner.service",
         "owner": "TX-02 学者小仝(云)",
         "recovered": true
       }
@@ -4066,7 +4066,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线 · 11/12",
         "status": "online",
-        "spec": "云端 11/12 服务 · 内存 970/7880MB · 盘余 19G  35%",
+        "spec": "云端 11/12 服务 · 内存 971/7880MB · 盘余 19G  35%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -4084,7 +4084,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 22% · 内存 33% · 硬盘余 511 GiB",
+        "spec": "CPU 20% · 内存 32% · 硬盘余 511 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4226,7 +4226,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-17 04:12:11",
+    "updatedAt": "2026-12-17 04:22:52",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 105,
@@ -4332,7 +4332,7 @@
   "unifiedDataHub": {
     "ok": true,
     "engine": "PostgreSQL 16 (TongXue Unified Data Hub v1.0)",
-    "updatedAt": "2026-12-17 04:06:51",
+    "updatedAt": "2026-12-17 04:16:52",
     "dbSizeMb": 9.94,
     "leads": {
       "total": 366,
@@ -4385,67 +4385,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07701070",
-          "updated_bjt": "12-17 04:06",
-          "contact_email": "",
-          "contact_channel": ""
-        },
-        {
-          "lead_key": "leadhunter:NCT07974850",
-          "source": "lead_hunter",
-          "region": "me",
-          "org_name": "Helwan University",
-          "contact_name": "课题负责人 #2",
-          "title": "Validation of VI-RADS Score of Multiparametric MRI as a Reliable Tool to Guide Decisions Regarding Second Look Transurethral Resection of Bladder Tumor (TURBT)",
-          "budget_hint": "临床研究PI",
-          "intent_score": 100,
-          "stage": "contacted",
-          "source_url": "https://clinicaltrials.gov/study/NCT07974850",
-          "updated_bjt": "12-17 04:06",
-          "contact_email": "",
-          "contact_channel": ""
-        },
-        {
-          "lead_key": "leadhunter:NCT07948655",
-          "source": "lead_hunter",
-          "region": "cn",
-          "org_name": "First Affiliated Hospital Xi'an Jiaotong University",
-          "contact_name": "课题负责人 #3",
-          "title": "Thyroid Function and Cardiovascular Disease: The Thy-CVD Cohort",
-          "budget_hint": "临床研究PI",
-          "intent_score": 100,
-          "stage": "qualified",
-          "source_url": "https://clinicaltrials.gov/study/NCT07948655",
-          "updated_bjt": "12-17 04:06",
-          "contact_email": "",
-          "contact_channel": ""
-        },
-        {
-          "lead_key": "leadhunter:NCT07069829",
-          "source": "lead_hunter",
-          "region": "me",
-          "org_name": "AstraZeneca",
-          "contact_name": "课题负责人 #4",
-          "title": "Study of Clinical and Patient-reported Outcomes in Adults With Moderate to Severe COPD Treated With Breztri/Trixeo",
-          "budget_hint": "临床研究PI",
-          "intent_score": 100,
-          "stage": "qualified",
-          "source_url": "https://clinicaltrials.gov/study/NCT07069829",
-          "updated_bjt": "12-17 04:06",
-          "contact_email": "",
-          "contact_channel": ""
-        },
-        {
-          "lead_key": "leadhunter:NCT05533060",
-          "source": "lead_hunter",
-          "region": "cn",
-          "org_name": "Shanghai 6th People's Hospital",
-          "contact_name": "课题负责人 #5",
-          "title": "Clinical and Molecular Biological Data Collection and Analysis in Patients With TBI",
-          "budget_hint": "临床研究PI",
-          "intent_score": 100,
-          "stage": "qualified",
-          "source_url": "https://clinicaltrials.gov/study/NCT05533060",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4454,13 +4394,28 @@
           "source": "lead_hunter",
           "region": "me",
           "org_name": "Cairo University",
-          "contact_name": "课题负责人 #6",
+          "contact_name": "课题负责人 #2",
           "title": "Clinical Performance of Artificial Intelligence",
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995104",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
+          "contact_email": "",
+          "contact_channel": ""
+        },
+        {
+          "lead_key": "leadhunter:NCT07974850",
+          "source": "lead_hunter",
+          "region": "me",
+          "org_name": "Helwan University",
+          "contact_name": "课题负责人 #3",
+          "title": "Validation of VI-RADS Score of Multiparametric MRI as a Reliable Tool to Guide Decisions Regarding Second Look Transurethral Resection of Bladder Tumor (TURBT)",
+          "budget_hint": "临床研究PI",
+          "intent_score": 100,
+          "stage": "contacted",
+          "source_url": "https://clinicaltrials.gov/study/NCT07974850",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4469,13 +4424,13 @@
           "source": "lead_hunter",
           "region": "me",
           "org_name": "Minia University",
-          "contact_name": "课题负责人 #7",
+          "contact_name": "课题负责人 #4",
           "title": "Predicting Unplanned Intensive Care Admission After Major Liver, Pancreas and Bile Duct Surgery (HPB-TRIAGE Score)",
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07993921",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4484,13 +4439,58 @@
           "source": "lead_hunter",
           "region": "me",
           "org_name": "Assiut University",
-          "contact_name": "课题负责人 #8",
+          "contact_name": "课题负责人 #5",
           "title": "Change in Fat Fraction Quantification Before and After Treatment in Bone Metastases",
           "budget_hint": "临床研究PI",
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07848516",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
+          "contact_email": "",
+          "contact_channel": ""
+        },
+        {
+          "lead_key": "leadhunter:NCT07948655",
+          "source": "lead_hunter",
+          "region": "cn",
+          "org_name": "First Affiliated Hospital Xi'an Jiaotong University",
+          "contact_name": "课题负责人 #6",
+          "title": "Thyroid Function and Cardiovascular Disease: The Thy-CVD Cohort",
+          "budget_hint": "临床研究PI",
+          "intent_score": 100,
+          "stage": "qualified",
+          "source_url": "https://clinicaltrials.gov/study/NCT07948655",
+          "updated_bjt": "12-17 04:16",
+          "contact_email": "",
+          "contact_channel": ""
+        },
+        {
+          "lead_key": "leadhunter:NCT07069829",
+          "source": "lead_hunter",
+          "region": "me",
+          "org_name": "AstraZeneca",
+          "contact_name": "课题负责人 #7",
+          "title": "Study of Clinical and Patient-reported Outcomes in Adults With Moderate to Severe COPD Treated With Breztri/Trixeo",
+          "budget_hint": "临床研究PI",
+          "intent_score": 100,
+          "stage": "qualified",
+          "source_url": "https://clinicaltrials.gov/study/NCT07069829",
+          "updated_bjt": "12-17 04:16",
+          "contact_email": "",
+          "contact_channel": ""
+        },
+        {
+          "lead_key": "leadhunter:NCT05533060",
+          "source": "lead_hunter",
+          "region": "cn",
+          "org_name": "Shanghai 6th People's Hospital",
+          "contact_name": "课题负责人 #8",
+          "title": "Clinical and Molecular Biological Data Collection and Analysis in Patients With TBI",
+          "budget_hint": "临床研究PI",
+          "intent_score": 100,
+          "stage": "qualified",
+          "source_url": "https://clinicaltrials.gov/study/NCT05533060",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4505,7 +4505,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07882758",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4520,7 +4520,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT06252753",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4535,7 +4535,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995234",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4550,7 +4550,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07684339",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4565,7 +4565,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07681115",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4580,7 +4580,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07991113",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4595,7 +4595,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07937800",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4610,7 +4610,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07992764",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4625,7 +4625,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995143",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4640,7 +4640,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995832",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4655,7 +4655,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07938918",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4670,7 +4670,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07939321",
-          "updated_bjt": "12-17 04:06",
+          "updated_bjt": "12-17 04:16",
           "contact_email": "",
           "contact_channel": ""
         }
@@ -4892,39 +4892,6 @@
       ],
       "recentChiCtr": [
         {
-          "lead_key": "chictr:NCT07998926",
-          "org_name": "General Hospital of Ningxia Medical University",
-          "title": "Dexmedetomidine and Perioperative Blood Glucose Variability in Type 2 Diabetic Patients Receiving Dexamethasone (DEX-GV)",
-          "budget_hint": "麻醉与疼痛",
-          "intent_score": 82,
-          "reg_id": "NCT07998926",
-          "reg_date": "2026-12-16",
-          "sample_size": "84",
-          "source_url": "https://clinicaltrials.gov/study/NCT07998926"
-        },
-        {
-          "lead_key": "chictr:NCT07998549",
-          "org_name": "Beijing Tiantan Hospital",
-          "title": "Efficacy and Safety of Ropinirole Hydrochloride Tablets in Chinese Patients With Early Parkinson's Disease",
-          "budget_hint": "神经科/脑科",
-          "intent_score": 82,
-          "reg_id": "NCT07998549",
-          "reg_date": "2026-12-16",
-          "sample_size": "9987",
-          "source_url": "https://clinicaltrials.gov/study/NCT07998549"
-        },
-        {
-          "lead_key": "chictr:NCT07996846",
-          "org_name": "Second Affiliated Hospital of Soochow University",
-          "title": "Mirtazapine for Preventing Nausea and Vomiting After Moderately Emetogenic Chemotherapy",
-          "budget_hint": "肿瘤科",
-          "intent_score": 82,
-          "reg_id": "NCT07996846",
-          "reg_date": "2026-12-16",
-          "sample_size": "60",
-          "source_url": "https://clinicaltrials.gov/study/NCT07996846"
-        },
-        {
           "lead_key": "chictr:NCT07998159",
           "org_name": "Peking University Third Hospital",
           "title": "Clinical Validation of AI-Based Wound Area Measurement in a Mobile App",
@@ -4947,6 +4914,17 @@
           "source_url": "https://clinicaltrials.gov/study/NCT07997873"
         },
         {
+          "lead_key": "chictr:NCT07998549",
+          "org_name": "Beijing Tiantan Hospital",
+          "title": "Efficacy and Safety of Ropinirole Hydrochloride Tablets in Chinese Patients With Early Parkinson's Disease",
+          "budget_hint": "神经科/脑科",
+          "intent_score": 82,
+          "reg_id": "NCT07998549",
+          "reg_date": "2026-12-16",
+          "sample_size": "9987",
+          "source_url": "https://clinicaltrials.gov/study/NCT07998549"
+        },
+        {
           "lead_key": "chictr:NCT07996586",
           "org_name": "Xiangya Hospital of Central South University",
           "title": "Partial Versus Total Adrenalectomy Guided by [18F]AldoView PET/CT for Solitary Unilateral Aldosterone-Producing Adenoma",
@@ -4956,6 +4934,17 @@
           "reg_date": "2026-12-16",
           "sample_size": "294",
           "source_url": "https://clinicaltrials.gov/study/NCT07996586"
+        },
+        {
+          "lead_key": "chictr:NCT07998926",
+          "org_name": "General Hospital of Ningxia Medical University",
+          "title": "Dexmedetomidine and Perioperative Blood Glucose Variability in Type 2 Diabetic Patients Receiving Dexamethasone (DEX-GV)",
+          "budget_hint": "麻醉与疼痛",
+          "intent_score": 82,
+          "reg_id": "NCT07998926",
+          "reg_date": "2026-12-16",
+          "sample_size": "84",
+          "source_url": "https://clinicaltrials.gov/study/NCT07998926"
         },
         {
           "lead_key": "chictr:NCT07998250",
@@ -4980,15 +4969,15 @@
           "source_url": "https://clinicaltrials.gov/study/NCT07996599"
         },
         {
-          "lead_key": "chictr:NCT07994246",
-          "org_name": "Hebei Medical University Fourth Hospital",
-          "title": "PET/CT-Guided Neoadjuvant Escalation/De-escalation in HER2+ Breast Cancer",
+          "lead_key": "chictr:NCT07996846",
+          "org_name": "Second Affiliated Hospital of Soochow University",
+          "title": "Mirtazapine for Preventing Nausea and Vomiting After Moderately Emetogenic Chemotherapy",
           "budget_hint": "肿瘤科",
           "intent_score": 82,
-          "reg_id": "NCT07994246",
-          "reg_date": "2026-12-15",
-          "sample_size": "137",
-          "source_url": "https://clinicaltrials.gov/study/NCT07994246"
+          "reg_id": "NCT07996846",
+          "reg_date": "2026-12-16",
+          "sample_size": "60",
+          "source_url": "https://clinicaltrials.gov/study/NCT07996846"
         },
         {
           "lead_key": "chictr:NCT07996261",
@@ -5002,6 +4991,28 @@
           "source_url": "https://clinicaltrials.gov/study/NCT07996261"
         },
         {
+          "lead_key": "chictr:NCT07995143",
+          "org_name": "China Medical University Hospital",
+          "title": "Machine Learning Screening for Iron Deficiency in Pregnancy",
+          "budget_hint": "临床综合/专病中心",
+          "intent_score": 82,
+          "reg_id": "NCT07995143",
+          "reg_date": "2026-12-15",
+          "sample_size": "4000",
+          "source_url": "https://clinicaltrials.gov/study/NCT07995143"
+        },
+        {
+          "lead_key": "chictr:NCT07996391",
+          "org_name": "First Affiliated Hospital of Chongqing Medical University",
+          "title": "Efficacy and Acceptability of an Adaptive Digital Psychological Intervention for Anxiety and Depression in Children and Adolescents Based on Early Treatment Response and Multidimensional Risk Assessment",
+          "budget_hint": "儿科/新生儿",
+          "intent_score": 82,
+          "reg_id": "NCT07996391",
+          "reg_date": "2026-12-15",
+          "sample_size": "440",
+          "source_url": "https://clinicaltrials.gov/study/NCT07996391"
+        },
+        {
           "lead_key": "chictr:NCT07994337",
           "org_name": "Second Affiliated Hospital, Zhejiang University, School of Medicine",
           "title": "Clinical Study of Gut Microbiota-Regulated Comprehensive Intervention for Severe Obesity in Adolescents",
@@ -5011,17 +5022,6 @@
           "reg_date": "2026-12-15",
           "sample_size": "80",
           "source_url": "https://clinicaltrials.gov/study/NCT07994337"
-        },
-        {
-          "lead_key": "chictr:NCT07994766",
-          "org_name": "Union Hospital, Tongji Medical College, Huazhong University of Science and Technology",
-          "title": "Neoadjuvant Radiotherapy Combined With Toripalimab and AP for Locally Advanced Head and Neck Squamous Cell Carcinoma With Low PD-L1 Expression (CPS < 1)",
-          "budget_hint": "肿瘤科",
-          "intent_score": 82,
-          "reg_id": "NCT07994766",
-          "reg_date": "2026-12-15",
-          "sample_size": "14",
-          "source_url": "https://clinicaltrials.gov/study/NCT07994766"
         }
       ],
       "overseasPosts": [
@@ -5930,7 +5930,7 @@
     {
       "name": "海外云节点",
       "status": "11/12正常",
-      "metric": "内存 970MB / 7.8G",
+      "metric": "内存 971MB / 7.8G",
       "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+5,841,186)",
       "pct": 87.7
     },
@@ -5985,8 +5985,8 @@
     }
   ],
   "host": {
-    "cpuPct": 21.6,
-    "memPct": 33.0,
+    "cpuPct": 20.4,
+    "memPct": 32.0,
     "diskFreeGb": 510.7,
     "diskUsedPct": 44.9
   },
