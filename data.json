@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 00:34:08",
+  "updatedAt": "2026-12-18 01:16:58",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4703676,
@@ -644,16 +644,16 @@
       "guide:tongxue-free-clinical-research-tools": 5
     },
     "stats_updated_at": "2026-12-18 00:33:43",
-    "utc": "2026-12-17T16:34:06Z",
-    "fetchedAt": "2026-12-18 00:34:06"
+    "utc": "2026-12-17T17:16:55Z",
+    "fetchedAt": "2026-12-18 01:16:56"
   },
   "seoGeo": {
     "summary": {
       "totalBotHits": 87,
       "searchBotHits": 83,
       "aiBotHits": 4,
-      "otherBotHits": 3456,
-      "externalHumanHits": 1075,
+      "otherBotHits": 3496,
+      "externalHumanHits": 1091,
       "activeEngines": 4,
       "totalEngines": 9,
       "sitemapUrls": 61,
@@ -760,12 +760,12 @@
       {
         "path": "/robots.txt",
         "botHits": 3,
-        "totalHits": 53
+        "totalHits": 59
       },
       {
         "path": "/sitemap.xml",
         "botHits": 2,
-        "totalHits": 25
+        "totalHits": 30
       },
       {
         "path": "/llms.txt",
@@ -860,7 +860,7 @@
         "status": 200
       }
     ],
-    "updatedAt": "2026-12-18 00:33:24",
+    "updatedAt": "2026-12-18 01:16:10",
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
@@ -977,7 +977,7 @@
     "visitorGeo": {
       "realHumanVisitors": 32,
       "realHumanPageViews": 75,
-      "filteredDatacenterIps": 177,
+      "filteredDatacenterIps": 180,
       "countryCount": 11,
       "countries": [
         {
@@ -1002,7 +1002,7 @@
           "humanVisitors": 3,
           "humanPageViews": 5,
           "datacenterIps": 22,
-          "totalRequests": 616
+          "totalRequests": 617
         },
         {
           "country": "挪威",
@@ -1072,7 +1072,7 @@
     }
   },
   "azureCloud": {
-    "updatedAt": "2026-12-18 00:32:46",
+    "updatedAt": "2026-12-18 01:15:37",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -1099,19 +1099,19 @@
     "totalMerged": 3557,
     "leadsAdded": 0,
     "disk": "19G  35%",
-    "memUsedMb": 965,
+    "memUsedMb": 961,
     "memTotalMb": 7880,
-    "load1": "0.34"
+    "load1": "0.48"
   },
   "leadHunter": {
-    "updatedAt": "2026-12-17 22:50:58",
+    "updatedAt": "2026-12-18 00:51:18",
     "totalArchived": 431,
     "withEmail": 149,
     "chinaHospitals": 233,
     "middleEastHospitals": 46,
     "lastRunFetched": 40,
-    "lastRunFresh": 27,
-    "lastRunCrmQueued": 6,
+    "lastRunFresh": 0,
+    "lastRunCrmQueued": 0,
     "topLeads": [
       {
         "uid": "",
@@ -1388,7 +1388,7 @@
       "badge": "在线 · 11/12 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 965/7880MB (12.2%) · 系统负载 0.34 · 云端索引 +5,841,186",
+      "telemetry": "内存占用 961/7880MB (12.2%) · 系统负载 0.48 · 云端索引 +5,841,186",
       "pct": 87.8,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
@@ -1405,7 +1405,7 @@
       "badge": "24×7 在线 · 31°C",
       "status": "online",
       "spec": "独立图形算力 · 32G 内存 · 三盘扩容就绪 · 加密直连",
-      "telemetry": "显存 1153/8151MB · 内存 39.9% · 本地模型 在线(3模型) · 心跳正常",
+      "telemetry": "显存 1157/8151MB · 内存 39.9% · 本地模型 在线(3模型) · 心跳正常",
       "pct": 60,
       "role": "MN-01 铁牛（每日 06:30 只读筛线索）· 本地隐私推理 · 硬件视频渲染",
       "tasks": [
@@ -1419,11 +1419,11 @@
     {
       "id": "mac",
       "name": "③ Mac 指挥端与闲置矿工节点（轻舟）",
-      "badge": "轻载在线 · 内存 53%",
+      "badge": "轻载在线 · 内存 54%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 19.8% · 磁盘余 499.5G",
+      "spec": "便携决策终端 · CPU 21.6% · 磁盘余 491.7G",
       "telemetry": "当前 4/5 核心引擎稳定运行 · 轻舟闲置 10 分钟自动接力",
-      "pct": 47.0,
+      "pct": 46.0,
       "role": "全局调度 · MN-02 轻舟（闲置 10 分钟自动接力）· 质量把关",
       "tasks": [
         "MN-02 轻舟：老板离开电脑 10 分钟后自动执行轻巡检、零散清洗与规则同步，一动键鼠立刻让路（0 云端额度）",
@@ -1538,7 +1538,7 @@
       "tab": "feishu",
       "action": "统筹 10 位实名员工、质检终审与 07:30 静默早巡检",
       "metric": "4/5 引擎",
-      "sub": "飞书 93 份知识资产 · 30TB 热备",
+      "sub": "飞书 94 份知识资产 · 30TB 热备",
       "duty": "向老板汇报、全局拆任务、质检终审、守合规与保密红线、每日 07:30 静默早巡检",
       "backend": "云端总控台 · 每日早巡检 · 飞书容灾",
       "anim": "hub"
@@ -2969,7 +2969,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-18 00:26:43",
+    "updatedAt": "2026-12-18 00:59:34",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -3283,7 +3283,7 @@
       "suppression": []
     },
     "workspace": {
-      "totalFiles": 93,
+      "totalFiles": 94,
       "pillars": [
         {
           "title": "医学科研 AI 知识库与技能 SOP",
@@ -3398,7 +3398,7 @@
         {
           "title": "海外拓客与历史多行业作战资产",
           "tag": "历史复盘资产",
-          "count": 47,
+          "count": 48,
           "items": [
             {
               "name": "仝学",
@@ -3431,6 +3431,12 @@
               "modified_time": "1778572850"
             },
             {
+              "name": "一坡接一坡.m4a",
+              "type": "file",
+              "url": "[内部协同库]",
+              "modified_time": "1797526652"
+            },
+            {
               "name": "花又开了_Flow.m4a",
               "type": "file",
               "url": "[内部协同库]",
@@ -3441,12 +3447,6 @@
               "type": "file",
               "url": "[内部协同库]",
               "modified_time": "1797524183"
-            },
-            {
-              "name": "隔山 A · 竹笛与钢琴.m4a",
-              "type": "file",
-              "url": "[内部协同库]",
-              "modified_time": "1797524181"
             }
           ]
         }
@@ -3463,8 +3463,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-17T16:28:45.869299+00:00",
-    "checked_at_bjt": "2026-12-18 00:28:45",
+    "checked_at_utc": "2026-12-17T17:13:58.729064+00:00",
+    "checked_at_bjt": "2026-12-18 01:13:58",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3496,7 +3496,7 @@
         "desc": "云端 PMC 医学学者采集",
         "status": "ONLINE_WORKING",
         "active": true,
-        "heal_count": 160
+        "heal_count": 161
       },
       "tongxue-radar.service": {
         "owner": "TX-03 热点小仝(急)",
@@ -3569,10 +3569,10 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 968,
+          "mem_used_mb": 958,
           "mem_total_mb": 7880,
           "disk_free_gb": 18.37,
-          "load_1m": 0.54
+          "load_1m": 0.4
         },
         "cloud_db_rows": 5841186,
         "services_up": 13,
@@ -3582,8 +3582,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 12,
-        "last_seen_bjt": "2026-12-18 00:28:33",
+        "heartbeat_age_sec": 131,
+        "last_seen_bjt": "2026-12-18 01:11:47",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3614,10 +3614,10 @@
         "expected_24x7": true,
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
-        "last_seen_bjt": "2026-12-18 00:31:51",
+        "last_seen_bjt": "2026-12-18 01:17:04",
         "gpu": {
           "name": "NVIDIA GeForce 独立 GPU",
-          "vram_used_mb": 1153,
+          "vram_used_mb": 1157,
           "vram_total_mb": 8151,
           "util_pct": 0,
           "temp_c": 31
@@ -3671,6 +3671,20 @@
     "active_alerts": [],
     "recent_heals": [
       {
+        "time_bjt": "2026-12-18 01:08:54",
+        "node": "azure",
+        "target": "tongxue-miner.service (stall-heal)",
+        "owner": "TX-02 学者小仝(云)",
+        "recovered": true
+      },
+      {
+        "time_bjt": "2026-12-18 00:58:50",
+        "node": "azure",
+        "target": "tongxue-miner.service",
+        "owner": "TX-02 学者小仝(云)",
+        "recovered": true
+      },
+      {
         "time_bjt": "2026-12-18 00:23:41",
         "node": "azure",
         "target": "tongxue-miner.service",
@@ -3721,20 +3735,6 @@
       },
       {
         "time_bjt": "2026-12-17 22:58:09",
-        "node": "azure",
-        "target": "tongxue-miner.service",
-        "owner": "TX-02 学者小仝(云)",
-        "recovered": true
-      },
-      {
-        "time_bjt": "2026-12-17 22:38:03",
-        "node": "azure",
-        "target": "tongxue-miner.service",
-        "owner": "TX-02 学者小仝(云)",
-        "recovered": true
-      },
-      {
-        "time_bjt": "2026-12-17 22:28:00",
         "node": "azure",
         "target": "tongxue-miner.service",
         "owner": "TX-02 学者小仝(云)",
@@ -4125,7 +4125,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线 · 11/12",
         "status": "online",
-        "spec": "云端 11/12 服务 · 内存 965/7880MB · 盘余 19G  35%",
+        "spec": "云端 11/12 服务 · 内存 961/7880MB · 盘余 19G  35%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -4143,7 +4143,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 20% · 内存 53% · 硬盘余 500 GiB",
+        "spec": "CPU 22% · 内存 54% · 硬盘余 492 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4285,7 +4285,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-18 00:34:08",
+    "updatedAt": "2026-12-18 01:16:58",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 106,
@@ -4391,7 +4391,7 @@
   "unifiedDataHub": {
     "ok": true,
     "engine": "PostgreSQL 16 (TongXue Unified Data Hub v1.0)",
-    "updatedAt": "2026-12-18 00:34:07",
+    "updatedAt": "2026-12-18 01:16:57",
     "dbSizeMb": 10.01,
     "leads": {
       "total": 431,
@@ -4445,7 +4445,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07701070",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4460,7 +4460,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07974850",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4475,7 +4475,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07948655",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4490,7 +4490,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07069829",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4505,7 +4505,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT05533060",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4520,7 +4520,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995104",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4535,7 +4535,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07848516",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4550,7 +4550,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT06252753",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4565,7 +4565,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995143",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4580,7 +4580,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07993921",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4595,7 +4595,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07882758",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4610,7 +4610,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07684339",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4625,7 +4625,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07681115",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4640,7 +4640,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07991113",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4655,7 +4655,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07937800",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4670,7 +4670,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07992764",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4685,7 +4685,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995234",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4700,7 +4700,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995832",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4715,7 +4715,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07938918",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4730,7 +4730,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07939321",
-          "updated_bjt": "12-18 00:31",
+          "updated_bjt": "12-18 01:11",
           "contact_email": "",
           "contact_channel": ""
         }
@@ -4965,17 +4965,6 @@
       ],
       "recentChiCtr": [
         {
-          "lead_key": "chictr:NCT07999888",
-          "org_name": "Institute of Hematology & Blood Diseases Hospital, China",
-          "title": "Life-Course Cohort Study for Aplastic Anemia After HSCT",
-          "budget_hint": "血液科",
-          "intent_score": 82,
-          "reg_id": "NCT07999888",
-          "reg_date": "2026-12-17",
-          "sample_size": "9999",
-          "source_url": "https://clinicaltrials.gov/study/NCT07999888"
-        },
-        {
           "lead_key": "chictr:NCT08000499",
           "org_name": "Hospital of Chengdu University of Traditional Chinese Medicine",
           "title": "Ultrasound-Derived Sural Nerve-Small Saphenous Vein Distance Classification as a Reference for Individualized Tumescent Anesthesia During Endovenous Thermal Ablation",
@@ -4987,37 +4976,26 @@
           "source_url": "https://clinicaltrials.gov/study/NCT08000499"
         },
         {
-          "lead_key": "chictr:NCT07999459",
-          "org_name": "Peking University Third Hospital",
-          "title": "Habitat Analysis of Longitudinal Growth Heterogeneity in Renal Cell Carcinoma Tumor Thrombus",
+          "lead_key": "chictr:NCT07999836",
+          "org_name": "Shanghai Changzheng Hospital",
+          "title": "CapeOx Combined With Anti-PD-1 Antibody Plus Pterostilbene as Neoadjuvant or Conversion Therapy for Microsatellite Stable Locally Advanced and Metastatic Colorectal Cancer",
           "budget_hint": "肿瘤科",
           "intent_score": 82,
-          "reg_id": "NCT07999459",
+          "reg_id": "NCT07999836",
           "reg_date": "2026-12-17",
-          "sample_size": "20",
-          "source_url": "https://clinicaltrials.gov/study/NCT07999459"
+          "sample_size": "15",
+          "source_url": "https://clinicaltrials.gov/study/NCT07999836"
         },
         {
-          "lead_key": "chictr:NCT08000382",
-          "org_name": "The First Affiliated Hospital of Xinxiang Medical College",
-          "title": "Pitavastatin Combined With FOLFIRI in Reversing Drug Resistance in Advanced Colorectal Cancer",
-          "budget_hint": "肿瘤科",
+          "lead_key": "chictr:NCT07999901",
+          "org_name": "Sichuan Provincial People's Hospital",
+          "title": "Sichuan Academy of Medical Sciences & Sichuan Provincial People's Hospital Stroke Registry Study",
+          "budget_hint": "神经科/脑科",
           "intent_score": 82,
-          "reg_id": "NCT08000382",
+          "reg_id": "NCT07999901",
           "reg_date": "2026-12-17",
-          "sample_size": "39",
-          "source_url": "https://clinicaltrials.gov/study/NCT08000382"
-        },
-        {
-          "lead_key": "chictr:NCT08000187",
-          "org_name": "Guangzhou Women and Children's Medical Center",
-          "title": "Accuracy of HIE-TRIAGE for Identifying Moderate to Severe Hypoxic-Ischemic Encephalopathy in Newborns",
-          "budget_hint": "儿科/新生儿",
-          "intent_score": 82,
-          "reg_id": "NCT08000187",
-          "reg_date": "2026-12-17",
-          "sample_size": "440",
-          "source_url": "https://clinicaltrials.gov/study/NCT08000187"
+          "sample_size": "2000",
+          "source_url": "https://clinicaltrials.gov/study/NCT07999901"
         },
         {
           "lead_key": "chictr:NCT07999641",
@@ -5029,6 +5007,28 @@
           "reg_date": "2026-12-17",
           "sample_size": "232",
           "source_url": "https://clinicaltrials.gov/study/NCT07999641"
+        },
+        {
+          "lead_key": "chictr:NCT07999108",
+          "org_name": "Renmin Hospital of Wuhan University",
+          "title": "Dose-Finding Study of Intratonsillar Immunotherapy for Dust Mite-Induced Allergic Rhinitis",
+          "budget_hint": "临床综合/专病中心",
+          "intent_score": 82,
+          "reg_id": "NCT07999108",
+          "reg_date": "2026-12-17",
+          "sample_size": "80",
+          "source_url": "https://clinicaltrials.gov/study/NCT07999108"
+        },
+        {
+          "lead_key": "chictr:NCT07999082",
+          "org_name": "Second Affiliated Hospital of Xi'an Jiaotong University",
+          "title": "Impact of Multidisciplinary Rhythmic Health Education on Clinical Outcomes in Patients With Digestive System Tumors",
+          "budget_hint": "肿瘤科",
+          "intent_score": 82,
+          "reg_id": "NCT07999082",
+          "reg_date": "2026-12-17",
+          "sample_size": "272",
+          "source_url": "https://clinicaltrials.gov/study/NCT07999082"
         },
         {
           "lead_key": "chictr:NCT08000044",
@@ -5053,17 +5053,6 @@
           "source_url": "https://clinicaltrials.gov/study/NCT07999615"
         },
         {
-          "lead_key": "chictr:NCT07999082",
-          "org_name": "Second Affiliated Hospital of Xi'an Jiaotong University",
-          "title": "Impact of Multidisciplinary Rhythmic Health Education on Clinical Outcomes in Patients With Digestive System Tumors",
-          "budget_hint": "肿瘤科",
-          "intent_score": 82,
-          "reg_id": "NCT07999082",
-          "reg_date": "2026-12-17",
-          "sample_size": "272",
-          "source_url": "https://clinicaltrials.gov/study/NCT07999082"
-        },
-        {
           "lead_key": "chictr:NCT07999511",
           "org_name": "Nanjing Drum Tower Hospital, Affiliated Hospital of Nanjing University Medical School",
           "title": "Sintilimab Plus Ipilimumab N01 With Chemotherapy After Short-Course Radiotherapy for Microsatellite-Stable Locally Advanced Rectal Cancer",
@@ -5075,26 +5064,37 @@
           "source_url": "https://clinicaltrials.gov/study/NCT07999511"
         },
         {
-          "lead_key": "chictr:NCT07999901",
-          "org_name": "Sichuan Provincial People's Hospital",
-          "title": "Sichuan Academy of Medical Sciences & Sichuan Provincial People's Hospital Stroke Registry Study",
-          "budget_hint": "神经科/脑科",
+          "lead_key": "chictr:NCT08000382",
+          "org_name": "The First Affiliated Hospital of Xinxiang Medical College",
+          "title": "Pitavastatin Combined With FOLFIRI in Reversing Drug Resistance in Advanced Colorectal Cancer",
+          "budget_hint": "肿瘤科",
           "intent_score": 82,
-          "reg_id": "NCT07999901",
+          "reg_id": "NCT08000382",
           "reg_date": "2026-12-17",
-          "sample_size": "2000",
-          "source_url": "https://clinicaltrials.gov/study/NCT07999901"
+          "sample_size": "39",
+          "source_url": "https://clinicaltrials.gov/study/NCT08000382"
         },
         {
-          "lead_key": "chictr:NCT07999108",
-          "org_name": "Renmin Hospital of Wuhan University",
-          "title": "Dose-Finding Study of Intratonsillar Immunotherapy for Dust Mite-Induced Allergic Rhinitis",
-          "budget_hint": "临床综合/专病中心",
+          "lead_key": "chictr:NCT07999459",
+          "org_name": "Peking University Third Hospital",
+          "title": "Habitat Analysis of Longitudinal Growth Heterogeneity in Renal Cell Carcinoma Tumor Thrombus",
+          "budget_hint": "肿瘤科",
           "intent_score": 82,
-          "reg_id": "NCT07999108",
+          "reg_id": "NCT07999459",
           "reg_date": "2026-12-17",
-          "sample_size": "80",
-          "source_url": "https://clinicaltrials.gov/study/NCT07999108"
+          "sample_size": "20",
+          "source_url": "https://clinicaltrials.gov/study/NCT07999459"
+        },
+        {
+          "lead_key": "chictr:NCT07999888",
+          "org_name": "Institute of Hematology & Blood Diseases Hospital, China",
+          "title": "Life-Course Cohort Study for Aplastic Anemia After HSCT",
+          "budget_hint": "血液科",
+          "intent_score": 82,
+          "reg_id": "NCT07999888",
+          "reg_date": "2026-12-17",
+          "sample_size": "9999",
+          "source_url": "https://clinicaltrials.gov/study/NCT07999888"
         }
       ],
       "overseasPosts": [
@@ -5722,7 +5722,7 @@
     }
   ],
   "radar": {
-    "updatedAt": "2026-12-17 23:51:01",
+    "updatedAt": "2026-12-18 00:51:06",
     "topJournals": [
       {
         "pmid": "41421837",
@@ -6003,30 +6003,6 @@
         "advice": "适合做成 YouTube/X 英文教程并附免费模板导流 @MedPaperLab"
       },
       {
-        "source": "国内临床重点专科",
-        "title": "武汉儿童医院儿科获批国家临床重点专科建设项目- 湖北日报新闻客户端 - 湖北日报传媒集团",
-        "detail": "Sun, 19 Jul 2026 07:00",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1QbXZhMkZWT3lLcTZicTNEb2Fpd1Ficm5TWFBKaVZldnpJd0tvV3NDX1BHMFFGX3ZzajJUVTNlLThWc2ZkZEljaUl2UjVTZE9QajUyREYwa3E1aG9UZ3c?oc=5"
-      },
-      {
-        "source": "国内临床重点专科",
-        "title": "2026年国家临床重点专科建设项目来了（附名单） - 腾讯新闻",
-        "detail": "Wed, 22 Apr 2026 07:00",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0yZm5aZGdXMzZYTndHeVZROGV1YzBNUFZOTGFkQXVPNWZHaVJnT1hqNVdBMVJhc2FBcHBmRk5TR2UyM0hqOXJQR3Q2OE5EMkdDVVJxdHJn?oc=5"
-      },
-      {
-        "source": "国内临床重点专科",
-        "title": "喜报！松桃中医院成功入选贵州省“筑峰计划” - Sohu",
-        "detail": "Mon, 30 Nov 2026 04:15",
-        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMmhJay1sMjdyRVhtVTVsd1JFQUVsTGxmUkxOMHRHVHNtclFmQmdCRWpva0dKMXdLTU5zXzB2VjJfZW1FVTI1S0hEa1BtVFlaMEJqeFdXN1B6YW9mT0ZPZkVIUk5GYlV0anR5eHU3RE5RcnVwUkwtc1paLS1xemsxRVFLbUxiM1hJeVBVSA?oc=5"
-      },
-      {
-        "source": "国内临床重点专科",
-        "title": "贵州实施“942”计划打造临床重点专科群 让群众“大病不出省” - https://www.gzastv.cn/",
-        "detail": "Wed, 28 Oct 2026 07:00",
-        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ySVdHSnV4eVdUdGoxM0N5V3lnTElXbm1qUHdxTkotcnRJZ1Q1OWlSaHp2cTJ6QzE5MmRucFllSDZPdlF6WktPZTdsd0RvaG1rQ0xsUF9iUGNHNEk?oc=5"
-      },
-      {
         "source": "医院专病库动态",
         "title": "北大医院首批专病中心迎年考：挂牌之后，如何成品牌？ - 北京大学医学部",
         "detail": "Mon, 14 Dec 2026 02:40",
@@ -6037,6 +6013,30 @@
         "title": "高质量数据赋能眼科创新！拜耳与温州医科大学附属眼视光医院达成数据合作意向 - 上观新闻",
         "detail": "Fri, 06 Nov 2026 08:00",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA2ZlB0UFZCQnJRYjBJbTlxMG00QU5DMWd5ZVJ3Q0xHeDc1QXNPdGVWOGNwcE9sVnBTdHdpalEzZjdFSFIwNG9KUl96STdRR1ZHc20xcEFTLXN1czlR?oc=5"
+      },
+      {
+        "source": "医院专病库动态",
+        "title": "2026第三届肝病数字健康会议举行 DATA-LINK联合专项启动 - 中国科技网",
+        "detail": "Tue, 01 Sep 2026 07:00",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9BX3NIYUphaDJJVUZfazhqUHM1S09LQU5oY3Mtb3NnQmVFaEREZHhMLUZRZHVLSHJha3RVQUlJUzY2SldiWWY0UWRUSG02REhHSzhOOW5aUVoxNkZzYXpLdUJGSTk?oc=5"
+      },
+      {
+        "source": "医院专病库动态",
+        "title": "构建全国四级联动体系 推动优质医疗资源下沉——消化系统疾病服务协作网项目启动会在上海召开 - 中国食品药品网",
+        "detail": "Tue, 10 Feb 2026 08:00",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE42V24wczBCc3lzNzFCclZMMG8yTnJCZFp3WnlqeFdkMVVuS0QxbFcyejJuQnl4ckp5YzVGeVVPNU9QZjU0dXN5dUxEUzZzU292ZHRwOFdkYjNvVUMxcEdF?oc=5"
+      },
+      {
+        "source": "中东医院科研AI",
+        "title": "No Country Can Import Its Own Genome - Time Magazine",
+        "detail": "Fri, 04 Dec 2026 03:50",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOY1dNNFNPZEVDRllpc2FxcEhGRGI2cjJlVHR1VW5iYVdTa2daX0lBOWtOUnBlNlVvMFVHY0k0N1F1NFZfNlpkWmVQcHdJV2tWdjVKUVZJRmJwZ09CSWNvM2FjRjlYZzJHdFdvZ3RDQlhDc29KOTM3OFlBX000RHl6WkdEOEUwOWNSVjF5YVNtZXdUMkF1cGQ0UDhpODRHeWRMRG9LZXFkSVZvaW51cjFEdllnX3htQ19ueTUxOXdJcjJvS1U?oc=5"
+      },
+      {
+        "source": "中东医院科研AI",
+        "title": "AI applied to Saudi Arabia higher education: systematic literature review—SLR with PRISMA and VOSviewer - Frontiers",
+        "detail": "Mon, 29 Jun 2026 17:49",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOWEdRd0c2cURxY3FCV1NRaHlrajJmUmctS1M2cWczM19kTHkxdWpleGUtcU1HVVJCYy10YlpIX3pCdkpDNVR6U0dFOXdqS05qRDhYc2tLdlVwYk9FdnFlSE1tU3lYQjdKeTdMdzBpV0VyWFVQdV9ZVHhENkQ3dmV6TGpBeG5HY3FZR2ZYZEJqdw?oc=5"
       },
       {
         "source": "GitHub",
@@ -6120,7 +6120,7 @@
     {
       "name": "海外云节点",
       "status": "11/12正常",
-      "metric": "内存 965MB / 7.8G",
+      "metric": "内存 961MB / 7.8G",
       "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+5,841,186)",
       "pct": 87.8
     },
@@ -6175,10 +6175,10 @@
     }
   ],
   "host": {
-    "cpuPct": 19.8,
-    "memPct": 53.0,
-    "diskFreeGb": 499.5,
-    "diskUsedPct": 46.1
+    "cpuPct": 21.6,
+    "memPct": 54.0,
+    "diskFreeGb": 491.7,
+    "diskUsedPct": 46.9
   },
   "jobs": [
     {
