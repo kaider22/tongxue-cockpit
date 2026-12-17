@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 15:41:12",
+  "updatedAt": "2026-12-17 15:41:49",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4703313,
@@ -644,8 +644,8 @@
       "guide:tongxue-free-clinical-research-tools": 5
     },
     "stats_updated_at": "2026-12-17 15:37:11",
-    "utc": "2026-12-17T07:41:11Z",
-    "fetchedAt": "2026-12-17 15:41:11"
+    "utc": "2026-12-17T07:41:47Z",
+    "fetchedAt": "2026-12-17 15:41:47"
   },
   "seoGeo": {
     "summary": {
@@ -1410,11 +1410,11 @@
     {
       "id": "mac",
       "name": "③ Mac 指挥端与闲置矿工节点（轻舟）",
-      "badge": "轻载在线 · 内存 62%",
+      "badge": "轻载在线 · 内存 61%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 35.0% · 磁盘余 525.9G",
+      "spec": "便携决策终端 · CPU 43.4% · 磁盘余 525.9G",
       "telemetry": "当前 5/5 核心引擎稳定运行 · 轻舟闲置 10 分钟自动接力",
-      "pct": 38.0,
+      "pct": 39.0,
       "role": "全局调度 · MN-02 轻舟（闲置 10 分钟自动接力）· 质量把关",
       "tasks": [
         "MN-02 轻舟：老板离开电脑 10 分钟后自动执行轻巡检、零散清洗与规则同步，一动键鼠立刻让路（0 云端额度）",
@@ -4134,7 +4134,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 35% · 内存 62% · 硬盘余 526 GiB",
+        "spec": "CPU 43% · 内存 61% · 硬盘余 526 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4276,7 +4276,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-17 15:41:12",
+    "updatedAt": "2026-12-17 15:41:49",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 106,
@@ -6098,8 +6098,8 @@
     }
   ],
   "host": {
-    "cpuPct": 35.0,
-    "memPct": 62.0,
+    "cpuPct": 43.4,
+    "memPct": 61.0,
     "diskFreeGb": 525.9,
     "diskUsedPct": 43.2
   },
