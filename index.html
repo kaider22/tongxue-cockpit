@@ -351,11 +351,12 @@ html[data-theme="light"] .vf-row { background: rgba(15,23,42,0.02); }
 
 /* ---------- 悬停详情浮层 ---------- */
 .tip {
-  position: fixed; z-index: 90; max-width: 440px; padding: 13px 16px; border-radius: 12px;
+  position: fixed; z-index: 9999; max-width: 460px; padding: 13px 16px; border-radius: 12px;
   background: var(--surface-solid); border: 1px solid var(--line-strong);
-  box-shadow: 0 18px 44px rgba(0,0,0,.34); pointer-events: none; opacity: 0;
+  box-shadow: 0 18px 44px rgba(0,0,0,.38); pointer-events: none; opacity: 0;
   transform: translateY(4px); transition: opacity .12s ease, transform .12s ease;
 }
+html[data-theme="light"] .tip { box-shadow: 0 18px 44px rgba(15,23,42,.16); }
 .tip.show { opacity: 1; transform: none; }
 .tip .tt { font-size: var(--f-card); font-weight: 650; color: var(--text); line-height: 1.35; }
 .tip .tb { margin-top: 7px; font-size: var(--f-body); color: var(--text-2); white-space: pre-line; line-height: 1.58; }
@@ -680,6 +681,8 @@ const TABS = [
 ];
 const SEAT = {
   "MANAGER": "主管", "ASSET": "素材部", "CN-OPS": "国内运营", "GLOBAL-OPS": "海外运营",
+  "TX-01": "仝总", "TX-02": "陈标", "TX-03": "林信", "TX-04": "周网", "TX-05": "许源",
+  "TX-06": "苏文", "TX-07": "陆影", "TX-08": "顾数", "MN-01": "铁牛", "MN-02": "轻舟",
   "TX-10": "首席学习官", "TX-11": "数据总管", "TX-12": "新渠道专员", "TX-RD": "研发", "GH-OPS": "开源获客"
 };
 const SPRINT = { start: "2026-12-14", days: 14, target: 15 };
@@ -1076,18 +1079,33 @@ function renderOverview(d, M) {
 
 /* ---------- 2. 数字员工（3D 办公室全景 + 员工状态 + 实时交卷三栏等高） ---------- */
 const SPOTS = {
-  indexer: { x: 29.8, y: 41.0, short: "文献小仝", chill: { x: 24.5, y: 63.0 } }, cohort: { x: 37.2, y: 35.6, short: "洞察小仝", chill: { x: 31.2, y: 70.5 } },
-  journal: { x: 44.0, y: 30.6, short: "顶刊小仝", chill: { x: 27.6, y: 66.2 } }, learner: { x: 52.8, y: 31.5, short: "学习小仝", chill: { x: 44.2, y: 70.8 } },
-  specdb: { x: 66.5, y: 37.2, short: "专病小仝", chill: { x: 40.0, y: 72.8 } }, studio: { x: 78.6, y: 45.2, short: "视觉小仝", chill: { x: 35.8, y: 70.0 } },
-  datadirector: { x: 46.8, y: 46.2, short: "数据总管", chill: { x: 48.2, y: 66.8 } }, portal: { x: 63.8, y: 61.8, short: "门户小仝", chill: { x: 56.2, y: 58.2 } },
-  concierge: { x: 72.2, y: 67.2, short: "顾问小仝", chill: { x: 52.8, y: 62.5 } }, bdhunter: { x: 57.6, y: 69.2, short: "商机猎手", chill: { x: 42.5, y: 65.0 } },
-  chief: { x: 52.2, y: 56.8, short: "总控小仝", chill: { x: 22.8, y: 61.0 } }, gpu: { x: 34.5, y: 71.2, short: "算力小仝", sprint: { x: 58.8, y: 35.2 } },
+  chief: { x: 52.2, y: 56.8, short: "仝总", chill: { x: 22.8, y: 61.0 } },
+  bdhunter: { x: 37.2, y: 35.6, short: "陈标", chill: { x: 31.2, y: 70.5 } },
+  concierge: { x: 72.2, y: 67.2, short: "林信", chill: { x: 52.8, y: 62.5 } },
+  portal: { x: 63.8, y: 61.8, short: "周网", chill: { x: 56.2, y: 58.2 } },
+  geo: { x: 52.8, y: 31.5, short: "许源", chill: { x: 44.2, y: 70.8 } },
+  cnops: { x: 44.0, y: 30.6, short: "苏文", chill: { x: 27.6, y: 66.2 } },
+  studio: { x: 78.6, y: 45.2, short: "陆影", chill: { x: 35.8, y: 70.0 } },
+  datadirector: { x: 46.8, y: 46.2, short: "顾数", chill: { x: 48.2, y: 66.8 } },
+  gpu: { x: 34.5, y: 71.2, short: "铁牛", sprint: { x: 58.8, y: 35.2 } },
+  macminer: { x: 26.8, y: 52.5, short: "轻舟", chill: { x: 24.5, y: 63.0 } },
 };
-const PATROL = [{ x: 52.2, y: 56.8, msg: "中央台统筹全员进度" }, { x: 36.2, y: 45.8, msg: "巡检文献索引与数据总管" }, { x: 56.5, y: 42.2, msg: "核验学习官与专病区" }, { x: 61.5, y: 58.8, msg: "巡检邮箱值守与门户" }, { x: 25.5, y: 64.2, msg: "去咖啡吧给团队续杯" }];
+const PATROL = [{ x: 52.2, y: 56.8, msg: "中央台统筹 10 位实名员工" }, { x: 36.2, y: 45.8, msg: "巡检顾数中台与陈标标讯" }, { x: 56.5, y: 42.2, msg: "核验许源 GEO 与苏文科普" }, { x: 61.5, y: 58.8, msg: "巡检林信发信与周网双大屏" }, { x: 25.5, y: 64.2, msg: "去咖啡吧看看轻舟闲置矿机" }];
 let PATROL_I = 0, PATROL_T = null;
 function staffList(d) {
   const s = d.digitalStaff || [];
-  return s.some(x => x.id === "gpu") ? s : [...s, { id: "gpu", name: "本地算力官", code: "TX-09", online: false, action: "待命 · 本地隐私推理与渲染节点", metric: "待命", zone: "算力机房", duty: "承接本地隐私推理、容灾与视频渲染。", tab: "compute" }];
+  return s.length ? s : [{ id: "gpu", name: "铁牛", code: "MN-01", role: "Windows 免费矿工", online: false, action: "每日 06:30 定时只读筛线索", metric: "待命", zone: "Windows 矿机仓", duty: "每天早 06:30 自动只读抓公开科研/医院线索，本地大模型筛出 A/B/C 级名单，干完清显存", backend: "Windows 24×7 显卡算力机 · 每日 06:30 定时 · 0 云端额度", tab: "compute" }];
+}
+function staffTipParts(s) {
+  const roleTxt = s.role ? ` · ${s.role}` : (s.zone ? ` · ${s.zone}` : "");
+  const title = `${s.name || ""}（${s.code || ""}）${roleTxt}`;
+  const body = `基本职责：${s.duty || "--"}\n运行后台：${s.backend || s.node || "--"}`;
+  const meta = `${s.online ? "在岗" : "待命"}${s.action ? ` · ${s.action}` : ""}`;
+  return [title, body, meta];
+}
+function staffTipAttr(s) {
+  const [t, b, m] = staffTipParts(s);
+  return tipAttr(t, b, m);
 }
 function placeActors(d) {
   staffList(d).forEach(s => {
@@ -1117,26 +1135,28 @@ function renderOffice(d, M) {
     <div class="office-grid">
       <section class="card stage-wrap tone-blue"><div class="stage" id="stage">
         <img class="bg" src="./assets/virtual-office-3d.jpg" alt="仝学科研 3D 办公室">
-        <span class="zone" style="left:36%;top:22%">文献与课题区</span><span class="zone" style="left:64%;top:20%">院内安全舱</span>
-        <span class="zone" style="left:82%;top:31%">影视工坊</span><span class="zone" style="left:21%;top:50%">咖啡区</span><span class="zone" style="left:75%;top:76%">接待台</span>
-        ${staff.map(s => SPOTS[s.id] ? `<button class="actor${s.id === sel.id ? " sel" : ""}" id="actor-${s.id}" data-staff="${s.id}" style="left:${SPOTS[s.id].x}%;top:${SPOTS[s.id].y}%" aria-label="${esc(s.name)}">
+        <span class="zone" style="left:36%;top:22%">文献与课题区</span><span class="zone" style="left:64%;top:20%">数据与开源区</span>
+        <span class="zone" style="left:82%;top:31%">影视工坊</span><span class="zone" style="left:21%;top:50%">闲置矿工区</span><span class="zone" style="left:75%;top:76%">接待台</span>
+        ${staff.map(s => SPOTS[s.id] ? `<button class="actor${s.id === sel.id ? " sel" : ""}" id="actor-${s.id}" data-staff="${s.id}" ${staffTipAttr(s)} style="left:${SPOTS[s.id].x}%;top:${SPOTS[s.id].y}%" aria-label="${esc(s.name)}">
           <span class="bub"></span><span class="ring"></span><img src="./assets/xiaotong-sprite.png" alt=""><span class="lab">${esc(SPOTS[s.id].short)}</span></button>` : "").join("")}
       </div></section>
 
       <div class="col-stack">
-        <section class="card tone-green">
+        <section class="card tone-green" ${staffTipAttr(sel)}>
           <div class="spot"><img src="./assets/xiaotong-3d.png" alt="">
-            <div style="min-width:0;flex:1"><div class="nm">${esc(sel.name || "")} <span class="pill is-${sel.online ? "green" : "amber"}">${esc(sel.code || "")} · ${sel.online ? "在岗" : "待命"}</span></div>
-            <div class="st">${esc(sel.zone || "")} · ${esc(sel.node || "协同中枢")}</div></div>
+            <div style="min-width:0;flex:1"><div class="nm">${esc(sel.name || "")} <span class="pill is-${sel.online ? "green" : "amber"}">${esc(sel.code || "")}${sel.role ? " · " + esc(sel.role) : ""} · ${sel.online ? "在岗" : "待命"}</span></div>
+            <div class="st">${esc(sel.zone || "")} · ${esc(sel.backend || sel.node || "协同中枢")}</div></div>
             ${sel.tab ? `<button class="btn" data-go="${esc(sel.tab)}">查看分舱 →</button>` : ""}
           </div>
           <div style="margin-top:12px;font-size:var(--f-body);color:var(--text)">${esc(sel.action || "")}</div>
-          <div style="margin-top:6px;font-size:var(--f-aux);color:var(--text-3)">${esc(sel.duty || "")}</div>
+          <div style="margin-top:6px;font-size:var(--f-aux);color:var(--text-2)">基本职责：${esc(sel.duty || "")}</div>
+          <div style="margin-top:4px;font-size:var(--f-aux);color:var(--text-3)">运行后台：${esc(sel.backend || sel.node || "")}</div>
         </section>
-        ${listCard("团队全员花名册", `点击切换查看职责 · ${on}/${staff.length} 在岗`, staff.map(s => ({
+        ${listCard("团队全员花名册", `悬停看基本职责与后台 · ${on}/${staff.length} 在岗`, staff.map(s => ({
           st: s.online ? "green" : "amber",
-          t: `${s.name}（${s.code || ""}）`,
-          s: `${s.action || ""}\n职责：${s.duty || ""}`,
+          t: `${s.name}（${s.code || ""}）${s.role ? " · " + s.role : ""}`,
+          s: `基本职责：${s.duty || "--"}\n运行后台：${s.backend || s.node || "--"}`,
+          tip: staffTipParts(s),
           r: pill(s.online ? "green" : "amber", s.metric || (s.online ? "在岗" : "待命")),
           act: "staff", key: s.id
         })), ["", ""], null, { tone: "blue", cap: 13 })}
@@ -1759,13 +1779,14 @@ function showTip(el) {
   document.getElementById("tipB").style.display = el.dataset.tb ? "" : "none";
   TIP.style.left = "0px"; TIP.style.top = "0px"; TIP.classList.add("show"); TIP.setAttribute("aria-hidden", "false");
   const r = el.getBoundingClientRect(), w = TIP.offsetWidth, h = TIP.offsetHeight, pad = 14;
-  let left = Math.min(Math.max(pad, r.left + 14), innerWidth - w - pad);
+  let left = Math.min(Math.max(pad, r.left + 14), Math.max(pad, innerWidth - w - pad));
   let top = r.bottom + 8;
-  if (top + h > innerHeight - pad) top = Math.max(pad, r.top - h - 8);
+  if (top + h > innerHeight - pad) top = r.top - h - 8;
+  top = Math.max(pad, Math.min(Math.max(pad, innerHeight - h - pad), top));
   TIP.style.left = left + "px"; TIP.style.top = top + "px";
 }
 function hideTip() { clearTimeout(tipTimer); tipEl = null; TIP.classList.remove("show"); TIP.setAttribute("aria-hidden", "true"); }
-function queueTip(el) { clearTimeout(tipTimer); tipTimer = setTimeout(() => showTip(el), 140); }
+function queueTip(el) { clearTimeout(tipTimer); tipTimer = setTimeout(() => showTip(el), 80); }
 if (!NO_HOVER) {
   document.addEventListener("mouseover", e => {
     const el = e.target.closest?.("[data-tip]");
@@ -1773,7 +1794,10 @@ if (!NO_HOVER) {
     if (!el) { hideTip(); return; }
     queueTip(el);
   });
-  document.addEventListener("mouseout", e => { if (tipEl && !e.relatedTarget?.closest?.("[data-tip]")) hideTip(); else if (!e.relatedTarget) hideTip(); });
+  document.addEventListener("mouseout", e => {
+    const next = e.relatedTarget?.closest?.("[data-tip]");
+    if (!next || next !== tipEl) hideTip();
+  });
 } else {
   document.addEventListener("click", e => { const el = e.target.closest?.("[data-tip]"); if (el && el !== tipEl) showTip(el); else hideTip(); }, true);
 }

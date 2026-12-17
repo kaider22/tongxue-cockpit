@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 14:57:49",
+  "updatedAt": "2026-12-17 15:38:18",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4703313,
@@ -210,15 +210,15 @@
     "dedupPct": 40.8
   },
   "emailOutreach": {
-    "total": 559,
-    "today": 0,
-    "delivered": 542,
-    "hard_bounces": 15,
-    "unsubscribes": 2,
+    "total": 561,
+    "today": 84,
+    "delivered": 541,
+    "hard_bounces": 16,
+    "unsubscribes": 4,
     "accounts": {
       "[已脱敏邮箱]": {
         "total": 267,
-        "today": 0
+        "today": 41
       }
     },
     "langs": [
@@ -235,7 +235,25 @@
     ],
     "recent": [
       {
-        "time": "",
+        "time": "12-17 11:08",
+        "account": "学术通道A",
+        "to": "",
+        "name": "Google Antigravity & DevRel Team",
+        "country": "United States",
+        "lang": "en",
+        "pmid": ""
+      },
+      {
+        "time": "12-17 11:07",
+        "account": "学术通道A",
+        "to": "",
+        "name": "Google Health AI & AlphaFold Scientists",
+        "country": "United States",
+        "lang": "en",
+        "pmid": ""
+      },
+      {
+        "time": "12-17 10:55",
         "account": "学术通道B",
         "to": "",
         "name": "Yuelong Chen",
@@ -244,7 +262,7 @@
         "pmid": ""
       },
       {
-        "time": "",
+        "time": "12-17 10:54",
         "account": "学术通道A",
         "to": "",
         "name": "Jianglin Liu",
@@ -253,7 +271,7 @@
         "pmid": ""
       },
       {
-        "time": "",
+        "time": "12-17 10:53",
         "account": "学术通道B",
         "to": "",
         "name": "zhouqian177",
@@ -262,7 +280,7 @@
         "pmid": ""
       },
       {
-        "time": "",
+        "time": "12-17 10:52",
         "account": "学术通道A",
         "to": "",
         "name": "Ciro Santilli (三西猴) OurBigBook.com sponsor me: cirosantilli.com/sponsor, opinions my own 2020冠状病毒审查 ，2020郝海东 ，2018新疆改造中心，1989六四事件，1999法轮功 ，2019 996.ICU, 2018包子露宪，2015 709大抓捕，2015巴拿马文件 邓家贵，2017低端人口，2008西藏骚乱<script>alert(1)</script>",
@@ -271,7 +289,7 @@
         "pmid": ""
       },
       {
-        "time": "",
+        "time": "12-17 10:51",
         "account": "学术通道B",
         "to": "",
         "name": "CEHN9140",
@@ -280,7 +298,7 @@
         "pmid": ""
       },
       {
-        "time": "",
+        "time": "12-17 10:50",
         "account": "学术通道A",
         "to": "",
         "name": "Hongwei_Liu",
@@ -289,7 +307,7 @@
         "pmid": ""
       },
       {
-        "time": "",
+        "time": "12-17 10:49",
         "account": "学术通道B",
         "to": "",
         "name": "zmneuron",
@@ -298,34 +316,16 @@
         "pmid": ""
       },
       {
-        "time": "",
+        "time": "12-17 10:48",
         "account": "学术通道A",
         "to": "",
         "name": "Yuntao Hao",
         "country": "",
         "lang": "",
         "pmid": ""
-      },
-      {
-        "time": "",
-        "account": "学术通道B",
-        "to": "",
-        "name": "Kinght",
-        "country": "",
-        "lang": "",
-        "pmid": ""
-      },
-      {
-        "time": "",
-        "account": "学术通道A",
-        "to": "",
-        "name": "yuyunzhe9747",
-        "country": "",
-        "lang": "",
-        "pmid": ""
       }
     ],
-    "suppressed": 17
+    "suppressed": 20
   },
   "telegram": {
     "joinedCount": 9,
@@ -568,10 +568,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "在线",
-      "k1": "1,516",
-      "l1": "PV · 实抓67",
-      "k2": "8语(含阿语RTL) · 4大AI/搜索引擎来访 · 10免费工具 · auto:559 tools:187 sandbox:98 hospital:81",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 1516 PV / 580 访客、外部搜索与AI爬虫实抓 67 次（4 引擎活跃）。",
+      "k1": "1,528",
+      "l1": "PV · 实抓72",
+      "k2": "8语(含阿语RTL) · 4大AI/搜索引擎来访 · 10免费工具 · auto:561 tools:189 sandbox:98 hospital:81",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 1528 PV / 580 访客、外部搜索与AI爬虫实抓 72 次（4 引擎活跃）。",
       "advice": "持续追踪 GSC 收录曲线与 ChatGPT/Claude/Perplexity GEO 抓取频次，并同步推进高权重医学工具目录挂榜。"
     },
     {
@@ -596,22 +596,22 @@
     "web_leads_total": 3,
     "posts_total": 4,
     "latest_post": "Air-Gapped On-Premise Clinical AI Evaluation: 4 Real Specialties & Database Structuring Pitfalls",
-    "page_views": 1516,
+    "page_views": 1528,
     "unique_visitors": 580,
-    "post_reads": 38,
+    "post_reads": 40,
     "lang_hits": {
       "zh": 48,
       "ar": 20,
-      "auto": 559,
-      "post": 37,
+      "auto": 561,
+      "post": 39,
       "hospital": 81,
       "fr": 11,
       "es": 6,
-      "en": 25,
+      "en": 27,
       "de": 6,
-      "ja": 11,
+      "ja": 12,
       "pt": 7,
-      "tools": 187,
+      "tools": 189,
       "sandbox": 98,
       "tool:prisma-2020": 39,
       "tool:sample-size": 25,
@@ -631,7 +631,7 @@
       "rescue:case-report-and-resident-research": 9,
       "studio:research": 2,
       "studio:clinical": 2,
-      "guides:index": 25,
+      "guides:index": 28,
       "guide:retrospective-study-statistical-bias": 7,
       "guide:sci-major-revision-rebuttal": 9,
       "guide:tripod-ai-prediction-model-checklist": 9,
@@ -643,17 +643,17 @@
       "guide:clinical-trial-sample-size-pass-r-guide": 7,
       "guide:tongxue-free-clinical-research-tools": 5
     },
-    "stats_updated_at": "2026-12-17 14:49:19",
-    "utc": "2026-12-17T06:57:48Z",
-    "fetchedAt": "2026-12-17 14:57:48"
+    "stats_updated_at": "2026-12-17 15:37:11",
+    "utc": "2026-12-17T07:38:17Z",
+    "fetchedAt": "2026-12-17 15:38:17"
   },
   "seoGeo": {
     "summary": {
-      "totalBotHits": 67,
-      "searchBotHits": 63,
+      "totalBotHits": 72,
+      "searchBotHits": 68,
       "aiBotHits": 4,
       "otherBotHits": 53,
-      "externalHumanHits": 2520,
+      "externalHumanHits": 2536,
       "activeEngines": 4,
       "totalEngines": 9,
       "sitemapUrls": 61,
@@ -668,11 +668,11 @@
         "id": "google",
         "name": "Googlebot",
         "role": "Google 搜索 / AI Overview",
-        "hits": 37,
-        "okHits": 37,
+        "hits": 42,
+        "okHits": 42,
         "active": true,
-        "lastSeen": "12-17 14:49",
-        "lastPath": "/"
+        "lastSeen": "12-17 14:58",
+        "lastPath": "/api/posts"
       },
       {
         "id": "claude",
@@ -785,10 +785,45 @@
       },
       {
         "date": "2026-12-17",
-        "hits": 48
+        "hits": 53
       }
     ],
     "recentCrawls": [
+      {
+        "time": "12-17 14:58",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/api/posts",
+        "status": 200
+      },
+      {
+        "time": "12-17 14:58",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/assets/brand.css",
+        "status": 200
+      },
+      {
+        "time": "12-17 14:58",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/assets/checklist-magnet.js",
+        "status": 200
+      },
+      {
+        "time": "12-17 14:58",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "time": "12-17 14:58",
+        "engineId": "google",
+        "engine": "Googlebot",
+        "path": "/",
+        "status": 200
+      },
       {
         "time": "12-17 14:49",
         "engineId": "google",
@@ -823,50 +858,15 @@
         "engine": "Googlebot",
         "path": "/",
         "status": 200
-      },
-      {
-        "time": "12-17 14:19",
-        "engineId": "google",
-        "engine": "Googlebot",
-        "path": "/api/posts",
-        "status": 200
-      },
-      {
-        "time": "12-17 14:19",
-        "engineId": "google",
-        "engine": "Googlebot",
-        "path": "/",
-        "status": 200
-      },
-      {
-        "time": "12-17 14:00",
-        "engineId": "bytespider",
-        "engine": "Bytespider",
-        "path": "/sitemap.xml",
-        "status": 200
-      },
-      {
-        "time": "12-17 14:00",
-        "engineId": "google",
-        "engine": "Googlebot",
-        "path": "/assets/checklist-magnet.js",
-        "status": 200
-      },
-      {
-        "time": "12-17 14:00",
-        "engineId": "google",
-        "engine": "Googlebot",
-        "path": "/assets/brand.css",
-        "status": 200
       }
     ],
-    "updatedAt": "2026-12-17 14:57:05",
+    "updatedAt": "2026-12-17 15:30:26",
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
-      "pageViews": 1516,
+      "pageViews": 1528,
       "uniqueVisitors": 580,
-      "postReads": 38,
+      "postReads": 40,
       "postsTotal": 4,
       "webLeads": 3,
       "topRoutes": [
@@ -874,7 +874,7 @@
           "key": "tools",
           "name": "10合1工具总台",
           "route": "/tools",
-          "hits": 187
+          "hits": 189
         },
         {
           "key": "sandbox",
@@ -940,7 +940,7 @@
         {
           "code": "en",
           "label": "EN",
-          "hits": 25
+          "hits": 27
         },
         {
           "code": "ar",
@@ -950,7 +950,7 @@
         {
           "code": "ja",
           "label": "日语",
-          "hits": 11
+          "hits": 12
         },
         {
           "code": "fr",
@@ -975,18 +975,18 @@
       ]
     },
     "visitorGeo": {
-      "realHumanVisitors": 28,
-      "realHumanPageViews": 174,
+      "realHumanVisitors": 32,
+      "realHumanPageViews": 182,
       "filteredDatacenterIps": 197,
       "countryCount": 10,
       "countries": [
         {
           "country": "中国",
           "code": "CN",
-          "humanVisitors": 14,
-          "humanPageViews": 158,
+          "humanVisitors": 18,
+          "humanPageViews": 166,
           "datacenterIps": 8,
-          "totalRequests": 835
+          "totalRequests": 843
         },
         {
           "country": "美国",
@@ -994,7 +994,7 @@
           "humanVisitors": 4,
           "humanPageViews": 4,
           "datacenterIps": 103,
-          "totalRequests": 453
+          "totalRequests": 454
         },
         {
           "country": "荷兰",
@@ -1010,7 +1010,7 @@
           "humanVisitors": 1,
           "humanPageViews": 2,
           "datacenterIps": 9,
-          "totalRequests": 43
+          "totalRequests": 49
         },
         {
           "country": "印度",
@@ -1064,7 +1064,7 @@
     }
   },
   "azureCloud": {
-    "updatedAt": "2026-12-17 14:56:34",
+    "updatedAt": "2026-12-17 15:29:57",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -1091,9 +1091,9 @@
     "totalMerged": 3194,
     "leadsAdded": 0,
     "disk": "19G  35%",
-    "memUsedMb": 964,
+    "memUsedMb": 977,
     "memTotalMb": 7880,
-    "load1": "0.33"
+    "load1": "0.39"
   },
   "leadHunter": {
     "updatedAt": "2026-12-17 14:50:16",
@@ -1379,8 +1379,8 @@
       "badge": "在线 · 11/12 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 964/7880MB (12.2%) · 系统负载 0.33 · 云端索引 +5,841,186",
-      "pct": 87.8,
+      "telemetry": "内存占用 977/7880MB (12.4%) · 系统负载 0.39 · 云端索引 +5,841,186",
+      "pct": 87.6,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
         "全球 8 语（含中东阿语 RTL）多语言学术门户、5 大免费科研工具与医院专病库专题页托管",
@@ -1392,239 +1392,291 @@
     },
     {
       "id": "windows",
-      "name": "② 本地 GPU 算力与渲染节点（24×7）",
-      "badge": "24×7 在线 · 43°C",
+      "name": "② Windows 免费矿工算力节点（铁牛 · 24×7）",
+      "badge": "24×7 在线 · 44°C",
       "status": "online",
-      "spec": "独立 GPU (8G 显存) · 31.8G 内存 · 三盘余 385.8G · 加密穿透",
-      "telemetry": "显存 1372/8151MB · 内存 46.2% · 本地模型 在线(3模型) · 心跳正常",
-      "pct": 54,
-      "role": "本地隐私推理 · 819 万主库容灾 · 硬件视频渲染",
+      "spec": "独立图形算力 · 32G 内存 · 三盘扩容就绪 · 加密直连",
+      "telemetry": "显存 1176/8151MB · 内存 40.3% · 本地模型 在线(3模型) · 心跳正常",
+      "pct": 60,
+      "role": "MN-01 铁牛（每日 06:30 只读筛线索）· 本地隐私推理 · 硬件视频渲染",
       "tasks": [
-        "已完成深度体检瘦身（+79.9G 可用）+ 禁休眠/禁自动重启 + 加密反向穿透接入",
-        "24×7 本地隐私 AI 推理：承接科研文献编译、临床需求归类与双语学术文稿起草",
-        "复网后承接 819 万双库合并去重与 30TB 云盘每日全量容灾热备",
-        "硬件加速 1080p/60fps 医学 3D 科普视频渲染 + 医院专病库离线实景演示环境"
+        "每天早 06:30 自动只读抓取公开科研与医院线索，本地大模型筛出 A/B/C 级名单，干完清显存（0 云端额度）",
+        "已完成深度体检瘦身（+79.9G 可用）+ 禁休眠/禁自动重启 + 加密专线接入",
+        "819 万学者主库合并去重与 30TB 云盘每日全量容灾热备",
+        "硬件加速 1080p/60fps 医学 3D 科普视频渲染与医院专病库实景演示环境"
       ],
-      "note": "已通过加密反向隧道与日本云端互联，外出移动办公亦可一键安全调用"
+      "note": "已通过加密专线与云端中枢互联，每日 06:30 准时跑完铁牛线索筛选后自动释放显存"
     },
     {
       "id": "mac",
-      "name": "③ 移动指挥与审校终端",
-      "badge": "轻载在线 · 内存 41%",
+      "name": "③ Mac 指挥端与闲置矿工节点（轻舟）",
+      "badge": "轻载在线 · 内存 60%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 31.1% · 磁盘余 523.4G",
-      "telemetry": "当前 4/5 核心引擎稳定运行 · 轻量低耗",
-      "pct": 59.0,
-      "role": "全局调度 · 质量把关 · 客户 1v1 决策",
+      "spec": "便携决策终端 · CPU 35.8% · 磁盘余 525.9G",
+      "telemetry": "当前 4/5 核心引擎稳定运行 · 轻舟闲置 10 分钟自动接力",
+      "pct": 40.0,
+      "role": "全局调度 · MN-02 轻舟（闲置 10 分钟自动接力）· 质量把关",
       "tasks": [
-        "1+5 六席业务线统一调度指挥与 10 屏全景数据大屏实时巡检",
+        "MN-02 轻舟：老板离开电脑 10 分钟后自动执行轻巡检、零散清洗与规则同步，一动键鼠立刻让路（0 云端额度）",
+        "10 大实名数字员工统一调度指挥与 10 屏全景数据大屏实时巡检",
         "全平台医学科普内容终审把关、合规校对与草稿箱人工放行确认",
-        "AES-256 加密凭证保险库主密钥本地安全隔离 + 每日 03:30 密文云备",
-        "高意向医院科室合作、临床研究项目与国际学者 1v1 深度洽谈"
+        "加密凭证保险库主密钥本地安全隔离 + 每日 03:30 密文云备"
       ],
-      "note": "已归档旧项目释放 +409 GiB 空间，重计算下沉至云端与 GPU 节点，随时轻装移动办公"
+      "note": "已归档旧项目释放 +409 GiB 空间，轻舟仅在键鼠闲置 10 分钟后低耗接力，绝不打扰日常办公"
     }
   ],
   "studioDivision": [
     {
-      "role": "总控调度官 (主管)",
-      "scope": "三端协同 · 11 员排班 · 飞书容灾 · 安全保险库",
-      "owner": "云端 + 算力 + 终端"
+      "code": "TX-01",
+      "name": "仝总",
+      "role": "总控主管",
+      "scope": "全局拆任务 · 质检终审 · 每日 07:30 早巡检 · 飞书容灾",
+      "owner": "仝总（TX-01）",
+      "duty": "向老板汇报、全局拆任务、质检终审、守合规与保密红线、每日 07:30 静默早巡检",
+      "backend": "云端总控台 · 每日早巡检 · 飞书容灾"
     },
     {
-      "role": "医学视觉官 (素材)",
-      "scope": "Flow 独占 · 3D 显微奇观 · 4K 双轨 · 60fps 双 QA",
-      "owner": "素材工厂专员"
+      "code": "TX-02",
+      "name": "陈标",
+      "role": "医院标讯官",
+      "scope": "全国三甲医院标前调研与公开招标核实",
+      "owner": "陈标（TX-02）",
+      "duty": "专盯全国三甲医院专病库标前调研与公开招标，核实截止日、预算与科室电话",
+      "backend": "全国医院标讯雷达 · B2B 项目台账"
     },
     {
-      "role": "国内内容运营 (6台)",
-      "scope": "抖/微/红/B/公/知 6 平台科普矩阵与草稿审发",
-      "owner": "国内运营总监"
+      "code": "TX-03",
+      "name": "林信",
+      "role": "邮件与客户官",
+      "scope": "470 万+ 学者库清洗 · 1v1 发信 · 双邮箱盯盘 · CRM",
+      "owner": "林信（TX-03）",
+      "duty": "470 万+ 学者库清洗、1v1 学术温情发信、黑名单维护、双邮箱盯盘与 CRM 档案",
+      "backend": "双 Gmail 24×7 监听 · 本地 CRM 库 · 自动退订黑名单"
     },
     {
-      "role": "国际学术增长 (4台)",
-      "scope": "YouTube/TG/X/LinkedIn + 8语门户与 5 工具 SEO",
-      "owner": "海外增长与官网专员"
+      "code": "TX-04",
+      "name": "周网",
+      "role": "官网与大屏官",
+      "scope": "8 语官网（61 页）· 免费科研工具 · 双大屏同步",
+      "owner": "周网（TX-04）",
+      "duty": "8 语官网（61 页）、免费科研工具页、本地+公网经营指挥大屏维护与实时同步",
+      "backend": "亚太轻量云门户 · 本地/公网双大屏（5 分钟自动刷新）"
     },
     {
-      "role": "首席学习官 (TX-10)",
-      "scope": "反重力提效 × AI视频/剪辑 × 社媒爆款硬 SOP 转化",
-      "owner": "学习小仝 (独立专席)"
+      "code": "TX-05",
+      "name": "许源",
+      "role": "开源与豆包 GEO 官",
+      "scope": "GitHub 临床核查清单 · 头条站长 · 豆包 AI 搜索引用",
+      "owner": "许源（TX-05）",
+      "duty": "GitHub 临床核查清单（12 套技能 / 42 项检查）、头条站长与豆包 AI 搜索引用增长",
+      "backend": "GitHub Pages 公开清单 · 头条站长 Sitemap 推送"
     },
     {
-      "role": "数据总管 (TX-11)",
-      "scope": "全盘漏斗归因 × 自动调度 5 条 0-Token 永动矿机群",
-      "owner": "数据总管 (独立专席)"
+      "code": "TX-06",
+      "name": "苏文",
+      "role": "国内科普运营",
+      "scope": "头条/抖音/视频号/B站/知乎/公众号去 AI 味图文与草稿",
+      "owner": "苏文（TX-06）",
+      "duty": "头条号「仝学」、抖音、视频号、B 站、知乎、公众号去 AI 味图文与草稿管理",
+      "backend": "多平台单页工作区 · 5 关去 AI 味质检标准"
+    },
+    {
+      "code": "TX-07",
+      "name": "陆影",
+      "role": "3D 视觉导演",
+      "scope": "Google Flow · 3D 医学科普视频 · 4K 宣传片 · 音画双质检",
+      "owner": "陆影（TX-07）",
+      "duty": "Google Flow、3D 医学科普视频、4K 宣传片制作与音画双质检",
+      "backend": "Google Flow 账号池 · 60fps 渲染管线"
+    },
+    {
+      "code": "TX-08",
+      "name": "顾数",
+      "role": "数据中台官",
+      "scope": "总中台去重 · 470 万底库清洗 · 防误发 · 飞书大屏同步",
+      "owner": "顾数（TX-08）",
+      "duty": "唯一数据中台守门人：管死总中台去重、470 万底库清洗、免打扰黑名单防误发，接住铁牛/轻舟线索回流并同步飞书与大屏",
+      "backend": "本地统一数据中台（PostgreSQL） · 飞书 CRM 双向同步"
+    },
+    {
+      "code": "MN-01",
+      "name": "铁牛",
+      "role": "Windows 免费矿工",
+      "scope": "每日 06:30 只读抓线索 · 本地筛 A/B/C · 干完清显存",
+      "owner": "铁牛（MN-01）",
+      "duty": "每天早 06:30 自动只读抓公开科研/医院线索，本地大模型筛出 A/B/C 级名单，干完清显存",
+      "backend": "Windows 24×7 显卡算力机 · 每日 06:30 定时 · 0 云端额度"
+    },
+    {
+      "code": "MN-02",
+      "name": "轻舟",
+      "role": "Mac 闲置矿工",
+      "scope": "离开电脑 10 分钟接力轻巡检与清洗 · 动键鼠即让路",
+      "owner": "轻舟（MN-02）",
+      "duty": "老板离开电脑 10 分钟后自动执行轻巡检、零散清洗与规则同步，一动键鼠立刻让路",
+      "backend": "本机 Mac 闲置算力 · 共享公共知识库 · 0 云端额度"
     }
   ],
   "digitalStaff": [
     {
       "id": "chief",
-      "name": "总控调度官",
+      "name": "仝总",
       "code": "TX-01",
+      "role": "总控主管",
       "zone": "中央指挥台",
-      "node": "三端协同",
+      "node": "云端总控台",
       "online": true,
       "tab": "feishu",
-      "action": "统筹 12 位数字员工、飞书容灾与保险库",
+      "action": "统筹 10 位实名员工、质检终审与 07:30 静默早巡检",
       "metric": "4/5 引擎",
-      "sub": "飞书 83 份知识资产 · 30TB 热备",
-      "duty": "统筹 1+6+1 全席架构与 12 位数字员工排班、飞书多维表同步、AES-256 保险库与 30TB 容灾。",
-      "anim": "hub"
-    },
-    {
-      "id": "indexer",
-      "name": "文献索引官",
-      "code": "TX-02",
-      "zone": "文献检索区",
-      "node": "海外云 + 本地",
-      "online": false,
-      "tab": "crm",
-      "action": "去重净学者 624.3 万（双端持续扩容）",
-      "metric": "624.3 万净库",
-      "sub": "原池 1054.4 万去重 · 纯医学 `>=2024` 增量",
-      "duty": "24 小时增量收录全球 27 国临床学者与科研文献元数据，向千万级医学学者库冲刺。",
-      "anim": "scan"
-    },
-    {
-      "id": "cohort",
-      "name": "临床洞察官",
-      "code": "TX-03",
-      "zone": "医院合作区",
-      "node": "海外云 24×7",
-      "online": true,
-      "tab": "radar",
-      "action": "监测国内三甲与中东在研临床课题",
-      "metric": "373 项课题",
-      "sub": "国内三甲 194 · 中东医院 40",
-      "duty": "持续追踪国内外重点医院新立项队列与专病研究，自动沉淀至飞书协作库。",
-      "anim": "radar"
-    },
-    {
-      "id": "specdb",
-      "name": "专病库工程师",
-      "code": "TX-04",
-      "zone": "院内安全舱",
-      "node": "院内物理断网",
-      "online": true,
-      "tab": "medgemma",
-      "action": "院内脱敏病历 37.75s 结构化建表",
-      "metric": "4/4 盲测",
-      "sub": "37.75 秒建表 · 100% 数据零出院",
-      "duty": "面向临床科室主任交付软硬一体院内专病数据库，严守数据不出院与零技术底牌泄露红线。",
-      "anim": "shield"
-    },
-    {
-      "id": "journal",
-      "name": "顶刊前沿官",
-      "code": "TX-05",
-      "zone": "学术研读区",
-      "node": "海外云 24×7",
-      "online": true,
-      "tab": "radar",
-      "action": "精读五大顶刊与医学术语护栏校验",
-      "metric": "20 篇顶刊",
-      "sub": "每日 08:30 早报 · 医疗术语防幻觉护栏",
-      "duty": "实时跟踪 NEJM、Lancet、JAMA、Nature Medicine 等顶刊，经确定性术语防误译护栏输出选题。",
-      "anim": "read"
-    },
-    {
-      "id": "studio",
-      "name": "视觉制作官",
-      "code": "TX-06",
-      "zone": "3D 影视工坊",
-      "node": "Flow 独占 + 4K",
-      "online": true,
-      "tab": "plan",
-      "action": "JOB-014 36s 三明治终版 & 4K 双轨母图双完工",
-      "metric": "14 工单",
-      "sub": "0 废片双 QA PASS · 3 账号错峰串行",
-      "duty": "独占调度视觉弹药池，交付 60fps 医学 3D 显微奇观短片与国家地理级 4K 手术双轨科普。",
-      "anim": "render"
-    },
-    {
-      "id": "portal",
-      "name": "多语门户官",
-      "code": "TX-07",
-      "zone": "全球门户区",
-      "node": "海外云 24×7",
-      "online": true,
-      "tab": "social",
-      "action": "运行 8 语官网、10 大免费科研工具与 11 独立语义路由",
-      "metric": "1516 PV",
-      "sub": "10 工具 · AI/SEO实抓 67 次 · 45 URL",
-      "duty": "维护 med.kaixinstudy.cn 全球 8 语门户、10 大免费科研工具、脱敏沙箱白名单与 SEO/GEO。",
-      "anim": "globe"
-    },
-    {
-      "id": "concierge",
-      "name": "国际学术顾问",
-      "code": "TX-08",
-      "zone": "国际接待台",
-      "node": "海外云 24×7",
-      "online": true,
-      "tab": "crm",
-      "action": "双 Gmail 24h 云端邮件数字人 + TG 全天候接待",
-      "metric": "559 封信",
-      "sub": "双邮箱 24h 值守 · 9 群 55,487 人",
-      "duty": "7×24 云端值守双官方学术邮箱（5 分钟秒推真实医生回信）与国际医学社群 1v1 响应。",
-      "anim": "chat"
-    },
-    {
-      "id": "gpu",
-      "name": "本地 GPU 算力官",
-      "code": "TX-09",
-      "zone": "GPU 算力机房",
-      "node": "Windows 24×7",
-      "online": true,
-      "tab": "compute",
-      "action": "24h 独显在线 (43°C) · 本地模型就绪",
-      "metric": "43°C 在岗",
-      "sub": "8G 独显 · 31.8G 内存 · 三盘余 378G · 零梯子 443",
-      "duty": "承接 24h 本地隐私推理、819 万主库合库容灾、硬件视频渲染与院内专病库离线演示。",
-      "anim": "render"
-    },
-    {
-      "id": "learner",
-      "name": "首席学习官",
-      "code": "TX-10",
-      "zone": "研学与方法区",
-      "node": "独立专席 · 置顶",
-      "online": true,
-      "tab": "plan",
-      "action": "首战 LRN-001~004 四战全捷（0 耗点切帧/小红书解限/10 工具提案/剪映排雷）",
-      "metric": "4/4 通关",
-      "sub": "14 号技术雷达库 · 0 抢 ego 零风控",
-      "duty": "专攻反重力提效、AI 视频/3D/剪辑工业化、海内外 10 平台防限流与独立站免费工具提案。",
-      "anim": "read"
-    },
-    {
-      "id": "datadirector",
-      "name": "数据总管",
-      "code": "TX-11",
-      "zone": "数据中台调度区",
-      "node": "独立专席 · 置顶",
-      "online": true,
-      "tab": "crm",
-      "action": "首战 DATA-001~003 全通关（三甲 PI 飙至 110 / 5 重清洗收口）",
-      "metric": "110 课题",
-      "sub": "15 号派矿台账 · 0-Token 巡检 + SHA256 合库",
-      "duty": "以全渠道转化数据反推派矿权重，熔断高退信批次，承接 TX-12 验证的新渠道实现 24h 自动化收割。",
+      "sub": "飞书 86 份知识资产 · 30TB 热备",
+      "duty": "向老板汇报、全局拆任务、质检终审、守合规与保密红线、每日 07:30 静默早巡检",
+      "backend": "云端总控台 · 每日早巡检 · 飞书容灾",
       "anim": "hub"
     },
     {
       "id": "bdhunter",
-      "name": "商机拓客官",
-      "code": "TX-12",
-      "zone": "全球拓展雷达区",
-      "node": "独立专席 · 置顶",
+      "name": "陈标",
+      "code": "TX-02",
+      "role": "医院标讯官",
+      "zone": "医院合作区",
+      "node": "医院标讯雷达",
       "online": true,
-      "tab": "radar",
-      "action": "开拓医院招标、海外高意图社区、药企 3D MOA 与 B2B2C 联营渠道",
-      "metric": "6 大新渠",
-      "sub": "17 号新渠道线索库 · 绝不死守单一邮箱",
-      "duty": "持续开拓海内外新获客渠道与带预算商机线索，验证跑通后交 TX-11 挂云端 0-Token 永动收割。",
+      "tab": "medgemma",
+      "action": "盯守全国三甲标前调研与招标（373 项在轨）",
+      "metric": "194 项三甲",
+      "sub": "医院专病库商机 · 核实截止日、预算与科室电话",
+      "duty": "专盯全国三甲医院专病库标前调研与公开招标，核实截止日、预算与科室电话",
+      "backend": "全国医院标讯雷达 · B2B 项目台账",
       "anim": "radar"
+    },
+    {
+      "id": "concierge",
+      "name": "林信",
+      "code": "TX-03",
+      "role": "邮件与客户官",
+      "zone": "国际接待台",
+      "node": "双 Gmail 24×7",
+      "online": true,
+      "tab": "crm",
+      "action": "今日已发 84 封 · 累计 561 封 · 免打扰 20 人",
+      "metric": "今日 84 封",
+      "sub": "累计 561 封 · 免打扰 20 · 9 群",
+      "duty": "470 万+ 学者库清洗、1v1 学术温情发信、黑名单维护、双邮箱盯盘与 CRM 档案",
+      "backend": "双 Gmail 24×7 监听 · 本地 CRM 库 · 自动退订黑名单",
+      "anim": "chat"
+    },
+    {
+      "id": "portal",
+      "name": "周网",
+      "code": "TX-04",
+      "role": "官网与大屏官",
+      "zone": "全球门户区",
+      "node": "亚太云门户",
+      "online": true,
+      "tab": "social",
+      "action": "8 语官网（61 页）+ 免费科研工具 + 双大屏 5 分钟同步",
+      "metric": "1528 PV",
+      "sub": "AI/SEO实抓 72 次 · 双大屏同步",
+      "duty": "8 语官网（61 页）、免费科研工具页、本地+公网经营指挥大屏维护与实时同步",
+      "backend": "亚太轻量云门户 · 本地/公网双大屏（5 分钟自动刷新）",
+      "anim": "globe"
+    },
+    {
+      "id": "geo",
+      "name": "许源",
+      "code": "TX-05",
+      "role": "开源与豆包 GEO 官",
+      "zone": "开源与 GEO 区",
+      "node": "GitHub Pages + 头条站长",
+      "online": true,
+      "tab": "social",
+      "action": "12 套临床核查清单（42 项检查）+ 豆包 AI 搜索引用增长",
+      "metric": "12 套 / 42 项",
+      "sub": "GitHub Pages 公开清单 · 头条站长 Sitemap 推送",
+      "duty": "GitHub 临床核查清单（12 套技能 / 42 项检查）、头条站长与豆包 AI 搜索引用增长",
+      "backend": "GitHub Pages 公开清单 · 头条站长 Sitemap 推送",
+      "anim": "read"
+    },
+    {
+      "id": "cnops",
+      "name": "苏文",
+      "code": "TX-06",
+      "role": "国内科普运营",
+      "zone": "国内科普矩阵",
+      "node": "多平台工作区",
+      "online": true,
+      "tab": "social",
+      "action": "头条号「仝学」+ 抖/微/B/知/公 6 平台去 AI 味图文与草稿",
+      "metric": "6 平台矩阵",
+      "sub": "5 关去 AI 味质检标准 · 草稿审发闭环",
+      "duty": "头条号「仝学」、抖音、视频号、B 站、知乎、公众号去 AI 味图文与草稿管理",
+      "backend": "多平台单页工作区 · 5 关去 AI 味质检标准",
+      "anim": "scan"
+    },
+    {
+      "id": "studio",
+      "name": "陆影",
+      "code": "TX-07",
+      "role": "3D 视觉导演",
+      "zone": "3D 影视工坊",
+      "node": "Flow 账号池 + 60fps",
+      "online": true,
+      "tab": "plan",
+      "action": "Google Flow 3D 医学科普与 4K 宣传片制作及音画双质检",
+      "metric": "23 工单",
+      "sub": "0 废片双 QA PASS · 3 账号错峰串行",
+      "duty": "Google Flow、3D 医学科普视频、4K 宣传片制作与音画双质检",
+      "backend": "Google Flow 账号池 · 60fps 渲染管线",
+      "anim": "render"
+    },
+    {
+      "id": "datadirector",
+      "name": "顾数",
+      "code": "TX-08",
+      "role": "数据中台官",
+      "zone": "数据中台区",
+      "node": "本地统一数据中台",
+      "online": true,
+      "tab": "crm",
+      "action": "守牢 624.3 万去重净库、免打扰防误发与线索回流",
+      "metric": "624.3 万净库",
+      "sub": "免打扰 20 条防误发 · 飞书与大屏双向同步",
+      "duty": "唯一数据中台守门人：管死总中台去重、470 万底库清洗、免打扰黑名单防误发，接住铁牛/轻舟线索回流并同步飞书与大屏",
+      "backend": "本地统一数据中台（PostgreSQL） · 飞书 CRM 双向同步",
+      "anim": "hub"
+    },
+    {
+      "id": "gpu",
+      "name": "铁牛",
+      "code": "MN-01",
+      "role": "Windows 免费矿工",
+      "zone": "Windows 矿机仓",
+      "node": "Windows 24×7",
+      "online": true,
+      "tab": "compute",
+      "action": "24h 算力机在线 (44°C) · 每日 06:30 只读筛 A/B/C 线索",
+      "metric": "44°C 在岗",
+      "sub": "每日 06:30 定时 · 干完清显存 · 0 云端额度",
+      "duty": "每天早 06:30 自动只读抓公开科研/医院线索，本地大模型筛出 A/B/C 级名单，干完清显存",
+      "backend": "Windows 24×7 显卡算力机 · 每日 06:30 定时 · 0 云端额度",
+      "anim": "render"
+    },
+    {
+      "id": "macminer",
+      "name": "轻舟",
+      "code": "MN-02",
+      "role": "Mac 闲置矿工",
+      "zone": "闲置算力区",
+      "node": "Mac 闲置算力",
+      "online": true,
+      "tab": "compute",
+      "action": "离开电脑 10 分钟自动轻巡检、零散清洗与规则同步（动键鼠即让路）",
+      "metric": "0 额度待命",
+      "sub": "闲置 10 分钟触发 · 共享公共知识库",
+      "duty": "老板离开电脑 10 分钟后自动执行轻巡检、零散清洗与规则同步，一动键鼠立刻让路",
+      "backend": "本机 Mac 闲置算力 · 共享公共知识库 · 0 云端额度",
+      "anim": "hub"
     }
   ],
   "egoViral": {
@@ -2908,7 +2960,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-17 14:50:50",
+    "updatedAt": "2026-12-17 15:23:59",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -2919,7 +2971,7 @@
         "clients": 74,
         "interactions": 643,
         "orders": 0,
-        "suppression": 17
+        "suppression": 20
       },
       "recentClients": [
         {
@@ -3222,7 +3274,7 @@
       "suppression": []
     },
     "workspace": {
-      "totalFiles": 83,
+      "totalFiles": 86,
       "pillars": [
         {
           "title": "医学科研 AI 知识库与技能 SOP",
@@ -3337,7 +3389,7 @@
         {
           "title": "海外拓客与历史多行业作战资产",
           "tag": "历史复盘资产",
-          "count": 37,
+          "count": 40,
           "items": [
             {
               "name": "袋仔 带崽",
@@ -3370,22 +3422,22 @@
               "modified_time": "1778572850"
             },
             {
-              "name": "问题总账（2026-12-17 · 第四轮核查）",
-              "type": "docx",
+              "name": "_规范_镜表字段.md",
+              "type": "file",
               "url": "[内部协同库]",
-              "modified_time": "1797488119"
+              "modified_time": "1797491791"
             },
             {
-              "name": "全面检查报告 v4（2026-12-17）",
-              "type": "docx",
+              "name": "摄影说明书_第4-5章.md",
+              "type": "file",
               "url": "[内部协同库]",
-              "modified_time": "1797488098"
+              "modified_time": "1797491790"
             },
             {
-              "name": "完成度对账单",
-              "type": "docx",
+              "name": "视听设计稿_袋仔带崽_v2.md",
+              "type": "file",
               "url": "[内部协同库]",
-              "modified_time": "1797485813"
+              "modified_time": "1797491790"
             }
           ]
         }
@@ -3402,8 +3454,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-17T06:55:16.963223+00:00",
-    "checked_at_bjt": "2026-12-17 14:55:16",
+    "checked_at_utc": "2026-12-17T07:30:33.550365+00:00",
+    "checked_at_bjt": "2026-12-17 15:30:33",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3433,9 +3485,9 @@
       "tongxue-miner.service": {
         "owner": "TX-02 学者小仝(云)",
         "desc": "云端 PMC 医学学者采集",
-        "status": "SELF_HEALED",
+        "status": "ONLINE_WORKING",
         "active": true,
-        "heal_count": 130
+        "heal_count": 131
       },
       "tongxue-radar.service": {
         "owner": "TX-03 热点小仝(急)",
@@ -3508,10 +3560,10 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 972,
+          "mem_used_mb": 966,
           "mem_total_mb": 7880,
           "disk_free_gb": 18.42,
-          "load_1m": 0.49
+          "load_1m": 0.48
         },
         "cloud_db_rows": 5841186,
         "services_up": 13,
@@ -3520,9 +3572,9 @@
       "mac": {
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
-        "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 85,
-        "last_seen_bjt": "2026-12-17 14:53:51",
+        "status": "STALLED_ALERT",
+        "heartbeat_age_sec": 52,
+        "last_seen_bjt": "2026-12-17 15:29:41",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3553,26 +3605,26 @@
         "expected_24x7": true,
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
-        "last_seen_bjt": "2026-12-17 14:58:25",
+        "last_seen_bjt": "2026-12-17 15:33:38",
         "gpu": {
           "name": "NVIDIA GeForce 独立 GPU",
-          "vram_used_mb": 1372,
+          "vram_used_mb": 1176,
           "vram_total_mb": 8151,
           "util_pct": 0,
-          "temp_c": 43
+          "temp_c": 44
         },
         "ram": {
-          "used_gb": 14.7,
+          "used_gb": 12.8,
           "total_gb": 31.8,
-          "pct": 46.2
+          "pct": 40.3
         },
         "disks": {
           "C:": {
-            "free_gb": 82.3,
+            "free_gb": 81.3,
             "total_gb": 299.3
           },
           "D:": {
-            "free_gb": 137.5,
+            "free_gb": 137.3,
             "total_gb": 315.8
           },
           "E:": {
@@ -3609,6 +3661,20 @@
     },
     "active_alerts": [],
     "recent_heals": [
+      {
+        "time_bjt": "2026-12-17 15:25:29",
+        "node": "azure",
+        "target": "tongxue-miner.service",
+        "owner": "TX-02 学者小仝(云)",
+        "recovered": true
+      },
+      {
+        "time_bjt": "2026-12-17 15:05:23",
+        "node": "azure",
+        "target": "tongxue-miner.service (stall-heal)",
+        "owner": "TX-02 学者小仝(云)",
+        "recovered": true
+      },
       {
         "time_bjt": "2026-12-17 14:55:16",
         "node": "azure",
@@ -3660,20 +3726,6 @@
       },
       {
         "time_bjt": "2026-12-17 13:22:10",
-        "node": "azure",
-        "target": "tongxue-miner.service",
-        "owner": "TX-02 学者小仝(云)",
-        "recovered": true
-      },
-      {
-        "time_bjt": "2026-12-17 13:02:01",
-        "node": "azure",
-        "target": "tongxue-miner.service (stall-heal)",
-        "owner": "TX-02 学者小仝(云)",
-        "recovered": true
-      },
-      {
-        "time_bjt": "2026-12-17 13:02:01",
         "node": "azure",
         "target": "tongxue-miner.service",
         "owner": "TX-02 学者小仝(云)",
@@ -3799,7 +3851,7 @@
         "owner": "TX-08 国际学术顾问",
         "title": "双官方学术邮箱 24×7 云端巡检 + 10 国多语精准外发闭环",
         "detail": "5 分钟免梯子云端监听真实学者回信、自动过滤退信并同步飞书 CRM",
-        "metric": "累计 559 封"
+        "metric": "累计 561 封"
       },
       {
         "id": "P-18",
@@ -4055,7 +4107,7 @@
       "gdriveUsedGb": 89.5,
       "gdriveTotalGb": 30720,
       "portalChannels": 4,
-      "staffTotal": 12,
+      "staffTotal": 10,
       "watchdogHealth": "HEALTHY"
     },
     "hosts": [
@@ -4064,7 +4116,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线 · 11/12",
         "status": "online",
-        "spec": "云端 11/12 服务 · 内存 964/7880MB · 盘余 19G  35%",
+        "spec": "云端 11/12 服务 · 内存 977/7880MB · 盘余 19G  35%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -4082,7 +4134,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 31% · 内存 41% · 硬盘余 523 GiB",
+        "spec": "CPU 36% · 内存 60% · 硬盘余 526 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4224,7 +4276,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-17 14:57:49",
+    "updatedAt": "2026-12-17 15:38:18",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 106,
@@ -4330,7 +4382,7 @@
   "unifiedDataHub": {
     "ok": true,
     "engine": "PostgreSQL 16 (TongXue Unified Data Hub v1.0)",
-    "updatedAt": "2026-12-17 14:49:30",
+    "updatedAt": "2026-12-17 15:29:35",
     "dbSizeMb": 9.89,
     "leads": {
       "total": 373,
@@ -4383,7 +4435,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07701070",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4398,7 +4450,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07974850",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4413,7 +4465,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07948655",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4428,7 +4480,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07069829",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4443,7 +4495,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT05533060",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4458,7 +4510,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995104",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4473,7 +4525,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07993921",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4488,7 +4540,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07848516",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4503,7 +4555,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07882758",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4518,7 +4570,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT06252753",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4533,7 +4585,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995234",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4548,7 +4600,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07684339",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4563,7 +4615,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07681115",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4578,7 +4630,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07991113",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4593,7 +4645,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07937800",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4608,7 +4660,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07992764",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4623,7 +4675,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995143",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4638,7 +4690,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995832",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4653,7 +4705,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07938918",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4668,7 +4720,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07939321",
-          "updated_bjt": "12-17 14:49",
+          "updated_bjt": "12-17 15:29",
           "contact_email": "",
           "contact_channel": ""
         }
@@ -5563,7 +5615,7 @@
       "level": "立即执行",
       "area": "邮箱清洗 & 10 工具",
       "title": "624.3 万净库深度清洗 + 双雷达上线",
-      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（1516 PV）。"
+      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（1528 PV）。"
     },
     {
       "level": "今日转化",
@@ -5991,16 +6043,16 @@
     {
       "name": "海外云节点",
       "status": "11/12正常",
-      "metric": "内存 964MB / 7.8G",
+      "metric": "内存 977MB / 7.8G",
       "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+5,841,186)",
-      "pct": 87.8
+      "pct": 87.6
     },
     {
       "name": "本地 GPU 节点",
       "status": "24×7在线",
-      "metric": "8G 独显 · 43°C · 31.8G",
-      "sub": "零梯子 443 穿透 · D盘余 137.5G · 本地模型在线",
-      "pct": 54
+      "metric": "8G 独显 · 44°C · 31.8G",
+      "sub": "零梯子 443 穿透 · D盘余 137.3G · 本地模型在线",
+      "pct": 60
     },
     {
       "name": "视觉与云算力",
@@ -6046,10 +6098,10 @@
     }
   ],
   "host": {
-    "cpuPct": 31.1,
-    "memPct": 41.0,
-    "diskFreeGb": 523.4,
-    "diskUsedPct": 43.5
+    "cpuPct": 35.8,
+    "memPct": 60.0,
+    "diskFreeGb": 525.9,
+    "diskUsedPct": 43.2
   },
   "jobs": [
     {
