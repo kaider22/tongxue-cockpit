@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 23:29:26",
+  "updatedAt": "2026-12-18 00:03:20",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4703676,
@@ -210,15 +210,15 @@
     "dedupPct": 40.8
   },
   "emailOutreach": {
-    "total": 561,
-    "today": 84,
-    "delivered": 541,
+    "total": 559,
+    "today": 0,
+    "delivered": 539,
     "hard_bounces": 16,
     "unsubscribes": 4,
     "accounts": {
       "[已脱敏邮箱]": {
         "total": 267,
-        "today": 41
+        "today": 0
       }
     },
     "langs": [
@@ -234,24 +234,6 @@
       "zh"
     ],
     "recent": [
-      {
-        "time": "12-17 11:08",
-        "account": "学术通道A",
-        "to": "",
-        "name": "Google Antigravity & DevRel Team",
-        "country": "United States",
-        "lang": "en",
-        "pmid": ""
-      },
-      {
-        "time": "12-17 11:07",
-        "account": "学术通道A",
-        "to": "",
-        "name": "Google Health AI & AlphaFold Scientists",
-        "country": "United States",
-        "lang": "en",
-        "pmid": ""
-      },
       {
         "time": "12-17 10:55",
         "account": "学术通道B",
@@ -320,6 +302,24 @@
         "account": "学术通道A",
         "to": "",
         "name": "Yuntao Hao",
+        "country": "",
+        "lang": "",
+        "pmid": ""
+      },
+      {
+        "time": "12-17 10:47",
+        "account": "学术通道B",
+        "to": "",
+        "name": "Kinght",
+        "country": "",
+        "lang": "",
+        "pmid": ""
+      },
+      {
+        "time": "12-17 10:46",
+        "account": "学术通道A",
+        "to": "",
+        "name": "yuyunzhe9747",
         "country": "",
         "lang": "",
         "pmid": ""
@@ -568,10 +568,10 @@
       "region": "全球",
       "account": "med.kaixinstudy.cn",
       "state": "在线",
-      "k1": "1,597",
+      "k1": "1,599",
       "l1": "PV · 实抓87",
-      "k2": "8语(含阿语RTL) · 4大AI/搜索引擎来访 · 10免费工具 · auto:586 tools:199 sandbox:98 hospital:86",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 1597 PV / 603 访客、外部搜索与AI爬虫实抓 87 次（4 引擎活跃）。",
+      "k2": "8语(含阿语RTL) · 4大AI/搜索引擎来访 · 10免费工具 · auto:587 tools:200 sandbox:98 hospital:86",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 1599 PV / 605 访客、外部搜索与AI爬虫实抓 87 次（4 引擎活跃）。",
       "advice": "持续追踪 GSC 收录曲线与 ChatGPT/Claude/Perplexity GEO 抓取频次，并同步推进高权重医学工具目录挂榜。"
     },
     {
@@ -580,10 +580,10 @@
       "region": "机构合作",
       "account": "/hospital-solution",
       "state": "在线",
-      "k1": "433",
+      "k1": "431",
       "l1": "统一商机",
       "k2": "PostgreSQL 中台归口 · 三甲 233 / 中东 46",
-      "diagnosis": "全渠道商机已统一归口至日本云 PostgreSQL 16 中台（累计 433 项：三甲 233 · 中东 46 · 跨 5 路来源去重），自动同步飞书 CRM。",
+      "diagnosis": "全渠道商机已统一归口至日本云 PostgreSQL 16 中台（累计 431 项：三甲 233 · 中东 46 · 跨 5 路来源去重），自动同步飞书 CRM。",
       "advice": "面向临床科室主任与学科带头人提供合规零出院演示、重点专科建设评估与三档定制交付方案。"
     }
   ],
@@ -596,13 +596,13 @@
     "web_leads_total": 3,
     "posts_total": 4,
     "latest_post": "Air-Gapped On-Premise Clinical AI Evaluation: 4 Real Specialties & Database Structuring Pitfalls",
-    "page_views": 1597,
-    "unique_visitors": 603,
+    "page_views": 1599,
+    "unique_visitors": 605,
     "post_reads": 40,
     "lang_hits": {
       "zh": 52,
       "ar": 23,
-      "auto": 586,
+      "auto": 587,
       "post": 39,
       "hospital": 86,
       "fr": 14,
@@ -611,7 +611,7 @@
       "de": 9,
       "ja": 16,
       "pt": 10,
-      "tools": 199,
+      "tools": 200,
       "sandbox": 98,
       "tool:prisma-2020": 39,
       "tool:sample-size": 25,
@@ -643,17 +643,17 @@
       "guide:clinical-trial-sample-size-pass-r-guide": 7,
       "guide:tongxue-free-clinical-research-tools": 5
     },
-    "stats_updated_at": "2026-12-17 23:14:12",
-    "utc": "2026-12-17T15:29:22Z",
-    "fetchedAt": "2026-12-17 23:29:22"
+    "stats_updated_at": "2026-12-17 23:32:47",
+    "utc": "2026-12-17T16:03:14Z",
+    "fetchedAt": "2026-12-18 00:03:14"
   },
   "seoGeo": {
     "summary": {
       "totalBotHits": 87,
       "searchBotHits": 83,
       "aiBotHits": 4,
-      "otherBotHits": 3398,
-      "externalHumanHits": 1068,
+      "otherBotHits": 3428,
+      "externalHumanHits": 1069,
       "activeEngines": 4,
       "totalEngines": 9,
       "sitemapUrls": 61,
@@ -760,7 +760,7 @@
       {
         "path": "/robots.txt",
         "botHits": 3,
-        "totalHits": 51
+        "totalHits": 53
       },
       {
         "path": "/sitemap.xml",
@@ -860,12 +860,12 @@
         "status": 200
       }
     ],
-    "updatedAt": "2026-12-17 23:28:40",
+    "updatedAt": "2026-12-18 00:02:29",
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
-      "pageViews": 1597,
-      "uniqueVisitors": 603,
+      "pageViews": 1599,
+      "uniqueVisitors": 605,
       "postReads": 40,
       "postsTotal": 4,
       "webLeads": 3,
@@ -874,7 +874,7 @@
           "key": "tools",
           "name": "10合1工具总台",
           "route": "/tools",
-          "hits": 199
+          "hits": 200
         },
         {
           "key": "sandbox",
@@ -1072,7 +1072,7 @@
     }
   },
   "azureCloud": {
-    "updatedAt": "2026-12-17 23:27:57",
+    "updatedAt": "2026-12-18 00:01:46",
     "host": "云端专网节点",
     "region": "Azure Japan East",
     "sku": "云端专属节点 (云端算力)",
@@ -1099,13 +1099,13 @@
     "totalMerged": 3557,
     "leadsAdded": 0,
     "disk": "19G  35%",
-    "memUsedMb": 962,
+    "memUsedMb": 961,
     "memTotalMb": 7880,
-    "load1": "0.45"
+    "load1": "0.37"
   },
   "leadHunter": {
     "updatedAt": "2026-12-17 22:50:58",
-    "totalArchived": 433,
+    "totalArchived": 431,
     "withEmail": 149,
     "chinaHospitals": 233,
     "middleEastHospitals": 46,
@@ -1372,7 +1372,7 @@
       "crm_outbox": 72,
       "online_partner_channel": 25,
       "feishu_crm": 25,
-      "overseas_urgent": 22,
+      "overseas_urgent": 20,
       "hospital_bid": 9,
       "tx12_biz007_hospital_top10": 8,
       "daily_cn_hospital_bid": 4,
@@ -1388,7 +1388,7 @@
       "badge": "在线 · 11/12 服务",
       "status": "online",
       "spec": "亚太云端集群 · 全球低延迟直连",
-      "telemetry": "内存占用 962/7880MB (12.2%) · 系统负载 0.45 · 云端索引 +5,841,186",
+      "telemetry": "内存占用 961/7880MB (12.2%) · 系统负载 0.37 · 云端索引 +5,841,186",
       "pct": 87.8,
       "role": "全球门户托管 · 邮件数字人 · 国际学术监测中心",
       "tasks": [
@@ -1402,10 +1402,10 @@
     {
       "id": "windows",
       "name": "② Windows 免费矿工算力节点（铁牛 · 24×7）",
-      "badge": "24×7 在线 · 32°C",
+      "badge": "24×7 在线 · 31°C",
       "status": "online",
       "spec": "独立图形算力 · 32G 内存 · 三盘扩容就绪 · 加密直连",
-      "telemetry": "显存 1149/8151MB · 内存 39.6% · 本地模型 在线(3模型) · 心跳正常",
+      "telemetry": "显存 1153/8151MB · 内存 39.6% · 本地模型 在线(3模型) · 心跳正常",
       "pct": 60,
       "role": "MN-01 铁牛（每日 06:30 只读筛线索）· 本地隐私推理 · 硬件视频渲染",
       "tasks": [
@@ -1419,11 +1419,11 @@
     {
       "id": "mac",
       "name": "③ Mac 指挥端与闲置矿工节点（轻舟）",
-      "badge": "轻载在线 · 内存 53%",
+      "badge": "轻载在线 · 内存 54%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 65.8% · 磁盘余 498.9G",
+      "spec": "便携决策终端 · CPU 20.0% · 磁盘余 499.5G",
       "telemetry": "当前 4/5 核心引擎稳定运行 · 轻舟闲置 10 分钟自动接力",
-      "pct": 47.0,
+      "pct": 46.0,
       "role": "全局调度 · MN-02 轻舟（闲置 10 分钟自动接力）· 质量把关",
       "tasks": [
         "MN-02 轻舟：老板离开电脑 10 分钟后自动执行轻巡检、零散清洗与规则同步，一动键鼠立刻让路（0 云端额度）",
@@ -1538,7 +1538,7 @@
       "tab": "feishu",
       "action": "统筹 10 位实名员工、质检终审与 07:30 静默早巡检",
       "metric": "4/5 引擎",
-      "sub": "飞书 88 份知识资产 · 30TB 热备",
+      "sub": "飞书 89 份知识资产 · 30TB 热备",
       "duty": "向老板汇报、全局拆任务、质检终审、守合规与保密红线、每日 07:30 静默早巡检",
       "backend": "云端总控台 · 每日早巡检 · 飞书容灾",
       "anim": "hub"
@@ -1552,7 +1552,7 @@
       "node": "医院标讯雷达",
       "online": true,
       "tab": "medgemma",
-      "action": "盯守全国三甲标前调研与招标（433 项在轨）",
+      "action": "盯守全国三甲标前调研与招标（431 项在轨）",
       "metric": "233 项三甲",
       "sub": "医院专病库商机 · 核实截止日、预算与科室电话",
       "duty": "专盯全国三甲医院专病库标前调研与公开招标，核实截止日、预算与科室电话",
@@ -1568,9 +1568,9 @@
       "node": "海外社媒 + 双 Gmail 24×7",
       "online": true,
       "tab": "crm",
-      "action": "海外全盘运营（YT/X/LI/TG/WA）· 今日已发 84 封 · 累计 561 封",
-      "metric": "今日 84 封",
-      "sub": "累计 561 封 · 免打扰 20 · 9 群",
+      "action": "海外全盘运营（YT/X/LI/TG/WA）· 今日已发 0 封 · 累计 559 封",
+      "metric": "今日 0 封",
+      "sub": "累计 559 封 · 免打扰 20 · 9 群",
       "duty": "负责海外全盘运营（YouTube / X / LinkedIn / Telegram / WhatsApp）+ 470 万+ 学者库清洗、1v1 学术温情发信、黑名单维护、双邮箱盯盘与 CRM 档案",
       "backend": "海外社媒矩阵 · 双 Gmail 24×7 监听 · 本地 CRM 库 · 自动退订黑名单",
       "anim": "chat"
@@ -1585,7 +1585,7 @@
       "online": true,
       "tab": "social",
       "action": "8 语官网（61 页）+ 免费科研工具 + 双大屏 5 分钟同步",
-      "metric": "1597 PV",
+      "metric": "1599 PV",
       "sub": "AI/SEO实抓 87 次 · 双大屏同步",
       "duty": "8 语官网（61 页）、免费科研工具页、本地+公网经营指挥大屏维护与实时同步",
       "backend": "亚太轻量云门户 · 本地/公网双大屏（5 分钟自动刷新）",
@@ -1664,8 +1664,8 @@
       "node": "Windows 24×7",
       "online": true,
       "tab": "compute",
-      "action": "24h 算力机在线 (32°C) · A 级线索 3 条已入中台",
-      "metric": "A级 3 条 · 32°C",
+      "action": "24h 算力机在线 (31°C) · A 级线索 3 条已入中台",
+      "metric": "A级 3 条 · 31°C",
       "sub": "最新抽检 4 条 · A级 3 条已回流中台 · 0 云端额度",
       "duty": "每天早 06:30 自动只读抓公开科研/医院线索，本地大模型筛出 A/B/C 级名单，干完清显存",
       "backend": "Windows 24×7 显卡算力机 · 每日 06:30 定时 · 0 云端额度",
@@ -2969,7 +2969,7 @@
     }
   },
   "feishuCloud": {
-    "updatedAt": "2026-12-17 23:21:55",
+    "updatedAt": "2026-12-17 23:55:43",
     "connected": true,
     "user": "罗辉",
     "crm": {
@@ -3283,7 +3283,7 @@
       "suppression": []
     },
     "workspace": {
-      "totalFiles": 88,
+      "totalFiles": 89,
       "pillars": [
         {
           "title": "医学科研 AI 知识库与技能 SOP",
@@ -3398,7 +3398,7 @@
         {
           "title": "海外拓客与历史多行业作战资产",
           "tag": "历史复盘资产",
-          "count": 42,
+          "count": 43,
           "items": [
             {
               "name": "仝学",
@@ -3431,6 +3431,12 @@
               "modified_time": "1778572850"
             },
             {
+              "name": "四仓上云结果_20261217.md",
+              "type": "file",
+              "url": "[内部协同库]",
+              "modified_time": "1797521341"
+            },
+            {
               "name": "提示词可用性索引_袋仔带崽_20261217",
               "type": "sheet",
               "url": "[内部协同库]",
@@ -3441,12 +3447,6 @@
               "type": "docx",
               "url": "[内部协同库]",
               "modified_time": "1797497740"
-            },
-            {
-              "name": "袋仔带崽_剧本完稿本_v1.0.md",
-              "type": "file",
-              "url": "[内部协同库]",
-              "modified_time": "1797496872"
             }
           ]
         }
@@ -3463,8 +3463,8 @@
   },
   "watchdog": {
     "schema": "tongxue-watchdog-v1",
-    "checked_at_utc": "2026-12-17T15:23:24.199592+00:00",
-    "checked_at_bjt": "2026-12-17 23:23:24",
+    "checked_at_utc": "2026-12-17T15:58:32.201164+00:00",
+    "checked_at_bjt": "2026-12-17 23:58:32",
     "overall_health": "HEALTHY",
     "token_cost": 0,
     "cpu_overhead": "<0.1%",
@@ -3496,7 +3496,7 @@
         "desc": "云端 PMC 医学学者采集",
         "status": "ONLINE_WORKING",
         "active": true,
-        "heal_count": 156
+        "heal_count": 158
       },
       "tongxue-radar.service": {
         "owner": "TX-03 热点小仝(急)",
@@ -3569,10 +3569,10 @@
         "status": "ONLINE_WORKING",
         "heartbeat_age_sec": 0,
         "metrics": {
-          "mem_used_mb": 975,
+          "mem_used_mb": 970,
           "mem_total_mb": 7880,
           "disk_free_gb": 18.38,
-          "load_1m": 0.57
+          "load_1m": 0.33
         },
         "cloud_db_rows": 5841186,
         "services_up": 13,
@@ -3582,8 +3582,8 @@
         "name": "Mac 本机工作站 (可便携休眠)",
         "expected_24x7": false,
         "status": "STALLED_ALERT",
-        "heartbeat_age_sec": 135,
-        "last_seen_bjt": "2026-12-17 23:21:09",
+        "heartbeat_age_sec": 84,
+        "last_seen_bjt": "2026-12-17 23:57:08",
         "workers": {
           "com.tongxue.cockpit-http": {
             "owner": "TX-01 大屏服务",
@@ -3613,14 +3613,14 @@
         "name": "Windows 24h 算力主机 (独立 GPU 8G / 32G RAM)",
         "expected_24x7": true,
         "status": "ONLINE_WORKING",
-        "heartbeat_age_sec": 115,
-        "last_seen_bjt": "2026-12-17 23:21:29",
+        "heartbeat_age_sec": 415,
+        "last_seen_bjt": "2026-12-17 23:51:37",
         "gpu": {
           "name": "NVIDIA GeForce 独立 GPU",
-          "vram_used_mb": 1149,
+          "vram_used_mb": 1153,
           "vram_total_mb": 8151,
           "util_pct": 0,
-          "temp_c": 32
+          "temp_c": 31
         },
         "ram": {
           "used_gb": 12.6,
@@ -3629,7 +3629,7 @@
         },
         "disks": {
           "C:": {
-            "free_gb": 84.9,
+            "free_gb": 85.4,
             "total_gb": 299.3
           },
           "D:": {
@@ -3670,6 +3670,20 @@
     },
     "active_alerts": [],
     "recent_heals": [
+      {
+        "time_bjt": "2026-12-17 23:48:28",
+        "node": "azure",
+        "target": "tongxue-miner.service",
+        "owner": "TX-02 学者小仝(云)",
+        "recovered": true
+      },
+      {
+        "time_bjt": "2026-12-17 23:33:24",
+        "node": "azure",
+        "target": "tongxue-miner.service",
+        "owner": "TX-02 学者小仝(云)",
+        "recovered": true
+      },
       {
         "time_bjt": "2026-12-17 23:18:20",
         "node": "azure",
@@ -3723,20 +3737,6 @@
         "time_bjt": "2026-12-17 21:37:44",
         "node": "azure",
         "target": "tongxue-miner.service",
-        "owner": "TX-02 学者小仝(云)",
-        "recovered": true
-      },
-      {
-        "time_bjt": "2026-12-17 21:27:41",
-        "node": "azure",
-        "target": "tongxue-miner.service",
-        "owner": "TX-02 学者小仝(云)",
-        "recovered": true
-      },
-      {
-        "time_bjt": "2026-12-17 21:07:35",
-        "node": "azure",
-        "target": "tongxue-miner.service (stall-heal)",
         "owner": "TX-02 学者小仝(云)",
         "recovered": true
       }
@@ -3860,7 +3860,7 @@
         "owner": "TX-08 国际学术顾问",
         "title": "双官方学术邮箱 24×7 云端巡检 + 10 国多语精准外发闭环",
         "detail": "5 分钟免梯子云端监听真实学者回信、自动过滤退信并同步飞书 CRM",
-        "metric": "累计 561 封"
+        "metric": "累计 559 封"
       },
       {
         "id": "P-18",
@@ -4125,7 +4125,7 @@
         "name": "日本海外云中枢",
         "badge": "24×7 在线 · 11/12",
         "status": "online",
-        "spec": "云端 11/12 服务 · 内存 962/7880MB · 盘余 19G  35%",
+        "spec": "云端 11/12 服务 · 内存 961/7880MB · 盘余 19G  35%",
         "role": "永不关机数据中台 + 零算力总监工 + 双邮箱 24h 数字人 + 8 语官网",
         "rule": "01-09 试用第 28 天降配回 12 个月免费机型"
       },
@@ -4143,7 +4143,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 66% · 内存 53% · 硬盘余 499 GiB",
+        "spec": "CPU 20% · 内存 54% · 硬盘余 500 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4285,7 +4285,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-17 23:29:26",
+    "updatedAt": "2026-12-18 00:03:20",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 106,
@@ -4391,17 +4391,17 @@
   "unifiedDataHub": {
     "ok": true,
     "engine": "PostgreSQL 16 (TongXue Unified Data Hub v1.0)",
-    "updatedAt": "2026-12-17 23:29:24",
+    "updatedAt": "2026-12-18 00:03:18",
     "dbSizeMb": 10.01,
     "leads": {
-      "total": 433,
+      "total": 431,
       "bySource": {
         "lead_hunter": 149,
         "chictr_ctgov": 110,
         "crm_outbox": 72,
         "online_partner_channel": 25,
         "feishu_crm": 25,
-        "overseas_urgent": 22,
+        "overseas_urgent": 20,
         "hospital_bid": 9,
         "tx12_biz007_hospital_top10": 8,
         "daily_cn_hospital_bid": 4,
@@ -4411,7 +4411,7 @@
       },
       "byRegion": {
         "cn": 233,
-        "global": 109,
+        "global": 107,
         "me": 46,
         "CN": 25,
         "CN-SN": 4,
@@ -4430,7 +4430,7 @@
         "qualified": 300,
         "contacted": 60,
         "target_ready": 45,
-        "new": 22,
+        "new": 20,
         "replied": 6
       },
       "top": [
@@ -4445,7 +4445,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07701070",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4460,7 +4460,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07974850",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4475,7 +4475,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995104",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4490,7 +4490,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07848516",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4505,7 +4505,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07948655",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4520,7 +4520,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07069829",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4535,7 +4535,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT05533060",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4550,7 +4550,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT06252753",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4565,7 +4565,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995143",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4580,7 +4580,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07993921",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4595,7 +4595,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07882758",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4610,7 +4610,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07684339",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4625,7 +4625,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07681115",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4640,7 +4640,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07991113",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4655,7 +4655,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07937800",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4670,7 +4670,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07992764",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4685,7 +4685,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995234",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4700,7 +4700,7 @@
           "intent_score": 100,
           "stage": "qualified",
           "source_url": "https://clinicaltrials.gov/study/NCT07995832",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4715,7 +4715,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07938918",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         },
@@ -4730,7 +4730,7 @@
           "intent_score": 100,
           "stage": "contacted",
           "source_url": "https://clinicaltrials.gov/study/NCT07939321",
-          "updated_bjt": "12-17 23:21",
+          "updated_bjt": "12-18 00:01",
           "contact_email": "",
           "contact_channel": ""
         }
@@ -4976,15 +4976,15 @@
           "source_url": "https://clinicaltrials.gov/study/NCT07999888"
         },
         {
-          "lead_key": "chictr:NCT07999641",
-          "org_name": "Xuanwu Hospital, Beijing",
-          "title": "An AI-Assisted Psychosomatic Clinical Scale Assessment System for Perioperative Anxiety Screening: A Diagnostic Accuracy Study",
-          "budget_hint": "麻醉与疼痛",
+          "lead_key": "chictr:NCT08000499",
+          "org_name": "Hospital of Chengdu University of Traditional Chinese Medicine",
+          "title": "Ultrasound-Derived Sural Nerve-Small Saphenous Vein Distance Classification as a Reference for Individualized Tumescent Anesthesia During Endovenous Thermal Ablation",
+          "budget_hint": "影像核医学",
           "intent_score": 82,
-          "reg_id": "NCT07999641",
+          "reg_id": "NCT08000499",
           "reg_date": "2026-12-17",
-          "sample_size": "232",
-          "source_url": "https://clinicaltrials.gov/study/NCT07999641"
+          "sample_size": "135",
+          "source_url": "https://clinicaltrials.gov/study/NCT08000499"
         },
         {
           "lead_key": "chictr:NCT07999459",
@@ -5009,26 +5009,26 @@
           "source_url": "https://clinicaltrials.gov/study/NCT08000382"
         },
         {
-          "lead_key": "chictr:NCT07999836",
-          "org_name": "Shanghai Changzheng Hospital",
-          "title": "CapeOx Combined With Anti-PD-1 Antibody Plus Pterostilbene as Neoadjuvant or Conversion Therapy for Microsatellite Stable Locally Advanced and Metastatic Colorectal Cancer",
-          "budget_hint": "肿瘤科",
+          "lead_key": "chictr:NCT07999641",
+          "org_name": "Xuanwu Hospital, Beijing",
+          "title": "An AI-Assisted Psychosomatic Clinical Scale Assessment System for Perioperative Anxiety Screening: A Diagnostic Accuracy Study",
+          "budget_hint": "麻醉与疼痛",
           "intent_score": 82,
-          "reg_id": "NCT07999836",
+          "reg_id": "NCT07999641",
           "reg_date": "2026-12-17",
-          "sample_size": "15",
-          "source_url": "https://clinicaltrials.gov/study/NCT07999836"
+          "sample_size": "232",
+          "source_url": "https://clinicaltrials.gov/study/NCT07999641"
         },
         {
-          "lead_key": "chictr:NCT08000187",
-          "org_name": "Guangzhou Women and Children's Medical Center",
-          "title": "Accuracy of HIE-TRIAGE for Identifying Moderate to Severe Hypoxic-Ischemic Encephalopathy in Newborns",
-          "budget_hint": "儿科/新生儿",
+          "lead_key": "chictr:NCT07999901",
+          "org_name": "Sichuan Provincial People's Hospital",
+          "title": "Sichuan Academy of Medical Sciences & Sichuan Provincial People's Hospital Stroke Registry Study",
+          "budget_hint": "神经科/脑科",
           "intent_score": 82,
-          "reg_id": "NCT08000187",
+          "reg_id": "NCT07999901",
           "reg_date": "2026-12-17",
-          "sample_size": "440",
-          "source_url": "https://clinicaltrials.gov/study/NCT08000187"
+          "sample_size": "2000",
+          "source_url": "https://clinicaltrials.gov/study/NCT07999901"
         },
         {
           "lead_key": "chictr:NCT08000044",
@@ -5075,58 +5075,38 @@
           "source_url": "https://clinicaltrials.gov/study/NCT07999511"
         },
         {
-          "lead_key": "chictr:NCT07999901",
-          "org_name": "Sichuan Provincial People's Hospital",
-          "title": "Sichuan Academy of Medical Sciences & Sichuan Provincial People's Hospital Stroke Registry Study",
-          "budget_hint": "神经科/脑科",
+          "lead_key": "chictr:NCT08000187",
+          "org_name": "Guangzhou Women and Children's Medical Center",
+          "title": "Accuracy of HIE-TRIAGE for Identifying Moderate to Severe Hypoxic-Ischemic Encephalopathy in Newborns",
+          "budget_hint": "儿科/新生儿",
           "intent_score": 82,
-          "reg_id": "NCT07999901",
+          "reg_id": "NCT08000187",
           "reg_date": "2026-12-17",
-          "sample_size": "2000",
-          "source_url": "https://clinicaltrials.gov/study/NCT07999901"
+          "sample_size": "440",
+          "source_url": "https://clinicaltrials.gov/study/NCT08000187"
         },
         {
-          "lead_key": "chictr:NCT08000499",
-          "org_name": "Hospital of Chengdu University of Traditional Chinese Medicine",
-          "title": "Ultrasound-Derived Sural Nerve-Small Saphenous Vein Distance Classification as a Reference for Individualized Tumescent Anesthesia During Endovenous Thermal Ablation",
-          "budget_hint": "影像核医学",
+          "lead_key": "chictr:NCT07999108",
+          "org_name": "Renmin Hospital of Wuhan University",
+          "title": "Dose-Finding Study of Intratonsillar Immunotherapy for Dust Mite-Induced Allergic Rhinitis",
+          "budget_hint": "临床综合/专病中心",
           "intent_score": 82,
-          "reg_id": "NCT08000499",
+          "reg_id": "NCT07999108",
           "reg_date": "2026-12-17",
-          "sample_size": "135",
-          "source_url": "https://clinicaltrials.gov/study/NCT08000499"
+          "sample_size": "80",
+          "source_url": "https://clinicaltrials.gov/study/NCT07999108"
         }
       ],
       "overseasPosts": [
         {
-          "lead_key": "urgent:medrxiv:10.64898/2026.12.12.26370333",
+          "lead_key": "urgent:medrxiv:10.64898/2026.04.18.26351146",
           "source": "overseas_urgent",
           "org_name": "medRxiv 48h新预印本",
-          "title": "[12-15发帖] Glomerular alterations according to body mass index in non-diabetic glomerular disease",
+          "title": "[12-15发帖] Interventions to improve retention in HIV care: a systematic review and network meta-analysis of randomised controlled trials",
           "budget_hint": "海外急难科研/审稿求助",
           "intent_score": 90,
-          "source_url": "https://www.medrxiv.org/content/10.64898/2026.12.12.26370333",
-          "updated_md": "12-17"
-        },
-        {
-          "lead_key": "urgent:medrxiv:10.64898/2026.10.29.26366773",
-          "source": "overseas_urgent",
-          "org_name": "medRxiv 48h新预印本",
-          "title": "[12-14发帖] Dermal macrophages acquire a TREM2-anchored profibrotic state in antiphospholipid syndrome that is reflected in circulation",
-          "budget_hint": "海外急难科研/审稿求助",
-          "intent_score": 90,
-          "source_url": "https://www.medrxiv.org/content/10.64898/2026.10.29.26366773",
-          "updated_md": "12-17"
-        },
-        {
-          "lead_key": "urgent:medrxiv:10.64898/2026.12.03.26369615",
-          "source": "overseas_urgent",
-          "org_name": "medRxiv 48h新预印本",
-          "title": "[12-14发帖] From Single-Cell Transcriptome to Secreted Protein: A Multi-Platform Evaluation of VEGF-A as a Diagnostic Analyte and as a Therapeutic Target in Pancreatic Neoplasia",
-          "budget_hint": "海外急难科研/审稿求助",
-          "intent_score": 90,
-          "source_url": "https://www.medrxiv.org/content/10.64898/2026.12.03.26369615",
-          "updated_md": "12-17"
+          "source_url": "https://www.medrxiv.org/content/10.64898/2026.04.18.26351146",
+          "updated_md": "12-18"
         },
         {
           "lead_key": "urgent:medrxiv:10.64898/2026.09.16.26363199",
@@ -5136,7 +5116,37 @@
           "budget_hint": "海外急难科研/审稿求助",
           "intent_score": 90,
           "source_url": "https://www.medrxiv.org/content/10.64898/2026.09.16.26363199",
-          "updated_md": "12-17"
+          "updated_md": "12-18"
+        },
+        {
+          "lead_key": "urgent:medrxiv:10.64898/2026.12.03.26369615",
+          "source": "overseas_urgent",
+          "org_name": "medRxiv 48h新预印本",
+          "title": "[12-14发帖] From Single-Cell Transcriptome to Secreted Protein: A Multi-Platform Evaluation of VEGF-A as a Diagnostic Analyte and as a Therapeutic Target in Pancreatic Neoplasia",
+          "budget_hint": "海外急难科研/审稿求助",
+          "intent_score": 90,
+          "source_url": "https://www.medrxiv.org/content/10.64898/2026.12.03.26369615",
+          "updated_md": "12-18"
+        },
+        {
+          "lead_key": "urgent:medrxiv:10.64898/2026.12.12.26370333",
+          "source": "overseas_urgent",
+          "org_name": "medRxiv 48h新预印本",
+          "title": "[12-15发帖] Glomerular alterations according to body mass index in non-diabetic glomerular disease",
+          "budget_hint": "海外急难科研/审稿求助",
+          "intent_score": 90,
+          "source_url": "https://www.medrxiv.org/content/10.64898/2026.12.12.26370333",
+          "updated_md": "12-18"
+        },
+        {
+          "lead_key": "urgent:medrxiv:10.64898/2026.10.29.26366773",
+          "source": "overseas_urgent",
+          "org_name": "medRxiv 48h新预印本",
+          "title": "[12-14发帖] Dermal macrophages acquire a TREM2-anchored profibrotic state in antiphospholipid syndrome that is reflected in circulation",
+          "budget_hint": "海外急难科研/审稿求助",
+          "intent_score": 90,
+          "source_url": "https://www.medrxiv.org/content/10.64898/2026.10.29.26366773",
+          "updated_md": "12-18"
         },
         {
           "lead_key": "urgent:medrxiv:10.64898/2026.12.13.26370345",
@@ -5146,17 +5156,7 @@
           "budget_hint": "海外急难科研/审稿求助",
           "intent_score": 90,
           "source_url": "https://www.medrxiv.org/content/10.64898/2026.12.13.26370345",
-          "updated_md": "12-17"
-        },
-        {
-          "lead_key": "urgent:medrxiv:10.64898/2026.04.18.26351146",
-          "source": "overseas_urgent",
-          "org_name": "medRxiv 48h新预印本",
-          "title": "[12-15发帖] Interventions to improve retention in HIV care: a systematic review and network meta-analysis of randomised controlled trials",
-          "budget_hint": "海外急难科研/审稿求助",
-          "intent_score": 90,
-          "source_url": "https://www.medrxiv.org/content/10.64898/2026.04.18.26351146",
-          "updated_md": "12-17"
+          "updated_md": "12-18"
         },
         {
           "lead_key": "urgent:medrxiv:10.64898/2026.12.13.26370336",
@@ -5166,16 +5166,16 @@
           "budget_hint": "海外急难科研/审稿求助",
           "intent_score": 90,
           "source_url": "https://www.medrxiv.org/content/10.64898/2026.12.13.26370336",
-          "updated_md": "12-17"
+          "updated_md": "12-18"
         },
         {
-          "lead_key": "urgent:medrxiv:10.64898/2026.10.14.26365504",
+          "lead_key": "urgent:medrxiv:10.1101/2025.04.11.25325705",
           "source": "overseas_urgent",
           "org_name": "medRxiv 48h新预印本",
-          "title": "[12-11发帖] LUCID: Lipid-featured Urine Cytology with Intelligent Detection for Non-Invasive Early Diagnosis of Bladder Cancer",
+          "title": "[12-13发帖] Atherosclerosis, Intracranial Aneurysms, and Intermediate Biomarkers: Real-World Observational and Mendelian Randomization Research",
           "budget_hint": "海外急难科研/审稿求助",
           "intent_score": 90,
-          "source_url": "https://www.medrxiv.org/content/10.64898/2026.10.14.26365504",
+          "source_url": "https://www.medrxiv.org/content/10.1101/2025.04.11.25325705",
           "updated_md": "12-15"
         },
         {
@@ -5189,26 +5189,6 @@
           "updated_md": "12-15"
         },
         {
-          "lead_key": "urgent:medrxiv:10.64898/2026.12.10.26370113",
-          "source": "overseas_urgent",
-          "org_name": "medRxiv 48h新预印本",
-          "title": "[12-11发帖] Leisure-time physical activity, blood pressure trajectories, and hypertension risk across adulthood: observational and Mendelian randomization analyses in the CORDELIA-Catalunya Study",
-          "budget_hint": "海外急难科研/审稿求助",
-          "intent_score": 90,
-          "source_url": "https://www.medrxiv.org/content/10.64898/2026.12.10.26370113",
-          "updated_md": "12-15"
-        },
-        {
-          "lead_key": "urgent:medrxiv:10.1101/2025.04.11.25325705",
-          "source": "overseas_urgent",
-          "org_name": "medRxiv 48h新预印本",
-          "title": "[12-13发帖] Atherosclerosis, Intracranial Aneurysms, and Intermediate Biomarkers: Real-World Observational and Mendelian Randomization Research",
-          "budget_hint": "海外急难科研/审稿求助",
-          "intent_score": 90,
-          "source_url": "https://www.medrxiv.org/content/10.1101/2025.04.11.25325705",
-          "updated_md": "12-15"
-        },
-        {
           "lead_key": "urgent:se:stats:680013",
           "source": "overseas_urgent",
           "org_name": "CrossValidated Stats",
@@ -5216,47 +5196,7 @@
           "budget_hint": "海外急难科研/审稿求助",
           "intent_score": 80,
           "source_url": "https://stats.stackexchange.com/questions/680013/edit-distances-with-vastly-different-lengths-of-follow-up",
-          "updated_md": "12-17"
-        },
-        {
-          "lead_key": "urgent:se:stats:680003",
-          "source": "overseas_urgent",
-          "org_name": "CrossValidated Stats",
-          "title": "[12-15发帖] taking into account an undersampled category in the outcome variable of a logistic regression model",
-          "budget_hint": "海外急难科研/审稿求助",
-          "intent_score": 80,
-          "source_url": "https://stats.stackexchange.com/questions/680003/taking-into-account-an-undersampled-category-in-the-outcome-variable-of-a-logist",
-          "updated_md": "12-17"
-        },
-        {
-          "lead_key": "urgent:se:stats:680011",
-          "source": "overseas_urgent",
-          "org_name": "CrossValidated Stats",
-          "title": "[12-17发帖] Model inference and computation of EMMs and their confidence intervals for hurdle model with glmmTMB",
-          "budget_hint": "海外急难科研/审稿求助",
-          "intent_score": 80,
-          "source_url": "https://stats.stackexchange.com/questions/680011/model-inference-and-computation-of-emms-and-their-confidence-intervals-for-hurdl",
-          "updated_md": "12-17"
-        },
-        {
-          "lead_key": "urgent:se:academia:229322",
-          "source": "overseas_urgent",
-          "org_name": "Academia SE",
-          "title": "[12-17发帖] Organising digital and analog resources",
-          "budget_hint": "海外急难科研/审稿求助",
-          "intent_score": 80,
-          "source_url": "https://academia.stackexchange.com/questions/229322/organising-digital-and-analog-resources",
-          "updated_md": "12-17"
-        },
-        {
-          "lead_key": "urgent:se:bioinformatics:23821",
-          "source": "overseas_urgent",
-          "org_name": "Bioinformatics SE",
-          "title": "[12-15发帖] Can you do differential abundance analysis using cells enriched by flow cytometry?",
-          "budget_hint": "海外急难科研/审稿求助",
-          "intent_score": 80,
-          "source_url": "https://bioinformatics.stackexchange.com/questions/23821/can-you-do-differential-abundance-analysis-using-cells-enriched-by-flow-cytometr",
-          "updated_md": "12-17"
+          "updated_md": "12-18"
         },
         {
           "lead_key": "urgent:se:stats:680009",
@@ -5266,17 +5206,7 @@
           "budget_hint": "海外急难科研/审稿求助",
           "intent_score": 80,
           "source_url": "https://stats.stackexchange.com/questions/680009/repeated-measures-permanova-for-nested-balanced-design",
-          "updated_md": "12-17"
-        },
-        {
-          "lead_key": "urgent:se:academia:229321",
-          "source": "overseas_urgent",
-          "org_name": "Academia SE",
-          "title": "[12-17发帖] Is AI useful as a preparation for university?",
-          "budget_hint": "海外急难科研/审稿求助",
-          "intent_score": 80,
-          "source_url": "https://academia.stackexchange.com/questions/229321/is-ai-useful-as-a-preparation-for-university",
-          "updated_md": "12-17"
+          "updated_md": "12-18"
         },
         {
           "lead_key": "urgent:se:academia:229317",
@@ -5286,7 +5216,67 @@
           "budget_hint": "海外急难科研/审稿求助",
           "intent_score": 80,
           "source_url": "https://academia.stackexchange.com/questions/229317/is-it-common-for-professors-to-go-silent-after-agreeing-to-a-masters-collaborat",
-          "updated_md": "12-17"
+          "updated_md": "12-18"
+        },
+        {
+          "lead_key": "urgent:se:stats:680003",
+          "source": "overseas_urgent",
+          "org_name": "CrossValidated Stats",
+          "title": "[12-15发帖] taking into account an undersampled category in the outcome variable of a logistic regression model",
+          "budget_hint": "海外急难科研/审稿求助",
+          "intent_score": 80,
+          "source_url": "https://stats.stackexchange.com/questions/680003/taking-into-account-an-undersampled-category-in-the-outcome-variable-of-a-logist",
+          "updated_md": "12-18"
+        },
+        {
+          "lead_key": "urgent:se:stats:680011",
+          "source": "overseas_urgent",
+          "org_name": "CrossValidated Stats",
+          "title": "[12-17发帖] Model inference and computation of EMMs and their confidence intervals for hurdle model with glmmTMB",
+          "budget_hint": "海外急难科研/审稿求助",
+          "intent_score": 80,
+          "source_url": "https://stats.stackexchange.com/questions/680011/model-inference-and-computation-of-emms-and-their-confidence-intervals-for-hurdl",
+          "updated_md": "12-18"
+        },
+        {
+          "lead_key": "urgent:se:academia:229322",
+          "source": "overseas_urgent",
+          "org_name": "Academia SE",
+          "title": "[12-17发帖] Organising digital and analog resources",
+          "budget_hint": "海外急难科研/审稿求助",
+          "intent_score": 80,
+          "source_url": "https://academia.stackexchange.com/questions/229322/organising-digital-and-analog-resources",
+          "updated_md": "12-18"
+        },
+        {
+          "lead_key": "urgent:se:bioinformatics:23821",
+          "source": "overseas_urgent",
+          "org_name": "Bioinformatics SE",
+          "title": "[12-15发帖] Can you do differential abundance analysis using cells enriched by flow cytometry?",
+          "budget_hint": "海外急难科研/审稿求助",
+          "intent_score": 80,
+          "source_url": "https://bioinformatics.stackexchange.com/questions/23821/can-you-do-differential-abundance-analysis-using-cells-enriched-by-flow-cytometr",
+          "updated_md": "12-18"
+        },
+        {
+          "lead_key": "urgent:se:academia:229321",
+          "source": "overseas_urgent",
+          "org_name": "Academia SE",
+          "title": "[12-17发帖] Is AI useful as a preparation for university?",
+          "budget_hint": "海外急难科研/审稿求助",
+          "intent_score": 80,
+          "source_url": "https://academia.stackexchange.com/questions/229321/is-ai-useful-as-a-preparation-for-university",
+          "updated_md": "12-18"
+        },
+        {
+          "lead_key": "urgent:se:bioinformatics:23822",
+          "source": "overseas_urgent",
+          "org_name": "Bioinformatics SE",
+          "title": "[12-17发帖] BRAKER3 requirements",
+          "budget_hint": "海外急难科研/审稿求助",
+          "intent_score": 80,
+          "source_url": "https://bioinformatics.stackexchange.com/questions/23822/braker3-requirements",
+          "updated_md": "12-18"
         },
         {
           "lead_key": "urgent:medrxiv:10.64898/2026.03.26.26348580",
@@ -5296,7 +5286,17 @@
           "budget_hint": "海外急难科研/审稿求助",
           "intent_score": 80,
           "source_url": "https://www.medrxiv.org/content/10.64898/2026.03.26.26348580",
-          "updated_md": "12-17"
+          "updated_md": "12-18"
+        },
+        {
+          "lead_key": "urgent:se:bioinformatics:23823",
+          "source": "overseas_urgent",
+          "org_name": "Bioinformatics SE",
+          "title": "[12-17发帖] question regarding the robust version of SSMD",
+          "budget_hint": "海外急难科研/审稿求助",
+          "intent_score": 80,
+          "source_url": "https://bioinformatics.stackexchange.com/questions/23823/question-regarding-the-robust-version-of-ssmd",
+          "updated_md": "12-18"
         }
       ],
       "partnerChannels": [
@@ -5706,7 +5706,7 @@
       "level": "立即执行",
       "area": "邮箱清洗 & 10 工具",
       "title": "624.3 万净库深度清洗 + 双雷达上线",
-      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（1597 PV）。"
+      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（1599 PV）。"
     },
     {
       "level": "今日转化",
@@ -5722,7 +5722,7 @@
     }
   ],
   "radar": {
-    "updatedAt": "2026-12-17 22:50:56",
+    "updatedAt": "2026-12-17 23:51:01",
     "topJournals": [
       {
         "pmid": "41421837",
@@ -5891,6 +5891,18 @@
         ]
       },
       {
+        "journal": "Nature",
+        "title": "AI flags hundreds of papers with data seemingly created by random number generators",
+        "summary": "",
+        "url": "https://www.nature.com/articles/d41586-026-04116-6",
+        "published": "2026-12-17",
+        "track": "临床AI/科研(B站/知乎/YouTube/独立站)",
+        "score": 80,
+        "keywords": [
+          "ai"
+        ]
+      },
+      {
         "journal": "NEJM",
         "title": "Sevabertinib and Acquired Resistance in HER2-Mutant Non–Small-Cell Lung Cancer",
         "summary": "New England Journal of Medicine, Volume 395, Issue 24, Page 2424-2435, December 17, 2026.",
@@ -5932,18 +5944,6 @@
         "summary": "The US midterm elections of November, 2026, offered a moment of hope amid a crisis in US science and health. President Trump's policies are interrupting care, aid, and research around the world. Mass federal layoffs, funding cuts, and the p",
         "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02505-5/fulltext?rss=yes",
         "published": "2026-12-12",
-        "track": "大众高影响力内容(抖音/小红书/视频号)",
-        "score": 79,
-        "keywords": [
-          "aging"
-        ]
-      },
-      {
-        "journal": "The Lancet",
-        "title": "[Comment] Preparing for dialysis when dialysis might never begin?",
-        "summary": "For older people (aged ≥80 years) with frailty or multimorbidity living with kidney failure, choosing a care pathway could involve deciding whether to prepare for dialysis long before it is needed. Preparation involves education, appointmen",
-        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02004-0/fulltext?rss=yes",
-        "published": "2026-11-06T23:30:01Z",
         "track": "大众高影响力内容(抖音/小红书/视频号)",
         "score": 79,
         "keywords": [
@@ -6120,14 +6120,14 @@
     {
       "name": "海外云节点",
       "status": "11/12正常",
-      "metric": "内存 962MB / 7.8G",
+      "metric": "内存 961MB / 7.8G",
       "sub": "24×7 托管门户/专病页/邮件数字人/文献索引(+5,841,186)",
       "pct": 87.8
     },
     {
       "name": "本地 GPU 节点",
       "status": "24×7在线",
-      "metric": "8G 独显 · 32°C · 31.8G",
+      "metric": "8G 独显 · 31°C · 31.8G",
       "sub": "零梯子 443 穿透 · D盘余 137.3G · 本地模型在线",
       "pct": 60
     },
@@ -6175,9 +6175,9 @@
     }
   ],
   "host": {
-    "cpuPct": 65.8,
-    "memPct": 53.0,
-    "diskFreeGb": 498.9,
+    "cpuPct": 20.0,
+    "memPct": 54.0,
+    "diskFreeGb": 499.5,
     "diskUsedPct": 46.1
   },
   "jobs": [
