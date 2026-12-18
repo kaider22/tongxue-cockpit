@@ -562,7 +562,7 @@ html[data-motion="still"] *, html[data-motion="still"] *::before, html[data-moti
     <div class="brand"><img src="./assets/tongxue-logo.png" alt="仝学科研"><b>仝学科研 · 指挥舱</b></div>
     <nav class="tabs" id="tabs" aria-label="页面"></nav>
     <div class="top-r">
-      <a class="sys" href="https://med.kaixinstudy.cn/crm/" target="_blank" rel="noopener" style="text-decoration:none;font-weight:600;">客户金库 CRM ↗</a>
+      <a class="sys" href="https://medresearchai.com/crm/" target="_blank" rel="noopener" style="text-decoration:none;font-weight:600;">客户金库 CRM ↗</a>
       <button class="sys" id="sysDot" data-tip="1"><span class="dot is-gray"></span><span id="sysTxt">系统</span></button>
       <span class="clock num" id="clock">--:--</span>
       <button class="icon-btn" id="setBtn" aria-label="设置" aria-haspopup="true">
@@ -760,7 +760,7 @@ function buildRankedHospitals(d) {
       budget: "院内四专科重点",
       window: "12-14 已发 36 页定制方案，黄金 48h 一对一跟进期",
       pitch: "专人盯进：老板 + 主管直连跟进主任反馈与实机演示预约",
-      url: "https://med.kaixinstudy.cn/hospital-solution",
+      url: "https://medresearchai.com/hospital-solution",
       forceTier: 1,
       forceBadge: "着急 · 方案跟进中",
       owner: "老板 + 主管直跟"
@@ -786,7 +786,7 @@ function buildRankedHospitals(d) {
   ];
   const seen = new Set();
   const uniq = raw.filter(x => {
-    const k = (x.url && x.url !== "https://med.kaixinstudy.cn/hospital-solution") ? x.url : `${x.hospital}|${x.title}`;
+    const k = (x.url && x.url !== "https://medresearchai.com/hospital-solution") ? x.url : `${x.hospital}|${x.title}`;
     if (seen.has(k)) return false;
     seen.add(k);
     return true;
@@ -1193,8 +1193,8 @@ function renderSocial(d) {
   const sched = ((d.cnAssetsAudit || {}).schedule || []);
   const todayItems = (sched.find(x => x.dayKey === "today") || sched[0] || {}).items || [];
   const chUrls = {
-    "多语官网": "https://med.kaixinstudy.cn/",
-    "医院专病": "https://med.kaixinstudy.cn/hospital-solution",
+    "多语官网": "https://medresearchai.com/",
+    "医院专病": "https://medresearchai.com/hospital-solution",
     "B站": "https://www.bilibili.com/video/BV1V1ywzxEED/",
     "Telegram": "https://t.me/MedPaperLab_Bot",
     "YouTube": "https://www.youtube.com/@TongXueMedResearch",
@@ -1225,7 +1225,7 @@ function renderSocial(d) {
     t: `官网真实访客国家分布 · 覆盖 ${fmt(vg.countryCount)} 个国家/地区（已剔除 ${fmt(vg.filteredDatacenterIps)} 个云机房扫描 IP）`,
     s: geoCountries.map(c => `${c.country} ${c.humanVisitors}人(${c.humanPageViews}次)`).join(" · "),
     r: `<span class="v num">${fmt(vg.realHumanVisitors)}</span><span>位真人</span>${pill("green", `${fmt(vg.realHumanPageViews)} 次浏览`)}`,
-    href: "https://med.kaixinstudy.cn/"
+    href: "https://medresearchai.com/"
   }] : [];
   const globalList = [
     ...geoRow,
@@ -1244,7 +1244,7 @@ function renderSocial(d) {
     t: `官网免费科研工具 · ${k.replace("tool:", "")}`,
     s: "临床医生与医学生在线免登录实测调用",
     r: `<span class="v num">${fmt(v)}</span><span>次调用</span>`,
-    href: "https://med.kaixinstudy.cn/"
+    href: "https://medresearchai.com/"
   }));
 
   const platUrls = { "抖音": "https://creator.douyin.com/", "小红书": "https://creator.xiaohongshu.com/", "视频号": "https://channels.weixin.qq.com/", "B站": "https://www.bilibili.com/video/BV1V1ywzxEED/", "知乎": "https://www.zhihu.com/", "公众号": "https://mp.weixin.qq.com/" };
@@ -1470,12 +1470,12 @@ function renderMed(d) {
           t: `${t.name}${t.target ? " · " + t.target : ""}`,
           s: t.deliverable || "",
           r: i === 1 ? pill("green", "主力方案") : pill("blue", "分级交付"),
-          href: mg.portalUrl || "https://med.kaixinstudy.cn/hospital-solution"
+          href: mg.portalUrl || "https://medresearchai.com/hospital-solution"
         })),
-        { st: "green", t: "临床四模态院内盲测 · 放射 / 病理 / 心电 / 皮肤", s: "院内纯离线环境完成多模态病历结构化抽提与质控验证", r: pill("green", "4/4 达标"), href: "https://med.kaixinstudy.cn/hospital-solution" },
-        { st: "green", t: "三甲医院招标五大核心功能模块全覆盖", s: "电子 CRF 采集 · 病历智能结构化 · 可视化高级检索 · 自定义统计表导出 · 标准医学数据字典", r: pill("green", "招标对齐"), href: "https://med.kaixinstudy.cn/hospital-solution" },
-        { st: "green", t: "全院及多专科海量多模态存储弹性扩展", s: "支持单患者高维影像+波形+文本大体积队列院内私有化落地与角色权限隔离", r: pill("green", "院内不出院"), href: "https://med.kaixinstudy.cn/hospital-solution" },
-        { st: "blue", t: "在线临床科研脱敏沙盒演示台", s: "支持科室主任一对一在线体验病历清洗与队列提取效果", r: pill("blue", "实机演示"), href: "https://med.kaixinstudy.cn/ai-sandbox?lang=zh" },
+        { st: "green", t: "临床四模态院内盲测 · 放射 / 病理 / 心电 / 皮肤", s: "院内纯离线环境完成多模态病历结构化抽提与质控验证", r: pill("green", "4/4 达标"), href: "https://medresearchai.com/hospital-solution" },
+        { st: "green", t: "三甲医院招标五大核心功能模块全覆盖", s: "电子 CRF 采集 · 病历智能结构化 · 可视化高级检索 · 自定义统计表导出 · 标准医学数据字典", r: pill("green", "招标对齐"), href: "https://medresearchai.com/hospital-solution" },
+        { st: "green", t: "全院及多专科海量多模态存储弹性扩展", s: "支持单患者高维影像+波形+文本大体积队列院内私有化落地与角色权限隔离", r: pill("green", "院内不出院"), href: "https://medresearchai.com/hospital-solution" },
+        { st: "blue", t: "在线临床科研脱敏沙盒演示台", s: "支持科室主任一对一在线体验病历清洗与队列提取效果", r: pill("blue", "实机演示"), href: "https://medresearchai.com/ai-sandbox?lang=zh" },
       ], ["方案整理中", ""], null, { tone: "green", cap })}
     </div>`;
 }

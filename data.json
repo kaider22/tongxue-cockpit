@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 13:10:57",
+  "updatedAt": "2026-12-18 13:12:35",
   "aiEngine": "本地隐私 AI 引擎在线",
   "emailCrm": {
     "total": 4781521,
@@ -566,12 +566,12 @@
       "id": "web_portal",
       "name": "多语官网",
       "region": "全球",
-      "account": "med.kaixinstudy.cn",
+      "account": "medresearchai.com",
       "state": "在线",
-      "k1": "1,743",
+      "k1": "1,752",
       "l1": "PV · 实抓149",
-      "k2": "8语(含阿语RTL) · 6大AI/搜索引擎来访 · 10免费工具 · auto:646 tools:215 sandbox:108 hospital:88",
-      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 1743 PV / 657 访客、外部搜索与AI爬虫实抓 149 次（6 引擎活跃）。",
+      "k2": "8语(含阿语RTL) · 6大AI/搜索引擎来访 · 10免费工具 · auto:650 tools:217 sandbox:108 hospital:89",
+      "diagnosis": "独立站已上线 8 国语言 + SEO/GEO（/llms.txt + Schema + 45页sitemap），当前累计 1752 PV / 659 访客、外部搜索与AI爬虫实抓 149 次（6 引擎活跃）。",
       "advice": "持续追踪 GSC 收录曲线与 ChatGPT/Claude/Perplexity GEO 抓取频次，并同步推进高权重医学工具目录挂榜。"
     },
     {
@@ -580,10 +580,10 @@
       "region": "机构合作",
       "account": "/hospital-solution",
       "state": "在线",
-      "k1": "480",
+      "k1": "482",
       "l1": "统一商机",
-      "k2": "PostgreSQL 中台归口 · 三甲 266 / 中东 46",
-      "diagnosis": "全渠道商机已统一归口至日本云 PostgreSQL 16 中台（累计 480 项：三甲 266 · 中东 46 · 跨 5 路来源去重），自动同步飞书 CRM。",
+      "k2": "PostgreSQL 中台归口 · 三甲 268 / 中东 46",
+      "diagnosis": "全渠道商机已统一归口至日本云 PostgreSQL 16 中台（累计 482 项：三甲 268 · 中东 46 · 跨 5 路来源去重），自动同步飞书 CRM。",
       "advice": "面向临床科室主任与学科带头人提供合规零出院演示、重点专科建设评估与三档定制交付方案。"
     }
   ],
@@ -596,22 +596,22 @@
     "web_leads_total": 3,
     "posts_total": 4,
     "latest_post": "Air-Gapped On-Premise Clinical AI Evaluation: 4 Real Specialties & Database Structuring Pitfalls",
-    "page_views": 1743,
-    "unique_visitors": 657,
+    "page_views": 1752,
+    "unique_visitors": 659,
     "post_reads": 44,
     "lang_hits": {
-      "zh": 53,
-      "ar": 25,
-      "auto": 646,
+      "zh": 54,
+      "ar": 26,
+      "auto": 650,
       "post": 43,
-      "hospital": 88,
+      "hospital": 89,
       "fr": 15,
       "es": 10,
       "en": 32,
       "de": 10,
       "ja": 17,
       "pt": 11,
-      "tools": 215,
+      "tools": 217,
       "sandbox": 108,
       "tool:prisma-2020": 40,
       "tool:sample-size": 26,
@@ -643,9 +643,9 @@
       "guide:clinical-trial-sample-size-pass-r-guide": 8,
       "guide:tongxue-free-clinical-research-tools": 6
     },
-    "stats_updated_at": "2026-12-18 13:10:54",
-    "utc": "2026-12-18T05:10:55Z",
-    "fetchedAt": "2026-12-18 13:10:54"
+    "stats_updated_at": "2026-12-18 13:11:33",
+    "utc": "2026-12-18T05:12:31Z",
+    "fetchedAt": "2026-12-18 13:12:30"
   },
   "seoGeo": {
     "summary": {
@@ -864,8 +864,8 @@
     "domain": "https://med.kaixinstudy.cn",
     "gscUrl": "https://search.google.com/search-console?resource_id=https%3A%2F%2Fmed.kaixinstudy.cn%2F",
     "portalFunnel": {
-      "pageViews": 1743,
-      "uniqueVisitors": 657,
+      "pageViews": 1752,
+      "uniqueVisitors": 659,
       "postReads": 44,
       "postsTotal": 4,
       "webLeads": 3,
@@ -874,7 +874,7 @@
           "key": "tools",
           "name": "10合1工具总台",
           "route": "/tools",
-          "hits": 215
+          "hits": 217
         },
         {
           "key": "sandbox",
@@ -886,7 +886,7 @@
           "key": "hospital",
           "name": "医院专病库方案",
           "route": "/hospital-solution",
-          "hits": 88
+          "hits": 89
         },
         {
           "key": "tool:forest-plot",
@@ -935,7 +935,7 @@
         {
           "code": "zh",
           "label": "中文",
-          "hits": 53
+          "hits": 54
         },
         {
           "code": "en",
@@ -945,7 +945,7 @@
         {
           "code": "ar",
           "label": "阿语RTL",
-          "hits": 25
+          "hits": 26
         },
         {
           "code": "ja",
@@ -1129,9 +1129,9 @@
   },
   "leadHunter": {
     "updatedAt": "2026-12-18 12:51:53",
-    "totalArchived": 480,
+    "totalArchived": 482,
     "withEmail": 149,
-    "chinaHospitals": 266,
+    "chinaHospitals": 268,
     "middleEastHospitals": 46,
     "lastRunFetched": 40,
     "lastRunFresh": 0,
@@ -1399,8 +1399,8 @@
       "overseas_urgent": 25,
       "hospital_bid": 12,
       "tx12_biz007_hospital_top10": 8,
+      "win_daily_miner": 5,
       "daily_cn_hospital_bid": 4,
-      "win_daily_miner": 3,
       "web_tool_magnet": 3,
       "mail_reply": 3
     }
@@ -1443,11 +1443,11 @@
     {
       "id": "mac",
       "name": "③ Mac 指挥端与闲置矿工节点（轻舟）",
-      "badge": "轻载在线 · 内存 49%",
+      "badge": "轻载在线 · 内存 52%",
       "status": "online",
-      "spec": "便携决策终端 · CPU 32.4% · 磁盘余 488.3G",
+      "spec": "便携决策终端 · CPU 38.7% · 磁盘余 488.1G",
       "telemetry": "当前 4/5 核心引擎稳定运行 · 轻舟闲置 10 分钟自动接力",
-      "pct": 51.0,
+      "pct": 48.0,
       "role": "全局调度 · MN-02 轻舟（闲置 10 分钟自动接力）· 质量把关",
       "tasks": [
         "MN-02 轻舟：老板离开电脑 10 分钟后自动执行轻巡检、零散清洗与规则同步，一动键鼠立刻让路（0 云端额度）",
@@ -1576,8 +1576,8 @@
       "node": "医院标讯雷达",
       "online": true,
       "tab": "medgemma",
-      "action": "盯守全国三甲标前调研与招标（480 项在轨）",
-      "metric": "266 项三甲",
+      "action": "盯守全国三甲标前调研与招标（482 项在轨）",
+      "metric": "268 项三甲",
       "sub": "医院专病库商机 · 核实截止日、预算与科室电话",
       "duty": "专盯全国三甲医院专病库标前调研与公开招标，核实截止日、预算与科室电话",
       "backend": "全国医院标讯雷达 · B2B 项目台账",
@@ -1609,7 +1609,7 @@
       "online": true,
       "tab": "social",
       "action": "8 语官网（61 页）+ 免费科研工具 + 双大屏 5 分钟同步",
-      "metric": "1743 PV",
+      "metric": "1752 PV",
       "sub": "AI/SEO实抓 149 次 · 双大屏同步",
       "duty": "8 语官网（61 页）、免费科研工具页、本地+公网经营指挥大屏维护与实时同步",
       "backend": "亚太轻量云门户 · 本地/公网双大屏（5 分钟自动刷新）",
@@ -4167,7 +4167,7 @@
         "name": "MacBook Pro 移动指挥端",
         "badge": "在线轻载",
         "status": "online",
-        "spec": "CPU 32% · 内存 49% · 硬盘余 488 GiB",
+        "spec": "CPU 39% · 内存 52% · 硬盘余 488 GiB",
         "role": "总控台 + 加密保险库主密钥 + 单域名登录态 + 终审把关",
         "rule": "合盖容忍离线不误报；盘余 <100G 预警"
       },
@@ -4250,25 +4250,25 @@
     "domains": [
       {
         "name": "全球 8 语医学科研官网",
-        "url": "https://med.kaixinstudy.cn/",
+        "url": "https://medresearchai.com/",
         "status": "HTTP 200",
         "detail": "8 语 SEO/GEO + 三合一旗舰入口 + 全局科研顾问"
       },
       {
         "name": "10 大免费科研工具旗舰台",
-        "url": "https://med.kaixinstudy.cn/tools",
+        "url": "https://medresearchai.com/tools",
         "status": "HTTP 200",
         "detail": "PRISMA / robvis / 森林图 / ClinicalTrials / CONSORT / DOI 引文等 10 工具 + 11 语义路由"
       },
       {
         "name": "临床 AI 脱敏沙箱申请页",
-        "url": "https://med.kaixinstudy.cn/ai-sandbox",
+        "url": "https://medresearchai.com/ai-sandbox",
         "status": "HTTP 200",
         "detail": "白名单审核 · 强制脱敏合规 · VIP 科室主任直通"
       },
       {
         "name": "医院合规专病库专题页",
-        "url": "https://med.kaixinstudy.cn/hospital-solution",
+        "url": "https://medresearchai.com/hospital-solution",
         "status": "HTTP 200",
         "detail": "面向临床科室主任 · 零技术底牌泄露"
       },
@@ -4309,7 +4309,7 @@
     ]
   },
   "hubLive": {
-    "updatedAt": "2026-12-18 13:10:57",
+    "updatedAt": "2026-12-18 13:12:35",
     "protocolVersion": "v2.1 (STO + Zero-Noise + Atomic Bus)",
     "ceoNoiseTarget": "0 常规杂音 · 大屏单源直驱",
     "activeItems": 106,
@@ -4415,10 +4415,10 @@
   "unifiedDataHub": {
     "ok": true,
     "engine": "PostgreSQL 16 (TongXue Unified Data Hub v1.0)",
-    "updatedAt": "2026-12-18 13:10:56",
+    "updatedAt": "2026-12-18 13:12:33",
     "dbSizeMb": 10.21,
     "leads": {
-      "total": 480,
+      "total": 482,
       "bySource": {
         "lead_hunter": 149,
         "chictr_ctgov": 140,
@@ -4428,13 +4428,13 @@
         "overseas_urgent": 25,
         "hospital_bid": 12,
         "tx12_biz007_hospital_top10": 8,
+        "win_daily_miner": 5,
         "daily_cn_hospital_bid": 4,
-        "win_daily_miner": 3,
         "web_tool_magnet": 3,
         "mail_reply": 3
       },
       "byRegion": {
-        "cn": 266,
+        "cn": 268,
         "global": 123,
         "me": 46,
         "CN": 25,
@@ -4451,7 +4451,7 @@
         "CN-SH": 1
       },
       "byStage": {
-        "qualified": 344,
+        "qualified": 346,
         "contacted": 60,
         "target_ready": 45,
         "new": 25,
@@ -5566,8 +5566,8 @@
     }
   },
   "winMiner": {
-    "generatedAt": "2026-12-17T15:22:36+08:00",
-    "pulledFresh": false,
+    "generatedAt": "2026-12-18T06:30:54+08:00",
+    "pulledFresh": true,
     "totalSamples": 4,
     "gradeCounts": {
       "A": 3,
@@ -5583,8 +5583,8 @@
         "source_type": "research",
         "title": "我国科研团队发现光合生物“能量调度”机制",
         "source_url": "https://news.sciencenet.cn/htmlnews/2026/12/576459.shtm",
-        "fetched_at": "2026-12-17T15:21:50+08:00",
-        "total_score": 81.8,
+        "fetched_at": "2026-12-18T06:30:06+08:00",
+        "total_score": 79.8,
         "grade": "A",
         "reason": "中科院权威团队成果，发表于《自然》，与光能利用机制相关",
         "suggested_track": "科研方法学支撑"
@@ -5592,24 +5592,24 @@
       {
         "source_name": "科学网-公开科研资讯",
         "source_type": "research",
-        "title": "上海市印发生物医药产业“十五五”急需紧缺人才目...",
-        "source_url": "https://news.sciencenet.cn/htmlnews/2026/12/576484.shtm",
-        "fetched_at": "2026-12-17T15:21:51+08:00",
-        "total_score": 74.2,
+        "title": "我国科学家解码紫杉醇合成网络 实现异源细胞从头...",
+        "source_url": "https://news.sciencenet.cn/htmlnews/2026/12/576506.shtm",
+        "fetched_at": "2026-12-18T06:30:07+08:00",
+        "total_score": 81.8,
         "grade": "A",
-        "reason": "官方发布，含明确人才目录与政策导向，具时效性与科研支撑价值",
+        "reason": "权威机构发布，科研方法与代谢网络解析高度相关",
         "suggested_track": "科研方法学支撑"
       },
       {
         "source_name": "梅斯医学-公开临床资讯",
         "source_type": "clinical",
-        "title": "IJBMB 2027医学生物学前沿述评征稿｜先看投稿经验，再投专题 ，你的下一个观点，值得被PubMed检索到",
-        "source_url": "https://www.medsci.cn/article/show_article.do?id=5bfe96938e69",
-        "fetched_at": "2026-12-17T15:21:52+08:00",
-        "total_score": 74.0,
+        "title": "《肾细胞癌免疫治疗临床实践指南3.0》药学解读与实践启示",
+        "source_url": "https://www.medsci.cn/guideline/show_article.do?id=821f81c005660e57",
+        "fetched_at": "2026-12-18T06:30:10+08:00",
+        "total_score": 83.2,
         "grade": "A",
-        "reason": "官方医学平台发布，含明确投稿周期与科研价值导向",
-        "suggested_track": "科研方法学支撑"
+        "reason": "权威医学平台发布，指南更新具临床指导价值",
+        "suggested_track": "医院专病库"
       }
     ]
   },
@@ -5744,7 +5744,7 @@
       "level": "立即执行",
       "area": "邮箱清洗 & 10 工具",
       "title": "624.3 万净库深度清洗 + 双雷达上线",
-      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（1743 PV）。"
+      "detail": "剔除 94.4 万非医学刊、修复罗马尼亚错标、发信锁 2025–2026 真医学作者；ChiCTR+CCGP/海外双雷达上线（1752 PV）。"
     },
     {
       "level": "今日转化",
@@ -6103,7 +6103,7 @@
     "speed": "毫秒级响应 · 实时抽取",
     "imagingAcc": "4 / 4（100%）",
     "extractSec": "37.75 秒",
-    "portalUrl": "https://med.kaixinstudy.cn/hospital-solution",
+    "portalUrl": "https://medresearchai.com/hospital-solution",
     "tiers": [
       {
         "name": "A 档 · 科室轻量版",
@@ -6211,9 +6211,9 @@
     }
   ],
   "host": {
-    "cpuPct": 32.4,
-    "memPct": 49.0,
-    "diskFreeGb": 488.3,
+    "cpuPct": 38.7,
+    "memPct": 52.0,
+    "diskFreeGb": 488.1,
     "diskUsedPct": 47.3
   },
   "jobs": [
