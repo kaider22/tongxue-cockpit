@@ -500,6 +500,39 @@ body.viewing .pet:not(:hover) { opacity: .18; }
 }
 .toast.show { display: flex; }
 
+/* ---------- 公网脱敏大屏锁屏（仅 TX_PUBLIC=true 生效） ---------- */
+.pub-lock[hidden] { display: none !important; }
+.pub-lock {
+  position: fixed; inset: 0; z-index: 75; display: grid; place-items: center; padding: var(--s3);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+.pub-lock-card {
+  width: min(440px, 100%); background: var(--surface-solid); border: 1px solid var(--line-strong);
+  border-radius: 18px; padding: 26px 26px 24px; box-shadow: 0 28px 72px rgba(0,0,0,.40);
+  display: flex; flex-direction: column; gap: 18px;
+}
+.pub-lock-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pub-lock-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pub-lock-brand img { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
+.pub-lock-brand h2 { font-size: 18px; font-weight: 700; letter-spacing: .01em; line-height: 1.3; }
+.pub-lock-sub { font-size: var(--f-aux); color: var(--text-3); margin-top: 3px; }
+.pub-lock-form { display: flex; flex-direction: column; gap: 12px; }
+.pub-lock-lbl { font-size: var(--f-aux); color: var(--text-2); font-weight: 550; }
+.pub-lock-in {
+  width: 100%; height: 42px; padding: 0 13px; border-radius: 10px;
+  border: 1px solid var(--line-strong); background: var(--pill); color: var(--text);
+  font: inherit; font-size: var(--f-body);
+}
+.pub-lock-in:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.pub-lock-chk {
+  display: flex; align-items: center; gap: 8px; font-size: var(--f-aux); color: var(--text-2);
+  cursor: pointer; user-select: none;
+}
+.pub-lock-chk input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+.pub-lock-err { min-height: 18px; font-size: var(--f-aux); color: var(--red); font-weight: 550; }
+.pub-lock-btn { width: 100%; height: 42px; font-weight: 650; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -617,6 +650,7 @@ html[data-motion="still"] *, html[data-motion="still"] *::before, html[data-moti
     <nav class="tabs" id="tabs" aria-label="页面"></nav>
     <div class="top-r">
       <a class="sys" href="https://medresearchai.com/crm/" target="_blank" rel="noopener" style="text-decoration:none;font-weight:600;">客户金库 CRM ↗</a>
+      <button class="sys" id="pubLockBtn" type="button" style="display:none" title="清除本设备缓存并重新锁定">重新锁定</button>
       <button class="sys" id="sysDot" data-tip="1"><span class="dot is-gray"></span><span id="sysTxt">系统</span></button>
       <span class="clock num" id="clock">--:--</span>
       <button class="icon-btn" id="setBtn" aria-label="设置" aria-haspopup="true">
@@ -633,6 +667,31 @@ html[data-motion="still"] *, html[data-motion="still"] *::before, html[data-moti
 </div>
 
 <div class="tip" id="tip" role="tooltip" aria-hidden="true"><div class="tt" id="tipT"></div><div class="tb" id="tipB"></div><div class="tm" id="tipM"></div></div>
+
+<div class="pub-lock" id="pubLock" hidden aria-hidden="true">
+  <div class="pub-lock-card" role="dialog" aria-modal="true" aria-labelledby="pubLockTitle">
+    <div class="pub-lock-top">
+      <div class="pub-lock-brand">
+        <img src="./assets/tongxue-logo.png" alt="仝学科研">
+        <div>
+          <h2 id="pubLockTitle">仝学科研 · 经营指挥大屏</h2>
+          <p class="pub-lock-sub">公网脱敏数据已启用 AES-256-GCM 本地端到端加密</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="pubLockTheme" aria-label="切换深浅主题" title="切换深浅主题">◐</button>
+    </div>
+    <form id="pubLockForm" class="pub-lock-form" autocomplete="off">
+      <label class="pub-lock-lbl" for="pubPass">管理员解锁密码</label>
+      <input class="pub-lock-in" id="pubPass" type="password" placeholder="请输入统一管理员密码" autocomplete="current-password" required>
+      <label class="pub-lock-chk">
+        <input type="checkbox" id="pubRemember">
+        <span>本设备记住解锁状态（仅本地浏览器缓存衍生密钥）</span>
+      </label>
+      <div class="pub-lock-err" id="pubErr" role="alert" aria-live="polite"></div>
+      <button type="submit" class="btn primary pub-lock-btn" id="pubUnlockBtn">解锁进入大屏</button>
+    </form>
+  </div>
+</div>
 
 <div class="pet" id="pet">
   <div class="con" id="petCon" aria-live="polite">
@@ -1825,17 +1884,108 @@ function switchTab(t) {
   document.getElementById("main").scrollTop = 0;
   hideTip(); render();
 }
+/* ---------- 公网端浏览器本地 AES-256-GCM 解密（仅 TX_PUBLIC=true 启用） ---------- */
+const PUB_STORE_KEY = "tx_pub_aes_raw_v1";
+let PUB_MEM_KEY = null;
+let PUB_ENC_CACHE = null;
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function bytesToB64(u8) {
+  let s = "";
+  for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
+  return btoa(s);
+}
+async function derivePubKey(passphrase, saltBytes, iter) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(passphrase), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: saltBytes, iterations: iter || 200000, hash: "SHA-256" },
+    base,
+    { name: "AES-GCM", length: 256 },
+    true,
+    ["decrypt"]
+  );
+}
+async function restoreRememberedKey(saltB64) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PUB_STORE_KEY) || "null");
+    if (!saved || !saved.k || saved.s !== saltB64) return null;
+    return await crypto.subtle.importKey("raw", b64ToBytes(saved.k), { name: "AES-GCM" }, false, ["decrypt"]);
+  } catch (e) { return null; }
+}
+async function decryptPubJson(encObj, aesKey) {
+  const pt = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: b64ToBytes(encObj.iv_b64) },
+    aesKey,
+    b64ToBytes(encObj.ct_b64)
+  );
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function showPubLock(clearErr = false) {
+  const el = document.getElementById("pubLock");
+  const btn = document.getElementById("pubLockBtn");
+  if (btn) btn.style.display = "none";
+  if (!el) return;
+  const wasHidden = el.hidden;
+  el.hidden = false;
+  el.setAttribute("aria-hidden", "false");
+  if (clearErr) { const er = document.getElementById("pubErr"); if (er) er.textContent = ""; }
+  if (wasHidden) setTimeout(() => document.getElementById("pubPass")?.focus(), 40);
+}
+function hidePubLock() {
+  const el = document.getElementById("pubLock");
+  const btn = document.getElementById("pubLockBtn");
+  if (el) { el.hidden = true; el.setAttribute("aria-hidden", "true"); }
+  if (btn) btn.style.display = "";
+}
+function applyLoadedData(nextData, force) {
+  DATA = nextData;
+  const busy = !force && BUILT && (document.getElementById("mdBg")?.classList.contains("open") || document.getElementById("menu")?.classList.contains("open") || (LOCAL.sBusy && LOCAL.sBusy()) || (Date.now() - LAST_USER_ACT < 10000));
+  if (busy) {
+    if (!DEFER_RENDER) { DEFER_RENDER = true; setTimeout(() => { DEFER_RENDER = false; render(); }, 10500); }
+    return;
+  }
+  render();
+}
+async function fetchEncryptedPayload() {
+  const r = await fetch("./data.enc.json?t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error("ENC_HTTP_" + r.status);
+  PUB_ENC_CACHE = await r.json();
+  return PUB_ENC_CACHE;
+}
+async function loadEncrypted(force = false) {
+  try {
+    const encObj = await fetchEncryptedPayload();
+    let key = PUB_MEM_KEY;
+    if (!key) key = await restoreRememberedKey(encObj.salt_b64);
+    if (!key) { showPubLock(false); return; }
+    try {
+      const dec = await decryptPubJson(encObj, key);
+      PUB_MEM_KEY = key;
+      hidePubLock();
+      applyLoadedData(dec, force);
+    } catch (e) {
+      PUB_MEM_KEY = null;
+      localStorage.removeItem(PUB_STORE_KEY);
+      DATA = null; BUILT = null;
+      document.getElementById("app").innerHTML = "";
+      showPubLock(false);
+    }
+  } catch (e) {
+    showPubLock(false);
+  }
+}
+
 async function load(force = false) {
+  if (window.TX_PUBLIC) return loadEncrypted(force);
   try {
     const r = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) return;
-    DATA = await r.json();
-    const busy = !force && BUILT && (document.getElementById("mdBg")?.classList.contains("open") || document.getElementById("menu")?.classList.contains("open") || (LOCAL.sBusy && LOCAL.sBusy()) || (Date.now() - LAST_USER_ACT < 10000));
-    if (busy) {
-      if (!DEFER_RENDER) { DEFER_RENDER = true; setTimeout(() => { DEFER_RENDER = false; render(); }, 10500); }
-      return;
-    }
-    render();
+    applyLoadedData(await r.json(), force);
   } catch (e) { console.warn("data load failed", e); }
 }
 
@@ -1881,6 +2031,51 @@ function applyMotion(m) {
   document.getElementById("mMotionV").textContent = still ? "静止" : "柔和";
 }
 document.getElementById("mTheme").onclick = () => applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+document.getElementById("pubLockTheme")?.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"));
+document.getElementById("pubLockBtn")?.addEventListener("click", () => {
+  PUB_MEM_KEY = null; DATA = null; BUILT = null;
+  localStorage.removeItem(PUB_STORE_KEY);
+  document.getElementById("app").innerHTML = "";
+  const passEl = document.getElementById("pubPass");
+  if (passEl) passEl.value = "";
+  showPubLock(true);
+});
+document.getElementById("pubLockForm")?.addEventListener("submit", async e => {
+  e.preventDefault();
+  const passEl = document.getElementById("pubPass");
+  const errEl = document.getElementById("pubErr");
+  const btnEl = document.getElementById("pubUnlockBtn");
+  const remEl = document.getElementById("pubRemember");
+  const pw = passEl?.value || "";
+  if (!pw) { if (errEl) errEl.textContent = "请输入密码"; passEl?.focus(); return; }
+  if (btnEl) { btnEl.disabled = true; btnEl.textContent = "正在本地解密…"; }
+  if (errEl) errEl.textContent = "";
+  try {
+    if (!window.crypto || !window.crypto.subtle) {
+      if (errEl) errEl.textContent = "当前环境不支持安全加密解密（需 HTTPS）";
+      return;
+    }
+    const encObj = await fetchEncryptedPayload();
+    const key = await derivePubKey(pw, b64ToBytes(encObj.salt_b64), encObj.iter || 200000);
+    const dec = await decryptPubJson(encObj, key);
+    PUB_MEM_KEY = key;
+    if (remEl?.checked) {
+      const raw = new Uint8Array(await crypto.subtle.exportKey("raw", key));
+      localStorage.setItem(PUB_STORE_KEY, JSON.stringify({ k: bytesToB64(raw), s: encObj.salt_b64 }));
+    } else {
+      localStorage.removeItem(PUB_STORE_KEY);
+    }
+    if (passEl) passEl.value = "";
+    hidePubLock();
+    BUILT = null;
+    applyLoadedData(dec, true);
+  } catch (err) {
+    if (errEl) errEl.textContent = "密码错误，请核对后重试";
+    passEl?.focus(); passEl?.select?.();
+  } finally {
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = "解锁进入大屏"; }
+  }
+});
 document.getElementById("mMotion").onclick = () => applyMotion(document.documentElement.dataset.motion === "still" ? "calm" : "still");
 document.getElementById("mFs").onclick = () => { document.fullscreenElement ? document.exitFullscreen?.() : document.documentElement.requestFullscreen?.(); };
 (function init() {
