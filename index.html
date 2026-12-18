@@ -292,6 +292,41 @@ html[data-motion="still"] #bg3d { opacity: calc(var(--bg3d-opacity) * 0.55); }
 .uchip.c-gray { color: var(--text-3); }
 .owner-tag { font-size: var(--f-aux); color: var(--text-2); font-weight: 550; white-space: nowrap; }
 .owner-tag b { color: var(--accent); font-weight: 650; }
+.sched-card { padding: 14px 18px; gap: 12px; }
+.sched-head-l { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.sched-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sched-item {
+  display: flex; flex-direction: column; gap: 5px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(255,255,255,0.018); transition: border-color .14s ease, background .14s ease;
+}
+html[data-theme="light"] .sched-item { background: rgba(15,23,42,0.02); }
+.sched-item:hover { border-color: var(--line-strong); background: var(--surface-hover); }
+.sched-item.is-attention { border-left: 3px solid var(--red); }
+.sched-item.is-pending { border-left: 3px solid var(--amber); }
+.sched-item.is-done { border-left: 3px solid var(--green); }
+.sched-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sched-t { font-size: var(--f-body); font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sched-m { font-size: var(--f-aux); color: var(--text-2); line-height: 1.45; }
+.sched-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-3); }
+.sched-fixed {
+  display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding-top: 8px;
+  border-top: 1px solid var(--line); font-size: var(--f-aux); color: var(--text-2);
+}
+.sched-fixed b { color: var(--text); font-weight: 600; }
+.week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 9px; }
+.wday {
+  display: flex; flex-direction: column; gap: 6px; padding: 10px 11px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(255,255,255,0.018); font-size: 12.5px; line-height: 1.45;
+}
+html[data-theme="light"] .wday { background: rgba(15,23,42,0.02); }
+.wday.is-today { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.wday.is-wknd:not(.is-today) { opacity: 0.8; }
+.wday-h { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-weight: 700; font-size: var(--f-body); color: var(--text); }
+.wday-tag { font-size: 12px; font-weight: 600; color: var(--accent); }
+.wday-line { color: var(--text-2); }
+.wday-line strong { color: var(--text); font-weight: 600; }
+@media (max-width: 1380px) { .sched-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .week-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 820px) { .sched-grid, .week-grid { grid-template-columns: 1fr; } }
 @keyframes urgentDot {
   0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 75%, transparent); opacity: 1; }
   50% { transform: scale(1.28); box-shadow: 0 0 0 7px color-mix(in srgb, var(--red) 0%, transparent); opacity: .72; }
@@ -673,6 +708,7 @@ let TAB = new URLSearchParams(location.search).get("tab") || "overview";
 let BUILT = null;
 let SEL_STAFF = "chief";
 let HOSP_FILTER = "all"; // all | red | amber | gray
+let SCHED_VIEW = "today"; // today | week
 const HIDDEN_KEYS = new Set();
 
 const TABS = [
@@ -935,7 +971,59 @@ function renderTabs(d, M) {
   sd.dataset.tm = "点击进入架构页";
 }
 
-/* ---------- 1. 总览（21:9 顶栏 6 指标 + 底部 4 栏等高满屏铺展） ---------- */
+/* ---------- 1. 总览（21:9 顶栏 6 指标 + 每日核查/周排班 + 底部 4 栏等高满屏铺展） ---------- */
+function renderScheduleCard(d) {
+  const ds = d.dailySchedule || {};
+  const chk = ds.todayChecklist || [];
+  const wk = ds.weeklyPlan || [];
+  const fx = ds.fixedDaily || [];
+  const sum = ds.summary || {};
+  const stMeta = { done: ["green", "已完成"], pending: ["amber", "待推进"], attention: ["red", "需关注"] };
+  const tone = num(sum.attention) > 0 ? "amber" : "green";
+  const bodyHtml = SCHED_VIEW === "week"
+    ? `<div class="week-grid">${wk.map(w => `
+        <div class="wday${w.isToday ? " is-today" : ""}${!w.isWorkday ? " is-wknd" : ""}">
+          <div class="wday-h"><span>${esc(w.weekday)}</span>${w.isToday ? pill("blue", "今日") : (!w.isWorkday ? `<span class="pill">周末</span>` : "")}</div>
+          <div class="wday-tag">${esc(w.tag || "")}</div>
+          <div class="wday-line"><strong>上午：</strong>${esc(w.morning || "")}</div>
+          <div class="wday-line"><strong>下午：</strong>${esc(w.afternoon || "")}</div>
+          <div class="wday-line"><strong>17:30：</strong>${esc(w.evening || "")}</div>
+        </div>`).join("")}</div>`
+    : `<div class="sched-grid">${chk.map(c => {
+        const sm = stMeta[c.status] || ["gray", "待核"];
+        return `<div class="sched-item is-${esc(c.status || "pending")}" ${tipAttr(c.task || "", `责任席位：${c.owner || "--"}\n核查时点：${c.time || "--"}\n实测状态：${c.metric || "--"}`, sm[1])}>
+          <div class="sched-top">
+            <span class="sched-t">${esc(c.task || "")}</span>
+            ${pill(sm[0], sm[1])}
+          </div>
+          <div class="sched-m num">${esc(c.metric || "--")}</div>
+          <div class="sched-meta"><span>${esc(c.owner || "")}</span><span class="num">${esc(c.time || "")}</span></div>
+        </div>`;
+      }).join("")}</div>`;
+
+  const fixedBar = fx.length
+    ? `<div class="sched-fixed"><span class="aux">每日固定后台：</span>${fx.map(f => `<span><b class="num">${esc(f.time)}</b> ${esc(f.owner)} · ${esc(f.task)}</span>`).join("")}</div>`
+    : "";
+
+  return `<section class="card sched-card tone-${tone}">
+    <div class="card-h" style="margin-bottom:0;flex-wrap:wrap">
+      <div class="sched-head-l">
+        <h2>每日工作表 · 下班核查</h2>
+        ${ds.dayFocus ? pill(ds.isWorkday === false ? "amber" : "blue", ds.dayFocus) : ""}
+        ${pill("green", `已完成 ${num(sum.done)}/${num(sum.total || chk.length)}`)}
+        ${num(sum.attention) > 0 ? pill("red", `需关注 ${num(sum.attention)}`) : ""}
+        ${num(sum.pending) > 0 ? pill("amber", `待推进 ${num(sum.pending)}`) : ""}
+      </div>
+      <div class="urg-chips" role="tablist" aria-label="每日工作表视图切换">
+        <button type="button" class="uchip ${SCHED_VIEW === "today" ? "active" : ""}" data-schedview="today">今日下班核查</button>
+        <button type="button" class="uchip ${SCHED_VIEW === "week" ? "active" : ""}" data-schedview="week">周一至周日周表</button>
+      </div>
+    </div>
+    ${bodyHtml}
+    ${fixedBar}
+  </section>`;
+}
+
 function renderOverview(d, M) {
   const items = bossItems(M);
   const hasUrgent = items.length > 0;
@@ -1047,6 +1135,8 @@ function renderOverview(d, M) {
       ${metric({ label: "精准学术触达", value: fmt(M.reach), unit: "封", sub: `送达率 ${pct(M.notB, M.reach)}% · 退信 ${fmt(M.bounced)}`, st: "green", tone: "blue", tab: "crm" })}
       ${metric({ label: "今日团队交卷", value: fmt(M.doneToday), unit: "件", sub: "9 大席位自检入账", st: "green", tone: "green", tab: "office" })}
     </div>
+
+    ${renderScheduleCard(d)}
 
     <div class="grid g-bento-4 bento-fill">
       <div class="col-stack">
@@ -1714,6 +1804,8 @@ async function load(force = false) {
 
 /* ---------- 交互：导航 / 设置 / 主题 ---------- */
 document.addEventListener("click", e => {
+  const sv = e.target.closest("[data-schedview]");
+  if (sv) { SCHED_VIEW = sv.dataset.schedview || "today"; BUILT = null; render(); return; }
   const hf = e.target.closest("[data-hfilter]");
   if (hf) { HOSP_FILTER = hf.dataset.hfilter || "all"; BUILT = null; render(); return; }
   const tab = e.target.closest(".tab"); if (tab) { switchTab(tab.dataset.tab); return; }
